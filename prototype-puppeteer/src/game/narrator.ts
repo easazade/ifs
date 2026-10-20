@@ -94,4 +94,5 @@ const stages: Stage[] = [
         There is also an important problem of inequality: people with more money, education, free time, or organizational experience may dominate participation unless the system accounts for those differences.`,
     ],
   }),
+  new Stage({ name: 'The Calamity', description: '', days: 150, challenges: [] }),
 ];
