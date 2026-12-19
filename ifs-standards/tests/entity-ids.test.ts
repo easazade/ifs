@@ -1,17 +1,14 @@
 import type { JSONSchema7 } from 'json-schema';
-import { readdirSync } from 'node:fs';
-import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { isAbstractEntity } from '../scripts/entity-metadata';
-import { readEntitySchema } from '../scripts/entity-schema';
+import { entitySchemaPaths, readEntitySchema } from '../scripts/entity-schema';
 import { createAjv } from './utils/createAjv';
 
 const entitiesDir = 'src/entities';
-const entities = readdirSync(entitiesDir, { withFileTypes: true })
-  .filter((entry) => entry.isDirectory())
-  .map(({ name }) => ({
+const entities = [...entitySchemaPaths(entitiesDir)]
+  .map(([name, path]) => ({
     name,
-    schema: readEntitySchema(join(entitiesDir, name, `${name}.schema.json`)),
+    schema: readEntitySchema(path, entitiesDir),
   }))
   .filter(({ schema }) => !isAbstractEntity(schema));
 

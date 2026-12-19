@@ -1,8 +1,9 @@
+import { entitySchemaPaths } from '../scripts/entity-schema';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 function readSchema(entity: string) {
-  return JSON.parse(readFileSync(`src/entities/${entity}/${entity}.schema.json`, 'utf8')) as {
+  return JSON.parse(readFileSync(entitySchemaPaths('src/entities').get(entity)!, 'utf8')) as {
     description: string;
     properties: Record<string, unknown>;
   };

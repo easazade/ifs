@@ -11,10 +11,16 @@ import {
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { entitySchemaPaths } from '../../ifs-standards/scripts/entity-schema.ts';
 import { afterEach, describe, expect, it } from 'vitest';
 
 const apiRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const directories: string[] = [];
+function fixtureSchema(api: string, name: string) {
+  return entitySchemaPaths(join(api, '../ifs-standards/src/entities')).get(
+    name,
+  )!;
+}
 afterEach(() => {
   for (const directory of directories.splice(0))
     rmSync(directory, { recursive: true, force: true });
@@ -41,32 +47,11 @@ function fixture() {
       join(standardsScripts, name),
     );
   }
-  for (const entity of [
-    'entity',
-    'relationship',
-    'member',
-    'role',
-    'permission',
-    'scope',
-    'geographic-area',
-    'recurrence',
-    'occurrence',
-    'when',
-    'metric',
-    'measurement-method',
-  ]) {
-    const target = join(root, 'ifs-standards/src/entities', entity);
-    mkdirSync(target, { recursive: true });
-    cpSync(
-      join(
-        apiRoot,
-        '../ifs-standards/src/entities',
-        entity,
-        `${entity}.schema.json`,
-      ),
-      join(target, `${entity}.schema.json`),
-    );
-  }
+  cpSync(
+    join(apiRoot, '../ifs-standards/src/entities'),
+    join(root, 'ifs-standards/src/entities'),
+    { recursive: true },
+  );
   return api;
 }
 function dependencies(api: string) {
@@ -140,8 +125,17 @@ describe('DTO generator', () => {
   });
   it('supports recursive nested DTOs without eager inheritance cycles', () => {
     const api = fixture();
-    run(api, 'measurement-method');
-    run(api, 'metric');
+    for (const entity of [
+      'occurrence',
+      'recurrence',
+      'when',
+      'measurement-collection',
+      'measurement-input',
+      'measurement-calculation',
+      'measurement-method',
+      'metric',
+    ])
+      run(api, entity);
     const nested = source(api, 'metric', 'nested-metric.dto.ts');
     expect(nested).toContain('compositionItems?: Array<NestedMetricDto>');
     expect(nested).toContain('type: () => [NestedMetricDto]');
@@ -199,13 +193,7 @@ describe('DTO generator', () => {
     const api = fixture();
     run(api, 'recurrence');
     const schema = JSON.parse(
-      readFileSync(
-        join(
-          api,
-          '../ifs-standards/src/entities/recurrence/recurrence.schema.json',
-        ),
-        'utf8',
-      ),
+      readFileSync(fixtureSchema(api, 'recurrence'), 'utf8'),
     );
     for (const file of [
       'create-recurrence.dto.ts',
@@ -229,10 +217,7 @@ describe('DTO generator', () => {
   });
   it('resolves chained local references in arrays and nested objects', () => {
     const api = fixture();
-    const path = join(
-      api,
-      '../ifs-standards/src/entities/recurrence/recurrence.schema.json',
-    );
+    const path = fixtureSchema(api, 'recurrence');
     const schema = JSON.parse(readFileSync(path, 'utf8'));
     schema.$defs['duration/value~'] = { $ref: '#/$defs/duration' };
     schema.properties.durations = {
@@ -268,10 +253,7 @@ describe('DTO generator', () => {
     'rejects %s local references before writing',
     (_name, definition, message) => {
       const api = fixture();
-      const path = join(
-        api,
-        '../ifs-standards/src/entities/recurrence/recurrence.schema.json',
-      );
+      const path = fixtureSchema(api, 'recurrence');
       const schema = JSON.parse(readFileSync(path, 'utf8'));
       schema.$defs.duration = definition;
       writeFileSync(path, JSON.stringify(schema));
@@ -302,10 +284,7 @@ describe('DTO generator', () => {
   it('converts JSON Schema examples to an OpenAPI example', () => {
     const api = fixture();
     dependencies(api);
-    const path = join(
-      api,
-      '../ifs-standards/src/entities/member/member.schema.json',
-    );
+    const path = fixtureSchema(api, 'member');
     const schema = JSON.parse(readFileSync(path, 'utf8'));
     schema.properties.name.examples = ['Alice', 'Bob'];
     writeFileSync(path, JSON.stringify(schema));
@@ -319,10 +298,7 @@ describe('DTO generator', () => {
   });
   it('emits object array item schemas', () => {
     const api = fixture();
-    const path = join(
-      api,
-      '../ifs-standards/src/entities/geographic-area/geographic-area.schema.json',
-    );
+    const path = fixtureSchema(api, 'geographic-area');
     const schema = JSON.parse(readFileSync(path, 'utf8'));
     schema.properties.polygons.items = {
       type: 'object',

@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { readEntitySchemas } from '../scripts/entity-schema';
 import { isAbstractEntity } from '../scripts/entity-metadata';
 import { createAjv } from './utils/createAjv';
 
@@ -23,12 +24,9 @@ const definitions = readdirSync(defaultsDir)
     definition: JSON.parse(readFileSync(join(defaultsDir, name), 'utf8')) as RelationshipType,
   }));
 const entityDir = 'src/entities';
-const entityTypes = readdirSync(entityDir, { withFileTypes: true })
-  .filter((entry) => entry.isDirectory())
-  .flatMap((entry) => {
-    const schema = JSON.parse(readFileSync(join(entityDir, entry.name, `${entry.name}.schema.json`), 'utf8'));
-    return isAbstractEntity(schema) ? [] : [schema.title as string];
-  });
+const entityTypes = [...readEntitySchemas(entityDir).values()].flatMap((schema) => {
+  return isAbstractEntity(schema) ? [] : [schema.title as string];
+});
 const ajv = createAjv();
 const validate = ajv.getSchema('https://ifs-standards.org/v0.1/schemas/entities/relationship-type.schema.json')!;
 

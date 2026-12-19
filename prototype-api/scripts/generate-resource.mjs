@@ -13,6 +13,7 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import {
+  entitySchemaPaths,
   readEntitySchema,
   readEntitySchemas,
   entityContract,
@@ -79,15 +80,9 @@ function readEntity(entityInput) {
   }
 
   const entityName = kebabCase(entityInput);
-  const schemaPath = join(
-    entitiesRoot,
-    entityName,
-    `${entityName}.schema.json`,
-  );
-  if (!existsSync(schemaPath)) {
-    throw new Error(
-      `Entity "${entityInput}" is not defined in IFS standards (expected ${schemaPath}).`,
-    );
+  const schemaPath = entitySchemaPaths(entitiesRoot).get(entityName);
+  if (!schemaPath) {
+    throw new Error(`Entity "${entityInput}" is not defined in IFS standards.`);
   }
 
   let schema;
@@ -485,23 +480,16 @@ export function generateService(entityInput, options = {}) {
   const contracts = {};
   const nestedRelations = {};
   const tables = Object.fromEntries(
-    readdirSync(entitiesRoot, { withFileTypes: true })
-      .filter((entry) => entry.isDirectory())
-      .sort((a, b) => a.name.localeCompare(b.name))
-      .flatMap(({ name }) => {
-        const schema = readEntitySchema(
-          join(entitiesRoot, name, `${name}.schema.json`),
-          entitiesRoot,
-        );
-        if (isAbstractEntity(schema)) return [];
-        const table = name.replaceAll('-', '_');
-        contracts[table] = entityContract(
-          canonicalSchemas.get(schema.$id),
-          canonicalSchemas,
-        );
-        nestedRelations[table] = Object.entries(
-          schema.properties ?? {},
-        ).flatMap(([property, definition]) => {
+    [...entitySchemaPaths(entitiesRoot)].flatMap(([name, path]) => {
+      const schema = readEntitySchema(path, entitiesRoot);
+      if (isAbstractEntity(schema)) return [];
+      const table = name.replaceAll('-', '_');
+      contracts[table] = entityContract(
+        canonicalSchemas.get(schema.$id),
+        canonicalSchemas,
+      );
+      nestedRelations[table] = Object.entries(schema.properties ?? {}).flatMap(
+        ([property, definition]) => {
           const ref = definition.$ref ?? definition.items?.$ref;
           if (!ref || ref.startsWith('#')) return [];
           const target = ref.split('/').pop().replace('.schema.json', '');
@@ -513,9 +501,10 @@ export function generateService(entityInput, options = {}) {
               readOnly: definition.readOnly === true,
             },
           ];
-        });
-        return [[pascalCase(schema.title), table]];
-      }),
+        },
+      );
+      return [[pascalCase(schema.title), table]];
+    }),
   );
   const storageDirectory = join(apiRoot, 'src', 'surreal');
   mkdirSync(storageDirectory, { recursive: true });

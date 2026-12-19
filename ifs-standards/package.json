@@ -11,10 +11,11 @@
     "preview": "vite preview",
     "format": "prettier --write src tests scripts *.ts tsconfig*.json",
     "clean": "rm -rf node_modules && rm package-lock.json",
+    "entities:organize": "tsx scripts/organize-entities.ts",
     "entities:order": "tsx scripts/generate-entity-order.ts",
     "entities:relations": "tsx scripts/generate-entity-relations.ts",
     "entities:relationships": "tsx scripts/generate-relationship-annotations.ts",
-    "entities": "tsx scripts/generate-relationship-annotations.ts && tsx scripts/generate-entity-order.ts && tsx scripts/generate-entity-relations.ts && tsx scripts/generate-entities-overview.ts ",
+    "entities": "tsx scripts/generate-relationship-annotations.ts && tsx scripts/generate-entity-order.ts && tsx scripts/generate-entity-relations.ts && tsx scripts/organize-entities.ts && tsx scripts/generate-entities-overview.ts",
     "test": "vitest run",
     "test:watch": "vitest"
   },

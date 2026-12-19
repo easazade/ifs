@@ -1,5 +1,5 @@
 import { readFileSync, readdirSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { basename, join } from 'node:path';
 import type { JSONSchema7, JSONSchema7Definition } from 'json-schema';
 import { isAbstractEntity } from './entity-metadata.ts';
 
@@ -89,21 +89,32 @@ export function entityContract(schema: EntitySchema, schemas: EntitySchemas): En
   return resolveLocalRefs(result, schema);
 }
 
-export function readEntitySchemas(root: string): Map<string, EntitySchema> {
-  const schemas = new Map<string, EntitySchema>();
+// Index by stable filename, never by the current owner directory.
+export function entitySchemaPaths(root: string): Map<string, string> {
+  const paths = new Map<string, string>();
   function visit(directory: string) {
     for (const entry of readdirSync(directory, { withFileTypes: true })) {
       const path = join(directory, entry.name);
       if (entry.isDirectory()) visit(path);
       else if (entry.isFile() && entry.name.endsWith('.schema.json')) {
-        const schema = JSON.parse(readFileSync(path, 'utf8')) as EntitySchema;
-        if (!schema.$id) throw new Error(`Missing schema $id in ${path}`);
-        if (schemas.has(schema.$id)) throw new Error(`Duplicate schema $id: ${schema.$id}`);
-        schemas.set(schema.$id, schema);
+        const name = basename(path, '.schema.json');
+        if (paths.has(name)) throw new Error(`Duplicate entity filename: ${paths.get(name)} and ${path}`);
+        paths.set(name, path);
       }
     }
   }
   visit(root);
+  return new Map([...paths].sort(([a], [b]) => a.localeCompare(b)));
+}
+
+export function readEntitySchemas(root: string): Map<string, EntitySchema> {
+  const schemas = new Map<string, EntitySchema>();
+  for (const path of entitySchemaPaths(root).values()) {
+    const schema = JSON.parse(readFileSync(path, 'utf8')) as EntitySchema;
+    if (!schema.$id) throw new Error(`Missing schema $id in ${path}`);
+    if (schemas.has(schema.$id)) throw new Error(`Duplicate schema $id: ${schema.$id}`);
+    schemas.set(schema.$id, schema);
+  }
   return schemas;
 }
 
@@ -161,7 +172,7 @@ export function resolveEntitySchema(
   return { ...schema, properties, required: [...required] };
 }
 
-export function readEntitySchema(path: string, root = dirname(dirname(path))): EntitySchema {
+export function readEntitySchema(path: string, root: string): EntitySchema {
   const schema = JSON.parse(readFileSync(path, 'utf8')) as EntitySchema;
   return resolveEntitySchema(schema, readEntitySchemas(root));
 }

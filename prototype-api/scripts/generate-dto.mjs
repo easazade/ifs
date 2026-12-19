@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 import { graphEdges } from '../src/surreal/entity-storage.ts';
 import {
+  entitySchemaPaths,
   readEntitySchema,
   resolveLocalRefs,
 } from '../../ifs-standards/scripts/entity-schema.ts';
@@ -26,6 +27,12 @@ const types = (property) =>
     : [property.type];
 const nullable = (property) =>
   Array.isArray(property.type) && property.type.includes('null');
+
+function schemaFor(name) {
+  const path = entitySchemaPaths(entitiesRoot).get(name);
+  if (!path) throw new Error(`Schema not found: ${name}`);
+  return path;
+}
 
 function readSchema(path) {
   if (!existsSync(path)) throw new Error(`Schema not found: ${path}`);
@@ -59,7 +66,7 @@ function relation(property) {
   if (!file.endsWith('.schema.json'))
     throw new Error(`Unsupported non-entity $ref: ${ref}`);
   const entity = file.slice(0, -'.schema.json'.length);
-  const schema = readSchema(join(entitiesRoot, entity, file));
+  const schema = readSchema(schemaFor(entity));
   return {
     entity,
     className: `${pascalCase(schema.title)}ResponseDto`,
@@ -239,9 +246,7 @@ export function generateDto(input, options = {}) {
   if (!isPath && !/^[A-Za-z][A-Za-z0-9-]*$/.test(input))
     throw new Error(`Invalid entity name: ${input}`);
   const name = input.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
-  const schemaPath = isPath
-    ? resolve(process.cwd(), input)
-    : join(entitiesRoot, name, `${name}.schema.json`);
+  const schemaPath = isPath ? resolve(process.cwd(), input) : schemaFor(name);
   const schema = readSchema(schemaPath);
   const entity = basename(schemaPath, '.schema.json');
   const modelName = pascalCase(schema.title);

@@ -1,7 +1,8 @@
 // Generates typed simulation API entity definitions from the canonical entity schemas.
-import { readdir, readFile, writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { entitySchemaPaths } from '../../ifs-standards/scripts/entity-schema.ts';
 import { isAbstractEntity } from '../../ifs-standards/scripts/entity-metadata.ts';
 
 const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
@@ -17,24 +18,21 @@ function pascalCase(value: string): string {
     .join('');
 }
 
-const entityDirectories = await readdir(entitiesDirectory, { withFileTypes: true });
+const schemaPaths = entitySchemaPaths(entitiesDirectory);
 const entities = (
   await Promise.all(
-    entityDirectories
-      .filter((entry) => entry.isDirectory())
-      .map(async (entry) => {
-        const schemaPath = path.join(entitiesDirectory, entry.name, `${entry.name}.schema.json`);
-        const schema = JSON.parse(await readFile(schemaPath, 'utf8')) as { title?: string };
-        if (isAbstractEntity(schema)) return undefined;
-        if (typeof schema.title !== 'string') {
-          throw new Error(`Invalid or missing entity title in ${schemaPath}`);
-        }
-        const modelName = pascalCase(schema.title);
-        if (!/^[A-Z][A-Za-z0-9]*$/.test(modelName)) {
-          throw new Error(`Invalid or missing entity title in ${schemaPath}`);
-        }
-        return modelName;
-      })
+    [...schemaPaths.values()].map(async (schemaPath) => {
+      const schema = JSON.parse(await readFile(schemaPath, 'utf8')) as { title?: string };
+      if (isAbstractEntity(schema)) return undefined;
+      if (typeof schema.title !== 'string') {
+        throw new Error(`Invalid or missing entity title in ${schemaPath}`);
+      }
+      const modelName = pascalCase(schema.title);
+      if (!/^[A-Z][A-Za-z0-9]*$/.test(modelName)) {
+        throw new Error(`Invalid or missing entity title in ${schemaPath}`);
+      }
+      return modelName;
+    })
   )
 ).filter((entity): entity is string => entity !== undefined);
 entities.sort((left, right) => left.localeCompare(right));

@@ -4,6 +4,7 @@ import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
+import { readEntitySchemas } from '../../ifs-standards/scripts/entity-schema.ts';
 import { fileURLToPath } from 'node:url';
 
 // Unlike Vitest's source transforms, this exercises the real Nest CLI plugin.
@@ -88,14 +89,9 @@ test('compiled OpenAPI export is deterministic and does not connect to SurrealDB
       '../../ifs-standards/src/entities/',
       import.meta.url,
     );
-    for (const entry of await readdir(entitiesRoot, { withFileTypes: true })) {
-      if (!entry.isDirectory()) continue;
-      const entity = JSON.parse(
-        await readFile(
-          new URL(`${entry.name}/${entry.name}.schema.json`, entitiesRoot),
-          'utf8',
-        ),
-      );
+    for (const entity of readEntitySchemas(
+      fileURLToPath(entitiesRoot),
+    ).values()) {
       if (entity['x-ifs-abstract'] === true) continue;
       const modelName = entity.title.replace(/[^A-Za-z0-9]+/g, '');
       for (const dto of [

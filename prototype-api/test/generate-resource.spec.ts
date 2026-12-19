@@ -11,11 +11,15 @@ import {
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { entitySchemaPaths } from '../../ifs-standards/scripts/entity-schema.ts';
 import { afterEach, describe, expect, it } from 'vitest';
 
 const apiRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const workspaceRoot = resolve(apiRoot, '..');
 const temporaryDirectories: string[] = [];
+const schemas = entitySchemaPaths(
+  join(workspaceRoot, 'ifs-standards/src/entities'),
+);
 
 afterEach(() => {
   for (const directory of temporaryDirectories.splice(0)) {
@@ -56,17 +60,7 @@ function fixture(
     join(apiRoot, 'scripts', 'generate-resource.mjs'),
     join(scriptsDirectory, 'generate-resource.mjs'),
   );
-  cpSync(
-    join(
-      workspaceRoot,
-      'ifs-standards',
-      'src',
-      'entities',
-      'member',
-      'member.schema.json',
-    ),
-    join(entityDirectory, 'member.schema.json'),
-  );
+  cpSync(schemas.get('member')!, join(entityDirectory, 'member.schema.json'));
   writeFileSync(
     join(standardsRoot, 'scripts', 'entity-relations.json'),
     JSON.stringify({ Member: relations }),
@@ -118,15 +112,7 @@ describe('resource generator', () => {
     ]) {
       const dir = join(standards, 'src/entities', entity);
       mkdirSync(dir, { recursive: true });
-      cpSync(
-        join(
-          workspaceRoot,
-          'ifs-standards/src/entities',
-          entity,
-          `${entity}.schema.json`,
-        ),
-        join(dir, `${entity}.schema.json`),
-      );
+      cpSync(schemas.get(entity)!, join(dir, `${entity}.schema.json`));
       const dtoDir = join(api, 'src', entity, 'dto');
       mkdirSync(dtoDir, { recursive: true });
       for (const [file, className] of [
@@ -191,18 +177,12 @@ describe('resource generator', () => {
       standardsRoot,
       'src',
       'entities',
+      'place',
       'geographic-area',
     );
     mkdirSync(entityDirectory, { recursive: true });
     cpSync(
-      join(
-        workspaceRoot,
-        'ifs-standards',
-        'src',
-        'entities',
-        'geographic-area',
-        'geographic-area.schema.json',
-      ),
+      schemas.get('geographic-area')!,
       join(entityDirectory, 'geographic-area.schema.json'),
     );
     writeFileSync(
