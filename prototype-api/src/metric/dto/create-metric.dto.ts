@@ -71,12 +71,6 @@ export class CreateMetricDto {
   description: string;
 
   @ApiProperty({
-    description: 'Way in which measurement is performed.',
-    enum: ['manual', 'function', 'intelligence'],
-  })
-  measurementWay: 'manual' | 'function' | 'intelligence';
-
-  @ApiProperty({
     description: 'Type of measurement defined by this metric.',
     enum: ['count', 'ratio', 'rate', 'duration', 'score', 'composite'],
   })

@@ -8,7 +8,20 @@ import { CreateMeasurementMethodDto } from './dto/create-measurement-method.dto.
 import { MeasurementMethodResponseDto } from './dto/measurement-method-response.dto.js';
 import { UpdateMeasurementMethodDto } from './dto/update-measurement-method.dto.js';
 
-const relations = [] as const;
+const relations = [
+  {
+    property: 'calculation',
+    table: 'measurement_calculation',
+    isArray: false,
+    readOnly: false,
+  },
+  {
+    property: 'inputs',
+    table: 'measurement_input',
+    isArray: true,
+    readOnly: false,
+  },
+] as const;
 
 @Injectable()
 export class MeasurementMethodService {

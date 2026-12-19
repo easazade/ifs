@@ -1,4 +1,6 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
+import { NestedMeasurementCalculationDto } from '../../measurement-calculation/dto/nested-measurement-calculation.dto.js';
+import { NestedMeasurementInputDto } from '../../measurement-input/dto/nested-measurement-input.dto.js';
 
 export class NestedMeasurementMethodDto {
   @ApiPropertyOptional({
@@ -44,6 +46,28 @@ export class NestedMeasurementMethodDto {
     type: [String],
   })
   labelCodes?: Array<string>;
+
+  @ApiPropertyOptional({ description: 'Name of the measurement method.' })
+  name?: string;
+
+  @ApiPropertyOptional({
+    description: 'Purpose and scope of the measurement method.',
+  })
+  description?: string;
+
+  @ApiPropertyOptional({
+    description: 'Inputs needed to calculate the measured value.',
+    minItems: 1,
+    type: () => [NestedMeasurementInputDto],
+  })
+  inputs?: Array<NestedMeasurementInputDto>;
+
+  @ApiPropertyOptional({
+    description:
+      'Procedure for converting collected inputs into a measured value.',
+    type: () => NestedMeasurementCalculationDto,
+  })
+  calculation?: NestedMeasurementCalculationDto;
 
   [key: string]: unknown;
 }

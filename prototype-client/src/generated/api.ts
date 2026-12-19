@@ -280,6 +280,907 @@ export interface UpdateActionDto {
 }
 
 /**
+ * Entity type discriminator. Always "AssessmentRule" for AssessmentRule entities.
+ */
+export type NestedAssessmentRuleDtoEntityType =
+  (typeof NestedAssessmentRuleDtoEntityType)[keyof typeof NestedAssessmentRuleDtoEntityType];
+
+export const NestedAssessmentRuleDtoEntityType = {
+  AssessmentRule: 'AssessmentRule',
+} as const;
+
+/**
+ * Comparison applied to the measured value.
+ */
+export type NestedAssessmentRuleDtoOperator =
+  (typeof NestedAssessmentRuleDtoOperator)[keyof typeof NestedAssessmentRuleDtoOperator];
+
+export const NestedAssessmentRuleDtoOperator = {
+  '>': '>',
+  '>=': '>=',
+  '<': '<',
+  '<=': '<=',
+  '==': '==',
+  between: 'between',
+} as const;
+
+/**
+ * Assigns an assessment outcome when a measurement satisfies a comparison.. Partial write; the complete resulting entity is validated before commit.
+ */
+export interface NestedAssessmentRuleDto {
+  /**
+   * Existing ID, or omit/use null or an empty string to create a new entity. ID-only objects link existing entities; supplied fields are merged or created.
+   * @nullable
+   */
+  id?: string | null;
+  /** Entity type discriminator. Always "AssessmentRule" for AssessmentRule entities. */
+  entityType?: NestedAssessmentRuleDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl?: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt?: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /**
+   * ID of the metric to compare.
+   * @pattern ^Metric/[^/\s]+$
+   */
+  metricId?: string;
+  /** Comparison applied to the measured value. */
+  operator?: NestedAssessmentRuleDtoOperator;
+  /** Comparison threshold or lower bound for between. */
+  value?: number;
+  /** Upper bound required for between. */
+  upperValue?: number;
+  /** Status assigned when the comparison succeeds. */
+  result?: string;
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "AssessmentWeight" for AssessmentWeight entities.
+ */
+export type NestedAssessmentWeightDtoEntityType =
+  (typeof NestedAssessmentWeightDtoEntityType)[keyof typeof NestedAssessmentWeightDtoEntityType];
+
+export const NestedAssessmentWeightDtoEntityType = {
+  AssessmentWeight: 'AssessmentWeight',
+} as const;
+
+/**
+ * Specifies the weight assigned to a metric in a weighted assessment.. Partial write; the complete resulting entity is validated before commit.
+ */
+export interface NestedAssessmentWeightDto {
+  /**
+   * Existing ID, or omit/use null or an empty string to create a new entity. ID-only objects link existing entities; supplied fields are merged or created.
+   * @nullable
+   */
+  id?: string | null;
+  /** Entity type discriminator. Always "AssessmentWeight" for AssessmentWeight entities. */
+  entityType?: NestedAssessmentWeightDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl?: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt?: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /**
+   * ID of the metric being weighted.
+   * @pattern ^Metric/[^/\s]+$
+   */
+  metricId?: string;
+  /** Weight applied to the metric's measured value. */
+  weight?: number;
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "Assessment" for Assessment entities.
+ */
+export type CreateAssessmentDtoEntityType =
+  (typeof CreateAssessmentDtoEntityType)[keyof typeof CreateAssessmentDtoEntityType];
+
+export const CreateAssessmentDtoEntityType = {
+  Assessment: 'Assessment',
+} as const;
+
+/**
+ * How the measurement values are evaluated.
+ */
+export type CreateAssessmentDtoMethodType =
+  (typeof CreateAssessmentDtoMethodType)[keyof typeof CreateAssessmentDtoMethodType];
+
+export const CreateAssessmentDtoMethodType = {
+  threshold: 'threshold',
+  range: 'range',
+  weighted: 'weighted',
+  formula: 'formula',
+} as const;
+
+/**
+ * Defines how to evaluate measurements of one or more metrics.
+ */
+export type CreateAssessmentDto = unknown &
+  unknown &
+  unknown & {
+    /**
+     * Globally unique identifier for this assessment.
+     * @pattern ^Assessment/[^/\s]+$
+     */
+    id: string;
+    /** Entity type discriminator. Always "Assessment" for Assessment entities. */
+    entityType: CreateAssessmentDtoEntityType;
+    /**
+     * Id of the object this object is derived from.
+     * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+     */
+    basedOn?: string;
+    /** URL for documentation about this entity type. */
+    entityDocumentationUrl: string;
+    /** URL for documentation about this object instance */
+    documentationUrl?: string;
+    /** Timestamp when this entity record was created. */
+    createdAt: string;
+    /** Label codes associated with this entity. */
+    labelCodes?: string[];
+    /** Name of the assessment. */
+    name: string;
+    /** Purpose and scope of the assessment. */
+    description?: string;
+    /**
+     * IDs of the metrics required for evaluation.
+     * @minItems 1
+     * @items.pattern ^Metric/[^/\s]+$
+     */
+    metricIds: string[];
+    /** How the measurement values are evaluated. */
+    methodType: CreateAssessmentDtoMethodType;
+    /**
+     * Comparisons required for threshold and range assessments.
+     * @minItems 1
+     */
+    rules?: NestedAssessmentRuleDto[];
+    /**
+     * Metric weights required for weighted assessments.
+     * @minItems 1
+     */
+    weights?: NestedAssessmentWeightDto[];
+    /**
+     * Expression required for formula assessments.
+     * @minLength 1
+     */
+    formula?: string;
+    /** Version of this assessment definition. */
+    version: string;
+    [key: string]: unknown;
+  };
+
+/**
+ * Entity type discriminator. Always "AssessmentRule" for AssessmentRule entities.
+ */
+export type AssessmentRuleResponseDtoEntityType =
+  (typeof AssessmentRuleResponseDtoEntityType)[keyof typeof AssessmentRuleResponseDtoEntityType];
+
+export const AssessmentRuleResponseDtoEntityType = {
+  AssessmentRule: 'AssessmentRule',
+} as const;
+
+/**
+ * Comparison applied to the measured value.
+ */
+export type AssessmentRuleResponseDtoOperator =
+  (typeof AssessmentRuleResponseDtoOperator)[keyof typeof AssessmentRuleResponseDtoOperator];
+
+export const AssessmentRuleResponseDtoOperator = {
+  '>': '>',
+  '>=': '>=',
+  '<': '<',
+  '<=': '<=',
+  '==': '==',
+  between: 'between',
+} as const;
+
+/**
+ * Assigns an assessment outcome when a measurement satisfies a comparison.
+ */
+export type AssessmentRuleResponseDto = unknown & {
+  /**
+   * Globally unique identifier for this assessment rule.
+   * @pattern ^AssessmentRule/[^/\s]+$
+   */
+  id: string;
+  /** Entity type discriminator. Always "AssessmentRule" for AssessmentRule entities. */
+  entityType: AssessmentRuleResponseDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /**
+   * ID of the metric to compare.
+   * @pattern ^Metric/[^/\s]+$
+   */
+  metricId: string;
+  /** Comparison applied to the measured value. */
+  operator: AssessmentRuleResponseDtoOperator;
+  /** Comparison threshold or lower bound for between. */
+  value: number;
+  /** Upper bound required for between. */
+  upperValue?: number;
+  /** Status assigned when the comparison succeeds. */
+  result: string;
+  [key: string]: unknown;
+};
+
+/**
+ * Entity type discriminator. Always "AssessmentWeight" for AssessmentWeight entities.
+ */
+export type AssessmentWeightResponseDtoEntityType =
+  (typeof AssessmentWeightResponseDtoEntityType)[keyof typeof AssessmentWeightResponseDtoEntityType];
+
+export const AssessmentWeightResponseDtoEntityType = {
+  AssessmentWeight: 'AssessmentWeight',
+} as const;
+
+/**
+ * Specifies the weight assigned to a metric in a weighted assessment.
+ */
+export interface AssessmentWeightResponseDto {
+  /**
+   * Globally unique identifier for this assessment weight.
+   * @pattern ^AssessmentWeight/[^/\s]+$
+   */
+  id: string;
+  /** Entity type discriminator. Always "AssessmentWeight" for AssessmentWeight entities. */
+  entityType: AssessmentWeightResponseDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /**
+   * ID of the metric being weighted.
+   * @pattern ^Metric/[^/\s]+$
+   */
+  metricId: string;
+  /** Weight applied to the metric's measured value. */
+  weight: number;
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "Assessment" for Assessment entities.
+ */
+export type AssessmentResponseDtoEntityType =
+  (typeof AssessmentResponseDtoEntityType)[keyof typeof AssessmentResponseDtoEntityType];
+
+export const AssessmentResponseDtoEntityType = {
+  Assessment: 'Assessment',
+} as const;
+
+/**
+ * How the measurement values are evaluated.
+ */
+export type AssessmentResponseDtoMethodType =
+  (typeof AssessmentResponseDtoMethodType)[keyof typeof AssessmentResponseDtoMethodType];
+
+export const AssessmentResponseDtoMethodType = {
+  threshold: 'threshold',
+  range: 'range',
+  weighted: 'weighted',
+  formula: 'formula',
+} as const;
+
+export type AssessmentResponseDtoRulesItem =
+  | AssessmentRuleResponseDto
+  | {
+      /**
+       * Globally unique identifier for this assessment rule.
+       * @pattern ^AssessmentRule/[^/\s]+$
+       */
+      id: string;
+    };
+
+export type AssessmentResponseDtoWeightsItem =
+  | AssessmentWeightResponseDto
+  | {
+      /**
+       * Globally unique identifier for this assessment weight.
+       * @pattern ^AssessmentWeight/[^/\s]+$
+       */
+      id: string;
+    };
+
+/**
+ * Defines how to evaluate measurements of one or more metrics.
+ */
+export type AssessmentResponseDto = unknown &
+  unknown &
+  unknown & {
+    /**
+     * Globally unique identifier for this assessment.
+     * @pattern ^Assessment/[^/\s]+$
+     */
+    id: string;
+    /** Entity type discriminator. Always "Assessment" for Assessment entities. */
+    entityType: AssessmentResponseDtoEntityType;
+    /**
+     * Id of the object this object is derived from.
+     * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+     */
+    basedOn?: string;
+    /** URL for documentation about this entity type. */
+    entityDocumentationUrl: string;
+    /** URL for documentation about this object instance */
+    documentationUrl?: string;
+    /** Timestamp when this entity record was created. */
+    createdAt: string;
+    /** Label codes associated with this entity. */
+    labelCodes?: string[];
+    /** Name of the assessment. */
+    name: string;
+    /** Purpose and scope of the assessment. */
+    description?: string;
+    /**
+     * IDs of the metrics required for evaluation.
+     * @minItems 1
+     * @items.pattern ^Metric/[^/\s]+$
+     */
+    metricIds: string[];
+    /** How the measurement values are evaluated. */
+    methodType: AssessmentResponseDtoMethodType;
+    /**
+     * Comparisons required for threshold and range assessments.
+     * @minItems 1
+     */
+    rules?: AssessmentResponseDtoRulesItem[];
+    /**
+     * Metric weights required for weighted assessments.
+     * @minItems 1
+     */
+    weights?: AssessmentResponseDtoWeightsItem[];
+    /**
+     * Expression required for formula assessments.
+     * @minLength 1
+     */
+    formula?: string;
+    /** Version of this assessment definition. */
+    version: string;
+    [key: string]: unknown;
+  };
+
+/**
+ * Entity type discriminator. Always "Assessment" for Assessment entities.
+ */
+export type UpdateAssessmentDtoEntityType =
+  (typeof UpdateAssessmentDtoEntityType)[keyof typeof UpdateAssessmentDtoEntityType];
+
+export const UpdateAssessmentDtoEntityType = {
+  Assessment: 'Assessment',
+} as const;
+
+/**
+ * How the measurement values are evaluated.
+ */
+export type UpdateAssessmentDtoMethodType =
+  (typeof UpdateAssessmentDtoMethodType)[keyof typeof UpdateAssessmentDtoMethodType];
+
+export const UpdateAssessmentDtoMethodType = {
+  threshold: 'threshold',
+  range: 'range',
+  weighted: 'weighted',
+  formula: 'formula',
+} as const;
+
+/**
+ * Defines how to evaluate measurements of one or more metrics.. Partial write; the complete resulting entity is validated before commit.
+ */
+export interface UpdateAssessmentDto {
+  /**
+   * Globally unique identifier for this assessment.
+   * @pattern ^Assessment/[^/\s]+$
+   */
+  id?: string;
+  /** Entity type discriminator. Always "Assessment" for Assessment entities. */
+  entityType?: UpdateAssessmentDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl?: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt?: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /** Name of the assessment. */
+  name?: string;
+  /** Purpose and scope of the assessment. */
+  description?: string;
+  /**
+   * IDs of the metrics required for evaluation.
+   * @minItems 1
+   * @items.pattern ^Metric/[^/\s]+$
+   */
+  metricIds?: string[];
+  /** How the measurement values are evaluated. */
+  methodType?: UpdateAssessmentDtoMethodType;
+  /**
+   * Comparisons required for threshold and range assessments.
+   * @minItems 1
+   */
+  rules?: NestedAssessmentRuleDto[];
+  /**
+   * Metric weights required for weighted assessments.
+   * @minItems 1
+   */
+  weights?: NestedAssessmentWeightDto[];
+  /**
+   * Expression required for formula assessments.
+   * @minLength 1
+   */
+  formula?: string;
+  /** Version of this assessment definition. */
+  version?: string;
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "AssessmentResult" for AssessmentResult entities.
+ */
+export type CreateAssessmentResultDtoEntityType =
+  (typeof CreateAssessmentResultDtoEntityType)[keyof typeof CreateAssessmentResultDtoEntityType];
+
+export const CreateAssessmentResultDtoEntityType = {
+  AssessmentResult: 'AssessmentResult',
+} as const;
+
+/**
+ * Records the outcome of applying a versioned assessment to a subject's measurements.
+ */
+export interface CreateAssessmentResultDto {
+  /**
+   * Globally unique identifier for this assessment result.
+   * @pattern ^AssessmentResult/[^/\s]+$
+   */
+  id: string;
+  /** Entity type discriminator. Always "AssessmentResult" for AssessmentResult entities. */
+  entityType: CreateAssessmentResultDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /**
+   * ID of the assessment applied.
+   * @pattern ^Assessment/[^/\s]+$
+   */
+  assessmentId: string;
+  /** Version of the assessment applied. */
+  assessmentVersion: string;
+  /**
+   * IDs of the measurements evaluated.
+   * @minItems 1
+   * @items.pattern ^Measurement/[^/\s]+$
+   */
+  measurementIds: string[];
+  /**
+   * ID of the entity assessed.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  subjectId: string;
+  /** Outcome assigned by the assessment. */
+  status: string;
+  /** Numeric score produced by the assessment, if applicable. */
+  value?: number;
+  /** Reason for the assessment outcome. */
+  explanation?: string;
+  /**
+   * ID of the entity that performed the assessment.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  assessedById?: string;
+  /** When the assessment was performed. */
+  assessedAt: string;
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "AssessmentResult" for AssessmentResult entities.
+ */
+export type AssessmentResultResponseDtoEntityType =
+  (typeof AssessmentResultResponseDtoEntityType)[keyof typeof AssessmentResultResponseDtoEntityType];
+
+export const AssessmentResultResponseDtoEntityType = {
+  AssessmentResult: 'AssessmentResult',
+} as const;
+
+/**
+ * Records the outcome of applying a versioned assessment to a subject's measurements.
+ */
+export interface AssessmentResultResponseDto {
+  /**
+   * Globally unique identifier for this assessment result.
+   * @pattern ^AssessmentResult/[^/\s]+$
+   */
+  id: string;
+  /** Entity type discriminator. Always "AssessmentResult" for AssessmentResult entities. */
+  entityType: AssessmentResultResponseDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /**
+   * ID of the assessment applied.
+   * @pattern ^Assessment/[^/\s]+$
+   */
+  assessmentId: string;
+  /** Version of the assessment applied. */
+  assessmentVersion: string;
+  /**
+   * IDs of the measurements evaluated.
+   * @minItems 1
+   * @items.pattern ^Measurement/[^/\s]+$
+   */
+  measurementIds: string[];
+  /**
+   * ID of the entity assessed.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  subjectId: string;
+  /** Outcome assigned by the assessment. */
+  status: string;
+  /** Numeric score produced by the assessment, if applicable. */
+  value?: number;
+  /** Reason for the assessment outcome. */
+  explanation?: string;
+  /**
+   * ID of the entity that performed the assessment.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  assessedById?: string;
+  /** When the assessment was performed. */
+  assessedAt: string;
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "AssessmentResult" for AssessmentResult entities.
+ */
+export type UpdateAssessmentResultDtoEntityType =
+  (typeof UpdateAssessmentResultDtoEntityType)[keyof typeof UpdateAssessmentResultDtoEntityType];
+
+export const UpdateAssessmentResultDtoEntityType = {
+  AssessmentResult: 'AssessmentResult',
+} as const;
+
+/**
+ * Records the outcome of applying a versioned assessment to a subject's measurements.. Partial write; the complete resulting entity is validated before commit.
+ */
+export interface UpdateAssessmentResultDto {
+  /**
+   * Globally unique identifier for this assessment result.
+   * @pattern ^AssessmentResult/[^/\s]+$
+   */
+  id?: string;
+  /** Entity type discriminator. Always "AssessmentResult" for AssessmentResult entities. */
+  entityType?: UpdateAssessmentResultDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl?: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt?: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /**
+   * ID of the assessment applied.
+   * @pattern ^Assessment/[^/\s]+$
+   */
+  assessmentId?: string;
+  /** Version of the assessment applied. */
+  assessmentVersion?: string;
+  /**
+   * IDs of the measurements evaluated.
+   * @minItems 1
+   * @items.pattern ^Measurement/[^/\s]+$
+   */
+  measurementIds?: string[];
+  /**
+   * ID of the entity assessed.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  subjectId?: string;
+  /** Outcome assigned by the assessment. */
+  status?: string;
+  /** Numeric score produced by the assessment, if applicable. */
+  value?: number;
+  /** Reason for the assessment outcome. */
+  explanation?: string;
+  /**
+   * ID of the entity that performed the assessment.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  assessedById?: string;
+  /** When the assessment was performed. */
+  assessedAt?: string;
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "AssessmentRule" for AssessmentRule entities.
+ */
+export type CreateAssessmentRuleDtoEntityType =
+  (typeof CreateAssessmentRuleDtoEntityType)[keyof typeof CreateAssessmentRuleDtoEntityType];
+
+export const CreateAssessmentRuleDtoEntityType = {
+  AssessmentRule: 'AssessmentRule',
+} as const;
+
+/**
+ * Comparison applied to the measured value.
+ */
+export type CreateAssessmentRuleDtoOperator =
+  (typeof CreateAssessmentRuleDtoOperator)[keyof typeof CreateAssessmentRuleDtoOperator];
+
+export const CreateAssessmentRuleDtoOperator = {
+  '>': '>',
+  '>=': '>=',
+  '<': '<',
+  '<=': '<=',
+  '==': '==',
+  between: 'between',
+} as const;
+
+/**
+ * Assigns an assessment outcome when a measurement satisfies a comparison.
+ */
+export type CreateAssessmentRuleDto = unknown & {
+  /**
+   * Globally unique identifier for this assessment rule.
+   * @pattern ^AssessmentRule/[^/\s]+$
+   */
+  id: string;
+  /** Entity type discriminator. Always "AssessmentRule" for AssessmentRule entities. */
+  entityType: CreateAssessmentRuleDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /**
+   * ID of the metric to compare.
+   * @pattern ^Metric/[^/\s]+$
+   */
+  metricId: string;
+  /** Comparison applied to the measured value. */
+  operator: CreateAssessmentRuleDtoOperator;
+  /** Comparison threshold or lower bound for between. */
+  value: number;
+  /** Upper bound required for between. */
+  upperValue?: number;
+  /** Status assigned when the comparison succeeds. */
+  result: string;
+  [key: string]: unknown;
+};
+
+/**
+ * Entity type discriminator. Always "AssessmentRule" for AssessmentRule entities.
+ */
+export type UpdateAssessmentRuleDtoEntityType =
+  (typeof UpdateAssessmentRuleDtoEntityType)[keyof typeof UpdateAssessmentRuleDtoEntityType];
+
+export const UpdateAssessmentRuleDtoEntityType = {
+  AssessmentRule: 'AssessmentRule',
+} as const;
+
+/**
+ * Comparison applied to the measured value.
+ */
+export type UpdateAssessmentRuleDtoOperator =
+  (typeof UpdateAssessmentRuleDtoOperator)[keyof typeof UpdateAssessmentRuleDtoOperator];
+
+export const UpdateAssessmentRuleDtoOperator = {
+  '>': '>',
+  '>=': '>=',
+  '<': '<',
+  '<=': '<=',
+  '==': '==',
+  between: 'between',
+} as const;
+
+/**
+ * Assigns an assessment outcome when a measurement satisfies a comparison.. Partial write; the complete resulting entity is validated before commit.
+ */
+export interface UpdateAssessmentRuleDto {
+  /**
+   * Globally unique identifier for this assessment rule.
+   * @pattern ^AssessmentRule/[^/\s]+$
+   */
+  id?: string;
+  /** Entity type discriminator. Always "AssessmentRule" for AssessmentRule entities. */
+  entityType?: UpdateAssessmentRuleDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl?: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt?: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /**
+   * ID of the metric to compare.
+   * @pattern ^Metric/[^/\s]+$
+   */
+  metricId?: string;
+  /** Comparison applied to the measured value. */
+  operator?: UpdateAssessmentRuleDtoOperator;
+  /** Comparison threshold or lower bound for between. */
+  value?: number;
+  /** Upper bound required for between. */
+  upperValue?: number;
+  /** Status assigned when the comparison succeeds. */
+  result?: string;
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "AssessmentWeight" for AssessmentWeight entities.
+ */
+export type CreateAssessmentWeightDtoEntityType =
+  (typeof CreateAssessmentWeightDtoEntityType)[keyof typeof CreateAssessmentWeightDtoEntityType];
+
+export const CreateAssessmentWeightDtoEntityType = {
+  AssessmentWeight: 'AssessmentWeight',
+} as const;
+
+/**
+ * Specifies the weight assigned to a metric in a weighted assessment.
+ */
+export interface CreateAssessmentWeightDto {
+  /**
+   * Globally unique identifier for this assessment weight.
+   * @pattern ^AssessmentWeight/[^/\s]+$
+   */
+  id: string;
+  /** Entity type discriminator. Always "AssessmentWeight" for AssessmentWeight entities. */
+  entityType: CreateAssessmentWeightDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /**
+   * ID of the metric being weighted.
+   * @pattern ^Metric/[^/\s]+$
+   */
+  metricId: string;
+  /** Weight applied to the metric's measured value. */
+  weight: number;
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "AssessmentWeight" for AssessmentWeight entities.
+ */
+export type UpdateAssessmentWeightDtoEntityType =
+  (typeof UpdateAssessmentWeightDtoEntityType)[keyof typeof UpdateAssessmentWeightDtoEntityType];
+
+export const UpdateAssessmentWeightDtoEntityType = {
+  AssessmentWeight: 'AssessmentWeight',
+} as const;
+
+/**
+ * Specifies the weight assigned to a metric in a weighted assessment.. Partial write; the complete resulting entity is validated before commit.
+ */
+export interface UpdateAssessmentWeightDto {
+  /**
+   * Globally unique identifier for this assessment weight.
+   * @pattern ^AssessmentWeight/[^/\s]+$
+   */
+  id?: string;
+  /** Entity type discriminator. Always "AssessmentWeight" for AssessmentWeight entities. */
+  entityType?: UpdateAssessmentWeightDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl?: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt?: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /**
+   * ID of the metric being weighted.
+   * @pattern ^Metric/[^/\s]+$
+   */
+  metricId?: string;
+  /** Weight applied to the metric's measured value. */
+  weight?: number;
+  [key: string]: unknown;
+}
+
+/**
  * Entity type discriminator. Always "ChangeItem" for ChangeItem entities.
  */
 export type NestedChangeItemDtoEntityType =
@@ -2775,6 +3676,117 @@ export interface UpdateForumDto {
 }
 
 /**
+ * Entity type discriminator. Always "Function" for Function entities.
+ */
+export type CreateFunctionDtoEntityType =
+  (typeof CreateFunctionDtoEntityType)[keyof typeof CreateFunctionDtoEntityType];
+
+export const CreateFunctionDtoEntityType = {
+  Function: 'Function',
+} as const;
+
+/**
+ * Identifies a reusable function that computes a result from inputs.
+ */
+export interface CreateFunctionDto {
+  /**
+   * Globally unique identifier for this function.
+   * @pattern ^Function/[^/\s]+$
+   */
+  id: string;
+  /** Entity type discriminator. Always "Function" for Function entities. */
+  entityType: CreateFunctionDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "Function" for Function entities.
+ */
+export type FunctionResponseDtoEntityType =
+  (typeof FunctionResponseDtoEntityType)[keyof typeof FunctionResponseDtoEntityType];
+
+export const FunctionResponseDtoEntityType = {
+  Function: 'Function',
+} as const;
+
+/**
+ * Identifies a reusable function that computes a result from inputs.
+ */
+export interface FunctionResponseDto {
+  /**
+   * Globally unique identifier for this function.
+   * @pattern ^Function/[^/\s]+$
+   */
+  id: string;
+  /** Entity type discriminator. Always "Function" for Function entities. */
+  entityType: FunctionResponseDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "Function" for Function entities.
+ */
+export type UpdateFunctionDtoEntityType =
+  (typeof UpdateFunctionDtoEntityType)[keyof typeof UpdateFunctionDtoEntityType];
+
+export const UpdateFunctionDtoEntityType = {
+  Function: 'Function',
+} as const;
+
+/**
+ * Identifies a reusable function that computes a result from inputs.. Partial write; the complete resulting entity is validated before commit.
+ */
+export interface UpdateFunctionDto {
+  /**
+   * Globally unique identifier for this function.
+   * @pattern ^Function/[^/\s]+$
+   */
+  id?: string;
+  /** Entity type discriminator. Always "Function" for Function entities. */
+  entityType?: UpdateFunctionDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl?: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt?: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  [key: string]: unknown;
+}
+
+/**
  * Entity type discriminator. Always "Geographic Area" for Geographic Area entities.
  */
 export type CreateGeographicAreaDtoEntityType =
@@ -3045,6 +4057,252 @@ export interface UpdateGroupDto {
 }
 
 /**
+ * Entity type discriminator. Always "Intelligence" for Intelligence entities.
+ */
+export type CreateIntelligenceDtoEntityType =
+  (typeof CreateIntelligenceDtoEntityType)[keyof typeof CreateIntelligenceDtoEntityType];
+
+export const CreateIntelligenceDtoEntityType = {
+  Intelligence: 'Intelligence',
+} as const;
+
+/**
+ * Identifies a configured intelligence capable of performing tasks.
+ */
+export interface CreateIntelligenceDto {
+  /**
+   * Globally unique identifier for this intelligence.
+   * @pattern ^Intelligence/[^/\s]+$
+   */
+  id: string;
+  /** Entity type discriminator. Always "Intelligence" for Intelligence entities. */
+  entityType: CreateIntelligenceDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "Intelligence" for Intelligence entities.
+ */
+export type IntelligenceResponseDtoEntityType =
+  (typeof IntelligenceResponseDtoEntityType)[keyof typeof IntelligenceResponseDtoEntityType];
+
+export const IntelligenceResponseDtoEntityType = {
+  Intelligence: 'Intelligence',
+} as const;
+
+/**
+ * Identifies a configured intelligence capable of performing tasks.
+ */
+export interface IntelligenceResponseDto {
+  /**
+   * Globally unique identifier for this intelligence.
+   * @pattern ^Intelligence/[^/\s]+$
+   */
+  id: string;
+  /** Entity type discriminator. Always "Intelligence" for Intelligence entities. */
+  entityType: IntelligenceResponseDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "Intelligence" for Intelligence entities.
+ */
+export type UpdateIntelligenceDtoEntityType =
+  (typeof UpdateIntelligenceDtoEntityType)[keyof typeof UpdateIntelligenceDtoEntityType];
+
+export const UpdateIntelligenceDtoEntityType = {
+  Intelligence: 'Intelligence',
+} as const;
+
+/**
+ * Identifies a configured intelligence capable of performing tasks.. Partial write; the complete resulting entity is validated before commit.
+ */
+export interface UpdateIntelligenceDto {
+  /**
+   * Globally unique identifier for this intelligence.
+   * @pattern ^Intelligence/[^/\s]+$
+   */
+  id?: string;
+  /** Entity type discriminator. Always "Intelligence" for Intelligence entities. */
+  entityType?: UpdateIntelligenceDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl?: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt?: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "Invariant" for Invariant entities.
+ */
+export type CreateInvariantDtoEntityType =
+  (typeof CreateInvariantDtoEntityType)[keyof typeof CreateInvariantDtoEntityType];
+
+export const CreateInvariantDtoEntityType = {
+  Invariant: 'Invariant',
+} as const;
+
+/**
+ * A fundamental, system-wide rule that applies to every part of IFS and takes precedence over all other rules, decisions, and authorities. Invariants protect individual freedom and form the foundation of the system's integrity. Individual Sovereignty and Equal Freedom are permanent, immutable foundational invariants: they can never be removed, modified, suspended, weakened, or overridden under any circumstances. Adding an invariant establishes a new system-wide constraint with the highest authority and requires exceptional scrutiny. A proposed invariant must never directly or indirectly conflict with, undermine, restrict, or weaken either foundational invariant. Not every individual violation threatens system integrity. A threat arises when actions, policies, or practices seek to undermine, weaken, or bypass invariants. An integrity breach occurs when the system itself violates an invariant, authorizes its violation, or systematically fails to uphold it. Integrity remains intact as long as the system continues to uphold and enforce its invariants, even when individual violations occur.
+ */
+export interface CreateInvariantDto {
+  /**
+   * Globally unique identifier for this invariant.
+   * @pattern ^Invariant/[^/\s]+$
+   */
+  id: string;
+  /** Entity type discriminator. Always "Invariant" for Invariant entities. */
+  entityType: CreateInvariantDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /** Human-readable name of the invariant. */
+  name?: string;
+  /** The actual principle that must always be upheld. */
+  statement?: string;
+  /** Detailed explanation of the principle and its meaning. */
+  description?: string;
+  /** Why the invariant exists and what it protects. */
+  rationale?: string;
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "Invariant" for Invariant entities.
+ */
+export type InvariantResponseDtoEntityType =
+  (typeof InvariantResponseDtoEntityType)[keyof typeof InvariantResponseDtoEntityType];
+
+export const InvariantResponseDtoEntityType = {
+  Invariant: 'Invariant',
+} as const;
+
+/**
+ * A fundamental, system-wide rule that applies to every part of IFS and takes precedence over all other rules, decisions, and authorities. Invariants protect individual freedom and form the foundation of the system's integrity. Individual Sovereignty and Equal Freedom are permanent, immutable foundational invariants: they can never be removed, modified, suspended, weakened, or overridden under any circumstances. Adding an invariant establishes a new system-wide constraint with the highest authority and requires exceptional scrutiny. A proposed invariant must never directly or indirectly conflict with, undermine, restrict, or weaken either foundational invariant. Not every individual violation threatens system integrity. A threat arises when actions, policies, or practices seek to undermine, weaken, or bypass invariants. An integrity breach occurs when the system itself violates an invariant, authorizes its violation, or systematically fails to uphold it. Integrity remains intact as long as the system continues to uphold and enforce its invariants, even when individual violations occur.
+ */
+export interface InvariantResponseDto {
+  /**
+   * Globally unique identifier for this invariant.
+   * @pattern ^Invariant/[^/\s]+$
+   */
+  id: string;
+  /** Entity type discriminator. Always "Invariant" for Invariant entities. */
+  entityType: InvariantResponseDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /** Human-readable name of the invariant. */
+  name?: string;
+  /** The actual principle that must always be upheld. */
+  statement?: string;
+  /** Detailed explanation of the principle and its meaning. */
+  description?: string;
+  /** Why the invariant exists and what it protects. */
+  rationale?: string;
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "Invariant" for Invariant entities.
+ */
+export type UpdateInvariantDtoEntityType =
+  (typeof UpdateInvariantDtoEntityType)[keyof typeof UpdateInvariantDtoEntityType];
+
+export const UpdateInvariantDtoEntityType = {
+  Invariant: 'Invariant',
+} as const;
+
+/**
+ * A fundamental, system-wide rule that applies to every part of IFS and takes precedence over all other rules, decisions, and authorities. Invariants protect individual freedom and form the foundation of the system's integrity. Individual Sovereignty and Equal Freedom are permanent, immutable foundational invariants: they can never be removed, modified, suspended, weakened, or overridden under any circumstances. Adding an invariant establishes a new system-wide constraint with the highest authority and requires exceptional scrutiny. A proposed invariant must never directly or indirectly conflict with, undermine, restrict, or weaken either foundational invariant. Not every individual violation threatens system integrity. A threat arises when actions, policies, or practices seek to undermine, weaken, or bypass invariants. An integrity breach occurs when the system itself violates an invariant, authorizes its violation, or systematically fails to uphold it. Integrity remains intact as long as the system continues to uphold and enforce its invariants, even when individual violations occur.. Partial write; the complete resulting entity is validated before commit.
+ */
+export interface UpdateInvariantDto {
+  /**
+   * Globally unique identifier for this invariant.
+   * @pattern ^Invariant/[^/\s]+$
+   */
+  id?: string;
+  /** Entity type discriminator. Always "Invariant" for Invariant entities. */
+  entityType?: UpdateInvariantDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl?: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt?: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /** Human-readable name of the invariant. */
+  name?: string;
+  /** The actual principle that must always be upheld. */
+  statement?: string;
+  /** Detailed explanation of the principle and its meaning. */
+  description?: string;
+  /** Why the invariant exists and what it protects. */
+  rationale?: string;
+  [key: string]: unknown;
+}
+
+/**
  * Entity type discriminator. Always "Label" for Label entities.
  */
 export type CreateLabelDtoEntityType =
@@ -3180,6 +4438,1380 @@ export interface UpdateLabelDto {
 }
 
 /**
+ * Entity type discriminator. Always "Measurement" for Measurement entities.
+ */
+export type CreateMeasurementDtoEntityType =
+  (typeof CreateMeasurementDtoEntityType)[keyof typeof CreateMeasurementDtoEntityType];
+
+export const CreateMeasurementDtoEntityType = {
+  Measurement: 'Measurement',
+} as const;
+
+/**
+ * Verification status of the measured value.
+ */
+export type CreateMeasurementDtoStatus =
+  (typeof CreateMeasurementDtoStatus)[keyof typeof CreateMeasurementDtoStatus];
+
+export const CreateMeasurementDtoStatus = {
+  provisional: 'provisional',
+  verified: 'verified',
+  rejected: 'rejected',
+} as const;
+
+/**
+ * Records a metric's measured value for a subject and period, together with its provenance.
+ */
+export interface CreateMeasurementDto {
+  /**
+   * Globally unique identifier for this measurement.
+   * @pattern ^Measurement/[^/\s]+$
+   */
+  id: string;
+  /** Entity type discriminator. Always "Measurement" for Measurement entities. */
+  entityType: CreateMeasurementDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /**
+   * ID of the metric measured.
+   * @pattern ^Metric/[^/\s]+$
+   */
+  metricId: string;
+  /** Version of the measurement procedure used. */
+  methodologyVersion: string;
+  /**
+   * ID of the entity measured.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  subjectId: string;
+  /** Start of the measured period. */
+  periodStart: string;
+  /** End of the measured period. */
+  periodEnd: string;
+  /** Observed or calculated value of the metric. */
+  value: number;
+  /** Confidence in the measured value. */
+  confidence?: number;
+  /** Extent of the intended population or scope covered. */
+  coverage?: number;
+  /**
+   * Number of observations sampled.
+   * @minimum 0
+   */
+  sampleSize?: number;
+  /** Whether the value is an estimate. */
+  estimated?: boolean;
+  /**
+   * IDs of observations or other entities supporting this measurement.
+   * @items.pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  sourceIds?: string[];
+  /**
+   * ID of the entity that performed the measurement.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  measuredById?: string;
+  /** When the measurement was performed. */
+  measuredAt: string;
+  /** Verification status of the measured value. */
+  status: CreateMeasurementDtoStatus;
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "Measurement" for Measurement entities.
+ */
+export type MeasurementResponseDtoEntityType =
+  (typeof MeasurementResponseDtoEntityType)[keyof typeof MeasurementResponseDtoEntityType];
+
+export const MeasurementResponseDtoEntityType = {
+  Measurement: 'Measurement',
+} as const;
+
+/**
+ * Verification status of the measured value.
+ */
+export type MeasurementResponseDtoStatus =
+  (typeof MeasurementResponseDtoStatus)[keyof typeof MeasurementResponseDtoStatus];
+
+export const MeasurementResponseDtoStatus = {
+  provisional: 'provisional',
+  verified: 'verified',
+  rejected: 'rejected',
+} as const;
+
+/**
+ * Records a metric's measured value for a subject and period, together with its provenance.
+ */
+export interface MeasurementResponseDto {
+  /**
+   * Globally unique identifier for this measurement.
+   * @pattern ^Measurement/[^/\s]+$
+   */
+  id: string;
+  /** Entity type discriminator. Always "Measurement" for Measurement entities. */
+  entityType: MeasurementResponseDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /**
+   * ID of the metric measured.
+   * @pattern ^Metric/[^/\s]+$
+   */
+  metricId: string;
+  /** Version of the measurement procedure used. */
+  methodologyVersion: string;
+  /**
+   * ID of the entity measured.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  subjectId: string;
+  /** Start of the measured period. */
+  periodStart: string;
+  /** End of the measured period. */
+  periodEnd: string;
+  /** Observed or calculated value of the metric. */
+  value: number;
+  /** Confidence in the measured value. */
+  confidence?: number;
+  /** Extent of the intended population or scope covered. */
+  coverage?: number;
+  /**
+   * Number of observations sampled.
+   * @minimum 0
+   */
+  sampleSize?: number;
+  /** Whether the value is an estimate. */
+  estimated?: boolean;
+  /**
+   * IDs of observations or other entities supporting this measurement.
+   * @items.pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  sourceIds?: string[];
+  /**
+   * ID of the entity that performed the measurement.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  measuredById?: string;
+  /** When the measurement was performed. */
+  measuredAt: string;
+  /** Verification status of the measured value. */
+  status: MeasurementResponseDtoStatus;
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "Measurement" for Measurement entities.
+ */
+export type UpdateMeasurementDtoEntityType =
+  (typeof UpdateMeasurementDtoEntityType)[keyof typeof UpdateMeasurementDtoEntityType];
+
+export const UpdateMeasurementDtoEntityType = {
+  Measurement: 'Measurement',
+} as const;
+
+/**
+ * Verification status of the measured value.
+ */
+export type UpdateMeasurementDtoStatus =
+  (typeof UpdateMeasurementDtoStatus)[keyof typeof UpdateMeasurementDtoStatus];
+
+export const UpdateMeasurementDtoStatus = {
+  provisional: 'provisional',
+  verified: 'verified',
+  rejected: 'rejected',
+} as const;
+
+/**
+ * Records a metric's measured value for a subject and period, together with its provenance.. Partial write; the complete resulting entity is validated before commit.
+ */
+export interface UpdateMeasurementDto {
+  /**
+   * Globally unique identifier for this measurement.
+   * @pattern ^Measurement/[^/\s]+$
+   */
+  id?: string;
+  /** Entity type discriminator. Always "Measurement" for Measurement entities. */
+  entityType?: UpdateMeasurementDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl?: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt?: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /**
+   * ID of the metric measured.
+   * @pattern ^Metric/[^/\s]+$
+   */
+  metricId?: string;
+  /** Version of the measurement procedure used. */
+  methodologyVersion?: string;
+  /**
+   * ID of the entity measured.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  subjectId?: string;
+  /** Start of the measured period. */
+  periodStart?: string;
+  /** End of the measured period. */
+  periodEnd?: string;
+  /** Observed or calculated value of the metric. */
+  value?: number;
+  /** Confidence in the measured value. */
+  confidence?: number;
+  /** Extent of the intended population or scope covered. */
+  coverage?: number;
+  /**
+   * Number of observations sampled.
+   * @minimum 0
+   */
+  sampleSize?: number;
+  /** Whether the value is an estimate. */
+  estimated?: boolean;
+  /**
+   * IDs of observations or other entities supporting this measurement.
+   * @items.pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  sourceIds?: string[];
+  /**
+   * ID of the entity that performed the measurement.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  measuredById?: string;
+  /** When the measurement was performed. */
+  measuredAt?: string;
+  /** Verification status of the measured value. */
+  status?: UpdateMeasurementDtoStatus;
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "Occurrence" for Occurrence entities.
+ */
+export type NestedOccurrenceDtoEntityType =
+  (typeof NestedOccurrenceDtoEntityType)[keyof typeof NestedOccurrenceDtoEntityType];
+
+export const NestedOccurrenceDtoEntityType = {
+  Occurrence: 'Occurrence',
+} as const;
+
+/**
+ * An individually scheduled event time associated with a When schedule.. Partial write; the complete resulting entity is validated before commit.
+ */
+export interface NestedOccurrenceDto {
+  /**
+   * Existing ID, or omit/use null or an empty string to create a new entity. ID-only objects link existing entities; supplied fields are merged or created.
+   * @nullable
+   */
+  id?: string | null;
+  /** Entity type discriminator. Always "Occurrence" for Occurrence entities. */
+  entityType?: NestedOccurrenceDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl?: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt?: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /**
+   * UTC timestamp when the event starts.
+   * @pattern Z$
+   */
+  startsAt?: string;
+  /**
+   * Nonnegative ISO 8601 event duration overriding When.duration; omission inherits the schedule default.
+   * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
+   */
+  duration?: string;
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "Recurrence" for Recurrence entities.
+ */
+export type NestedRecurrenceDtoEntityType =
+  (typeof NestedRecurrenceDtoEntityType)[keyof typeof NestedRecurrenceDtoEntityType];
+
+export const NestedRecurrenceDtoEntityType = {
+  Recurrence: 'Recurrence',
+} as const;
+
+export type NestedRecurrenceDtoDaysOfWeekItem =
+  (typeof NestedRecurrenceDtoDaysOfWeekItem)[keyof typeof NestedRecurrenceDtoDaysOfWeekItem];
+
+export const NestedRecurrenceDtoDaysOfWeekItem = {
+  monday: 'monday',
+  tuesday: 'tuesday',
+  wednesday: 'wednesday',
+  thursday: 'thursday',
+  friday: 'friday',
+  saturday: 'saturday',
+  sunday: 'sunday',
+} as const;
+
+/**
+ * A repeating event schedule calculated in UTC. Named frequencies use UTC calendar units; ISO 8601 frequencies specify a repeating duration. Interval multiplies either frequency form and is treated as 1 when omitted. At least one of interval or daysOfWeek is required; daysOfWeek requires weekly frequency. Events start on or after startsAt and, when supplied, on or before endsAt; endsAt must not precede startsAt.. Partial write; the complete resulting entity is validated before commit.
+ */
+export interface NestedRecurrenceDto {
+  /**
+   * Existing ID, or omit/use null or an empty string to create a new entity. ID-only objects link existing entities; supplied fields are merged or created.
+   * @nullable
+   */
+  id?: string | null;
+  /** Entity type discriminator. Always "Recurrence" for Recurrence entities. */
+  entityType?: NestedRecurrenceDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl?: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt?: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /**
+   * UTC timestamp anchoring the recurrence and its earliest permitted event start.
+   * @pattern Z$
+   */
+  startsAt?: string;
+  /**
+   * Inclusive UTC limit on event start times; omission leaves the recurrence unbounded.
+   * @pattern Z$
+   */
+  endsAt?: string;
+  /** Named UTC calendar frequency or a strictly positive ISO 8601 repeating duration. */
+  frequency?: string;
+  /**
+   * Positive multiplier applied to the frequency; treated as 1 when omitted.
+   * @minimum 1
+   */
+  interval?: number;
+  /**
+   * UTC weekday filter for weekly event starts; requires weekly frequency. Weeks begin on Monday.
+   * @minItems 1
+   */
+  daysOfWeek?: NestedRecurrenceDtoDaysOfWeekItem[];
+  /**
+   * Event duration overriding When.duration; omission inherits the schedule default, not frequency.
+   * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
+   */
+  duration?: string;
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "When" for When entities.
+ */
+export type NestedWhenDtoEntityType =
+  (typeof NestedWhenDtoEntityType)[keyof typeof NestedWhenDtoEntityType];
+
+export const NestedWhenDtoEntityType = {
+  When: 'When',
+} as const;
+
+/**
+ * An event schedule with individual occurrences and repeating recurrences. Scheduled timestamps and recurrence calculations use UTC; timezone is display metadata. Child durations override the default duration.. Partial write; the complete resulting entity is validated before commit.
+ */
+export interface NestedWhenDto {
+  /**
+   * Existing ID, or omit/use null or an empty string to create a new entity. ID-only objects link existing entities; supplied fields are merged or created.
+   * @nullable
+   */
+  id?: string | null;
+  /** Entity type discriminator. Always "When" for When entities. */
+  entityType?: NestedWhenDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl?: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt?: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /**
+   * UTC timestamp when this schedule record was last updated.
+   * @pattern Z$
+   */
+  updatedAt?: string;
+  /**
+   * IANA timezone name for displaying UTC schedule timestamps; does not change recurrence timing.
+   * @minLength 1
+   */
+  timezone?: string;
+  /**
+   * Nonnegative ISO 8601 event duration used when a child entity omits its duration.
+   * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
+   */
+  duration?: string;
+  /** Occurrence entities defining individual scheduled event times. */
+  occurrences?: NestedOccurrenceDto[];
+  /** Recurrence entities defining repeating event schedules. */
+  recurrences?: NestedRecurrenceDto[];
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "MeasurementCalculation" for MeasurementCalculation entities.
+ */
+export type CreateMeasurementCalculationDtoEntityType =
+  (typeof CreateMeasurementCalculationDtoEntityType)[keyof typeof CreateMeasurementCalculationDtoEntityType];
+
+export const CreateMeasurementCalculationDtoEntityType = {
+  MeasurementCalculation: 'MeasurementCalculation',
+} as const;
+
+/**
+ * How the calculation is performed.
+ */
+export type CreateMeasurementCalculationDtoWay =
+  (typeof CreateMeasurementCalculationDtoWay)[keyof typeof CreateMeasurementCalculationDtoWay];
+
+export const CreateMeasurementCalculationDtoWay = {
+  manual: 'manual',
+  function: 'function',
+  intelligence: 'intelligence',
+} as const;
+
+/**
+ * Defines how and when collected inputs become a measured value.
+ */
+export interface CreateMeasurementCalculationDto {
+  /**
+   * Globally unique identifier for this measurement calculation.
+   * @pattern ^MeasurementCalculation/[^/\s]+$
+   */
+  id: string;
+  /** Entity type discriminator. Always "MeasurementCalculation" for MeasurementCalculation entities. */
+  entityType: CreateMeasurementCalculationDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /** How the calculation is performed. */
+  way: CreateMeasurementCalculationDtoWay;
+  /** Instructions for performing the calculation. */
+  instructions?: string;
+  /** Formula applied to the collected inputs. */
+  formula?: string;
+  /**
+   * ID of the function used for the calculation.
+   * @pattern ^Function/[^/\s]+$
+   */
+  functionId?: string;
+  /**
+   * ID of the intelligence used for the calculation.
+   * @pattern ^Intelligence/[^/\s]+$
+   */
+  intelligenceId?: string;
+  /** Schedule for calculating the measured value, independent of input collection. */
+  when?: NestedWhenDto;
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "Occurrence" for Occurrence entities.
+ */
+export type OccurrenceResponseDtoEntityType =
+  (typeof OccurrenceResponseDtoEntityType)[keyof typeof OccurrenceResponseDtoEntityType];
+
+export const OccurrenceResponseDtoEntityType = {
+  Occurrence: 'Occurrence',
+} as const;
+
+/**
+ * An individually scheduled event time associated with a When schedule.
+ */
+export interface OccurrenceResponseDto {
+  /**
+   * Globally unique identifier for this occurrence.
+   * @pattern ^Occurrence/[^/\s]+$
+   */
+  id: string;
+  /** Entity type discriminator. Always "Occurrence" for Occurrence entities. */
+  entityType: OccurrenceResponseDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /**
+   * UTC timestamp when the event starts.
+   * @pattern Z$
+   */
+  startsAt: string;
+  /**
+   * Nonnegative ISO 8601 event duration overriding When.duration; omission inherits the schedule default.
+   * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
+   */
+  duration?: string;
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "Recurrence" for Recurrence entities.
+ */
+export type RecurrenceResponseDtoEntityType =
+  (typeof RecurrenceResponseDtoEntityType)[keyof typeof RecurrenceResponseDtoEntityType];
+
+export const RecurrenceResponseDtoEntityType = {
+  Recurrence: 'Recurrence',
+} as const;
+
+export type RecurrenceResponseDtoDaysOfWeekItem =
+  (typeof RecurrenceResponseDtoDaysOfWeekItem)[keyof typeof RecurrenceResponseDtoDaysOfWeekItem];
+
+export const RecurrenceResponseDtoDaysOfWeekItem = {
+  monday: 'monday',
+  tuesday: 'tuesday',
+  wednesday: 'wednesday',
+  thursday: 'thursday',
+  friday: 'friday',
+  saturday: 'saturday',
+  sunday: 'sunday',
+} as const;
+
+/**
+ * A repeating event schedule calculated in UTC. Named frequencies use UTC calendar units; ISO 8601 frequencies specify a repeating duration. Interval multiplies either frequency form and is treated as 1 when omitted. At least one of interval or daysOfWeek is required; daysOfWeek requires weekly frequency. Events start on or after startsAt and, when supplied, on or before endsAt; endsAt must not precede startsAt.
+ */
+export type RecurrenceResponseDto = (
+  | unknown
+  | {
+      frequency?: 'weekly';
+    }
+) &
+  (unknown & {
+    /**
+     * Globally unique identifier for this recurrence.
+     * @pattern ^Recurrence/[^/\s]+$
+     */
+    id: string;
+    /** Entity type discriminator. Always "Recurrence" for Recurrence entities. */
+    entityType: RecurrenceResponseDtoEntityType;
+    /**
+     * Id of the object this object is derived from.
+     * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+     */
+    basedOn?: string;
+    /** URL for documentation about this entity type. */
+    entityDocumentationUrl: string;
+    /** URL for documentation about this object instance */
+    documentationUrl?: string;
+    /** Timestamp when this entity record was created. */
+    createdAt: string;
+    /** Label codes associated with this entity. */
+    labelCodes?: string[];
+    /**
+     * UTC timestamp anchoring the recurrence and its earliest permitted event start.
+     * @pattern Z$
+     */
+    startsAt: string;
+    /**
+     * Inclusive UTC limit on event start times; omission leaves the recurrence unbounded.
+     * @pattern Z$
+     */
+    endsAt?: string;
+    /** Named UTC calendar frequency or a strictly positive ISO 8601 repeating duration. */
+    frequency: string;
+    /**
+     * Positive multiplier applied to the frequency; treated as 1 when omitted.
+     * @minimum 1
+     */
+    interval?: number;
+    /**
+     * UTC weekday filter for weekly event starts; requires weekly frequency. Weeks begin on Monday.
+     * @minItems 1
+     */
+    daysOfWeek?: RecurrenceResponseDtoDaysOfWeekItem[];
+    /**
+     * Event duration overriding When.duration; omission inherits the schedule default, not frequency.
+     * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
+     */
+    duration?: string;
+    [key: string]: unknown;
+  });
+
+/**
+ * Entity type discriminator. Always "When" for When entities.
+ */
+export type WhenResponseDtoEntityType =
+  (typeof WhenResponseDtoEntityType)[keyof typeof WhenResponseDtoEntityType];
+
+export const WhenResponseDtoEntityType = {
+  When: 'When',
+} as const;
+
+export type WhenResponseDtoOccurrencesItem =
+  | OccurrenceResponseDto
+  | {
+      /**
+       * Globally unique identifier for this occurrence.
+       * @pattern ^Occurrence/[^/\s]+$
+       */
+      id: string;
+    };
+
+export type WhenResponseDtoRecurrencesItem =
+  | RecurrenceResponseDto
+  | {
+      /**
+       * Globally unique identifier for this recurrence.
+       * @pattern ^Recurrence/[^/\s]+$
+       */
+      id: string;
+    };
+
+/**
+ * An event schedule with individual occurrences and repeating recurrences. Scheduled timestamps and recurrence calculations use UTC; timezone is display metadata. Child durations override the default duration.
+ */
+export type WhenResponseDto =
+  | ({
+      /** @minItems 1 */
+      occurrences?: unknown[];
+    } & {
+      /**
+       * Globally unique identifier for this schedule.
+       * @pattern ^When/[^/\s]+$
+       */
+      id: string;
+      /** Entity type discriminator. Always "When" for When entities. */
+      entityType: WhenResponseDtoEntityType;
+      /**
+       * Id of the object this object is derived from.
+       * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+       */
+      basedOn?: string;
+      /** URL for documentation about this entity type. */
+      entityDocumentationUrl: string;
+      /** URL for documentation about this object instance */
+      documentationUrl?: string;
+      /** Timestamp when this entity record was created. */
+      createdAt: string;
+      /** Label codes associated with this entity. */
+      labelCodes?: string[];
+      /**
+       * UTC timestamp when this schedule record was last updated.
+       * @pattern Z$
+       */
+      updatedAt: string;
+      /**
+       * IANA timezone name for displaying UTC schedule timestamps; does not change recurrence timing.
+       * @minLength 1
+       */
+      timezone: string;
+      /**
+       * Nonnegative ISO 8601 event duration used when a child entity omits its duration.
+       * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
+       */
+      duration: string;
+      /** Occurrence entities defining individual scheduled event times. */
+      occurrences: WhenResponseDtoOccurrencesItem[];
+      /** Recurrence entities defining repeating event schedules. */
+      recurrences: WhenResponseDtoRecurrencesItem[];
+      [key: string]: unknown;
+    })
+  | ({
+      /** @minItems 1 */
+      recurrences?: unknown[];
+    } & {
+      /**
+       * Globally unique identifier for this schedule.
+       * @pattern ^When/[^/\s]+$
+       */
+      id: string;
+      /** Entity type discriminator. Always "When" for When entities. */
+      entityType: WhenResponseDtoEntityType;
+      /**
+       * Id of the object this object is derived from.
+       * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+       */
+      basedOn?: string;
+      /** URL for documentation about this entity type. */
+      entityDocumentationUrl: string;
+      /** URL for documentation about this object instance */
+      documentationUrl?: string;
+      /** Timestamp when this entity record was created. */
+      createdAt: string;
+      /** Label codes associated with this entity. */
+      labelCodes?: string[];
+      /**
+       * UTC timestamp when this schedule record was last updated.
+       * @pattern Z$
+       */
+      updatedAt: string;
+      /**
+       * IANA timezone name for displaying UTC schedule timestamps; does not change recurrence timing.
+       * @minLength 1
+       */
+      timezone: string;
+      /**
+       * Nonnegative ISO 8601 event duration used when a child entity omits its duration.
+       * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
+       */
+      duration: string;
+      /** Occurrence entities defining individual scheduled event times. */
+      occurrences: WhenResponseDtoOccurrencesItem[];
+      /** Recurrence entities defining repeating event schedules. */
+      recurrences: WhenResponseDtoRecurrencesItem[];
+      [key: string]: unknown;
+    });
+
+/**
+ * Entity type discriminator. Always "MeasurementCalculation" for MeasurementCalculation entities.
+ */
+export type MeasurementCalculationResponseDtoEntityType =
+  (typeof MeasurementCalculationResponseDtoEntityType)[keyof typeof MeasurementCalculationResponseDtoEntityType];
+
+export const MeasurementCalculationResponseDtoEntityType = {
+  MeasurementCalculation: 'MeasurementCalculation',
+} as const;
+
+/**
+ * How the calculation is performed.
+ */
+export type MeasurementCalculationResponseDtoWay =
+  (typeof MeasurementCalculationResponseDtoWay)[keyof typeof MeasurementCalculationResponseDtoWay];
+
+export const MeasurementCalculationResponseDtoWay = {
+  manual: 'manual',
+  function: 'function',
+  intelligence: 'intelligence',
+} as const;
+
+/**
+ * Schedule for calculating the measured value, independent of input collection.
+ */
+export type MeasurementCalculationResponseDtoWhen =
+  | WhenResponseDto
+  | {
+      /**
+       * Globally unique identifier for this schedule.
+       * @pattern ^When/[^/\s]+$
+       */
+      id: string;
+    };
+
+/**
+ * Defines how and when collected inputs become a measured value.
+ */
+export interface MeasurementCalculationResponseDto {
+  /**
+   * Globally unique identifier for this measurement calculation.
+   * @pattern ^MeasurementCalculation/[^/\s]+$
+   */
+  id: string;
+  /** Entity type discriminator. Always "MeasurementCalculation" for MeasurementCalculation entities. */
+  entityType: MeasurementCalculationResponseDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /** How the calculation is performed. */
+  way: MeasurementCalculationResponseDtoWay;
+  /** Instructions for performing the calculation. */
+  instructions?: string;
+  /** Formula applied to the collected inputs. */
+  formula?: string;
+  /**
+   * ID of the function used for the calculation.
+   * @pattern ^Function/[^/\s]+$
+   */
+  functionId?: string;
+  /**
+   * ID of the intelligence used for the calculation.
+   * @pattern ^Intelligence/[^/\s]+$
+   */
+  intelligenceId?: string;
+  /** Schedule for calculating the measured value, independent of input collection. */
+  when?: MeasurementCalculationResponseDtoWhen;
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "MeasurementCalculation" for MeasurementCalculation entities.
+ */
+export type UpdateMeasurementCalculationDtoEntityType =
+  (typeof UpdateMeasurementCalculationDtoEntityType)[keyof typeof UpdateMeasurementCalculationDtoEntityType];
+
+export const UpdateMeasurementCalculationDtoEntityType = {
+  MeasurementCalculation: 'MeasurementCalculation',
+} as const;
+
+/**
+ * How the calculation is performed.
+ */
+export type UpdateMeasurementCalculationDtoWay =
+  (typeof UpdateMeasurementCalculationDtoWay)[keyof typeof UpdateMeasurementCalculationDtoWay];
+
+export const UpdateMeasurementCalculationDtoWay = {
+  manual: 'manual',
+  function: 'function',
+  intelligence: 'intelligence',
+} as const;
+
+/**
+ * Defines how and when collected inputs become a measured value.. Partial write; the complete resulting entity is validated before commit.
+ */
+export interface UpdateMeasurementCalculationDto {
+  /**
+   * Globally unique identifier for this measurement calculation.
+   * @pattern ^MeasurementCalculation/[^/\s]+$
+   */
+  id?: string;
+  /** Entity type discriminator. Always "MeasurementCalculation" for MeasurementCalculation entities. */
+  entityType?: UpdateMeasurementCalculationDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl?: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt?: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /** How the calculation is performed. */
+  way?: UpdateMeasurementCalculationDtoWay;
+  /** Instructions for performing the calculation. */
+  instructions?: string;
+  /** Formula applied to the collected inputs. */
+  formula?: string;
+  /**
+   * ID of the function used for the calculation.
+   * @pattern ^Function/[^/\s]+$
+   */
+  functionId?: string;
+  /**
+   * ID of the intelligence used for the calculation.
+   * @pattern ^Intelligence/[^/\s]+$
+   */
+  intelligenceId?: string;
+  /** Schedule for calculating the measured value, independent of input collection. */
+  when?: NestedWhenDto;
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "MeasurementCollection" for MeasurementCollection entities.
+ */
+export type CreateMeasurementCollectionDtoEntityType =
+  (typeof CreateMeasurementCollectionDtoEntityType)[keyof typeof CreateMeasurementCollectionDtoEntityType];
+
+export const CreateMeasurementCollectionDtoEntityType = {
+  MeasurementCollection: 'MeasurementCollection',
+} as const;
+
+/**
+ * Defines how and when to collect a measurement input.
+ */
+export interface CreateMeasurementCollectionDto {
+  /**
+   * Globally unique identifier for this measurement collection procedure.
+   * @pattern ^MeasurementCollection/[^/\s]+$
+   */
+  id: string;
+  /** Entity type discriminator. Always "MeasurementCollection" for MeasurementCollection entities. */
+  entityType: CreateMeasurementCollectionDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /** Instructions for obtaining the input. */
+  method: string;
+  /** Schedule for collecting the input. */
+  when?: NestedWhenDto;
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "MeasurementCollection" for MeasurementCollection entities.
+ */
+export type MeasurementCollectionResponseDtoEntityType =
+  (typeof MeasurementCollectionResponseDtoEntityType)[keyof typeof MeasurementCollectionResponseDtoEntityType];
+
+export const MeasurementCollectionResponseDtoEntityType = {
+  MeasurementCollection: 'MeasurementCollection',
+} as const;
+
+/**
+ * Schedule for collecting the input.
+ */
+export type MeasurementCollectionResponseDtoWhen =
+  | WhenResponseDto
+  | {
+      /**
+       * Globally unique identifier for this schedule.
+       * @pattern ^When/[^/\s]+$
+       */
+      id: string;
+    };
+
+/**
+ * Defines how and when to collect a measurement input.
+ */
+export interface MeasurementCollectionResponseDto {
+  /**
+   * Globally unique identifier for this measurement collection procedure.
+   * @pattern ^MeasurementCollection/[^/\s]+$
+   */
+  id: string;
+  /** Entity type discriminator. Always "MeasurementCollection" for MeasurementCollection entities. */
+  entityType: MeasurementCollectionResponseDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /** Instructions for obtaining the input. */
+  method: string;
+  /** Schedule for collecting the input. */
+  when?: MeasurementCollectionResponseDtoWhen;
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "MeasurementCollection" for MeasurementCollection entities.
+ */
+export type UpdateMeasurementCollectionDtoEntityType =
+  (typeof UpdateMeasurementCollectionDtoEntityType)[keyof typeof UpdateMeasurementCollectionDtoEntityType];
+
+export const UpdateMeasurementCollectionDtoEntityType = {
+  MeasurementCollection: 'MeasurementCollection',
+} as const;
+
+/**
+ * Defines how and when to collect a measurement input.. Partial write; the complete resulting entity is validated before commit.
+ */
+export interface UpdateMeasurementCollectionDto {
+  /**
+   * Globally unique identifier for this measurement collection procedure.
+   * @pattern ^MeasurementCollection/[^/\s]+$
+   */
+  id?: string;
+  /** Entity type discriminator. Always "MeasurementCollection" for MeasurementCollection entities. */
+  entityType?: UpdateMeasurementCollectionDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl?: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt?: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /** Instructions for obtaining the input. */
+  method?: string;
+  /** Schedule for collecting the input. */
+  when?: NestedWhenDto;
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "MeasurementCollection" for MeasurementCollection entities.
+ */
+export type NestedMeasurementCollectionDtoEntityType =
+  (typeof NestedMeasurementCollectionDtoEntityType)[keyof typeof NestedMeasurementCollectionDtoEntityType];
+
+export const NestedMeasurementCollectionDtoEntityType = {
+  MeasurementCollection: 'MeasurementCollection',
+} as const;
+
+/**
+ * Defines how and when to collect a measurement input.. Partial write; the complete resulting entity is validated before commit.
+ */
+export interface NestedMeasurementCollectionDto {
+  /**
+   * Existing ID, or omit/use null or an empty string to create a new entity. ID-only objects link existing entities; supplied fields are merged or created.
+   * @nullable
+   */
+  id?: string | null;
+  /** Entity type discriminator. Always "MeasurementCollection" for MeasurementCollection entities. */
+  entityType?: NestedMeasurementCollectionDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl?: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt?: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /** Instructions for obtaining the input. */
+  method?: string;
+  /** Schedule for collecting the input. */
+  when?: NestedWhenDto;
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "MeasurementInput" for MeasurementInput entities.
+ */
+export type CreateMeasurementInputDtoEntityType =
+  (typeof CreateMeasurementInputDtoEntityType)[keyof typeof CreateMeasurementInputDtoEntityType];
+
+export const CreateMeasurementInputDtoEntityType = {
+  MeasurementInput: 'MeasurementInput',
+} as const;
+
+/**
+ * Defines information needed for a measurement and how to collect it.
+ */
+export interface CreateMeasurementInputDto {
+  /**
+   * Globally unique identifier for this measurement input.
+   * @pattern ^MeasurementInput/[^/\s]+$
+   */
+  id: string;
+  /** Entity type discriminator. Always "MeasurementInput" for MeasurementInput entities. */
+  entityType: CreateMeasurementInputDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /** Name of the measurement input. */
+  name: string;
+  /** Information this input provides. */
+  description?: string;
+  /**
+   * ID of the entity supplying this input, in EntityType/ID form.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  sourceId?: string;
+  /** Procedure for collecting this input. */
+  collection: NestedMeasurementCollectionDto;
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "MeasurementInput" for MeasurementInput entities.
+ */
+export type MeasurementInputResponseDtoEntityType =
+  (typeof MeasurementInputResponseDtoEntityType)[keyof typeof MeasurementInputResponseDtoEntityType];
+
+export const MeasurementInputResponseDtoEntityType = {
+  MeasurementInput: 'MeasurementInput',
+} as const;
+
+/**
+ * Procedure for collecting this input.
+ */
+export type MeasurementInputResponseDtoCollection =
+  | MeasurementCollectionResponseDto
+  | {
+      /**
+       * Globally unique identifier for this measurement collection procedure.
+       * @pattern ^MeasurementCollection/[^/\s]+$
+       */
+      id: string;
+    };
+
+/**
+ * Defines information needed for a measurement and how to collect it.
+ */
+export interface MeasurementInputResponseDto {
+  /**
+   * Globally unique identifier for this measurement input.
+   * @pattern ^MeasurementInput/[^/\s]+$
+   */
+  id: string;
+  /** Entity type discriminator. Always "MeasurementInput" for MeasurementInput entities. */
+  entityType: MeasurementInputResponseDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /** Name of the measurement input. */
+  name: string;
+  /** Information this input provides. */
+  description?: string;
+  /**
+   * ID of the entity supplying this input, in EntityType/ID form.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  sourceId?: string;
+  /** Procedure for collecting this input. */
+  collection: MeasurementInputResponseDtoCollection;
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "MeasurementInput" for MeasurementInput entities.
+ */
+export type UpdateMeasurementInputDtoEntityType =
+  (typeof UpdateMeasurementInputDtoEntityType)[keyof typeof UpdateMeasurementInputDtoEntityType];
+
+export const UpdateMeasurementInputDtoEntityType = {
+  MeasurementInput: 'MeasurementInput',
+} as const;
+
+/**
+ * Defines information needed for a measurement and how to collect it.. Partial write; the complete resulting entity is validated before commit.
+ */
+export interface UpdateMeasurementInputDto {
+  /**
+   * Globally unique identifier for this measurement input.
+   * @pattern ^MeasurementInput/[^/\s]+$
+   */
+  id?: string;
+  /** Entity type discriminator. Always "MeasurementInput" for MeasurementInput entities. */
+  entityType?: UpdateMeasurementInputDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl?: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt?: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /** Name of the measurement input. */
+  name?: string;
+  /** Information this input provides. */
+  description?: string;
+  /**
+   * ID of the entity supplying this input, in EntityType/ID form.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  sourceId?: string;
+  /** Procedure for collecting this input. */
+  collection?: NestedMeasurementCollectionDto;
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "MeasurementInput" for MeasurementInput entities.
+ */
+export type NestedMeasurementInputDtoEntityType =
+  (typeof NestedMeasurementInputDtoEntityType)[keyof typeof NestedMeasurementInputDtoEntityType];
+
+export const NestedMeasurementInputDtoEntityType = {
+  MeasurementInput: 'MeasurementInput',
+} as const;
+
+/**
+ * Defines information needed for a measurement and how to collect it.. Partial write; the complete resulting entity is validated before commit.
+ */
+export interface NestedMeasurementInputDto {
+  /**
+   * Existing ID, or omit/use null or an empty string to create a new entity. ID-only objects link existing entities; supplied fields are merged or created.
+   * @nullable
+   */
+  id?: string | null;
+  /** Entity type discriminator. Always "MeasurementInput" for MeasurementInput entities. */
+  entityType?: NestedMeasurementInputDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl?: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt?: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /** Name of the measurement input. */
+  name?: string;
+  /** Information this input provides. */
+  description?: string;
+  /**
+   * ID of the entity supplying this input, in EntityType/ID form.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  sourceId?: string;
+  /** Procedure for collecting this input. */
+  collection?: NestedMeasurementCollectionDto;
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "MeasurementCalculation" for MeasurementCalculation entities.
+ */
+export type NestedMeasurementCalculationDtoEntityType =
+  (typeof NestedMeasurementCalculationDtoEntityType)[keyof typeof NestedMeasurementCalculationDtoEntityType];
+
+export const NestedMeasurementCalculationDtoEntityType = {
+  MeasurementCalculation: 'MeasurementCalculation',
+} as const;
+
+/**
+ * How the calculation is performed.
+ */
+export type NestedMeasurementCalculationDtoWay =
+  (typeof NestedMeasurementCalculationDtoWay)[keyof typeof NestedMeasurementCalculationDtoWay];
+
+export const NestedMeasurementCalculationDtoWay = {
+  manual: 'manual',
+  function: 'function',
+  intelligence: 'intelligence',
+} as const;
+
+/**
+ * Defines how and when collected inputs become a measured value.. Partial write; the complete resulting entity is validated before commit.
+ */
+export interface NestedMeasurementCalculationDto {
+  /**
+   * Existing ID, or omit/use null or an empty string to create a new entity. ID-only objects link existing entities; supplied fields are merged or created.
+   * @nullable
+   */
+  id?: string | null;
+  /** Entity type discriminator. Always "MeasurementCalculation" for MeasurementCalculation entities. */
+  entityType?: NestedMeasurementCalculationDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl?: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt?: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /** How the calculation is performed. */
+  way?: NestedMeasurementCalculationDtoWay;
+  /** Instructions for performing the calculation. */
+  instructions?: string;
+  /** Formula applied to the collected inputs. */
+  formula?: string;
+  /**
+   * ID of the function used for the calculation.
+   * @pattern ^Function/[^/\s]+$
+   */
+  functionId?: string;
+  /**
+   * ID of the intelligence used for the calculation.
+   * @pattern ^Intelligence/[^/\s]+$
+   */
+  intelligenceId?: string;
+  /** Schedule for calculating the measured value, independent of input collection. */
+  when?: NestedWhenDto;
+  [key: string]: unknown;
+}
+
+/**
  * Entity type discriminator. Always "MeasurementMethod" for MeasurementMethod entities.
  */
 export type CreateMeasurementMethodDtoEntityType =
@@ -3213,6 +5845,17 @@ export interface CreateMeasurementMethodDto {
   createdAt: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
+  /** Name of the measurement method. */
+  name: string;
+  /** Purpose and scope of the measurement method. */
+  description?: string;
+  /**
+   * Inputs needed to calculate the measured value.
+   * @minItems 1
+   */
+  inputs: NestedMeasurementInputDto[];
+  /** Procedure for converting collected inputs into a measured value. */
+  calculation: NestedMeasurementCalculationDto;
   [key: string]: unknown;
 }
 
@@ -3225,6 +5868,29 @@ export type MeasurementMethodResponseDtoEntityType =
 export const MeasurementMethodResponseDtoEntityType = {
   MeasurementMethod: 'MeasurementMethod',
 } as const;
+
+export type MeasurementMethodResponseDtoInputsItem =
+  | MeasurementInputResponseDto
+  | {
+      /**
+       * Globally unique identifier for this measurement input.
+       * @pattern ^MeasurementInput/[^/\s]+$
+       */
+      id: string;
+    };
+
+/**
+ * Procedure for converting collected inputs into a measured value.
+ */
+export type MeasurementMethodResponseDtoCalculation =
+  | MeasurementCalculationResponseDto
+  | {
+      /**
+       * Globally unique identifier for this measurement calculation.
+       * @pattern ^MeasurementCalculation/[^/\s]+$
+       */
+      id: string;
+    };
 
 /**
  * Defines a method used to measure a metric.
@@ -3250,6 +5916,17 @@ export interface MeasurementMethodResponseDto {
   createdAt: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
+  /** Name of the measurement method. */
+  name: string;
+  /** Purpose and scope of the measurement method. */
+  description?: string;
+  /**
+   * Inputs needed to calculate the measured value.
+   * @minItems 1
+   */
+  inputs: MeasurementMethodResponseDtoInputsItem[];
+  /** Procedure for converting collected inputs into a measured value. */
+  calculation: MeasurementMethodResponseDtoCalculation;
   [key: string]: unknown;
 }
 
@@ -3287,6 +5964,17 @@ export interface UpdateMeasurementMethodDto {
   createdAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
+  /** Name of the measurement method. */
+  name?: string;
+  /** Purpose and scope of the measurement method. */
+  description?: string;
+  /**
+   * Inputs needed to calculate the measured value.
+   * @minItems 1
+   */
+  inputs?: NestedMeasurementInputDto[];
+  /** Procedure for converting collected inputs into a measured value. */
+  calculation?: NestedMeasurementCalculationDto;
   [key: string]: unknown;
 }
 
@@ -3409,6 +6097,17 @@ export interface NestedMeasurementMethodDto {
   createdAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
+  /** Name of the measurement method. */
+  name?: string;
+  /** Purpose and scope of the measurement method. */
+  description?: string;
+  /**
+   * Inputs needed to calculate the measured value.
+   * @minItems 1
+   */
+  inputs?: NestedMeasurementInputDto[];
+  /** Procedure for converting collected inputs into a measured value. */
+  calculation?: NestedMeasurementCalculationDto;
   [key: string]: unknown;
 }
 
@@ -3420,18 +6119,6 @@ export type NestedMetricDtoEntityType =
 
 export const NestedMetricDtoEntityType = {
   Metric: 'Metric',
-} as const;
-
-/**
- * Way in which measurement is performed.
- */
-export type NestedMetricDtoMeasurementWay =
-  (typeof NestedMetricDtoMeasurementWay)[keyof typeof NestedMetricDtoMeasurementWay];
-
-export const NestedMetricDtoMeasurementWay = {
-  manual: 'manual',
-  function: 'function',
-  intelligence: 'intelligence',
 } as const;
 
 /**
@@ -3479,8 +6166,6 @@ export interface NestedMetricDto {
   name?: string;
   /** Description of the metric. */
   description?: string;
-  /** Way in which measurement is performed. */
-  measurementWay?: NestedMetricDtoMeasurementWay;
   /** Type of measurement defined by this metric. */
   measurementType?: NestedMetricDtoMeasurementType;
   /**
@@ -3506,18 +6191,6 @@ export type CreateMetricDtoEntityType =
 
 export const CreateMetricDtoEntityType = {
   Metric: 'Metric',
-} as const;
-
-/**
- * Way in which measurement is performed.
- */
-export type CreateMetricDtoMeasurementWay =
-  (typeof CreateMetricDtoMeasurementWay)[keyof typeof CreateMetricDtoMeasurementWay];
-
-export const CreateMetricDtoMeasurementWay = {
-  manual: 'manual',
-  function: 'function',
-  intelligence: 'intelligence',
 } as const;
 
 /**
@@ -3565,8 +6238,6 @@ export type CreateMetricDto = unknown & {
   name: string;
   /** Description of the metric. */
   description: string;
-  /** Way in which measurement is performed. */
-  measurementWay: CreateMetricDtoMeasurementWay;
   /** Type of measurement defined by this metric. */
   measurementType: CreateMetricDtoMeasurementType;
   /**
@@ -3592,18 +6263,6 @@ export type MetricResponseDtoEntityType =
 
 export const MetricResponseDtoEntityType = {
   Metric: 'Metric',
-} as const;
-
-/**
- * Way in which measurement is performed.
- */
-export type MetricResponseDtoMeasurementWay =
-  (typeof MetricResponseDtoMeasurementWay)[keyof typeof MetricResponseDtoMeasurementWay];
-
-export const MetricResponseDtoMeasurementWay = {
-  manual: 'manual',
-  function: 'function',
-  intelligence: 'intelligence',
 } as const;
 
 /**
@@ -3664,8 +6323,6 @@ export type MetricResponseDto = unknown & {
   name: string;
   /** Description of the metric. */
   description: string;
-  /** Way in which measurement is performed. */
-  measurementWay: MetricResponseDtoMeasurementWay;
   /** Type of measurement defined by this metric. */
   measurementType: MetricResponseDtoMeasurementType;
   /**
@@ -3701,18 +6358,6 @@ export type UpdateMetricDtoEntityType =
 
 export const UpdateMetricDtoEntityType = {
   Metric: 'Metric',
-} as const;
-
-/**
- * Way in which measurement is performed.
- */
-export type UpdateMetricDtoMeasurementWay =
-  (typeof UpdateMetricDtoMeasurementWay)[keyof typeof UpdateMetricDtoMeasurementWay];
-
-export const UpdateMetricDtoMeasurementWay = {
-  manual: 'manual',
-  function: 'function',
-  intelligence: 'intelligence',
 } as const;
 
 /**
@@ -3760,8 +6405,6 @@ export interface UpdateMetricDto {
   name?: string;
   /** Description of the metric. */
   description?: string;
-  /** Way in which measurement is performed. */
-  measurementWay?: UpdateMetricDtoMeasurementWay;
   /** Type of measurement defined by this metric. */
   measurementType?: UpdateMetricDtoMeasurementType;
   /**
@@ -3948,53 +6591,6 @@ export interface CreateOccurrenceDto {
   id: string;
   /** Entity type discriminator. Always "Occurrence" for Occurrence entities. */
   entityType: CreateOccurrenceDtoEntityType;
-  /**
-   * Id of the object this object is derived from.
-   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-   */
-  basedOn?: string;
-  /** URL for documentation about this entity type. */
-  entityDocumentationUrl: string;
-  /** URL for documentation about this object instance */
-  documentationUrl?: string;
-  /** Timestamp when this entity record was created. */
-  createdAt: string;
-  /** Label codes associated with this entity. */
-  labelCodes?: string[];
-  /**
-   * UTC timestamp when the event starts.
-   * @pattern Z$
-   */
-  startsAt: string;
-  /**
-   * Nonnegative ISO 8601 event duration overriding When.duration; omission inherits the schedule default.
-   * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
-   */
-  duration?: string;
-  [key: string]: unknown;
-}
-
-/**
- * Entity type discriminator. Always "Occurrence" for Occurrence entities.
- */
-export type OccurrenceResponseDtoEntityType =
-  (typeof OccurrenceResponseDtoEntityType)[keyof typeof OccurrenceResponseDtoEntityType];
-
-export const OccurrenceResponseDtoEntityType = {
-  Occurrence: 'Occurrence',
-} as const;
-
-/**
- * An individually scheduled event time associated with a When schedule.
- */
-export interface OccurrenceResponseDto {
-  /**
-   * Globally unique identifier for this occurrence.
-   * @pattern ^Occurrence/[^/\s]+$
-   */
-  id: string;
-  /** Entity type discriminator. Always "Occurrence" for Occurrence entities. */
-  entityType: OccurrenceResponseDtoEntityType;
   /**
    * Id of the object this object is derived from.
    * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
@@ -4886,89 +7482,6 @@ export type CreateRecurrenceDto = (
      * @minItems 1
      */
     daysOfWeek?: CreateRecurrenceDtoDaysOfWeekItem[];
-    /**
-     * Event duration overriding When.duration; omission inherits the schedule default, not frequency.
-     * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
-     */
-    duration?: string;
-    [key: string]: unknown;
-  });
-
-/**
- * Entity type discriminator. Always "Recurrence" for Recurrence entities.
- */
-export type RecurrenceResponseDtoEntityType =
-  (typeof RecurrenceResponseDtoEntityType)[keyof typeof RecurrenceResponseDtoEntityType];
-
-export const RecurrenceResponseDtoEntityType = {
-  Recurrence: 'Recurrence',
-} as const;
-
-export type RecurrenceResponseDtoDaysOfWeekItem =
-  (typeof RecurrenceResponseDtoDaysOfWeekItem)[keyof typeof RecurrenceResponseDtoDaysOfWeekItem];
-
-export const RecurrenceResponseDtoDaysOfWeekItem = {
-  monday: 'monday',
-  tuesday: 'tuesday',
-  wednesday: 'wednesday',
-  thursday: 'thursday',
-  friday: 'friday',
-  saturday: 'saturday',
-  sunday: 'sunday',
-} as const;
-
-/**
- * A repeating event schedule calculated in UTC. Named frequencies use UTC calendar units; ISO 8601 frequencies specify a repeating duration. Interval multiplies either frequency form and is treated as 1 when omitted. At least one of interval or daysOfWeek is required; daysOfWeek requires weekly frequency. Events start on or after startsAt and, when supplied, on or before endsAt; endsAt must not precede startsAt.
- */
-export type RecurrenceResponseDto = (
-  | unknown
-  | {
-      frequency?: 'weekly';
-    }
-) &
-  (unknown & {
-    /**
-     * Globally unique identifier for this recurrence.
-     * @pattern ^Recurrence/[^/\s]+$
-     */
-    id: string;
-    /** Entity type discriminator. Always "Recurrence" for Recurrence entities. */
-    entityType: RecurrenceResponseDtoEntityType;
-    /**
-     * Id of the object this object is derived from.
-     * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-     */
-    basedOn?: string;
-    /** URL for documentation about this entity type. */
-    entityDocumentationUrl: string;
-    /** URL for documentation about this object instance */
-    documentationUrl?: string;
-    /** Timestamp when this entity record was created. */
-    createdAt: string;
-    /** Label codes associated with this entity. */
-    labelCodes?: string[];
-    /**
-     * UTC timestamp anchoring the recurrence and its earliest permitted event start.
-     * @pattern Z$
-     */
-    startsAt: string;
-    /**
-     * Inclusive UTC limit on event start times; omission leaves the recurrence unbounded.
-     * @pattern Z$
-     */
-    endsAt?: string;
-    /** Named UTC calendar frequency or a strictly positive ISO 8601 repeating duration. */
-    frequency: string;
-    /**
-     * Positive multiplier applied to the frequency; treated as 1 when omitted.
-     * @minimum 1
-     */
-    interval?: number;
-    /**
-     * UTC weekday filter for weekly event starts; requires weekly frequency. Weeks begin on Monday.
-     * @minItems 1
-     */
-    daysOfWeek?: RecurrenceResponseDtoDaysOfWeekItem[];
     /**
      * Event duration overriding When.duration; omission inherits the schedule default, not frequency.
      * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
@@ -5917,130 +8430,6 @@ export interface UpdateVoteDto {
 }
 
 /**
- * Entity type discriminator. Always "Occurrence" for Occurrence entities.
- */
-export type NestedOccurrenceDtoEntityType =
-  (typeof NestedOccurrenceDtoEntityType)[keyof typeof NestedOccurrenceDtoEntityType];
-
-export const NestedOccurrenceDtoEntityType = {
-  Occurrence: 'Occurrence',
-} as const;
-
-/**
- * An individually scheduled event time associated with a When schedule.. Partial write; the complete resulting entity is validated before commit.
- */
-export interface NestedOccurrenceDto {
-  /**
-   * Existing ID, or omit/use null or an empty string to create a new entity. ID-only objects link existing entities; supplied fields are merged or created.
-   * @nullable
-   */
-  id?: string | null;
-  /** Entity type discriminator. Always "Occurrence" for Occurrence entities. */
-  entityType?: NestedOccurrenceDtoEntityType;
-  /**
-   * Id of the object this object is derived from.
-   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-   */
-  basedOn?: string;
-  /** URL for documentation about this entity type. */
-  entityDocumentationUrl?: string;
-  /** URL for documentation about this object instance */
-  documentationUrl?: string;
-  /** Timestamp when this entity record was created. */
-  createdAt?: string;
-  /** Label codes associated with this entity. */
-  labelCodes?: string[];
-  /**
-   * UTC timestamp when the event starts.
-   * @pattern Z$
-   */
-  startsAt?: string;
-  /**
-   * Nonnegative ISO 8601 event duration overriding When.duration; omission inherits the schedule default.
-   * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
-   */
-  duration?: string;
-  [key: string]: unknown;
-}
-
-/**
- * Entity type discriminator. Always "Recurrence" for Recurrence entities.
- */
-export type NestedRecurrenceDtoEntityType =
-  (typeof NestedRecurrenceDtoEntityType)[keyof typeof NestedRecurrenceDtoEntityType];
-
-export const NestedRecurrenceDtoEntityType = {
-  Recurrence: 'Recurrence',
-} as const;
-
-export type NestedRecurrenceDtoDaysOfWeekItem =
-  (typeof NestedRecurrenceDtoDaysOfWeekItem)[keyof typeof NestedRecurrenceDtoDaysOfWeekItem];
-
-export const NestedRecurrenceDtoDaysOfWeekItem = {
-  monday: 'monday',
-  tuesday: 'tuesday',
-  wednesday: 'wednesday',
-  thursday: 'thursday',
-  friday: 'friday',
-  saturday: 'saturday',
-  sunday: 'sunday',
-} as const;
-
-/**
- * A repeating event schedule calculated in UTC. Named frequencies use UTC calendar units; ISO 8601 frequencies specify a repeating duration. Interval multiplies either frequency form and is treated as 1 when omitted. At least one of interval or daysOfWeek is required; daysOfWeek requires weekly frequency. Events start on or after startsAt and, when supplied, on or before endsAt; endsAt must not precede startsAt.. Partial write; the complete resulting entity is validated before commit.
- */
-export interface NestedRecurrenceDto {
-  /**
-   * Existing ID, or omit/use null or an empty string to create a new entity. ID-only objects link existing entities; supplied fields are merged or created.
-   * @nullable
-   */
-  id?: string | null;
-  /** Entity type discriminator. Always "Recurrence" for Recurrence entities. */
-  entityType?: NestedRecurrenceDtoEntityType;
-  /**
-   * Id of the object this object is derived from.
-   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-   */
-  basedOn?: string;
-  /** URL for documentation about this entity type. */
-  entityDocumentationUrl?: string;
-  /** URL for documentation about this object instance */
-  documentationUrl?: string;
-  /** Timestamp when this entity record was created. */
-  createdAt?: string;
-  /** Label codes associated with this entity. */
-  labelCodes?: string[];
-  /**
-   * UTC timestamp anchoring the recurrence and its earliest permitted event start.
-   * @pattern Z$
-   */
-  startsAt?: string;
-  /**
-   * Inclusive UTC limit on event start times; omission leaves the recurrence unbounded.
-   * @pattern Z$
-   */
-  endsAt?: string;
-  /** Named UTC calendar frequency or a strictly positive ISO 8601 repeating duration. */
-  frequency?: string;
-  /**
-   * Positive multiplier applied to the frequency; treated as 1 when omitted.
-   * @minimum 1
-   */
-  interval?: number;
-  /**
-   * UTC weekday filter for weekly event starts; requires weekly frequency. Weeks begin on Monday.
-   * @minItems 1
-   */
-  daysOfWeek?: NestedRecurrenceDtoDaysOfWeekItem[];
-  /**
-   * Event duration overriding When.duration; omission inherits the schedule default, not frequency.
-   * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
-   */
-  duration?: string;
-  [key: string]: unknown;
-}
-
-/**
  * Entity type discriminator. Always "When" for When entities.
  */
 export type CreateWhenDtoEntityType =
@@ -6148,131 +8537,6 @@ export type CreateWhenDto =
 /**
  * Entity type discriminator. Always "When" for When entities.
  */
-export type WhenResponseDtoEntityType =
-  (typeof WhenResponseDtoEntityType)[keyof typeof WhenResponseDtoEntityType];
-
-export const WhenResponseDtoEntityType = {
-  When: 'When',
-} as const;
-
-export type WhenResponseDtoOccurrencesItem =
-  | OccurrenceResponseDto
-  | {
-      /**
-       * Globally unique identifier for this occurrence.
-       * @pattern ^Occurrence/[^/\s]+$
-       */
-      id: string;
-    };
-
-export type WhenResponseDtoRecurrencesItem =
-  | RecurrenceResponseDto
-  | {
-      /**
-       * Globally unique identifier for this recurrence.
-       * @pattern ^Recurrence/[^/\s]+$
-       */
-      id: string;
-    };
-
-/**
- * An event schedule with individual occurrences and repeating recurrences. Scheduled timestamps and recurrence calculations use UTC; timezone is display metadata. Child durations override the default duration.
- */
-export type WhenResponseDto =
-  | ({
-      /** @minItems 1 */
-      occurrences?: unknown[];
-    } & {
-      /**
-       * Globally unique identifier for this schedule.
-       * @pattern ^When/[^/\s]+$
-       */
-      id: string;
-      /** Entity type discriminator. Always "When" for When entities. */
-      entityType: WhenResponseDtoEntityType;
-      /**
-       * Id of the object this object is derived from.
-       * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-       */
-      basedOn?: string;
-      /** URL for documentation about this entity type. */
-      entityDocumentationUrl: string;
-      /** URL for documentation about this object instance */
-      documentationUrl?: string;
-      /** Timestamp when this entity record was created. */
-      createdAt: string;
-      /** Label codes associated with this entity. */
-      labelCodes?: string[];
-      /**
-       * UTC timestamp when this schedule record was last updated.
-       * @pattern Z$
-       */
-      updatedAt: string;
-      /**
-       * IANA timezone name for displaying UTC schedule timestamps; does not change recurrence timing.
-       * @minLength 1
-       */
-      timezone: string;
-      /**
-       * Nonnegative ISO 8601 event duration used when a child entity omits its duration.
-       * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
-       */
-      duration: string;
-      /** Occurrence entities defining individual scheduled event times. */
-      occurrences: WhenResponseDtoOccurrencesItem[];
-      /** Recurrence entities defining repeating event schedules. */
-      recurrences: WhenResponseDtoRecurrencesItem[];
-      [key: string]: unknown;
-    })
-  | ({
-      /** @minItems 1 */
-      recurrences?: unknown[];
-    } & {
-      /**
-       * Globally unique identifier for this schedule.
-       * @pattern ^When/[^/\s]+$
-       */
-      id: string;
-      /** Entity type discriminator. Always "When" for When entities. */
-      entityType: WhenResponseDtoEntityType;
-      /**
-       * Id of the object this object is derived from.
-       * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-       */
-      basedOn?: string;
-      /** URL for documentation about this entity type. */
-      entityDocumentationUrl: string;
-      /** URL for documentation about this object instance */
-      documentationUrl?: string;
-      /** Timestamp when this entity record was created. */
-      createdAt: string;
-      /** Label codes associated with this entity. */
-      labelCodes?: string[];
-      /**
-       * UTC timestamp when this schedule record was last updated.
-       * @pattern Z$
-       */
-      updatedAt: string;
-      /**
-       * IANA timezone name for displaying UTC schedule timestamps; does not change recurrence timing.
-       * @minLength 1
-       */
-      timezone: string;
-      /**
-       * Nonnegative ISO 8601 event duration used when a child entity omits its duration.
-       * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
-       */
-      duration: string;
-      /** Occurrence entities defining individual scheduled event times. */
-      occurrences: WhenResponseDtoOccurrencesItem[];
-      /** Recurrence entities defining repeating event schedules. */
-      recurrences: WhenResponseDtoRecurrencesItem[];
-      [key: string]: unknown;
-    });
-
-/**
- * Entity type discriminator. Always "When" for When entities.
- */
 export type UpdateWhenDtoEntityType =
   (typeof UpdateWhenDtoEntityType)[keyof typeof UpdateWhenDtoEntityType];
 
@@ -6341,6 +8605,86 @@ export type ListActionRelationsDirection =
   (typeof ListActionRelationsDirection)[keyof typeof ListActionRelationsDirection];
 
 export const ListActionRelationsDirection = {
+  both: 'both',
+  incoming: 'incoming',
+  outgoing: 'outgoing',
+} as const;
+
+export type ListAssessmentRelationsParams = {
+  /**
+   * Which endpoint must match the requested object.
+   */
+  direction?: ListAssessmentRelationsDirection;
+  /**
+   * JSON object of equality filters, ANDed together. Keys are relation fields or dotted endpoint fields (in.name, out.entityType). in/out, in.id/out.id and sourceId/targetId accept canonical EntityType/id strings. id accepts a canonical Relationship/id. Values are JSON values; null matches null, not missing fields.
+   */
+  filter?: string;
+};
+
+export type ListAssessmentRelationsDirection =
+  (typeof ListAssessmentRelationsDirection)[keyof typeof ListAssessmentRelationsDirection];
+
+export const ListAssessmentRelationsDirection = {
+  both: 'both',
+  incoming: 'incoming',
+  outgoing: 'outgoing',
+} as const;
+
+export type ListAssessmentResultRelationsParams = {
+  /**
+   * Which endpoint must match the requested object.
+   */
+  direction?: ListAssessmentResultRelationsDirection;
+  /**
+   * JSON object of equality filters, ANDed together. Keys are relation fields or dotted endpoint fields (in.name, out.entityType). in/out, in.id/out.id and sourceId/targetId accept canonical EntityType/id strings. id accepts a canonical Relationship/id. Values are JSON values; null matches null, not missing fields.
+   */
+  filter?: string;
+};
+
+export type ListAssessmentResultRelationsDirection =
+  (typeof ListAssessmentResultRelationsDirection)[keyof typeof ListAssessmentResultRelationsDirection];
+
+export const ListAssessmentResultRelationsDirection = {
+  both: 'both',
+  incoming: 'incoming',
+  outgoing: 'outgoing',
+} as const;
+
+export type ListAssessmentRuleRelationsParams = {
+  /**
+   * Which endpoint must match the requested object.
+   */
+  direction?: ListAssessmentRuleRelationsDirection;
+  /**
+   * JSON object of equality filters, ANDed together. Keys are relation fields or dotted endpoint fields (in.name, out.entityType). in/out, in.id/out.id and sourceId/targetId accept canonical EntityType/id strings. id accepts a canonical Relationship/id. Values are JSON values; null matches null, not missing fields.
+   */
+  filter?: string;
+};
+
+export type ListAssessmentRuleRelationsDirection =
+  (typeof ListAssessmentRuleRelationsDirection)[keyof typeof ListAssessmentRuleRelationsDirection];
+
+export const ListAssessmentRuleRelationsDirection = {
+  both: 'both',
+  incoming: 'incoming',
+  outgoing: 'outgoing',
+} as const;
+
+export type ListAssessmentWeightRelationsParams = {
+  /**
+   * Which endpoint must match the requested object.
+   */
+  direction?: ListAssessmentWeightRelationsDirection;
+  /**
+   * JSON object of equality filters, ANDed together. Keys are relation fields or dotted endpoint fields (in.name, out.entityType). in/out, in.id/out.id and sourceId/targetId accept canonical EntityType/id strings. id accepts a canonical Relationship/id. Values are JSON values; null matches null, not missing fields.
+   */
+  filter?: string;
+};
+
+export type ListAssessmentWeightRelationsDirection =
+  (typeof ListAssessmentWeightRelationsDirection)[keyof typeof ListAssessmentWeightRelationsDirection];
+
+export const ListAssessmentWeightRelationsDirection = {
   both: 'both',
   incoming: 'incoming',
   outgoing: 'outgoing',
@@ -6466,6 +8810,26 @@ export const ListForumRelationsDirection = {
   outgoing: 'outgoing',
 } as const;
 
+export type ListFunctionRelationsParams = {
+  /**
+   * Which endpoint must match the requested object.
+   */
+  direction?: ListFunctionRelationsDirection;
+  /**
+   * JSON object of equality filters, ANDed together. Keys are relation fields or dotted endpoint fields (in.name, out.entityType). in/out, in.id/out.id and sourceId/targetId accept canonical EntityType/id strings. id accepts a canonical Relationship/id. Values are JSON values; null matches null, not missing fields.
+   */
+  filter?: string;
+};
+
+export type ListFunctionRelationsDirection =
+  (typeof ListFunctionRelationsDirection)[keyof typeof ListFunctionRelationsDirection];
+
+export const ListFunctionRelationsDirection = {
+  both: 'both',
+  incoming: 'incoming',
+  outgoing: 'outgoing',
+} as const;
+
 export type ListGeographicAreaRelationsParams = {
   /**
    * Which endpoint must match the requested object.
@@ -6506,6 +8870,46 @@ export const ListGroupRelationsDirection = {
   outgoing: 'outgoing',
 } as const;
 
+export type ListIntelligenceRelationsParams = {
+  /**
+   * Which endpoint must match the requested object.
+   */
+  direction?: ListIntelligenceRelationsDirection;
+  /**
+   * JSON object of equality filters, ANDed together. Keys are relation fields or dotted endpoint fields (in.name, out.entityType). in/out, in.id/out.id and sourceId/targetId accept canonical EntityType/id strings. id accepts a canonical Relationship/id. Values are JSON values; null matches null, not missing fields.
+   */
+  filter?: string;
+};
+
+export type ListIntelligenceRelationsDirection =
+  (typeof ListIntelligenceRelationsDirection)[keyof typeof ListIntelligenceRelationsDirection];
+
+export const ListIntelligenceRelationsDirection = {
+  both: 'both',
+  incoming: 'incoming',
+  outgoing: 'outgoing',
+} as const;
+
+export type ListInvariantRelationsParams = {
+  /**
+   * Which endpoint must match the requested object.
+   */
+  direction?: ListInvariantRelationsDirection;
+  /**
+   * JSON object of equality filters, ANDed together. Keys are relation fields or dotted endpoint fields (in.name, out.entityType). in/out, in.id/out.id and sourceId/targetId accept canonical EntityType/id strings. id accepts a canonical Relationship/id. Values are JSON values; null matches null, not missing fields.
+   */
+  filter?: string;
+};
+
+export type ListInvariantRelationsDirection =
+  (typeof ListInvariantRelationsDirection)[keyof typeof ListInvariantRelationsDirection];
+
+export const ListInvariantRelationsDirection = {
+  both: 'both',
+  incoming: 'incoming',
+  outgoing: 'outgoing',
+} as const;
+
 export type ListLabelRelationsParams = {
   /**
    * Which endpoint must match the requested object.
@@ -6521,6 +8925,86 @@ export type ListLabelRelationsDirection =
   (typeof ListLabelRelationsDirection)[keyof typeof ListLabelRelationsDirection];
 
 export const ListLabelRelationsDirection = {
+  both: 'both',
+  incoming: 'incoming',
+  outgoing: 'outgoing',
+} as const;
+
+export type ListMeasurementRelationsParams = {
+  /**
+   * Which endpoint must match the requested object.
+   */
+  direction?: ListMeasurementRelationsDirection;
+  /**
+   * JSON object of equality filters, ANDed together. Keys are relation fields or dotted endpoint fields (in.name, out.entityType). in/out, in.id/out.id and sourceId/targetId accept canonical EntityType/id strings. id accepts a canonical Relationship/id. Values are JSON values; null matches null, not missing fields.
+   */
+  filter?: string;
+};
+
+export type ListMeasurementRelationsDirection =
+  (typeof ListMeasurementRelationsDirection)[keyof typeof ListMeasurementRelationsDirection];
+
+export const ListMeasurementRelationsDirection = {
+  both: 'both',
+  incoming: 'incoming',
+  outgoing: 'outgoing',
+} as const;
+
+export type ListMeasurementCalculationRelationsParams = {
+  /**
+   * Which endpoint must match the requested object.
+   */
+  direction?: ListMeasurementCalculationRelationsDirection;
+  /**
+   * JSON object of equality filters, ANDed together. Keys are relation fields or dotted endpoint fields (in.name, out.entityType). in/out, in.id/out.id and sourceId/targetId accept canonical EntityType/id strings. id accepts a canonical Relationship/id. Values are JSON values; null matches null, not missing fields.
+   */
+  filter?: string;
+};
+
+export type ListMeasurementCalculationRelationsDirection =
+  (typeof ListMeasurementCalculationRelationsDirection)[keyof typeof ListMeasurementCalculationRelationsDirection];
+
+export const ListMeasurementCalculationRelationsDirection = {
+  both: 'both',
+  incoming: 'incoming',
+  outgoing: 'outgoing',
+} as const;
+
+export type ListMeasurementCollectionRelationsParams = {
+  /**
+   * Which endpoint must match the requested object.
+   */
+  direction?: ListMeasurementCollectionRelationsDirection;
+  /**
+   * JSON object of equality filters, ANDed together. Keys are relation fields or dotted endpoint fields (in.name, out.entityType). in/out, in.id/out.id and sourceId/targetId accept canonical EntityType/id strings. id accepts a canonical Relationship/id. Values are JSON values; null matches null, not missing fields.
+   */
+  filter?: string;
+};
+
+export type ListMeasurementCollectionRelationsDirection =
+  (typeof ListMeasurementCollectionRelationsDirection)[keyof typeof ListMeasurementCollectionRelationsDirection];
+
+export const ListMeasurementCollectionRelationsDirection = {
+  both: 'both',
+  incoming: 'incoming',
+  outgoing: 'outgoing',
+} as const;
+
+export type ListMeasurementInputRelationsParams = {
+  /**
+   * Which endpoint must match the requested object.
+   */
+  direction?: ListMeasurementInputRelationsDirection;
+  /**
+   * JSON object of equality filters, ANDed together. Keys are relation fields or dotted endpoint fields (in.name, out.entityType). in/out, in.id/out.id and sourceId/targetId accept canonical EntityType/id strings. id accepts a canonical Relationship/id. Values are JSON values; null matches null, not missing fields.
+   */
+  filter?: string;
+};
+
+export type ListMeasurementInputRelationsDirection =
+  (typeof ListMeasurementInputRelationsDirection)[keyof typeof ListMeasurementInputRelationsDirection];
+
+export const ListMeasurementInputRelationsDirection = {
   both: 'both',
   incoming: 'incoming',
   outgoing: 'outgoing',
@@ -7268,6 +9752,1470 @@ export const listActionRelations = async (
     status: res.status,
     headers: res.headers,
   } as listActionRelationsResponse;
+};
+
+export type createAssessmentResponse201 = {
+  data: AssessmentResponseDto;
+  status: 201;
+};
+
+export type createAssessmentResponse400 = {
+  data: void;
+  status: 400;
+};
+
+export type createAssessmentResponseSuccess = createAssessmentResponse201 & {
+  headers: Headers;
+};
+export type createAssessmentResponseError = createAssessmentResponse400 & {
+  headers: Headers;
+};
+
+export type createAssessmentResponse =
+  createAssessmentResponseSuccess | createAssessmentResponseError;
+
+export const getCreateAssessmentUrl = () => {
+  return `${getApiBaseUrl()}/assessments`;
+};
+
+/**
+ * @summary Create a Assessment.
+ */
+export const createAssessment = async (
+  createAssessmentDto: CreateAssessmentDto,
+  options?: RequestInit,
+): Promise<createAssessmentResponse> => {
+  const getHeaders = (
+    h?: NonNullable<RequestInit['headers']>,
+  ): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(
+          h as Iterable<Iterable<string>>,
+          (entry) => Array.from(entry) as [string, string],
+        ),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<
+      string | readonly string[] | undefined
+    >(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+  const res = await fetch(getCreateAssessmentUrl(), {
+    ...options,
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      ...getHeaders(options?.headers),
+    },
+    body: JSON.stringify(createAssessmentDto),
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: createAssessmentResponse['data'] = body ? JSON.parse(body) : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as createAssessmentResponse;
+};
+
+export type listAssessmentsResponse200 = {
+  data: AssessmentResponseDto[];
+  status: 200;
+};
+
+export type listAssessmentsResponseSuccess = listAssessmentsResponse200 & {
+  headers: Headers;
+};
+export type listAssessmentsResponse = listAssessmentsResponseSuccess;
+
+export const getListAssessmentsUrl = () => {
+  return `${getApiBaseUrl()}/assessments`;
+};
+
+/**
+ * @summary List Assessment records.
+ */
+export const listAssessments = async (
+  options?: RequestInit,
+): Promise<listAssessmentsResponse> => {
+  const res = await fetch(getListAssessmentsUrl(), {
+    ...options,
+    method: 'GET',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: listAssessmentsResponse['data'] = body ? JSON.parse(body) : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as listAssessmentsResponse;
+};
+
+export type getAssessmentResponse200 = {
+  data: AssessmentResponseDto;
+  status: 200;
+};
+
+export type getAssessmentResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type getAssessmentResponseSuccess = getAssessmentResponse200 & {
+  headers: Headers;
+};
+export type getAssessmentResponseError = getAssessmentResponse404 & {
+  headers: Headers;
+};
+
+export type getAssessmentResponse =
+  getAssessmentResponseSuccess | getAssessmentResponseError;
+
+export const getGetAssessmentUrl = (id: string) => {
+  return `${getApiBaseUrl()}/assessments/${encodeURIComponent(String(id))}`;
+};
+
+/**
+ * @summary Get a Assessment by ID.
+ */
+export const getAssessment = async (
+  id: string,
+  options?: RequestInit,
+): Promise<getAssessmentResponse> => {
+  const res = await fetch(getGetAssessmentUrl(id), {
+    ...options,
+    method: 'GET',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: getAssessmentResponse['data'] = body ? JSON.parse(body) : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as getAssessmentResponse;
+};
+
+export type updateAssessmentResponse200 = {
+  data: AssessmentResponseDto;
+  status: 200;
+};
+
+export type updateAssessmentResponse400 = {
+  data: void;
+  status: 400;
+};
+
+export type updateAssessmentResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type updateAssessmentResponseSuccess = updateAssessmentResponse200 & {
+  headers: Headers;
+};
+export type updateAssessmentResponseError = (
+  updateAssessmentResponse400 | updateAssessmentResponse404
+) & {
+  headers: Headers;
+};
+
+export type updateAssessmentResponse =
+  updateAssessmentResponseSuccess | updateAssessmentResponseError;
+
+export const getUpdateAssessmentUrl = (id: string) => {
+  return `${getApiBaseUrl()}/assessments/${encodeURIComponent(String(id))}`;
+};
+
+/**
+ * @summary Update a Assessment.
+ */
+export const updateAssessment = async (
+  id: string,
+  updateAssessmentDto: UpdateAssessmentDto,
+  options?: RequestInit,
+): Promise<updateAssessmentResponse> => {
+  const getHeaders = (
+    h?: NonNullable<RequestInit['headers']>,
+  ): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(
+          h as Iterable<Iterable<string>>,
+          (entry) => Array.from(entry) as [string, string],
+        ),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<
+      string | readonly string[] | undefined
+    >(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+  const res = await fetch(getUpdateAssessmentUrl(id), {
+    ...options,
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/json',
+      ...getHeaders(options?.headers),
+    },
+    body: JSON.stringify(updateAssessmentDto),
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: updateAssessmentResponse['data'] = body ? JSON.parse(body) : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as updateAssessmentResponse;
+};
+
+export type deleteAssessmentResponse204 = {
+  data: void;
+  status: 204;
+};
+
+export type deleteAssessmentResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type deleteAssessmentResponseSuccess = deleteAssessmentResponse204 & {
+  headers: Headers;
+};
+export type deleteAssessmentResponseError = deleteAssessmentResponse404 & {
+  headers: Headers;
+};
+
+export type deleteAssessmentResponse =
+  deleteAssessmentResponseSuccess | deleteAssessmentResponseError;
+
+export const getDeleteAssessmentUrl = (id: string) => {
+  return `${getApiBaseUrl()}/assessments/${encodeURIComponent(String(id))}`;
+};
+
+/**
+ * @summary Delete a Assessment.
+ */
+export const deleteAssessment = async (
+  id: string,
+  options?: RequestInit,
+): Promise<deleteAssessmentResponse> => {
+  const res = await fetch(getDeleteAssessmentUrl(id), {
+    ...options,
+    method: 'DELETE',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: deleteAssessmentResponse['data'] = body
+    ? JSON.parse(body)
+    : undefined;
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as deleteAssessmentResponse;
+};
+
+export type listAssessmentRelationsResponse200 = {
+  data: RelationshipResponseDto[];
+  status: 200;
+};
+
+export type listAssessmentRelationsResponse400 = {
+  data: void;
+  status: 400;
+};
+
+export type listAssessmentRelationsResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type listAssessmentRelationsResponseSuccess =
+  listAssessmentRelationsResponse200 & {
+    headers: Headers;
+  };
+export type listAssessmentRelationsResponseError = (
+  listAssessmentRelationsResponse400 | listAssessmentRelationsResponse404
+) & {
+  headers: Headers;
+};
+
+export type listAssessmentRelationsResponse =
+  listAssessmentRelationsResponseSuccess | listAssessmentRelationsResponseError;
+
+export const getListAssessmentRelationsUrl = (
+  id: string,
+  params?: ListAssessmentRelationsParams,
+) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `${getApiBaseUrl()}/assessments/${encodeURIComponent(String(id))}/relations?${stringifiedParams}`
+    : `${getApiBaseUrl()}/assessments/${encodeURIComponent(String(id))}/relations`;
+};
+
+/**
+ * @summary Query relationships associated with a Assessment.
+ */
+export const listAssessmentRelations = async (
+  id: string,
+  params?: ListAssessmentRelationsParams,
+  options?: RequestInit,
+): Promise<listAssessmentRelationsResponse> => {
+  const res = await fetch(getListAssessmentRelationsUrl(id, params), {
+    ...options,
+    method: 'GET',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: listAssessmentRelationsResponse['data'] = body
+    ? JSON.parse(body)
+    : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as listAssessmentRelationsResponse;
+};
+
+export type createAssessmentResultResponse201 = {
+  data: AssessmentResultResponseDto;
+  status: 201;
+};
+
+export type createAssessmentResultResponse400 = {
+  data: void;
+  status: 400;
+};
+
+export type createAssessmentResultResponseSuccess =
+  createAssessmentResultResponse201 & {
+    headers: Headers;
+  };
+export type createAssessmentResultResponseError =
+  createAssessmentResultResponse400 & {
+    headers: Headers;
+  };
+
+export type createAssessmentResultResponse =
+  createAssessmentResultResponseSuccess | createAssessmentResultResponseError;
+
+export const getCreateAssessmentResultUrl = () => {
+  return `${getApiBaseUrl()}/assessment-results`;
+};
+
+/**
+ * @summary Create a AssessmentResult.
+ */
+export const createAssessmentResult = async (
+  createAssessmentResultDto: CreateAssessmentResultDto,
+  options?: RequestInit,
+): Promise<createAssessmentResultResponse> => {
+  const getHeaders = (
+    h?: NonNullable<RequestInit['headers']>,
+  ): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(
+          h as Iterable<Iterable<string>>,
+          (entry) => Array.from(entry) as [string, string],
+        ),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<
+      string | readonly string[] | undefined
+    >(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+  const res = await fetch(getCreateAssessmentResultUrl(), {
+    ...options,
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      ...getHeaders(options?.headers),
+    },
+    body: JSON.stringify(createAssessmentResultDto),
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: createAssessmentResultResponse['data'] = body
+    ? JSON.parse(body)
+    : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as createAssessmentResultResponse;
+};
+
+export type listAssessmentResultsResponse200 = {
+  data: AssessmentResultResponseDto[];
+  status: 200;
+};
+
+export type listAssessmentResultsResponseSuccess =
+  listAssessmentResultsResponse200 & {
+    headers: Headers;
+  };
+export type listAssessmentResultsResponse =
+  listAssessmentResultsResponseSuccess;
+
+export const getListAssessmentResultsUrl = () => {
+  return `${getApiBaseUrl()}/assessment-results`;
+};
+
+/**
+ * @summary List AssessmentResult records.
+ */
+export const listAssessmentResults = async (
+  options?: RequestInit,
+): Promise<listAssessmentResultsResponse> => {
+  const res = await fetch(getListAssessmentResultsUrl(), {
+    ...options,
+    method: 'GET',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: listAssessmentResultsResponse['data'] = body
+    ? JSON.parse(body)
+    : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as listAssessmentResultsResponse;
+};
+
+export type getAssessmentResultResponse200 = {
+  data: AssessmentResultResponseDto;
+  status: 200;
+};
+
+export type getAssessmentResultResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type getAssessmentResultResponseSuccess =
+  getAssessmentResultResponse200 & {
+    headers: Headers;
+  };
+export type getAssessmentResultResponseError =
+  getAssessmentResultResponse404 & {
+    headers: Headers;
+  };
+
+export type getAssessmentResultResponse =
+  getAssessmentResultResponseSuccess | getAssessmentResultResponseError;
+
+export const getGetAssessmentResultUrl = (id: string) => {
+  return `${getApiBaseUrl()}/assessment-results/${encodeURIComponent(String(id))}`;
+};
+
+/**
+ * @summary Get a AssessmentResult by ID.
+ */
+export const getAssessmentResult = async (
+  id: string,
+  options?: RequestInit,
+): Promise<getAssessmentResultResponse> => {
+  const res = await fetch(getGetAssessmentResultUrl(id), {
+    ...options,
+    method: 'GET',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: getAssessmentResultResponse['data'] = body
+    ? JSON.parse(body)
+    : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as getAssessmentResultResponse;
+};
+
+export type updateAssessmentResultResponse200 = {
+  data: AssessmentResultResponseDto;
+  status: 200;
+};
+
+export type updateAssessmentResultResponse400 = {
+  data: void;
+  status: 400;
+};
+
+export type updateAssessmentResultResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type updateAssessmentResultResponseSuccess =
+  updateAssessmentResultResponse200 & {
+    headers: Headers;
+  };
+export type updateAssessmentResultResponseError = (
+  updateAssessmentResultResponse400 | updateAssessmentResultResponse404
+) & {
+  headers: Headers;
+};
+
+export type updateAssessmentResultResponse =
+  updateAssessmentResultResponseSuccess | updateAssessmentResultResponseError;
+
+export const getUpdateAssessmentResultUrl = (id: string) => {
+  return `${getApiBaseUrl()}/assessment-results/${encodeURIComponent(String(id))}`;
+};
+
+/**
+ * @summary Update a AssessmentResult.
+ */
+export const updateAssessmentResult = async (
+  id: string,
+  updateAssessmentResultDto: UpdateAssessmentResultDto,
+  options?: RequestInit,
+): Promise<updateAssessmentResultResponse> => {
+  const getHeaders = (
+    h?: NonNullable<RequestInit['headers']>,
+  ): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(
+          h as Iterable<Iterable<string>>,
+          (entry) => Array.from(entry) as [string, string],
+        ),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<
+      string | readonly string[] | undefined
+    >(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+  const res = await fetch(getUpdateAssessmentResultUrl(id), {
+    ...options,
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/json',
+      ...getHeaders(options?.headers),
+    },
+    body: JSON.stringify(updateAssessmentResultDto),
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: updateAssessmentResultResponse['data'] = body
+    ? JSON.parse(body)
+    : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as updateAssessmentResultResponse;
+};
+
+export type deleteAssessmentResultResponse204 = {
+  data: void;
+  status: 204;
+};
+
+export type deleteAssessmentResultResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type deleteAssessmentResultResponseSuccess =
+  deleteAssessmentResultResponse204 & {
+    headers: Headers;
+  };
+export type deleteAssessmentResultResponseError =
+  deleteAssessmentResultResponse404 & {
+    headers: Headers;
+  };
+
+export type deleteAssessmentResultResponse =
+  deleteAssessmentResultResponseSuccess | deleteAssessmentResultResponseError;
+
+export const getDeleteAssessmentResultUrl = (id: string) => {
+  return `${getApiBaseUrl()}/assessment-results/${encodeURIComponent(String(id))}`;
+};
+
+/**
+ * @summary Delete a AssessmentResult.
+ */
+export const deleteAssessmentResult = async (
+  id: string,
+  options?: RequestInit,
+): Promise<deleteAssessmentResultResponse> => {
+  const res = await fetch(getDeleteAssessmentResultUrl(id), {
+    ...options,
+    method: 'DELETE',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: deleteAssessmentResultResponse['data'] = body
+    ? JSON.parse(body)
+    : undefined;
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as deleteAssessmentResultResponse;
+};
+
+export type listAssessmentResultRelationsResponse200 = {
+  data: RelationshipResponseDto[];
+  status: 200;
+};
+
+export type listAssessmentResultRelationsResponse400 = {
+  data: void;
+  status: 400;
+};
+
+export type listAssessmentResultRelationsResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type listAssessmentResultRelationsResponseSuccess =
+  listAssessmentResultRelationsResponse200 & {
+    headers: Headers;
+  };
+export type listAssessmentResultRelationsResponseError = (
+  | listAssessmentResultRelationsResponse400
+  | listAssessmentResultRelationsResponse404
+) & {
+  headers: Headers;
+};
+
+export type listAssessmentResultRelationsResponse =
+  | listAssessmentResultRelationsResponseSuccess
+  | listAssessmentResultRelationsResponseError;
+
+export const getListAssessmentResultRelationsUrl = (
+  id: string,
+  params?: ListAssessmentResultRelationsParams,
+) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `${getApiBaseUrl()}/assessment-results/${encodeURIComponent(String(id))}/relations?${stringifiedParams}`
+    : `${getApiBaseUrl()}/assessment-results/${encodeURIComponent(String(id))}/relations`;
+};
+
+/**
+ * @summary Query relationships associated with a AssessmentResult.
+ */
+export const listAssessmentResultRelations = async (
+  id: string,
+  params?: ListAssessmentResultRelationsParams,
+  options?: RequestInit,
+): Promise<listAssessmentResultRelationsResponse> => {
+  const res = await fetch(getListAssessmentResultRelationsUrl(id, params), {
+    ...options,
+    method: 'GET',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: listAssessmentResultRelationsResponse['data'] = body
+    ? JSON.parse(body)
+    : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as listAssessmentResultRelationsResponse;
+};
+
+export type createAssessmentRuleResponse201 = {
+  data: AssessmentRuleResponseDto;
+  status: 201;
+};
+
+export type createAssessmentRuleResponse400 = {
+  data: void;
+  status: 400;
+};
+
+export type createAssessmentRuleResponseSuccess =
+  createAssessmentRuleResponse201 & {
+    headers: Headers;
+  };
+export type createAssessmentRuleResponseError =
+  createAssessmentRuleResponse400 & {
+    headers: Headers;
+  };
+
+export type createAssessmentRuleResponse =
+  createAssessmentRuleResponseSuccess | createAssessmentRuleResponseError;
+
+export const getCreateAssessmentRuleUrl = () => {
+  return `${getApiBaseUrl()}/assessment-rules`;
+};
+
+/**
+ * @summary Create a AssessmentRule.
+ */
+export const createAssessmentRule = async (
+  createAssessmentRuleDto: CreateAssessmentRuleDto,
+  options?: RequestInit,
+): Promise<createAssessmentRuleResponse> => {
+  const getHeaders = (
+    h?: NonNullable<RequestInit['headers']>,
+  ): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(
+          h as Iterable<Iterable<string>>,
+          (entry) => Array.from(entry) as [string, string],
+        ),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<
+      string | readonly string[] | undefined
+    >(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+  const res = await fetch(getCreateAssessmentRuleUrl(), {
+    ...options,
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      ...getHeaders(options?.headers),
+    },
+    body: JSON.stringify(createAssessmentRuleDto),
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: createAssessmentRuleResponse['data'] = body
+    ? JSON.parse(body)
+    : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as createAssessmentRuleResponse;
+};
+
+export type listAssessmentRulesResponse200 = {
+  data: AssessmentRuleResponseDto[];
+  status: 200;
+};
+
+export type listAssessmentRulesResponseSuccess =
+  listAssessmentRulesResponse200 & {
+    headers: Headers;
+  };
+export type listAssessmentRulesResponse = listAssessmentRulesResponseSuccess;
+
+export const getListAssessmentRulesUrl = () => {
+  return `${getApiBaseUrl()}/assessment-rules`;
+};
+
+/**
+ * @summary List AssessmentRule records.
+ */
+export const listAssessmentRules = async (
+  options?: RequestInit,
+): Promise<listAssessmentRulesResponse> => {
+  const res = await fetch(getListAssessmentRulesUrl(), {
+    ...options,
+    method: 'GET',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: listAssessmentRulesResponse['data'] = body
+    ? JSON.parse(body)
+    : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as listAssessmentRulesResponse;
+};
+
+export type getAssessmentRuleResponse200 = {
+  data: AssessmentRuleResponseDto;
+  status: 200;
+};
+
+export type getAssessmentRuleResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type getAssessmentRuleResponseSuccess = getAssessmentRuleResponse200 & {
+  headers: Headers;
+};
+export type getAssessmentRuleResponseError = getAssessmentRuleResponse404 & {
+  headers: Headers;
+};
+
+export type getAssessmentRuleResponse =
+  getAssessmentRuleResponseSuccess | getAssessmentRuleResponseError;
+
+export const getGetAssessmentRuleUrl = (id: string) => {
+  return `${getApiBaseUrl()}/assessment-rules/${encodeURIComponent(String(id))}`;
+};
+
+/**
+ * @summary Get a AssessmentRule by ID.
+ */
+export const getAssessmentRule = async (
+  id: string,
+  options?: RequestInit,
+): Promise<getAssessmentRuleResponse> => {
+  const res = await fetch(getGetAssessmentRuleUrl(id), {
+    ...options,
+    method: 'GET',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: getAssessmentRuleResponse['data'] = body ? JSON.parse(body) : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as getAssessmentRuleResponse;
+};
+
+export type updateAssessmentRuleResponse200 = {
+  data: AssessmentRuleResponseDto;
+  status: 200;
+};
+
+export type updateAssessmentRuleResponse400 = {
+  data: void;
+  status: 400;
+};
+
+export type updateAssessmentRuleResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type updateAssessmentRuleResponseSuccess =
+  updateAssessmentRuleResponse200 & {
+    headers: Headers;
+  };
+export type updateAssessmentRuleResponseError = (
+  updateAssessmentRuleResponse400 | updateAssessmentRuleResponse404
+) & {
+  headers: Headers;
+};
+
+export type updateAssessmentRuleResponse =
+  updateAssessmentRuleResponseSuccess | updateAssessmentRuleResponseError;
+
+export const getUpdateAssessmentRuleUrl = (id: string) => {
+  return `${getApiBaseUrl()}/assessment-rules/${encodeURIComponent(String(id))}`;
+};
+
+/**
+ * @summary Update a AssessmentRule.
+ */
+export const updateAssessmentRule = async (
+  id: string,
+  updateAssessmentRuleDto: UpdateAssessmentRuleDto,
+  options?: RequestInit,
+): Promise<updateAssessmentRuleResponse> => {
+  const getHeaders = (
+    h?: NonNullable<RequestInit['headers']>,
+  ): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(
+          h as Iterable<Iterable<string>>,
+          (entry) => Array.from(entry) as [string, string],
+        ),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<
+      string | readonly string[] | undefined
+    >(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+  const res = await fetch(getUpdateAssessmentRuleUrl(id), {
+    ...options,
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/json',
+      ...getHeaders(options?.headers),
+    },
+    body: JSON.stringify(updateAssessmentRuleDto),
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: updateAssessmentRuleResponse['data'] = body
+    ? JSON.parse(body)
+    : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as updateAssessmentRuleResponse;
+};
+
+export type deleteAssessmentRuleResponse204 = {
+  data: void;
+  status: 204;
+};
+
+export type deleteAssessmentRuleResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type deleteAssessmentRuleResponseSuccess =
+  deleteAssessmentRuleResponse204 & {
+    headers: Headers;
+  };
+export type deleteAssessmentRuleResponseError =
+  deleteAssessmentRuleResponse404 & {
+    headers: Headers;
+  };
+
+export type deleteAssessmentRuleResponse =
+  deleteAssessmentRuleResponseSuccess | deleteAssessmentRuleResponseError;
+
+export const getDeleteAssessmentRuleUrl = (id: string) => {
+  return `${getApiBaseUrl()}/assessment-rules/${encodeURIComponent(String(id))}`;
+};
+
+/**
+ * @summary Delete a AssessmentRule.
+ */
+export const deleteAssessmentRule = async (
+  id: string,
+  options?: RequestInit,
+): Promise<deleteAssessmentRuleResponse> => {
+  const res = await fetch(getDeleteAssessmentRuleUrl(id), {
+    ...options,
+    method: 'DELETE',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: deleteAssessmentRuleResponse['data'] = body
+    ? JSON.parse(body)
+    : undefined;
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as deleteAssessmentRuleResponse;
+};
+
+export type listAssessmentRuleRelationsResponse200 = {
+  data: RelationshipResponseDto[];
+  status: 200;
+};
+
+export type listAssessmentRuleRelationsResponse400 = {
+  data: void;
+  status: 400;
+};
+
+export type listAssessmentRuleRelationsResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type listAssessmentRuleRelationsResponseSuccess =
+  listAssessmentRuleRelationsResponse200 & {
+    headers: Headers;
+  };
+export type listAssessmentRuleRelationsResponseError = (
+  | listAssessmentRuleRelationsResponse400
+  | listAssessmentRuleRelationsResponse404
+) & {
+  headers: Headers;
+};
+
+export type listAssessmentRuleRelationsResponse =
+  | listAssessmentRuleRelationsResponseSuccess
+  | listAssessmentRuleRelationsResponseError;
+
+export const getListAssessmentRuleRelationsUrl = (
+  id: string,
+  params?: ListAssessmentRuleRelationsParams,
+) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `${getApiBaseUrl()}/assessment-rules/${encodeURIComponent(String(id))}/relations?${stringifiedParams}`
+    : `${getApiBaseUrl()}/assessment-rules/${encodeURIComponent(String(id))}/relations`;
+};
+
+/**
+ * @summary Query relationships associated with a AssessmentRule.
+ */
+export const listAssessmentRuleRelations = async (
+  id: string,
+  params?: ListAssessmentRuleRelationsParams,
+  options?: RequestInit,
+): Promise<listAssessmentRuleRelationsResponse> => {
+  const res = await fetch(getListAssessmentRuleRelationsUrl(id, params), {
+    ...options,
+    method: 'GET',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: listAssessmentRuleRelationsResponse['data'] = body
+    ? JSON.parse(body)
+    : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as listAssessmentRuleRelationsResponse;
+};
+
+export type createAssessmentWeightResponse201 = {
+  data: AssessmentWeightResponseDto;
+  status: 201;
+};
+
+export type createAssessmentWeightResponse400 = {
+  data: void;
+  status: 400;
+};
+
+export type createAssessmentWeightResponseSuccess =
+  createAssessmentWeightResponse201 & {
+    headers: Headers;
+  };
+export type createAssessmentWeightResponseError =
+  createAssessmentWeightResponse400 & {
+    headers: Headers;
+  };
+
+export type createAssessmentWeightResponse =
+  createAssessmentWeightResponseSuccess | createAssessmentWeightResponseError;
+
+export const getCreateAssessmentWeightUrl = () => {
+  return `${getApiBaseUrl()}/assessment-weights`;
+};
+
+/**
+ * @summary Create a AssessmentWeight.
+ */
+export const createAssessmentWeight = async (
+  createAssessmentWeightDto: CreateAssessmentWeightDto,
+  options?: RequestInit,
+): Promise<createAssessmentWeightResponse> => {
+  const getHeaders = (
+    h?: NonNullable<RequestInit['headers']>,
+  ): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(
+          h as Iterable<Iterable<string>>,
+          (entry) => Array.from(entry) as [string, string],
+        ),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<
+      string | readonly string[] | undefined
+    >(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+  const res = await fetch(getCreateAssessmentWeightUrl(), {
+    ...options,
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      ...getHeaders(options?.headers),
+    },
+    body: JSON.stringify(createAssessmentWeightDto),
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: createAssessmentWeightResponse['data'] = body
+    ? JSON.parse(body)
+    : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as createAssessmentWeightResponse;
+};
+
+export type listAssessmentWeightsResponse200 = {
+  data: AssessmentWeightResponseDto[];
+  status: 200;
+};
+
+export type listAssessmentWeightsResponseSuccess =
+  listAssessmentWeightsResponse200 & {
+    headers: Headers;
+  };
+export type listAssessmentWeightsResponse =
+  listAssessmentWeightsResponseSuccess;
+
+export const getListAssessmentWeightsUrl = () => {
+  return `${getApiBaseUrl()}/assessment-weights`;
+};
+
+/**
+ * @summary List AssessmentWeight records.
+ */
+export const listAssessmentWeights = async (
+  options?: RequestInit,
+): Promise<listAssessmentWeightsResponse> => {
+  const res = await fetch(getListAssessmentWeightsUrl(), {
+    ...options,
+    method: 'GET',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: listAssessmentWeightsResponse['data'] = body
+    ? JSON.parse(body)
+    : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as listAssessmentWeightsResponse;
+};
+
+export type getAssessmentWeightResponse200 = {
+  data: AssessmentWeightResponseDto;
+  status: 200;
+};
+
+export type getAssessmentWeightResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type getAssessmentWeightResponseSuccess =
+  getAssessmentWeightResponse200 & {
+    headers: Headers;
+  };
+export type getAssessmentWeightResponseError =
+  getAssessmentWeightResponse404 & {
+    headers: Headers;
+  };
+
+export type getAssessmentWeightResponse =
+  getAssessmentWeightResponseSuccess | getAssessmentWeightResponseError;
+
+export const getGetAssessmentWeightUrl = (id: string) => {
+  return `${getApiBaseUrl()}/assessment-weights/${encodeURIComponent(String(id))}`;
+};
+
+/**
+ * @summary Get a AssessmentWeight by ID.
+ */
+export const getAssessmentWeight = async (
+  id: string,
+  options?: RequestInit,
+): Promise<getAssessmentWeightResponse> => {
+  const res = await fetch(getGetAssessmentWeightUrl(id), {
+    ...options,
+    method: 'GET',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: getAssessmentWeightResponse['data'] = body
+    ? JSON.parse(body)
+    : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as getAssessmentWeightResponse;
+};
+
+export type updateAssessmentWeightResponse200 = {
+  data: AssessmentWeightResponseDto;
+  status: 200;
+};
+
+export type updateAssessmentWeightResponse400 = {
+  data: void;
+  status: 400;
+};
+
+export type updateAssessmentWeightResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type updateAssessmentWeightResponseSuccess =
+  updateAssessmentWeightResponse200 & {
+    headers: Headers;
+  };
+export type updateAssessmentWeightResponseError = (
+  updateAssessmentWeightResponse400 | updateAssessmentWeightResponse404
+) & {
+  headers: Headers;
+};
+
+export type updateAssessmentWeightResponse =
+  updateAssessmentWeightResponseSuccess | updateAssessmentWeightResponseError;
+
+export const getUpdateAssessmentWeightUrl = (id: string) => {
+  return `${getApiBaseUrl()}/assessment-weights/${encodeURIComponent(String(id))}`;
+};
+
+/**
+ * @summary Update a AssessmentWeight.
+ */
+export const updateAssessmentWeight = async (
+  id: string,
+  updateAssessmentWeightDto: UpdateAssessmentWeightDto,
+  options?: RequestInit,
+): Promise<updateAssessmentWeightResponse> => {
+  const getHeaders = (
+    h?: NonNullable<RequestInit['headers']>,
+  ): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(
+          h as Iterable<Iterable<string>>,
+          (entry) => Array.from(entry) as [string, string],
+        ),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<
+      string | readonly string[] | undefined
+    >(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+  const res = await fetch(getUpdateAssessmentWeightUrl(id), {
+    ...options,
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/json',
+      ...getHeaders(options?.headers),
+    },
+    body: JSON.stringify(updateAssessmentWeightDto),
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: updateAssessmentWeightResponse['data'] = body
+    ? JSON.parse(body)
+    : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as updateAssessmentWeightResponse;
+};
+
+export type deleteAssessmentWeightResponse204 = {
+  data: void;
+  status: 204;
+};
+
+export type deleteAssessmentWeightResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type deleteAssessmentWeightResponseSuccess =
+  deleteAssessmentWeightResponse204 & {
+    headers: Headers;
+  };
+export type deleteAssessmentWeightResponseError =
+  deleteAssessmentWeightResponse404 & {
+    headers: Headers;
+  };
+
+export type deleteAssessmentWeightResponse =
+  deleteAssessmentWeightResponseSuccess | deleteAssessmentWeightResponseError;
+
+export const getDeleteAssessmentWeightUrl = (id: string) => {
+  return `${getApiBaseUrl()}/assessment-weights/${encodeURIComponent(String(id))}`;
+};
+
+/**
+ * @summary Delete a AssessmentWeight.
+ */
+export const deleteAssessmentWeight = async (
+  id: string,
+  options?: RequestInit,
+): Promise<deleteAssessmentWeightResponse> => {
+  const res = await fetch(getDeleteAssessmentWeightUrl(id), {
+    ...options,
+    method: 'DELETE',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: deleteAssessmentWeightResponse['data'] = body
+    ? JSON.parse(body)
+    : undefined;
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as deleteAssessmentWeightResponse;
+};
+
+export type listAssessmentWeightRelationsResponse200 = {
+  data: RelationshipResponseDto[];
+  status: 200;
+};
+
+export type listAssessmentWeightRelationsResponse400 = {
+  data: void;
+  status: 400;
+};
+
+export type listAssessmentWeightRelationsResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type listAssessmentWeightRelationsResponseSuccess =
+  listAssessmentWeightRelationsResponse200 & {
+    headers: Headers;
+  };
+export type listAssessmentWeightRelationsResponseError = (
+  | listAssessmentWeightRelationsResponse400
+  | listAssessmentWeightRelationsResponse404
+) & {
+  headers: Headers;
+};
+
+export type listAssessmentWeightRelationsResponse =
+  | listAssessmentWeightRelationsResponseSuccess
+  | listAssessmentWeightRelationsResponseError;
+
+export const getListAssessmentWeightRelationsUrl = (
+  id: string,
+  params?: ListAssessmentWeightRelationsParams,
+) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `${getApiBaseUrl()}/assessment-weights/${encodeURIComponent(String(id))}/relations?${stringifiedParams}`
+    : `${getApiBaseUrl()}/assessment-weights/${encodeURIComponent(String(id))}/relations`;
+};
+
+/**
+ * @summary Query relationships associated with a AssessmentWeight.
+ */
+export const listAssessmentWeightRelations = async (
+  id: string,
+  params?: ListAssessmentWeightRelationsParams,
+  options?: RequestInit,
+): Promise<listAssessmentWeightRelationsResponse> => {
+  const res = await fetch(getListAssessmentWeightRelationsUrl(id, params), {
+    ...options,
+    method: 'GET',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: listAssessmentWeightRelationsResponse['data'] = body
+    ? JSON.parse(body)
+    : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as listAssessmentWeightRelationsResponse;
 };
 
 export type createChangeResponse201 = {
@@ -9379,6 +13327,359 @@ export const listForumRelations = async (
   } as listForumRelationsResponse;
 };
 
+export type createFunctionResponse201 = {
+  data: FunctionResponseDto;
+  status: 201;
+};
+
+export type createFunctionResponse400 = {
+  data: void;
+  status: 400;
+};
+
+export type createFunctionResponseSuccess = createFunctionResponse201 & {
+  headers: Headers;
+};
+export type createFunctionResponseError = createFunctionResponse400 & {
+  headers: Headers;
+};
+
+export type createFunctionResponse =
+  createFunctionResponseSuccess | createFunctionResponseError;
+
+export const getCreateFunctionUrl = () => {
+  return `${getApiBaseUrl()}/functions`;
+};
+
+/**
+ * @summary Create a Function.
+ */
+export const createFunction = async (
+  createFunctionDto: CreateFunctionDto,
+  options?: RequestInit,
+): Promise<createFunctionResponse> => {
+  const getHeaders = (
+    h?: NonNullable<RequestInit['headers']>,
+  ): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(
+          h as Iterable<Iterable<string>>,
+          (entry) => Array.from(entry) as [string, string],
+        ),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<
+      string | readonly string[] | undefined
+    >(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+  const res = await fetch(getCreateFunctionUrl(), {
+    ...options,
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      ...getHeaders(options?.headers),
+    },
+    body: JSON.stringify(createFunctionDto),
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: createFunctionResponse['data'] = body ? JSON.parse(body) : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as createFunctionResponse;
+};
+
+export type listFunctionsResponse200 = {
+  data: FunctionResponseDto[];
+  status: 200;
+};
+
+export type listFunctionsResponseSuccess = listFunctionsResponse200 & {
+  headers: Headers;
+};
+export type listFunctionsResponse = listFunctionsResponseSuccess;
+
+export const getListFunctionsUrl = () => {
+  return `${getApiBaseUrl()}/functions`;
+};
+
+/**
+ * @summary List Function records.
+ */
+export const listFunctions = async (
+  options?: RequestInit,
+): Promise<listFunctionsResponse> => {
+  const res = await fetch(getListFunctionsUrl(), {
+    ...options,
+    method: 'GET',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: listFunctionsResponse['data'] = body ? JSON.parse(body) : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as listFunctionsResponse;
+};
+
+export type getFunctionResponse200 = {
+  data: FunctionResponseDto;
+  status: 200;
+};
+
+export type getFunctionResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type getFunctionResponseSuccess = getFunctionResponse200 & {
+  headers: Headers;
+};
+export type getFunctionResponseError = getFunctionResponse404 & {
+  headers: Headers;
+};
+
+export type getFunctionResponse =
+  getFunctionResponseSuccess | getFunctionResponseError;
+
+export const getGetFunctionUrl = (id: string) => {
+  return `${getApiBaseUrl()}/functions/${encodeURIComponent(String(id))}`;
+};
+
+/**
+ * @summary Get a Function by ID.
+ */
+export const getFunction = async (
+  id: string,
+  options?: RequestInit,
+): Promise<getFunctionResponse> => {
+  const res = await fetch(getGetFunctionUrl(id), {
+    ...options,
+    method: 'GET',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: getFunctionResponse['data'] = body ? JSON.parse(body) : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as getFunctionResponse;
+};
+
+export type updateFunctionResponse200 = {
+  data: FunctionResponseDto;
+  status: 200;
+};
+
+export type updateFunctionResponse400 = {
+  data: void;
+  status: 400;
+};
+
+export type updateFunctionResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type updateFunctionResponseSuccess = updateFunctionResponse200 & {
+  headers: Headers;
+};
+export type updateFunctionResponseError = (
+  updateFunctionResponse400 | updateFunctionResponse404
+) & {
+  headers: Headers;
+};
+
+export type updateFunctionResponse =
+  updateFunctionResponseSuccess | updateFunctionResponseError;
+
+export const getUpdateFunctionUrl = (id: string) => {
+  return `${getApiBaseUrl()}/functions/${encodeURIComponent(String(id))}`;
+};
+
+/**
+ * @summary Update a Function.
+ */
+export const updateFunction = async (
+  id: string,
+  updateFunctionDto: UpdateFunctionDto,
+  options?: RequestInit,
+): Promise<updateFunctionResponse> => {
+  const getHeaders = (
+    h?: NonNullable<RequestInit['headers']>,
+  ): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(
+          h as Iterable<Iterable<string>>,
+          (entry) => Array.from(entry) as [string, string],
+        ),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<
+      string | readonly string[] | undefined
+    >(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+  const res = await fetch(getUpdateFunctionUrl(id), {
+    ...options,
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/json',
+      ...getHeaders(options?.headers),
+    },
+    body: JSON.stringify(updateFunctionDto),
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: updateFunctionResponse['data'] = body ? JSON.parse(body) : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as updateFunctionResponse;
+};
+
+export type deleteFunctionResponse204 = {
+  data: void;
+  status: 204;
+};
+
+export type deleteFunctionResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type deleteFunctionResponseSuccess = deleteFunctionResponse204 & {
+  headers: Headers;
+};
+export type deleteFunctionResponseError = deleteFunctionResponse404 & {
+  headers: Headers;
+};
+
+export type deleteFunctionResponse =
+  deleteFunctionResponseSuccess | deleteFunctionResponseError;
+
+export const getDeleteFunctionUrl = (id: string) => {
+  return `${getApiBaseUrl()}/functions/${encodeURIComponent(String(id))}`;
+};
+
+/**
+ * @summary Delete a Function.
+ */
+export const deleteFunction = async (
+  id: string,
+  options?: RequestInit,
+): Promise<deleteFunctionResponse> => {
+  const res = await fetch(getDeleteFunctionUrl(id), {
+    ...options,
+    method: 'DELETE',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: deleteFunctionResponse['data'] = body
+    ? JSON.parse(body)
+    : undefined;
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as deleteFunctionResponse;
+};
+
+export type listFunctionRelationsResponse200 = {
+  data: RelationshipResponseDto[];
+  status: 200;
+};
+
+export type listFunctionRelationsResponse400 = {
+  data: void;
+  status: 400;
+};
+
+export type listFunctionRelationsResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type listFunctionRelationsResponseSuccess =
+  listFunctionRelationsResponse200 & {
+    headers: Headers;
+  };
+export type listFunctionRelationsResponseError = (
+  listFunctionRelationsResponse400 | listFunctionRelationsResponse404
+) & {
+  headers: Headers;
+};
+
+export type listFunctionRelationsResponse =
+  listFunctionRelationsResponseSuccess | listFunctionRelationsResponseError;
+
+export const getListFunctionRelationsUrl = (
+  id: string,
+  params?: ListFunctionRelationsParams,
+) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `${getApiBaseUrl()}/functions/${encodeURIComponent(String(id))}/relations?${stringifiedParams}`
+    : `${getApiBaseUrl()}/functions/${encodeURIComponent(String(id))}/relations`;
+};
+
+/**
+ * @summary Query relationships associated with a Function.
+ */
+export const listFunctionRelations = async (
+  id: string,
+  params?: ListFunctionRelationsParams,
+  options?: RequestInit,
+): Promise<listFunctionRelationsResponse> => {
+  const res = await fetch(getListFunctionRelationsUrl(id, params), {
+    ...options,
+    method: 'GET',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: listFunctionRelationsResponse['data'] = body
+    ? JSON.parse(body)
+    : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as listFunctionRelationsResponse;
+};
+
 export type createGeographicAreaResponse201 = {
   data: GeographicAreaResponseDto;
   status: 201;
@@ -10090,6 +14391,716 @@ export const listGroupRelations = async (
   } as listGroupRelationsResponse;
 };
 
+export type createIntelligenceResponse201 = {
+  data: IntelligenceResponseDto;
+  status: 201;
+};
+
+export type createIntelligenceResponse400 = {
+  data: void;
+  status: 400;
+};
+
+export type createIntelligenceResponseSuccess =
+  createIntelligenceResponse201 & {
+    headers: Headers;
+  };
+export type createIntelligenceResponseError = createIntelligenceResponse400 & {
+  headers: Headers;
+};
+
+export type createIntelligenceResponse =
+  createIntelligenceResponseSuccess | createIntelligenceResponseError;
+
+export const getCreateIntelligenceUrl = () => {
+  return `${getApiBaseUrl()}/intelligences`;
+};
+
+/**
+ * @summary Create a Intelligence.
+ */
+export const createIntelligence = async (
+  createIntelligenceDto: CreateIntelligenceDto,
+  options?: RequestInit,
+): Promise<createIntelligenceResponse> => {
+  const getHeaders = (
+    h?: NonNullable<RequestInit['headers']>,
+  ): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(
+          h as Iterable<Iterable<string>>,
+          (entry) => Array.from(entry) as [string, string],
+        ),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<
+      string | readonly string[] | undefined
+    >(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+  const res = await fetch(getCreateIntelligenceUrl(), {
+    ...options,
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      ...getHeaders(options?.headers),
+    },
+    body: JSON.stringify(createIntelligenceDto),
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: createIntelligenceResponse['data'] = body ? JSON.parse(body) : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as createIntelligenceResponse;
+};
+
+export type listIntelligencesResponse200 = {
+  data: IntelligenceResponseDto[];
+  status: 200;
+};
+
+export type listIntelligencesResponseSuccess = listIntelligencesResponse200 & {
+  headers: Headers;
+};
+export type listIntelligencesResponse = listIntelligencesResponseSuccess;
+
+export const getListIntelligencesUrl = () => {
+  return `${getApiBaseUrl()}/intelligences`;
+};
+
+/**
+ * @summary List Intelligence records.
+ */
+export const listIntelligences = async (
+  options?: RequestInit,
+): Promise<listIntelligencesResponse> => {
+  const res = await fetch(getListIntelligencesUrl(), {
+    ...options,
+    method: 'GET',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: listIntelligencesResponse['data'] = body ? JSON.parse(body) : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as listIntelligencesResponse;
+};
+
+export type getIntelligenceResponse200 = {
+  data: IntelligenceResponseDto;
+  status: 200;
+};
+
+export type getIntelligenceResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type getIntelligenceResponseSuccess = getIntelligenceResponse200 & {
+  headers: Headers;
+};
+export type getIntelligenceResponseError = getIntelligenceResponse404 & {
+  headers: Headers;
+};
+
+export type getIntelligenceResponse =
+  getIntelligenceResponseSuccess | getIntelligenceResponseError;
+
+export const getGetIntelligenceUrl = (id: string) => {
+  return `${getApiBaseUrl()}/intelligences/${encodeURIComponent(String(id))}`;
+};
+
+/**
+ * @summary Get a Intelligence by ID.
+ */
+export const getIntelligence = async (
+  id: string,
+  options?: RequestInit,
+): Promise<getIntelligenceResponse> => {
+  const res = await fetch(getGetIntelligenceUrl(id), {
+    ...options,
+    method: 'GET',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: getIntelligenceResponse['data'] = body ? JSON.parse(body) : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as getIntelligenceResponse;
+};
+
+export type updateIntelligenceResponse200 = {
+  data: IntelligenceResponseDto;
+  status: 200;
+};
+
+export type updateIntelligenceResponse400 = {
+  data: void;
+  status: 400;
+};
+
+export type updateIntelligenceResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type updateIntelligenceResponseSuccess =
+  updateIntelligenceResponse200 & {
+    headers: Headers;
+  };
+export type updateIntelligenceResponseError = (
+  updateIntelligenceResponse400 | updateIntelligenceResponse404
+) & {
+  headers: Headers;
+};
+
+export type updateIntelligenceResponse =
+  updateIntelligenceResponseSuccess | updateIntelligenceResponseError;
+
+export const getUpdateIntelligenceUrl = (id: string) => {
+  return `${getApiBaseUrl()}/intelligences/${encodeURIComponent(String(id))}`;
+};
+
+/**
+ * @summary Update a Intelligence.
+ */
+export const updateIntelligence = async (
+  id: string,
+  updateIntelligenceDto: UpdateIntelligenceDto,
+  options?: RequestInit,
+): Promise<updateIntelligenceResponse> => {
+  const getHeaders = (
+    h?: NonNullable<RequestInit['headers']>,
+  ): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(
+          h as Iterable<Iterable<string>>,
+          (entry) => Array.from(entry) as [string, string],
+        ),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<
+      string | readonly string[] | undefined
+    >(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+  const res = await fetch(getUpdateIntelligenceUrl(id), {
+    ...options,
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/json',
+      ...getHeaders(options?.headers),
+    },
+    body: JSON.stringify(updateIntelligenceDto),
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: updateIntelligenceResponse['data'] = body ? JSON.parse(body) : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as updateIntelligenceResponse;
+};
+
+export type deleteIntelligenceResponse204 = {
+  data: void;
+  status: 204;
+};
+
+export type deleteIntelligenceResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type deleteIntelligenceResponseSuccess =
+  deleteIntelligenceResponse204 & {
+    headers: Headers;
+  };
+export type deleteIntelligenceResponseError = deleteIntelligenceResponse404 & {
+  headers: Headers;
+};
+
+export type deleteIntelligenceResponse =
+  deleteIntelligenceResponseSuccess | deleteIntelligenceResponseError;
+
+export const getDeleteIntelligenceUrl = (id: string) => {
+  return `${getApiBaseUrl()}/intelligences/${encodeURIComponent(String(id))}`;
+};
+
+/**
+ * @summary Delete a Intelligence.
+ */
+export const deleteIntelligence = async (
+  id: string,
+  options?: RequestInit,
+): Promise<deleteIntelligenceResponse> => {
+  const res = await fetch(getDeleteIntelligenceUrl(id), {
+    ...options,
+    method: 'DELETE',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: deleteIntelligenceResponse['data'] = body
+    ? JSON.parse(body)
+    : undefined;
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as deleteIntelligenceResponse;
+};
+
+export type listIntelligenceRelationsResponse200 = {
+  data: RelationshipResponseDto[];
+  status: 200;
+};
+
+export type listIntelligenceRelationsResponse400 = {
+  data: void;
+  status: 400;
+};
+
+export type listIntelligenceRelationsResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type listIntelligenceRelationsResponseSuccess =
+  listIntelligenceRelationsResponse200 & {
+    headers: Headers;
+  };
+export type listIntelligenceRelationsResponseError = (
+  listIntelligenceRelationsResponse400 | listIntelligenceRelationsResponse404
+) & {
+  headers: Headers;
+};
+
+export type listIntelligenceRelationsResponse =
+  | listIntelligenceRelationsResponseSuccess
+  | listIntelligenceRelationsResponseError;
+
+export const getListIntelligenceRelationsUrl = (
+  id: string,
+  params?: ListIntelligenceRelationsParams,
+) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `${getApiBaseUrl()}/intelligences/${encodeURIComponent(String(id))}/relations?${stringifiedParams}`
+    : `${getApiBaseUrl()}/intelligences/${encodeURIComponent(String(id))}/relations`;
+};
+
+/**
+ * @summary Query relationships associated with a Intelligence.
+ */
+export const listIntelligenceRelations = async (
+  id: string,
+  params?: ListIntelligenceRelationsParams,
+  options?: RequestInit,
+): Promise<listIntelligenceRelationsResponse> => {
+  const res = await fetch(getListIntelligenceRelationsUrl(id, params), {
+    ...options,
+    method: 'GET',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: listIntelligenceRelationsResponse['data'] = body
+    ? JSON.parse(body)
+    : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as listIntelligenceRelationsResponse;
+};
+
+export type createInvariantResponse201 = {
+  data: InvariantResponseDto;
+  status: 201;
+};
+
+export type createInvariantResponse400 = {
+  data: void;
+  status: 400;
+};
+
+export type createInvariantResponseSuccess = createInvariantResponse201 & {
+  headers: Headers;
+};
+export type createInvariantResponseError = createInvariantResponse400 & {
+  headers: Headers;
+};
+
+export type createInvariantResponse =
+  createInvariantResponseSuccess | createInvariantResponseError;
+
+export const getCreateInvariantUrl = () => {
+  return `${getApiBaseUrl()}/invariants`;
+};
+
+/**
+ * @summary Create a Invariant.
+ */
+export const createInvariant = async (
+  createInvariantDto: CreateInvariantDto,
+  options?: RequestInit,
+): Promise<createInvariantResponse> => {
+  const getHeaders = (
+    h?: NonNullable<RequestInit['headers']>,
+  ): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(
+          h as Iterable<Iterable<string>>,
+          (entry) => Array.from(entry) as [string, string],
+        ),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<
+      string | readonly string[] | undefined
+    >(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+  const res = await fetch(getCreateInvariantUrl(), {
+    ...options,
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      ...getHeaders(options?.headers),
+    },
+    body: JSON.stringify(createInvariantDto),
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: createInvariantResponse['data'] = body ? JSON.parse(body) : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as createInvariantResponse;
+};
+
+export type listInvariantsResponse200 = {
+  data: InvariantResponseDto[];
+  status: 200;
+};
+
+export type listInvariantsResponseSuccess = listInvariantsResponse200 & {
+  headers: Headers;
+};
+export type listInvariantsResponse = listInvariantsResponseSuccess;
+
+export const getListInvariantsUrl = () => {
+  return `${getApiBaseUrl()}/invariants`;
+};
+
+/**
+ * @summary List Invariant records.
+ */
+export const listInvariants = async (
+  options?: RequestInit,
+): Promise<listInvariantsResponse> => {
+  const res = await fetch(getListInvariantsUrl(), {
+    ...options,
+    method: 'GET',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: listInvariantsResponse['data'] = body ? JSON.parse(body) : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as listInvariantsResponse;
+};
+
+export type getInvariantResponse200 = {
+  data: InvariantResponseDto;
+  status: 200;
+};
+
+export type getInvariantResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type getInvariantResponseSuccess = getInvariantResponse200 & {
+  headers: Headers;
+};
+export type getInvariantResponseError = getInvariantResponse404 & {
+  headers: Headers;
+};
+
+export type getInvariantResponse =
+  getInvariantResponseSuccess | getInvariantResponseError;
+
+export const getGetInvariantUrl = (id: string) => {
+  return `${getApiBaseUrl()}/invariants/${encodeURIComponent(String(id))}`;
+};
+
+/**
+ * @summary Get a Invariant by ID.
+ */
+export const getInvariant = async (
+  id: string,
+  options?: RequestInit,
+): Promise<getInvariantResponse> => {
+  const res = await fetch(getGetInvariantUrl(id), {
+    ...options,
+    method: 'GET',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: getInvariantResponse['data'] = body ? JSON.parse(body) : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as getInvariantResponse;
+};
+
+export type updateInvariantResponse200 = {
+  data: InvariantResponseDto;
+  status: 200;
+};
+
+export type updateInvariantResponse400 = {
+  data: void;
+  status: 400;
+};
+
+export type updateInvariantResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type updateInvariantResponseSuccess = updateInvariantResponse200 & {
+  headers: Headers;
+};
+export type updateInvariantResponseError = (
+  updateInvariantResponse400 | updateInvariantResponse404
+) & {
+  headers: Headers;
+};
+
+export type updateInvariantResponse =
+  updateInvariantResponseSuccess | updateInvariantResponseError;
+
+export const getUpdateInvariantUrl = (id: string) => {
+  return `${getApiBaseUrl()}/invariants/${encodeURIComponent(String(id))}`;
+};
+
+/**
+ * @summary Update a Invariant.
+ */
+export const updateInvariant = async (
+  id: string,
+  updateInvariantDto: UpdateInvariantDto,
+  options?: RequestInit,
+): Promise<updateInvariantResponse> => {
+  const getHeaders = (
+    h?: NonNullable<RequestInit['headers']>,
+  ): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(
+          h as Iterable<Iterable<string>>,
+          (entry) => Array.from(entry) as [string, string],
+        ),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<
+      string | readonly string[] | undefined
+    >(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+  const res = await fetch(getUpdateInvariantUrl(id), {
+    ...options,
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/json',
+      ...getHeaders(options?.headers),
+    },
+    body: JSON.stringify(updateInvariantDto),
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: updateInvariantResponse['data'] = body ? JSON.parse(body) : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as updateInvariantResponse;
+};
+
+export type deleteInvariantResponse204 = {
+  data: void;
+  status: 204;
+};
+
+export type deleteInvariantResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type deleteInvariantResponseSuccess = deleteInvariantResponse204 & {
+  headers: Headers;
+};
+export type deleteInvariantResponseError = deleteInvariantResponse404 & {
+  headers: Headers;
+};
+
+export type deleteInvariantResponse =
+  deleteInvariantResponseSuccess | deleteInvariantResponseError;
+
+export const getDeleteInvariantUrl = (id: string) => {
+  return `${getApiBaseUrl()}/invariants/${encodeURIComponent(String(id))}`;
+};
+
+/**
+ * @summary Delete a Invariant.
+ */
+export const deleteInvariant = async (
+  id: string,
+  options?: RequestInit,
+): Promise<deleteInvariantResponse> => {
+  const res = await fetch(getDeleteInvariantUrl(id), {
+    ...options,
+    method: 'DELETE',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: deleteInvariantResponse['data'] = body
+    ? JSON.parse(body)
+    : undefined;
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as deleteInvariantResponse;
+};
+
+export type listInvariantRelationsResponse200 = {
+  data: RelationshipResponseDto[];
+  status: 200;
+};
+
+export type listInvariantRelationsResponse400 = {
+  data: void;
+  status: 400;
+};
+
+export type listInvariantRelationsResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type listInvariantRelationsResponseSuccess =
+  listInvariantRelationsResponse200 & {
+    headers: Headers;
+  };
+export type listInvariantRelationsResponseError = (
+  listInvariantRelationsResponse400 | listInvariantRelationsResponse404
+) & {
+  headers: Headers;
+};
+
+export type listInvariantRelationsResponse =
+  listInvariantRelationsResponseSuccess | listInvariantRelationsResponseError;
+
+export const getListInvariantRelationsUrl = (
+  id: string,
+  params?: ListInvariantRelationsParams,
+) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `${getApiBaseUrl()}/invariants/${encodeURIComponent(String(id))}/relations?${stringifiedParams}`
+    : `${getApiBaseUrl()}/invariants/${encodeURIComponent(String(id))}/relations`;
+};
+
+/**
+ * @summary Query relationships associated with a Invariant.
+ */
+export const listInvariantRelations = async (
+  id: string,
+  params?: ListInvariantRelationsParams,
+  options?: RequestInit,
+): Promise<listInvariantRelationsResponse> => {
+  const res = await fetch(getListInvariantRelationsUrl(id, params), {
+    ...options,
+    method: 'GET',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: listInvariantRelationsResponse['data'] = body
+    ? JSON.parse(body)
+    : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as listInvariantRelationsResponse;
+};
+
 export type createLabelResponse201 = {
   data: LabelResponseDto;
   status: 201;
@@ -10432,6 +15443,1492 @@ export const listLabelRelations = async (
     status: res.status,
     headers: res.headers,
   } as listLabelRelationsResponse;
+};
+
+export type createMeasurementResponse201 = {
+  data: MeasurementResponseDto;
+  status: 201;
+};
+
+export type createMeasurementResponse400 = {
+  data: void;
+  status: 400;
+};
+
+export type createMeasurementResponseSuccess = createMeasurementResponse201 & {
+  headers: Headers;
+};
+export type createMeasurementResponseError = createMeasurementResponse400 & {
+  headers: Headers;
+};
+
+export type createMeasurementResponse =
+  createMeasurementResponseSuccess | createMeasurementResponseError;
+
+export const getCreateMeasurementUrl = () => {
+  return `${getApiBaseUrl()}/measurements`;
+};
+
+/**
+ * @summary Create a Measurement.
+ */
+export const createMeasurement = async (
+  createMeasurementDto: CreateMeasurementDto,
+  options?: RequestInit,
+): Promise<createMeasurementResponse> => {
+  const getHeaders = (
+    h?: NonNullable<RequestInit['headers']>,
+  ): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(
+          h as Iterable<Iterable<string>>,
+          (entry) => Array.from(entry) as [string, string],
+        ),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<
+      string | readonly string[] | undefined
+    >(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+  const res = await fetch(getCreateMeasurementUrl(), {
+    ...options,
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      ...getHeaders(options?.headers),
+    },
+    body: JSON.stringify(createMeasurementDto),
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: createMeasurementResponse['data'] = body ? JSON.parse(body) : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as createMeasurementResponse;
+};
+
+export type listMeasurementsResponse200 = {
+  data: MeasurementResponseDto[];
+  status: 200;
+};
+
+export type listMeasurementsResponseSuccess = listMeasurementsResponse200 & {
+  headers: Headers;
+};
+export type listMeasurementsResponse = listMeasurementsResponseSuccess;
+
+export const getListMeasurementsUrl = () => {
+  return `${getApiBaseUrl()}/measurements`;
+};
+
+/**
+ * @summary List Measurement records.
+ */
+export const listMeasurements = async (
+  options?: RequestInit,
+): Promise<listMeasurementsResponse> => {
+  const res = await fetch(getListMeasurementsUrl(), {
+    ...options,
+    method: 'GET',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: listMeasurementsResponse['data'] = body ? JSON.parse(body) : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as listMeasurementsResponse;
+};
+
+export type getMeasurementResponse200 = {
+  data: MeasurementResponseDto;
+  status: 200;
+};
+
+export type getMeasurementResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type getMeasurementResponseSuccess = getMeasurementResponse200 & {
+  headers: Headers;
+};
+export type getMeasurementResponseError = getMeasurementResponse404 & {
+  headers: Headers;
+};
+
+export type getMeasurementResponse =
+  getMeasurementResponseSuccess | getMeasurementResponseError;
+
+export const getGetMeasurementUrl = (id: string) => {
+  return `${getApiBaseUrl()}/measurements/${encodeURIComponent(String(id))}`;
+};
+
+/**
+ * @summary Get a Measurement by ID.
+ */
+export const getMeasurement = async (
+  id: string,
+  options?: RequestInit,
+): Promise<getMeasurementResponse> => {
+  const res = await fetch(getGetMeasurementUrl(id), {
+    ...options,
+    method: 'GET',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: getMeasurementResponse['data'] = body ? JSON.parse(body) : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as getMeasurementResponse;
+};
+
+export type updateMeasurementResponse200 = {
+  data: MeasurementResponseDto;
+  status: 200;
+};
+
+export type updateMeasurementResponse400 = {
+  data: void;
+  status: 400;
+};
+
+export type updateMeasurementResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type updateMeasurementResponseSuccess = updateMeasurementResponse200 & {
+  headers: Headers;
+};
+export type updateMeasurementResponseError = (
+  updateMeasurementResponse400 | updateMeasurementResponse404
+) & {
+  headers: Headers;
+};
+
+export type updateMeasurementResponse =
+  updateMeasurementResponseSuccess | updateMeasurementResponseError;
+
+export const getUpdateMeasurementUrl = (id: string) => {
+  return `${getApiBaseUrl()}/measurements/${encodeURIComponent(String(id))}`;
+};
+
+/**
+ * @summary Update a Measurement.
+ */
+export const updateMeasurement = async (
+  id: string,
+  updateMeasurementDto: UpdateMeasurementDto,
+  options?: RequestInit,
+): Promise<updateMeasurementResponse> => {
+  const getHeaders = (
+    h?: NonNullable<RequestInit['headers']>,
+  ): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(
+          h as Iterable<Iterable<string>>,
+          (entry) => Array.from(entry) as [string, string],
+        ),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<
+      string | readonly string[] | undefined
+    >(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+  const res = await fetch(getUpdateMeasurementUrl(id), {
+    ...options,
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/json',
+      ...getHeaders(options?.headers),
+    },
+    body: JSON.stringify(updateMeasurementDto),
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: updateMeasurementResponse['data'] = body ? JSON.parse(body) : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as updateMeasurementResponse;
+};
+
+export type deleteMeasurementResponse204 = {
+  data: void;
+  status: 204;
+};
+
+export type deleteMeasurementResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type deleteMeasurementResponseSuccess = deleteMeasurementResponse204 & {
+  headers: Headers;
+};
+export type deleteMeasurementResponseError = deleteMeasurementResponse404 & {
+  headers: Headers;
+};
+
+export type deleteMeasurementResponse =
+  deleteMeasurementResponseSuccess | deleteMeasurementResponseError;
+
+export const getDeleteMeasurementUrl = (id: string) => {
+  return `${getApiBaseUrl()}/measurements/${encodeURIComponent(String(id))}`;
+};
+
+/**
+ * @summary Delete a Measurement.
+ */
+export const deleteMeasurement = async (
+  id: string,
+  options?: RequestInit,
+): Promise<deleteMeasurementResponse> => {
+  const res = await fetch(getDeleteMeasurementUrl(id), {
+    ...options,
+    method: 'DELETE',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: deleteMeasurementResponse['data'] = body
+    ? JSON.parse(body)
+    : undefined;
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as deleteMeasurementResponse;
+};
+
+export type listMeasurementRelationsResponse200 = {
+  data: RelationshipResponseDto[];
+  status: 200;
+};
+
+export type listMeasurementRelationsResponse400 = {
+  data: void;
+  status: 400;
+};
+
+export type listMeasurementRelationsResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type listMeasurementRelationsResponseSuccess =
+  listMeasurementRelationsResponse200 & {
+    headers: Headers;
+  };
+export type listMeasurementRelationsResponseError = (
+  listMeasurementRelationsResponse400 | listMeasurementRelationsResponse404
+) & {
+  headers: Headers;
+};
+
+export type listMeasurementRelationsResponse =
+  | listMeasurementRelationsResponseSuccess
+  | listMeasurementRelationsResponseError;
+
+export const getListMeasurementRelationsUrl = (
+  id: string,
+  params?: ListMeasurementRelationsParams,
+) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `${getApiBaseUrl()}/measurements/${encodeURIComponent(String(id))}/relations?${stringifiedParams}`
+    : `${getApiBaseUrl()}/measurements/${encodeURIComponent(String(id))}/relations`;
+};
+
+/**
+ * @summary Query relationships associated with a Measurement.
+ */
+export const listMeasurementRelations = async (
+  id: string,
+  params?: ListMeasurementRelationsParams,
+  options?: RequestInit,
+): Promise<listMeasurementRelationsResponse> => {
+  const res = await fetch(getListMeasurementRelationsUrl(id, params), {
+    ...options,
+    method: 'GET',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: listMeasurementRelationsResponse['data'] = body
+    ? JSON.parse(body)
+    : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as listMeasurementRelationsResponse;
+};
+
+export type createMeasurementCalculationResponse201 = {
+  data: MeasurementCalculationResponseDto;
+  status: 201;
+};
+
+export type createMeasurementCalculationResponse400 = {
+  data: void;
+  status: 400;
+};
+
+export type createMeasurementCalculationResponseSuccess =
+  createMeasurementCalculationResponse201 & {
+    headers: Headers;
+  };
+export type createMeasurementCalculationResponseError =
+  createMeasurementCalculationResponse400 & {
+    headers: Headers;
+  };
+
+export type createMeasurementCalculationResponse =
+  | createMeasurementCalculationResponseSuccess
+  | createMeasurementCalculationResponseError;
+
+export const getCreateMeasurementCalculationUrl = () => {
+  return `${getApiBaseUrl()}/measurement-calculations`;
+};
+
+/**
+ * @summary Create a MeasurementCalculation.
+ */
+export const createMeasurementCalculation = async (
+  createMeasurementCalculationDto: CreateMeasurementCalculationDto,
+  options?: RequestInit,
+): Promise<createMeasurementCalculationResponse> => {
+  const getHeaders = (
+    h?: NonNullable<RequestInit['headers']>,
+  ): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(
+          h as Iterable<Iterable<string>>,
+          (entry) => Array.from(entry) as [string, string],
+        ),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<
+      string | readonly string[] | undefined
+    >(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+  const res = await fetch(getCreateMeasurementCalculationUrl(), {
+    ...options,
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      ...getHeaders(options?.headers),
+    },
+    body: JSON.stringify(createMeasurementCalculationDto),
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: createMeasurementCalculationResponse['data'] = body
+    ? JSON.parse(body)
+    : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as createMeasurementCalculationResponse;
+};
+
+export type listMeasurementCalculationsResponse200 = {
+  data: MeasurementCalculationResponseDto[];
+  status: 200;
+};
+
+export type listMeasurementCalculationsResponseSuccess =
+  listMeasurementCalculationsResponse200 & {
+    headers: Headers;
+  };
+export type listMeasurementCalculationsResponse =
+  listMeasurementCalculationsResponseSuccess;
+
+export const getListMeasurementCalculationsUrl = () => {
+  return `${getApiBaseUrl()}/measurement-calculations`;
+};
+
+/**
+ * @summary List MeasurementCalculation records.
+ */
+export const listMeasurementCalculations = async (
+  options?: RequestInit,
+): Promise<listMeasurementCalculationsResponse> => {
+  const res = await fetch(getListMeasurementCalculationsUrl(), {
+    ...options,
+    method: 'GET',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: listMeasurementCalculationsResponse['data'] = body
+    ? JSON.parse(body)
+    : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as listMeasurementCalculationsResponse;
+};
+
+export type getMeasurementCalculationResponse200 = {
+  data: MeasurementCalculationResponseDto;
+  status: 200;
+};
+
+export type getMeasurementCalculationResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type getMeasurementCalculationResponseSuccess =
+  getMeasurementCalculationResponse200 & {
+    headers: Headers;
+  };
+export type getMeasurementCalculationResponseError =
+  getMeasurementCalculationResponse404 & {
+    headers: Headers;
+  };
+
+export type getMeasurementCalculationResponse =
+  | getMeasurementCalculationResponseSuccess
+  | getMeasurementCalculationResponseError;
+
+export const getGetMeasurementCalculationUrl = (id: string) => {
+  return `${getApiBaseUrl()}/measurement-calculations/${encodeURIComponent(String(id))}`;
+};
+
+/**
+ * @summary Get a MeasurementCalculation by ID.
+ */
+export const getMeasurementCalculation = async (
+  id: string,
+  options?: RequestInit,
+): Promise<getMeasurementCalculationResponse> => {
+  const res = await fetch(getGetMeasurementCalculationUrl(id), {
+    ...options,
+    method: 'GET',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: getMeasurementCalculationResponse['data'] = body
+    ? JSON.parse(body)
+    : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as getMeasurementCalculationResponse;
+};
+
+export type updateMeasurementCalculationResponse200 = {
+  data: MeasurementCalculationResponseDto;
+  status: 200;
+};
+
+export type updateMeasurementCalculationResponse400 = {
+  data: void;
+  status: 400;
+};
+
+export type updateMeasurementCalculationResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type updateMeasurementCalculationResponseSuccess =
+  updateMeasurementCalculationResponse200 & {
+    headers: Headers;
+  };
+export type updateMeasurementCalculationResponseError = (
+  | updateMeasurementCalculationResponse400
+  | updateMeasurementCalculationResponse404
+) & {
+  headers: Headers;
+};
+
+export type updateMeasurementCalculationResponse =
+  | updateMeasurementCalculationResponseSuccess
+  | updateMeasurementCalculationResponseError;
+
+export const getUpdateMeasurementCalculationUrl = (id: string) => {
+  return `${getApiBaseUrl()}/measurement-calculations/${encodeURIComponent(String(id))}`;
+};
+
+/**
+ * @summary Update a MeasurementCalculation.
+ */
+export const updateMeasurementCalculation = async (
+  id: string,
+  updateMeasurementCalculationDto: UpdateMeasurementCalculationDto,
+  options?: RequestInit,
+): Promise<updateMeasurementCalculationResponse> => {
+  const getHeaders = (
+    h?: NonNullable<RequestInit['headers']>,
+  ): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(
+          h as Iterable<Iterable<string>>,
+          (entry) => Array.from(entry) as [string, string],
+        ),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<
+      string | readonly string[] | undefined
+    >(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+  const res = await fetch(getUpdateMeasurementCalculationUrl(id), {
+    ...options,
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/json',
+      ...getHeaders(options?.headers),
+    },
+    body: JSON.stringify(updateMeasurementCalculationDto),
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: updateMeasurementCalculationResponse['data'] = body
+    ? JSON.parse(body)
+    : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as updateMeasurementCalculationResponse;
+};
+
+export type deleteMeasurementCalculationResponse204 = {
+  data: void;
+  status: 204;
+};
+
+export type deleteMeasurementCalculationResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type deleteMeasurementCalculationResponseSuccess =
+  deleteMeasurementCalculationResponse204 & {
+    headers: Headers;
+  };
+export type deleteMeasurementCalculationResponseError =
+  deleteMeasurementCalculationResponse404 & {
+    headers: Headers;
+  };
+
+export type deleteMeasurementCalculationResponse =
+  | deleteMeasurementCalculationResponseSuccess
+  | deleteMeasurementCalculationResponseError;
+
+export const getDeleteMeasurementCalculationUrl = (id: string) => {
+  return `${getApiBaseUrl()}/measurement-calculations/${encodeURIComponent(String(id))}`;
+};
+
+/**
+ * @summary Delete a MeasurementCalculation.
+ */
+export const deleteMeasurementCalculation = async (
+  id: string,
+  options?: RequestInit,
+): Promise<deleteMeasurementCalculationResponse> => {
+  const res = await fetch(getDeleteMeasurementCalculationUrl(id), {
+    ...options,
+    method: 'DELETE',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: deleteMeasurementCalculationResponse['data'] = body
+    ? JSON.parse(body)
+    : undefined;
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as deleteMeasurementCalculationResponse;
+};
+
+export type listMeasurementCalculationRelationsResponse200 = {
+  data: RelationshipResponseDto[];
+  status: 200;
+};
+
+export type listMeasurementCalculationRelationsResponse400 = {
+  data: void;
+  status: 400;
+};
+
+export type listMeasurementCalculationRelationsResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type listMeasurementCalculationRelationsResponseSuccess =
+  listMeasurementCalculationRelationsResponse200 & {
+    headers: Headers;
+  };
+export type listMeasurementCalculationRelationsResponseError = (
+  | listMeasurementCalculationRelationsResponse400
+  | listMeasurementCalculationRelationsResponse404
+) & {
+  headers: Headers;
+};
+
+export type listMeasurementCalculationRelationsResponse =
+  | listMeasurementCalculationRelationsResponseSuccess
+  | listMeasurementCalculationRelationsResponseError;
+
+export const getListMeasurementCalculationRelationsUrl = (
+  id: string,
+  params?: ListMeasurementCalculationRelationsParams,
+) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `${getApiBaseUrl()}/measurement-calculations/${encodeURIComponent(String(id))}/relations?${stringifiedParams}`
+    : `${getApiBaseUrl()}/measurement-calculations/${encodeURIComponent(String(id))}/relations`;
+};
+
+/**
+ * @summary Query relationships associated with a MeasurementCalculation.
+ */
+export const listMeasurementCalculationRelations = async (
+  id: string,
+  params?: ListMeasurementCalculationRelationsParams,
+  options?: RequestInit,
+): Promise<listMeasurementCalculationRelationsResponse> => {
+  const res = await fetch(
+    getListMeasurementCalculationRelationsUrl(id, params),
+    {
+      ...options,
+      method: 'GET',
+    },
+  );
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: listMeasurementCalculationRelationsResponse['data'] = body
+    ? JSON.parse(body)
+    : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as listMeasurementCalculationRelationsResponse;
+};
+
+export type createMeasurementCollectionResponse201 = {
+  data: MeasurementCollectionResponseDto;
+  status: 201;
+};
+
+export type createMeasurementCollectionResponse400 = {
+  data: void;
+  status: 400;
+};
+
+export type createMeasurementCollectionResponseSuccess =
+  createMeasurementCollectionResponse201 & {
+    headers: Headers;
+  };
+export type createMeasurementCollectionResponseError =
+  createMeasurementCollectionResponse400 & {
+    headers: Headers;
+  };
+
+export type createMeasurementCollectionResponse =
+  | createMeasurementCollectionResponseSuccess
+  | createMeasurementCollectionResponseError;
+
+export const getCreateMeasurementCollectionUrl = () => {
+  return `${getApiBaseUrl()}/measurement-collections`;
+};
+
+/**
+ * @summary Create a MeasurementCollection.
+ */
+export const createMeasurementCollection = async (
+  createMeasurementCollectionDto: CreateMeasurementCollectionDto,
+  options?: RequestInit,
+): Promise<createMeasurementCollectionResponse> => {
+  const getHeaders = (
+    h?: NonNullable<RequestInit['headers']>,
+  ): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(
+          h as Iterable<Iterable<string>>,
+          (entry) => Array.from(entry) as [string, string],
+        ),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<
+      string | readonly string[] | undefined
+    >(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+  const res = await fetch(getCreateMeasurementCollectionUrl(), {
+    ...options,
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      ...getHeaders(options?.headers),
+    },
+    body: JSON.stringify(createMeasurementCollectionDto),
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: createMeasurementCollectionResponse['data'] = body
+    ? JSON.parse(body)
+    : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as createMeasurementCollectionResponse;
+};
+
+export type listMeasurementCollectionsResponse200 = {
+  data: MeasurementCollectionResponseDto[];
+  status: 200;
+};
+
+export type listMeasurementCollectionsResponseSuccess =
+  listMeasurementCollectionsResponse200 & {
+    headers: Headers;
+  };
+export type listMeasurementCollectionsResponse =
+  listMeasurementCollectionsResponseSuccess;
+
+export const getListMeasurementCollectionsUrl = () => {
+  return `${getApiBaseUrl()}/measurement-collections`;
+};
+
+/**
+ * @summary List MeasurementCollection records.
+ */
+export const listMeasurementCollections = async (
+  options?: RequestInit,
+): Promise<listMeasurementCollectionsResponse> => {
+  const res = await fetch(getListMeasurementCollectionsUrl(), {
+    ...options,
+    method: 'GET',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: listMeasurementCollectionsResponse['data'] = body
+    ? JSON.parse(body)
+    : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as listMeasurementCollectionsResponse;
+};
+
+export type getMeasurementCollectionResponse200 = {
+  data: MeasurementCollectionResponseDto;
+  status: 200;
+};
+
+export type getMeasurementCollectionResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type getMeasurementCollectionResponseSuccess =
+  getMeasurementCollectionResponse200 & {
+    headers: Headers;
+  };
+export type getMeasurementCollectionResponseError =
+  getMeasurementCollectionResponse404 & {
+    headers: Headers;
+  };
+
+export type getMeasurementCollectionResponse =
+  | getMeasurementCollectionResponseSuccess
+  | getMeasurementCollectionResponseError;
+
+export const getGetMeasurementCollectionUrl = (id: string) => {
+  return `${getApiBaseUrl()}/measurement-collections/${encodeURIComponent(String(id))}`;
+};
+
+/**
+ * @summary Get a MeasurementCollection by ID.
+ */
+export const getMeasurementCollection = async (
+  id: string,
+  options?: RequestInit,
+): Promise<getMeasurementCollectionResponse> => {
+  const res = await fetch(getGetMeasurementCollectionUrl(id), {
+    ...options,
+    method: 'GET',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: getMeasurementCollectionResponse['data'] = body
+    ? JSON.parse(body)
+    : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as getMeasurementCollectionResponse;
+};
+
+export type updateMeasurementCollectionResponse200 = {
+  data: MeasurementCollectionResponseDto;
+  status: 200;
+};
+
+export type updateMeasurementCollectionResponse400 = {
+  data: void;
+  status: 400;
+};
+
+export type updateMeasurementCollectionResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type updateMeasurementCollectionResponseSuccess =
+  updateMeasurementCollectionResponse200 & {
+    headers: Headers;
+  };
+export type updateMeasurementCollectionResponseError = (
+  | updateMeasurementCollectionResponse400
+  | updateMeasurementCollectionResponse404
+) & {
+  headers: Headers;
+};
+
+export type updateMeasurementCollectionResponse =
+  | updateMeasurementCollectionResponseSuccess
+  | updateMeasurementCollectionResponseError;
+
+export const getUpdateMeasurementCollectionUrl = (id: string) => {
+  return `${getApiBaseUrl()}/measurement-collections/${encodeURIComponent(String(id))}`;
+};
+
+/**
+ * @summary Update a MeasurementCollection.
+ */
+export const updateMeasurementCollection = async (
+  id: string,
+  updateMeasurementCollectionDto: UpdateMeasurementCollectionDto,
+  options?: RequestInit,
+): Promise<updateMeasurementCollectionResponse> => {
+  const getHeaders = (
+    h?: NonNullable<RequestInit['headers']>,
+  ): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(
+          h as Iterable<Iterable<string>>,
+          (entry) => Array.from(entry) as [string, string],
+        ),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<
+      string | readonly string[] | undefined
+    >(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+  const res = await fetch(getUpdateMeasurementCollectionUrl(id), {
+    ...options,
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/json',
+      ...getHeaders(options?.headers),
+    },
+    body: JSON.stringify(updateMeasurementCollectionDto),
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: updateMeasurementCollectionResponse['data'] = body
+    ? JSON.parse(body)
+    : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as updateMeasurementCollectionResponse;
+};
+
+export type deleteMeasurementCollectionResponse204 = {
+  data: void;
+  status: 204;
+};
+
+export type deleteMeasurementCollectionResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type deleteMeasurementCollectionResponseSuccess =
+  deleteMeasurementCollectionResponse204 & {
+    headers: Headers;
+  };
+export type deleteMeasurementCollectionResponseError =
+  deleteMeasurementCollectionResponse404 & {
+    headers: Headers;
+  };
+
+export type deleteMeasurementCollectionResponse =
+  | deleteMeasurementCollectionResponseSuccess
+  | deleteMeasurementCollectionResponseError;
+
+export const getDeleteMeasurementCollectionUrl = (id: string) => {
+  return `${getApiBaseUrl()}/measurement-collections/${encodeURIComponent(String(id))}`;
+};
+
+/**
+ * @summary Delete a MeasurementCollection.
+ */
+export const deleteMeasurementCollection = async (
+  id: string,
+  options?: RequestInit,
+): Promise<deleteMeasurementCollectionResponse> => {
+  const res = await fetch(getDeleteMeasurementCollectionUrl(id), {
+    ...options,
+    method: 'DELETE',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: deleteMeasurementCollectionResponse['data'] = body
+    ? JSON.parse(body)
+    : undefined;
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as deleteMeasurementCollectionResponse;
+};
+
+export type listMeasurementCollectionRelationsResponse200 = {
+  data: RelationshipResponseDto[];
+  status: 200;
+};
+
+export type listMeasurementCollectionRelationsResponse400 = {
+  data: void;
+  status: 400;
+};
+
+export type listMeasurementCollectionRelationsResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type listMeasurementCollectionRelationsResponseSuccess =
+  listMeasurementCollectionRelationsResponse200 & {
+    headers: Headers;
+  };
+export type listMeasurementCollectionRelationsResponseError = (
+  | listMeasurementCollectionRelationsResponse400
+  | listMeasurementCollectionRelationsResponse404
+) & {
+  headers: Headers;
+};
+
+export type listMeasurementCollectionRelationsResponse =
+  | listMeasurementCollectionRelationsResponseSuccess
+  | listMeasurementCollectionRelationsResponseError;
+
+export const getListMeasurementCollectionRelationsUrl = (
+  id: string,
+  params?: ListMeasurementCollectionRelationsParams,
+) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `${getApiBaseUrl()}/measurement-collections/${encodeURIComponent(String(id))}/relations?${stringifiedParams}`
+    : `${getApiBaseUrl()}/measurement-collections/${encodeURIComponent(String(id))}/relations`;
+};
+
+/**
+ * @summary Query relationships associated with a MeasurementCollection.
+ */
+export const listMeasurementCollectionRelations = async (
+  id: string,
+  params?: ListMeasurementCollectionRelationsParams,
+  options?: RequestInit,
+): Promise<listMeasurementCollectionRelationsResponse> => {
+  const res = await fetch(
+    getListMeasurementCollectionRelationsUrl(id, params),
+    {
+      ...options,
+      method: 'GET',
+    },
+  );
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: listMeasurementCollectionRelationsResponse['data'] = body
+    ? JSON.parse(body)
+    : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as listMeasurementCollectionRelationsResponse;
+};
+
+export type createMeasurementInputResponse201 = {
+  data: MeasurementInputResponseDto;
+  status: 201;
+};
+
+export type createMeasurementInputResponse400 = {
+  data: void;
+  status: 400;
+};
+
+export type createMeasurementInputResponseSuccess =
+  createMeasurementInputResponse201 & {
+    headers: Headers;
+  };
+export type createMeasurementInputResponseError =
+  createMeasurementInputResponse400 & {
+    headers: Headers;
+  };
+
+export type createMeasurementInputResponse =
+  createMeasurementInputResponseSuccess | createMeasurementInputResponseError;
+
+export const getCreateMeasurementInputUrl = () => {
+  return `${getApiBaseUrl()}/measurement-inputs`;
+};
+
+/**
+ * @summary Create a MeasurementInput.
+ */
+export const createMeasurementInput = async (
+  createMeasurementInputDto: CreateMeasurementInputDto,
+  options?: RequestInit,
+): Promise<createMeasurementInputResponse> => {
+  const getHeaders = (
+    h?: NonNullable<RequestInit['headers']>,
+  ): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(
+          h as Iterable<Iterable<string>>,
+          (entry) => Array.from(entry) as [string, string],
+        ),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<
+      string | readonly string[] | undefined
+    >(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+  const res = await fetch(getCreateMeasurementInputUrl(), {
+    ...options,
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      ...getHeaders(options?.headers),
+    },
+    body: JSON.stringify(createMeasurementInputDto),
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: createMeasurementInputResponse['data'] = body
+    ? JSON.parse(body)
+    : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as createMeasurementInputResponse;
+};
+
+export type listMeasurementInputsResponse200 = {
+  data: MeasurementInputResponseDto[];
+  status: 200;
+};
+
+export type listMeasurementInputsResponseSuccess =
+  listMeasurementInputsResponse200 & {
+    headers: Headers;
+  };
+export type listMeasurementInputsResponse =
+  listMeasurementInputsResponseSuccess;
+
+export const getListMeasurementInputsUrl = () => {
+  return `${getApiBaseUrl()}/measurement-inputs`;
+};
+
+/**
+ * @summary List MeasurementInput records.
+ */
+export const listMeasurementInputs = async (
+  options?: RequestInit,
+): Promise<listMeasurementInputsResponse> => {
+  const res = await fetch(getListMeasurementInputsUrl(), {
+    ...options,
+    method: 'GET',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: listMeasurementInputsResponse['data'] = body
+    ? JSON.parse(body)
+    : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as listMeasurementInputsResponse;
+};
+
+export type getMeasurementInputResponse200 = {
+  data: MeasurementInputResponseDto;
+  status: 200;
+};
+
+export type getMeasurementInputResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type getMeasurementInputResponseSuccess =
+  getMeasurementInputResponse200 & {
+    headers: Headers;
+  };
+export type getMeasurementInputResponseError =
+  getMeasurementInputResponse404 & {
+    headers: Headers;
+  };
+
+export type getMeasurementInputResponse =
+  getMeasurementInputResponseSuccess | getMeasurementInputResponseError;
+
+export const getGetMeasurementInputUrl = (id: string) => {
+  return `${getApiBaseUrl()}/measurement-inputs/${encodeURIComponent(String(id))}`;
+};
+
+/**
+ * @summary Get a MeasurementInput by ID.
+ */
+export const getMeasurementInput = async (
+  id: string,
+  options?: RequestInit,
+): Promise<getMeasurementInputResponse> => {
+  const res = await fetch(getGetMeasurementInputUrl(id), {
+    ...options,
+    method: 'GET',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: getMeasurementInputResponse['data'] = body
+    ? JSON.parse(body)
+    : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as getMeasurementInputResponse;
+};
+
+export type updateMeasurementInputResponse200 = {
+  data: MeasurementInputResponseDto;
+  status: 200;
+};
+
+export type updateMeasurementInputResponse400 = {
+  data: void;
+  status: 400;
+};
+
+export type updateMeasurementInputResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type updateMeasurementInputResponseSuccess =
+  updateMeasurementInputResponse200 & {
+    headers: Headers;
+  };
+export type updateMeasurementInputResponseError = (
+  updateMeasurementInputResponse400 | updateMeasurementInputResponse404
+) & {
+  headers: Headers;
+};
+
+export type updateMeasurementInputResponse =
+  updateMeasurementInputResponseSuccess | updateMeasurementInputResponseError;
+
+export const getUpdateMeasurementInputUrl = (id: string) => {
+  return `${getApiBaseUrl()}/measurement-inputs/${encodeURIComponent(String(id))}`;
+};
+
+/**
+ * @summary Update a MeasurementInput.
+ */
+export const updateMeasurementInput = async (
+  id: string,
+  updateMeasurementInputDto: UpdateMeasurementInputDto,
+  options?: RequestInit,
+): Promise<updateMeasurementInputResponse> => {
+  const getHeaders = (
+    h?: NonNullable<RequestInit['headers']>,
+  ): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(
+          h as Iterable<Iterable<string>>,
+          (entry) => Array.from(entry) as [string, string],
+        ),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<
+      string | readonly string[] | undefined
+    >(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+  const res = await fetch(getUpdateMeasurementInputUrl(id), {
+    ...options,
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/json',
+      ...getHeaders(options?.headers),
+    },
+    body: JSON.stringify(updateMeasurementInputDto),
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: updateMeasurementInputResponse['data'] = body
+    ? JSON.parse(body)
+    : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as updateMeasurementInputResponse;
+};
+
+export type deleteMeasurementInputResponse204 = {
+  data: void;
+  status: 204;
+};
+
+export type deleteMeasurementInputResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type deleteMeasurementInputResponseSuccess =
+  deleteMeasurementInputResponse204 & {
+    headers: Headers;
+  };
+export type deleteMeasurementInputResponseError =
+  deleteMeasurementInputResponse404 & {
+    headers: Headers;
+  };
+
+export type deleteMeasurementInputResponse =
+  deleteMeasurementInputResponseSuccess | deleteMeasurementInputResponseError;
+
+export const getDeleteMeasurementInputUrl = (id: string) => {
+  return `${getApiBaseUrl()}/measurement-inputs/${encodeURIComponent(String(id))}`;
+};
+
+/**
+ * @summary Delete a MeasurementInput.
+ */
+export const deleteMeasurementInput = async (
+  id: string,
+  options?: RequestInit,
+): Promise<deleteMeasurementInputResponse> => {
+  const res = await fetch(getDeleteMeasurementInputUrl(id), {
+    ...options,
+    method: 'DELETE',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: deleteMeasurementInputResponse['data'] = body
+    ? JSON.parse(body)
+    : undefined;
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as deleteMeasurementInputResponse;
+};
+
+export type listMeasurementInputRelationsResponse200 = {
+  data: RelationshipResponseDto[];
+  status: 200;
+};
+
+export type listMeasurementInputRelationsResponse400 = {
+  data: void;
+  status: 400;
+};
+
+export type listMeasurementInputRelationsResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type listMeasurementInputRelationsResponseSuccess =
+  listMeasurementInputRelationsResponse200 & {
+    headers: Headers;
+  };
+export type listMeasurementInputRelationsResponseError = (
+  | listMeasurementInputRelationsResponse400
+  | listMeasurementInputRelationsResponse404
+) & {
+  headers: Headers;
+};
+
+export type listMeasurementInputRelationsResponse =
+  | listMeasurementInputRelationsResponseSuccess
+  | listMeasurementInputRelationsResponseError;
+
+export const getListMeasurementInputRelationsUrl = (
+  id: string,
+  params?: ListMeasurementInputRelationsParams,
+) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `${getApiBaseUrl()}/measurement-inputs/${encodeURIComponent(String(id))}/relations?${stringifiedParams}`
+    : `${getApiBaseUrl()}/measurement-inputs/${encodeURIComponent(String(id))}/relations`;
+};
+
+/**
+ * @summary Query relationships associated with a MeasurementInput.
+ */
+export const listMeasurementInputRelations = async (
+  id: string,
+  params?: ListMeasurementInputRelationsParams,
+  options?: RequestInit,
+): Promise<listMeasurementInputRelationsResponse> => {
+  const res = await fetch(getListMeasurementInputRelationsUrl(id, params), {
+    ...options,
+    method: 'GET',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: listMeasurementInputRelationsResponse['data'] = body
+    ? JSON.parse(body)
+    : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as listMeasurementInputRelationsResponse;
 };
 
 export type createMeasurementMethodResponse201 = {

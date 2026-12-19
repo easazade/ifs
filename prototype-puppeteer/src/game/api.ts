@@ -9,6 +9,38 @@ import {
   type CreateActionDto,
   type UpdateActionDto,
   type ActionResponseDto,
+  createAssessment,
+  deleteAssessment,
+  getAssessment,
+  listAssessments,
+  updateAssessment,
+  type CreateAssessmentDto,
+  type UpdateAssessmentDto,
+  type AssessmentResponseDto,
+  createAssessmentResult,
+  deleteAssessmentResult,
+  getAssessmentResult,
+  listAssessmentResults,
+  updateAssessmentResult,
+  type CreateAssessmentResultDto,
+  type UpdateAssessmentResultDto,
+  type AssessmentResultResponseDto,
+  createAssessmentRule,
+  deleteAssessmentRule,
+  getAssessmentRule,
+  listAssessmentRules,
+  updateAssessmentRule,
+  type CreateAssessmentRuleDto,
+  type UpdateAssessmentRuleDto,
+  type AssessmentRuleResponseDto,
+  createAssessmentWeight,
+  deleteAssessmentWeight,
+  getAssessmentWeight,
+  listAssessmentWeights,
+  updateAssessmentWeight,
+  type CreateAssessmentWeightDto,
+  type UpdateAssessmentWeightDto,
+  type AssessmentWeightResponseDto,
   createChange,
   deleteChange,
   getChange,
@@ -57,6 +89,14 @@ import {
   type CreateForumDto,
   type UpdateForumDto,
   type ForumResponseDto,
+  createFunction,
+  deleteFunction,
+  getFunction,
+  listFunctions,
+  updateFunction,
+  type CreateFunctionDto,
+  type UpdateFunctionDto,
+  type FunctionResponseDto,
   createGeographicArea,
   deleteGeographicArea,
   getGeographicArea,
@@ -73,6 +113,22 @@ import {
   type CreateGroupDto,
   type UpdateGroupDto,
   type GroupResponseDto,
+  createIntelligence,
+  deleteIntelligence,
+  getIntelligence,
+  listIntelligences,
+  updateIntelligence,
+  type CreateIntelligenceDto,
+  type UpdateIntelligenceDto,
+  type IntelligenceResponseDto,
+  createInvariant,
+  deleteInvariant,
+  getInvariant,
+  listInvariants,
+  updateInvariant,
+  type CreateInvariantDto,
+  type UpdateInvariantDto,
+  type InvariantResponseDto,
   createLabel,
   deleteLabel,
   getLabel,
@@ -81,6 +137,38 @@ import {
   type CreateLabelDto,
   type UpdateLabelDto,
   type LabelResponseDto,
+  createMeasurement,
+  deleteMeasurement,
+  getMeasurement,
+  listMeasurements,
+  updateMeasurement,
+  type CreateMeasurementDto,
+  type UpdateMeasurementDto,
+  type MeasurementResponseDto,
+  createMeasurementCalculation,
+  deleteMeasurementCalculation,
+  getMeasurementCalculation,
+  listMeasurementCalculations,
+  updateMeasurementCalculation,
+  type CreateMeasurementCalculationDto,
+  type UpdateMeasurementCalculationDto,
+  type MeasurementCalculationResponseDto,
+  createMeasurementCollection,
+  deleteMeasurementCollection,
+  getMeasurementCollection,
+  listMeasurementCollections,
+  updateMeasurementCollection,
+  type CreateMeasurementCollectionDto,
+  type UpdateMeasurementCollectionDto,
+  type MeasurementCollectionResponseDto,
+  createMeasurementInput,
+  deleteMeasurementInput,
+  getMeasurementInput,
+  listMeasurementInputs,
+  updateMeasurementInput,
+  type CreateMeasurementInputDto,
+  type UpdateMeasurementInputDto,
+  type MeasurementInputResponseDto,
   createMeasurementMethod,
   deleteMeasurementMethod,
   getMeasurementMethod,
@@ -265,6 +353,102 @@ export class Api {
     await deleteAction(id);
   }
 
+  async createAssessment(input: CreateAssessmentDto): Promise<AssessmentResponseDto | void> {
+    const response = await createAssessment(input);
+    return response.data;
+  }
+
+  async listAssessments(): Promise<AssessmentResponseDto[]> {
+    const response = await listAssessments();
+    return response.data;
+  }
+
+  async getAssessment(id: string): Promise<AssessmentResponseDto | void> {
+    const response = await getAssessment(id);
+    return response.data;
+  }
+
+  async updateAssessment(id: string, input: UpdateAssessmentDto): Promise<AssessmentResponseDto | void> {
+    const response = await updateAssessment(id, input);
+    return response.data;
+  }
+
+  async deleteAssessment(id: string): Promise<void> {
+    await deleteAssessment(id);
+  }
+
+  async createAssessmentResult(input: CreateAssessmentResultDto): Promise<AssessmentResultResponseDto | void> {
+    const response = await createAssessmentResult(input);
+    return response.data;
+  }
+
+  async listAssessmentResults(): Promise<AssessmentResultResponseDto[]> {
+    const response = await listAssessmentResults();
+    return response.data;
+  }
+
+  async getAssessmentResult(id: string): Promise<AssessmentResultResponseDto | void> {
+    const response = await getAssessmentResult(id);
+    return response.data;
+  }
+
+  async updateAssessmentResult(id: string, input: UpdateAssessmentResultDto): Promise<AssessmentResultResponseDto | void> {
+    const response = await updateAssessmentResult(id, input);
+    return response.data;
+  }
+
+  async deleteAssessmentResult(id: string): Promise<void> {
+    await deleteAssessmentResult(id);
+  }
+
+  async createAssessmentRule(input: CreateAssessmentRuleDto): Promise<AssessmentRuleResponseDto | void> {
+    const response = await createAssessmentRule(input);
+    return response.data;
+  }
+
+  async listAssessmentRules(): Promise<AssessmentRuleResponseDto[]> {
+    const response = await listAssessmentRules();
+    return response.data;
+  }
+
+  async getAssessmentRule(id: string): Promise<AssessmentRuleResponseDto | void> {
+    const response = await getAssessmentRule(id);
+    return response.data;
+  }
+
+  async updateAssessmentRule(id: string, input: UpdateAssessmentRuleDto): Promise<AssessmentRuleResponseDto | void> {
+    const response = await updateAssessmentRule(id, input);
+    return response.data;
+  }
+
+  async deleteAssessmentRule(id: string): Promise<void> {
+    await deleteAssessmentRule(id);
+  }
+
+  async createAssessmentWeight(input: CreateAssessmentWeightDto): Promise<AssessmentWeightResponseDto | void> {
+    const response = await createAssessmentWeight(input);
+    return response.data;
+  }
+
+  async listAssessmentWeights(): Promise<AssessmentWeightResponseDto[]> {
+    const response = await listAssessmentWeights();
+    return response.data;
+  }
+
+  async getAssessmentWeight(id: string): Promise<AssessmentWeightResponseDto | void> {
+    const response = await getAssessmentWeight(id);
+    return response.data;
+  }
+
+  async updateAssessmentWeight(id: string, input: UpdateAssessmentWeightDto): Promise<AssessmentWeightResponseDto | void> {
+    const response = await updateAssessmentWeight(id, input);
+    return response.data;
+  }
+
+  async deleteAssessmentWeight(id: string): Promise<void> {
+    await deleteAssessmentWeight(id);
+  }
+
   async createChange(input: CreateChangeDto): Promise<ChangeResponseDto | void> {
     const response = await createChange(input);
     return response.data;
@@ -409,6 +593,30 @@ export class Api {
     await deleteForum(id);
   }
 
+  async createFunction(input: CreateFunctionDto): Promise<FunctionResponseDto | void> {
+    const response = await createFunction(input);
+    return response.data;
+  }
+
+  async listFunctions(): Promise<FunctionResponseDto[]> {
+    const response = await listFunctions();
+    return response.data;
+  }
+
+  async getFunction(id: string): Promise<FunctionResponseDto | void> {
+    const response = await getFunction(id);
+    return response.data;
+  }
+
+  async updateFunction(id: string, input: UpdateFunctionDto): Promise<FunctionResponseDto | void> {
+    const response = await updateFunction(id, input);
+    return response.data;
+  }
+
+  async deleteFunction(id: string): Promise<void> {
+    await deleteFunction(id);
+  }
+
   async createGeographicArea(input: CreateGeographicAreaDto): Promise<GeographicAreaResponseDto | void> {
     const response = await createGeographicArea(input);
     return response.data;
@@ -457,6 +665,54 @@ export class Api {
     await deleteGroup(id);
   }
 
+  async createIntelligence(input: CreateIntelligenceDto): Promise<IntelligenceResponseDto | void> {
+    const response = await createIntelligence(input);
+    return response.data;
+  }
+
+  async listIntelligences(): Promise<IntelligenceResponseDto[]> {
+    const response = await listIntelligences();
+    return response.data;
+  }
+
+  async getIntelligence(id: string): Promise<IntelligenceResponseDto | void> {
+    const response = await getIntelligence(id);
+    return response.data;
+  }
+
+  async updateIntelligence(id: string, input: UpdateIntelligenceDto): Promise<IntelligenceResponseDto | void> {
+    const response = await updateIntelligence(id, input);
+    return response.data;
+  }
+
+  async deleteIntelligence(id: string): Promise<void> {
+    await deleteIntelligence(id);
+  }
+
+  async createInvariant(input: CreateInvariantDto): Promise<InvariantResponseDto | void> {
+    const response = await createInvariant(input);
+    return response.data;
+  }
+
+  async listInvariants(): Promise<InvariantResponseDto[]> {
+    const response = await listInvariants();
+    return response.data;
+  }
+
+  async getInvariant(id: string): Promise<InvariantResponseDto | void> {
+    const response = await getInvariant(id);
+    return response.data;
+  }
+
+  async updateInvariant(id: string, input: UpdateInvariantDto): Promise<InvariantResponseDto | void> {
+    const response = await updateInvariant(id, input);
+    return response.data;
+  }
+
+  async deleteInvariant(id: string): Promise<void> {
+    await deleteInvariant(id);
+  }
+
   async createLabel(input: CreateLabelDto): Promise<LabelResponseDto | void> {
     const response = await createLabel(input);
     return response.data;
@@ -479,6 +735,102 @@ export class Api {
 
   async deleteLabel(id: string): Promise<void> {
     await deleteLabel(id);
+  }
+
+  async createMeasurement(input: CreateMeasurementDto): Promise<MeasurementResponseDto | void> {
+    const response = await createMeasurement(input);
+    return response.data;
+  }
+
+  async listMeasurements(): Promise<MeasurementResponseDto[]> {
+    const response = await listMeasurements();
+    return response.data;
+  }
+
+  async getMeasurement(id: string): Promise<MeasurementResponseDto | void> {
+    const response = await getMeasurement(id);
+    return response.data;
+  }
+
+  async updateMeasurement(id: string, input: UpdateMeasurementDto): Promise<MeasurementResponseDto | void> {
+    const response = await updateMeasurement(id, input);
+    return response.data;
+  }
+
+  async deleteMeasurement(id: string): Promise<void> {
+    await deleteMeasurement(id);
+  }
+
+  async createMeasurementCalculation(input: CreateMeasurementCalculationDto): Promise<MeasurementCalculationResponseDto | void> {
+    const response = await createMeasurementCalculation(input);
+    return response.data;
+  }
+
+  async listMeasurementCalculations(): Promise<MeasurementCalculationResponseDto[]> {
+    const response = await listMeasurementCalculations();
+    return response.data;
+  }
+
+  async getMeasurementCalculation(id: string): Promise<MeasurementCalculationResponseDto | void> {
+    const response = await getMeasurementCalculation(id);
+    return response.data;
+  }
+
+  async updateMeasurementCalculation(id: string, input: UpdateMeasurementCalculationDto): Promise<MeasurementCalculationResponseDto | void> {
+    const response = await updateMeasurementCalculation(id, input);
+    return response.data;
+  }
+
+  async deleteMeasurementCalculation(id: string): Promise<void> {
+    await deleteMeasurementCalculation(id);
+  }
+
+  async createMeasurementCollection(input: CreateMeasurementCollectionDto): Promise<MeasurementCollectionResponseDto | void> {
+    const response = await createMeasurementCollection(input);
+    return response.data;
+  }
+
+  async listMeasurementCollections(): Promise<MeasurementCollectionResponseDto[]> {
+    const response = await listMeasurementCollections();
+    return response.data;
+  }
+
+  async getMeasurementCollection(id: string): Promise<MeasurementCollectionResponseDto | void> {
+    const response = await getMeasurementCollection(id);
+    return response.data;
+  }
+
+  async updateMeasurementCollection(id: string, input: UpdateMeasurementCollectionDto): Promise<MeasurementCollectionResponseDto | void> {
+    const response = await updateMeasurementCollection(id, input);
+    return response.data;
+  }
+
+  async deleteMeasurementCollection(id: string): Promise<void> {
+    await deleteMeasurementCollection(id);
+  }
+
+  async createMeasurementInput(input: CreateMeasurementInputDto): Promise<MeasurementInputResponseDto | void> {
+    const response = await createMeasurementInput(input);
+    return response.data;
+  }
+
+  async listMeasurementInputs(): Promise<MeasurementInputResponseDto[]> {
+    const response = await listMeasurementInputs();
+    return response.data;
+  }
+
+  async getMeasurementInput(id: string): Promise<MeasurementInputResponseDto | void> {
+    const response = await getMeasurementInput(id);
+    return response.data;
+  }
+
+  async updateMeasurementInput(id: string, input: UpdateMeasurementInputDto): Promise<MeasurementInputResponseDto | void> {
+    const response = await updateMeasurementInput(id, input);
+    return response.data;
+  }
+
+  async deleteMeasurementInput(id: string): Promise<void> {
+    await deleteMeasurementInput(id);
   }
 
   async createMeasurementMethod(input: CreateMeasurementMethodDto): Promise<MeasurementMethodResponseDto | void> {

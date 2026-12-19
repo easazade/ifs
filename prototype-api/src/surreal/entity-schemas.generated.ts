@@ -84,6 +84,319 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
     ],
     'x-ifs-relationships': [],
   },
+  'https://ifs-standards.org/v0.1/schemas/entities/assessment-result.schema.json':
+    {
+      $schema: 'https://json-schema.org/draft/2020-12/schema',
+      $id: 'https://ifs-standards.org/v0.1/schemas/entities/assessment-result.schema.json',
+      title: 'AssessmentResult',
+      description:
+        "Records the outcome of applying a versioned assessment to a subject's measurements.",
+      type: 'object',
+      additionalProperties: true,
+      allOf: [
+        {
+          $ref: 'https://ifs-standards.org/v0.1/schemas/entities/entity.schema.json',
+        },
+      ],
+      properties: {
+        id: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^AssessmentResult/[^/\\s]+$',
+          description: 'Globally unique identifier for this assessment result.',
+        },
+        entityType: {
+          type: 'string',
+          const: 'AssessmentResult',
+          description:
+            'Entity type discriminator. Always "AssessmentResult" for AssessmentResult entities.',
+        },
+        assessmentId: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^Assessment/[^/\\s]+$',
+          description: 'ID of the assessment applied.',
+        },
+        assessmentVersion: {
+          type: 'string',
+          description: 'Version of the assessment applied.',
+        },
+        measurementIds: {
+          type: 'array',
+          minItems: 1,
+          items: {
+            type: 'string',
+            'x-ifs-id': true,
+            pattern: '^Measurement/[^/\\s]+$',
+          },
+          description: 'IDs of the measurements evaluated.',
+        },
+        subjectId: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
+          description: 'ID of the entity assessed.',
+        },
+        status: {
+          type: 'string',
+          description: 'Outcome assigned by the assessment.',
+        },
+        value: {
+          type: 'number',
+          description:
+            'Numeric score produced by the assessment, if applicable.',
+        },
+        explanation: {
+          type: 'string',
+          description: 'Reason for the assessment outcome.',
+        },
+        assessedById: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
+          description: 'ID of the entity that performed the assessment.',
+        },
+        assessedAt: {
+          type: 'string',
+          format: 'date-time',
+          description: 'When the assessment was performed.',
+        },
+      },
+      required: [
+        'assessmentId',
+        'assessmentVersion',
+        'measurementIds',
+        'subjectId',
+        'status',
+        'assessedAt',
+      ],
+      'x-ifs-relationships': [],
+    },
+  'https://ifs-standards.org/v0.1/schemas/entities/assessment-rule.schema.json':
+    {
+      $schema: 'https://json-schema.org/draft/2020-12/schema',
+      $id: 'https://ifs-standards.org/v0.1/schemas/entities/assessment-rule.schema.json',
+      title: 'AssessmentRule',
+      description:
+        'Assigns an assessment outcome when a measurement satisfies a comparison.',
+      type: 'object',
+      additionalProperties: true,
+      allOf: [
+        {
+          $ref: 'https://ifs-standards.org/v0.1/schemas/entities/entity.schema.json',
+        },
+        {
+          if: {
+            properties: {
+              operator: {
+                const: 'between',
+              },
+            },
+            required: ['operator'],
+          },
+          then: {
+            required: ['upperValue'],
+          },
+        },
+      ],
+      properties: {
+        id: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^AssessmentRule/[^/\\s]+$',
+          description: 'Globally unique identifier for this assessment rule.',
+        },
+        entityType: {
+          type: 'string',
+          const: 'AssessmentRule',
+          description:
+            'Entity type discriminator. Always "AssessmentRule" for AssessmentRule entities.',
+        },
+        metricId: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^Metric/[^/\\s]+$',
+          description: 'ID of the metric to compare.',
+        },
+        operator: {
+          type: 'string',
+          enum: ['>', '>=', '<', '<=', '==', 'between'],
+          description: 'Comparison applied to the measured value.',
+        },
+        value: {
+          type: 'number',
+          description: 'Comparison threshold or lower bound for between.',
+        },
+        upperValue: {
+          type: 'number',
+          description: 'Upper bound required for between.',
+        },
+        result: {
+          type: 'string',
+          description: 'Status assigned when the comparison succeeds.',
+        },
+      },
+      required: ['metricId', 'operator', 'value', 'result'],
+      'x-ifs-relationships': [],
+    },
+  'https://ifs-standards.org/v0.1/schemas/entities/assessment-weight.schema.json':
+    {
+      $schema: 'https://json-schema.org/draft/2020-12/schema',
+      $id: 'https://ifs-standards.org/v0.1/schemas/entities/assessment-weight.schema.json',
+      title: 'AssessmentWeight',
+      description:
+        'Specifies the weight assigned to a metric in a weighted assessment.',
+      type: 'object',
+      additionalProperties: true,
+      allOf: [
+        {
+          $ref: 'https://ifs-standards.org/v0.1/schemas/entities/entity.schema.json',
+        },
+      ],
+      properties: {
+        id: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^AssessmentWeight/[^/\\s]+$',
+          description: 'Globally unique identifier for this assessment weight.',
+        },
+        entityType: {
+          type: 'string',
+          const: 'AssessmentWeight',
+          description:
+            'Entity type discriminator. Always "AssessmentWeight" for AssessmentWeight entities.',
+        },
+        metricId: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^Metric/[^/\\s]+$',
+          description: 'ID of the metric being weighted.',
+        },
+        weight: {
+          type: 'number',
+          description: "Weight applied to the metric's measured value.",
+        },
+      },
+      required: ['metricId', 'weight'],
+      'x-ifs-relationships': [],
+    },
+  'https://ifs-standards.org/v0.1/schemas/entities/assessment.schema.json': {
+    $schema: 'https://json-schema.org/draft/2020-12/schema',
+    $id: 'https://ifs-standards.org/v0.1/schemas/entities/assessment.schema.json',
+    title: 'Assessment',
+    description: 'Defines how to evaluate measurements of one or more metrics.',
+    type: 'object',
+    additionalProperties: true,
+    allOf: [
+      {
+        $ref: 'https://ifs-standards.org/v0.1/schemas/entities/entity.schema.json',
+      },
+      {
+        if: {
+          properties: {
+            methodType: {
+              enum: ['threshold', 'range'],
+            },
+          },
+          required: ['methodType'],
+        },
+        then: {
+          required: ['rules'],
+        },
+      },
+      {
+        if: {
+          properties: {
+            methodType: {
+              const: 'weighted',
+            },
+          },
+          required: ['methodType'],
+        },
+        then: {
+          required: ['weights'],
+        },
+      },
+      {
+        if: {
+          properties: {
+            methodType: {
+              const: 'formula',
+            },
+          },
+          required: ['methodType'],
+        },
+        then: {
+          required: ['formula'],
+        },
+      },
+    ],
+    properties: {
+      id: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^Assessment/[^/\\s]+$',
+        description: 'Globally unique identifier for this assessment.',
+      },
+      entityType: {
+        type: 'string',
+        const: 'Assessment',
+        description:
+          'Entity type discriminator. Always "Assessment" for Assessment entities.',
+      },
+      name: {
+        type: 'string',
+        description: 'Name of the assessment.',
+      },
+      description: {
+        type: 'string',
+        description: 'Purpose and scope of the assessment.',
+      },
+      metricIds: {
+        type: 'array',
+        minItems: 1,
+        items: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^Metric/[^/\\s]+$',
+        },
+        description: 'IDs of the metrics required for evaluation.',
+      },
+      methodType: {
+        type: 'string',
+        enum: ['threshold', 'range', 'weighted', 'formula'],
+        description: 'How the measurement values are evaluated.',
+      },
+      rules: {
+        type: 'array',
+        minItems: 1,
+        items: {
+          $ref: 'https://ifs-standards.org/v0.1/schemas/entities/assessment-rule.schema.json',
+        },
+        description:
+          'Comparisons required for threshold and range assessments.',
+      },
+      weights: {
+        type: 'array',
+        minItems: 1,
+        items: {
+          $ref: 'https://ifs-standards.org/v0.1/schemas/entities/assessment-weight.schema.json',
+        },
+        description: 'Metric weights required for weighted assessments.',
+      },
+      formula: {
+        type: 'string',
+        minLength: 1,
+        description: 'Expression required for formula assessments.',
+      },
+      version: {
+        type: 'string',
+        description: 'Version of this assessment definition.',
+      },
+    },
+    required: ['name', 'metricIds', 'methodType', 'version'],
+    'x-ifs-relationships': [],
+  },
   'https://ifs-standards.org/v0.1/schemas/entities/change-item.schema.json': {
     $schema: 'https://json-schema.org/draft/2020-12/schema',
     $id: 'https://ifs-standards.org/v0.1/schemas/entities/change-item.schema.json',
@@ -770,6 +1083,36 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
     required: ['name'],
     'x-ifs-relationships': [],
   },
+  'https://ifs-standards.org/v0.1/schemas/entities/function.schema.json': {
+    $schema: 'https://json-schema.org/draft/2020-12/schema',
+    $id: 'https://ifs-standards.org/v0.1/schemas/entities/function.schema.json',
+    title: 'Function',
+    description:
+      'Identifies a reusable function that computes a result from inputs.',
+    type: 'object',
+    additionalProperties: true,
+    allOf: [
+      {
+        $ref: 'https://ifs-standards.org/v0.1/schemas/entities/entity.schema.json',
+      },
+    ],
+    properties: {
+      id: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^Function/[^/\\s]+$',
+        description: 'Globally unique identifier for this function.',
+      },
+      entityType: {
+        type: 'string',
+        const: 'Function',
+        description:
+          'Entity type discriminator. Always "Function" for Function entities.',
+      },
+    },
+    required: [],
+    'x-ifs-relationships': [],
+  },
   'https://ifs-standards.org/v0.1/schemas/entities/geographic-area.schema.json':
     {
       $schema: 'https://json-schema.org/draft/2020-12/schema',
@@ -920,6 +1263,81 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
       },
     ],
   },
+  'https://ifs-standards.org/v0.1/schemas/entities/intelligence.schema.json': {
+    $schema: 'https://json-schema.org/draft/2020-12/schema',
+    $id: 'https://ifs-standards.org/v0.1/schemas/entities/intelligence.schema.json',
+    title: 'Intelligence',
+    description:
+      'Identifies a configured intelligence capable of performing tasks.',
+    type: 'object',
+    additionalProperties: true,
+    allOf: [
+      {
+        $ref: 'https://ifs-standards.org/v0.1/schemas/entities/entity.schema.json',
+      },
+    ],
+    properties: {
+      id: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^Intelligence/[^/\\s]+$',
+        description: 'Globally unique identifier for this intelligence.',
+      },
+      entityType: {
+        type: 'string',
+        const: 'Intelligence',
+        description:
+          'Entity type discriminator. Always "Intelligence" for Intelligence entities.',
+      },
+    },
+    required: [],
+    'x-ifs-relationships': [],
+  },
+  'https://ifs-standards.org/v0.1/schemas/entities/invariant.schema.json': {
+    $schema: 'https://json-schema.org/draft/2020-12/schema',
+    $id: 'https://ifs-standards.org/v0.1/schemas/entities/invariant.schema.json',
+    title: 'Invariant',
+    description:
+      "A fundamental, system-wide rule that applies to every part of IFS and takes precedence over all other rules, decisions, and authorities. Invariants protect individual freedom and form the foundation of the system's integrity. Individual Sovereignty and Equal Freedom are permanent, immutable foundational invariants: they can never be removed, modified, suspended, weakened, or overridden under any circumstances. Adding an invariant establishes a new system-wide constraint with the highest authority and requires exceptional scrutiny. A proposed invariant must never directly or indirectly conflict with, undermine, restrict, or weaken either foundational invariant. Not every individual violation threatens system integrity. A threat arises when actions, policies, or practices seek to undermine, weaken, or bypass invariants. An integrity breach occurs when the system itself violates an invariant, authorizes its violation, or systematically fails to uphold it. Integrity remains intact as long as the system continues to uphold and enforce its invariants, even when individual violations occur.",
+    type: 'object',
+    additionalProperties: true,
+    allOf: [
+      {
+        $ref: 'https://ifs-standards.org/v0.1/schemas/entities/entity.schema.json',
+      },
+    ],
+    properties: {
+      id: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^Invariant/[^/\\s]+$',
+        description: 'Globally unique identifier for this invariant.',
+      },
+      entityType: {
+        type: 'string',
+        const: 'Invariant',
+        description:
+          'Entity type discriminator. Always "Invariant" for Invariant entities.',
+      },
+      name: {
+        type: 'string',
+        description: 'Human-readable name of the invariant.',
+      },
+      statement: {
+        type: 'string',
+        description: 'The actual principle that must always be upheld.',
+      },
+      description: {
+        type: 'string',
+        description: 'Detailed explanation of the principle and its meaning.',
+      },
+      rationale: {
+        type: 'string',
+        description: 'Why the invariant exists and what it protects.',
+      },
+    },
+    'x-ifs-relationships': [],
+  },
   'https://ifs-standards.org/v0.1/schemas/entities/label.schema.json': {
     $schema: 'https://json-schema.org/draft/2020-12/schema',
     $id: 'https://ifs-standards.org/v0.1/schemas/entities/label.schema.json',
@@ -969,6 +1387,157 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
     required: ['updatedAt', 'name', 'description'],
     'x-ifs-relationships': [],
   },
+  'https://ifs-standards.org/v0.1/schemas/entities/measurement-calculation.schema.json':
+    {
+      $schema: 'https://json-schema.org/draft/2020-12/schema',
+      $id: 'https://ifs-standards.org/v0.1/schemas/entities/measurement-calculation.schema.json',
+      title: 'MeasurementCalculation',
+      description:
+        'Defines how and when collected inputs become a measured value.',
+      type: 'object',
+      additionalProperties: true,
+      allOf: [
+        {
+          $ref: 'https://ifs-standards.org/v0.1/schemas/entities/entity.schema.json',
+        },
+      ],
+      properties: {
+        id: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^MeasurementCalculation/[^/\\s]+$',
+          description:
+            'Globally unique identifier for this measurement calculation.',
+        },
+        entityType: {
+          type: 'string',
+          const: 'MeasurementCalculation',
+          description:
+            'Entity type discriminator. Always "MeasurementCalculation" for MeasurementCalculation entities.',
+        },
+        way: {
+          type: 'string',
+          enum: ['manual', 'function', 'intelligence'],
+          description: 'How the calculation is performed.',
+        },
+        instructions: {
+          type: 'string',
+          description: 'Instructions for performing the calculation.',
+        },
+        formula: {
+          type: 'string',
+          description: 'Formula applied to the collected inputs.',
+        },
+        functionId: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^Function/[^/\\s]+$',
+          description: 'ID of the function used for the calculation.',
+        },
+        intelligenceId: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^Intelligence/[^/\\s]+$',
+          description: 'ID of the intelligence used for the calculation.',
+        },
+        when: {
+          $ref: 'https://ifs-standards.org/v0.1/schemas/entities/when.schema.json',
+          description:
+            'Schedule for calculating the measured value, independent of input collection.',
+        },
+      },
+      required: ['way'],
+      'x-ifs-relationships': [],
+    },
+  'https://ifs-standards.org/v0.1/schemas/entities/measurement-collection.schema.json':
+    {
+      $schema: 'https://json-schema.org/draft/2020-12/schema',
+      $id: 'https://ifs-standards.org/v0.1/schemas/entities/measurement-collection.schema.json',
+      title: 'MeasurementCollection',
+      description: 'Defines how and when to collect a measurement input.',
+      type: 'object',
+      additionalProperties: true,
+      allOf: [
+        {
+          $ref: 'https://ifs-standards.org/v0.1/schemas/entities/entity.schema.json',
+        },
+      ],
+      properties: {
+        id: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^MeasurementCollection/[^/\\s]+$',
+          description:
+            'Globally unique identifier for this measurement collection procedure.',
+        },
+        entityType: {
+          type: 'string',
+          const: 'MeasurementCollection',
+          description:
+            'Entity type discriminator. Always "MeasurementCollection" for MeasurementCollection entities.',
+        },
+        method: {
+          type: 'string',
+          description: 'Instructions for obtaining the input.',
+        },
+        when: {
+          $ref: 'https://ifs-standards.org/v0.1/schemas/entities/when.schema.json',
+          description: 'Schedule for collecting the input.',
+        },
+      },
+      required: ['method'],
+      'x-ifs-relationships': [],
+    },
+  'https://ifs-standards.org/v0.1/schemas/entities/measurement-input.schema.json':
+    {
+      $schema: 'https://json-schema.org/draft/2020-12/schema',
+      $id: 'https://ifs-standards.org/v0.1/schemas/entities/measurement-input.schema.json',
+      title: 'MeasurementInput',
+      description:
+        'Defines information needed for a measurement and how to collect it.',
+      type: 'object',
+      additionalProperties: true,
+      allOf: [
+        {
+          $ref: 'https://ifs-standards.org/v0.1/schemas/entities/entity.schema.json',
+        },
+      ],
+      properties: {
+        id: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^MeasurementInput/[^/\\s]+$',
+          description: 'Globally unique identifier for this measurement input.',
+        },
+        entityType: {
+          type: 'string',
+          const: 'MeasurementInput',
+          description:
+            'Entity type discriminator. Always "MeasurementInput" for MeasurementInput entities.',
+        },
+        name: {
+          type: 'string',
+          description: 'Name of the measurement input.',
+        },
+        description: {
+          type: 'string',
+          description: 'Information this input provides.',
+        },
+        sourceId: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
+          description:
+            'ID of the entity supplying this input, in EntityType/ID form.',
+        },
+        collection: {
+          $ref: 'https://ifs-standards.org/v0.1/schemas/entities/measurement-collection.schema.json',
+          description: 'Procedure for collecting this input.',
+        },
+      },
+      required: ['name', 'collection'],
+      'x-ifs-relationships': [],
+    },
   'https://ifs-standards.org/v0.1/schemas/entities/measurement-method.schema.json':
     {
       $schema: 'https://json-schema.org/draft/2020-12/schema',
@@ -996,10 +1565,143 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
           description:
             'Entity type discriminator. Always "MeasurementMethod" for MeasurementMethod entities.',
         },
+        name: {
+          type: 'string',
+          description: 'Name of the measurement method.',
+        },
+        description: {
+          type: 'string',
+          description: 'Purpose and scope of the measurement method.',
+        },
+        inputs: {
+          type: 'array',
+          minItems: 1,
+          items: {
+            $ref: 'https://ifs-standards.org/v0.1/schemas/entities/measurement-input.schema.json',
+          },
+          description: 'Inputs needed to calculate the measured value.',
+        },
+        calculation: {
+          $ref: 'https://ifs-standards.org/v0.1/schemas/entities/measurement-calculation.schema.json',
+          description:
+            'Procedure for converting collected inputs into a measured value.',
+        },
       },
-      required: [],
+      required: ['name', 'inputs', 'calculation'],
       'x-ifs-relationships': [],
     },
+  'https://ifs-standards.org/v0.1/schemas/entities/measurement.schema.json': {
+    $schema: 'https://json-schema.org/draft/2020-12/schema',
+    $id: 'https://ifs-standards.org/v0.1/schemas/entities/measurement.schema.json',
+    title: 'Measurement',
+    description:
+      "Records a metric's measured value for a subject and period, together with its provenance.",
+    type: 'object',
+    additionalProperties: true,
+    allOf: [
+      {
+        $ref: 'https://ifs-standards.org/v0.1/schemas/entities/entity.schema.json',
+      },
+    ],
+    properties: {
+      id: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^Measurement/[^/\\s]+$',
+        description: 'Globally unique identifier for this measurement.',
+      },
+      entityType: {
+        type: 'string',
+        const: 'Measurement',
+        description:
+          'Entity type discriminator. Always "Measurement" for Measurement entities.',
+      },
+      metricId: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^Metric/[^/\\s]+$',
+        description: 'ID of the metric measured.',
+      },
+      methodologyVersion: {
+        type: 'string',
+        description: 'Version of the measurement procedure used.',
+      },
+      subjectId: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
+        description: 'ID of the entity measured.',
+      },
+      periodStart: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Start of the measured period.',
+      },
+      periodEnd: {
+        type: 'string',
+        format: 'date-time',
+        description: 'End of the measured period.',
+      },
+      value: {
+        type: 'number',
+        description: 'Observed or calculated value of the metric.',
+      },
+      confidence: {
+        type: 'number',
+        description: 'Confidence in the measured value.',
+      },
+      coverage: {
+        type: 'number',
+        description: 'Extent of the intended population or scope covered.',
+      },
+      sampleSize: {
+        type: 'integer',
+        minimum: 0,
+        description: 'Number of observations sampled.',
+      },
+      estimated: {
+        type: 'boolean',
+        description: 'Whether the value is an estimate.',
+      },
+      sourceIds: {
+        type: 'array',
+        items: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
+        },
+        description:
+          'IDs of observations or other entities supporting this measurement.',
+      },
+      measuredById: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
+        description: 'ID of the entity that performed the measurement.',
+      },
+      measuredAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'When the measurement was performed.',
+      },
+      status: {
+        type: 'string',
+        enum: ['provisional', 'verified', 'rejected'],
+        description: 'Verification status of the measured value.',
+      },
+    },
+    required: [
+      'metricId',
+      'methodologyVersion',
+      'subjectId',
+      'periodStart',
+      'periodEnd',
+      'value',
+      'measuredAt',
+      'status',
+    ],
+    'x-ifs-relationships': [],
+  },
   'https://ifs-standards.org/v0.1/schemas/entities/member.schema.json': {
     $schema: 'https://json-schema.org/draft/2020-12/schema',
     $id: 'https://ifs-standards.org/v0.1/schemas/entities/member.schema.json',
@@ -1148,11 +1850,6 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
         type: 'string',
         description: 'Description of the metric.',
       },
-      measurementWay: {
-        type: 'string',
-        enum: ['manual', 'function', 'intelligence'],
-        description: 'Way in which measurement is performed.',
-      },
       measurementType: {
         type: 'string',
         enum: ['count', 'ratio', 'rate', 'duration', 'score', 'composite'],
@@ -1182,13 +1879,7 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
           'IDs of entities to which this metric applies, in EntityType/ID form.',
       },
     },
-    required: [
-      'name',
-      'description',
-      'measurementWay',
-      'measurementType',
-      'method',
-    ],
+    required: ['name', 'description', 'measurementType', 'method'],
     'x-ifs-relationships': [],
   },
   'https://ifs-standards.org/v0.1/schemas/entities/observation.schema.json': {
@@ -2407,6 +3098,502 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
     ],
     'x-ifs-relationships': [],
   },
+  assessment: {
+    $schema: 'https://json-schema.org/draft/2020-12/schema',
+    $id: 'https://ifs-standards.org/v0.1/schemas/entities/assessment.schema.json',
+    title: 'Assessment',
+    description: 'Defines how to evaluate measurements of one or more metrics.',
+    type: 'object',
+    additionalProperties: true,
+    allOf: [
+      {
+        if: {
+          properties: {
+            methodType: {
+              enum: ['threshold', 'range'],
+            },
+          },
+          required: ['methodType'],
+        },
+        then: {
+          required: ['rules'],
+        },
+      },
+      {
+        if: {
+          properties: {
+            methodType: {
+              const: 'weighted',
+            },
+          },
+          required: ['methodType'],
+        },
+        then: {
+          required: ['weights'],
+        },
+      },
+      {
+        if: {
+          properties: {
+            methodType: {
+              const: 'formula',
+            },
+          },
+          required: ['methodType'],
+        },
+        then: {
+          required: ['formula'],
+        },
+      },
+    ],
+    properties: {
+      id: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^Assessment/[^/\\s]+$',
+        description: 'Globally unique identifier for this assessment.',
+        allOf: [
+          {
+            type: 'string',
+            'x-ifs-id': true,
+            pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
+            description:
+              'Globally unique entity identifier in EntityType/ID form.',
+          },
+          {
+            type: 'string',
+            'x-ifs-id': true,
+            pattern: '^Assessment/[^/\\s]+$',
+            description: 'Globally unique identifier for this assessment.',
+          },
+        ],
+      },
+      entityType: {
+        type: 'string',
+        description:
+          'Entity type discriminator. Always "Assessment" for Assessment entities.',
+        const: 'Assessment',
+      },
+      basedOn: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
+        description: 'Id of the object this object is derived from.',
+      },
+      entityDocumentationUrl: {
+        type: 'string',
+        format: 'uri',
+        description: 'URL for documentation about this entity type.',
+      },
+      documentationUrl: {
+        type: 'string',
+        format: 'uri',
+        description: 'URL for documentation about this object instance',
+      },
+      createdAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was created.',
+      },
+      labelCodes: {
+        type: 'array',
+        items: {
+          type: 'string',
+        },
+        description: 'Label codes associated with this entity.',
+      },
+      name: {
+        type: 'string',
+        description: 'Name of the assessment.',
+      },
+      description: {
+        type: 'string',
+        description: 'Purpose and scope of the assessment.',
+      },
+      metricIds: {
+        type: 'array',
+        minItems: 1,
+        items: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^Metric/[^/\\s]+$',
+        },
+        description: 'IDs of the metrics required for evaluation.',
+      },
+      methodType: {
+        type: 'string',
+        enum: ['threshold', 'range', 'weighted', 'formula'],
+        description: 'How the measurement values are evaluated.',
+      },
+      rules: {
+        type: 'array',
+        minItems: 1,
+        items: {
+          $ref: 'https://ifs-standards.org/v0.1/schemas/entities/assessment-rule.schema.json',
+        },
+        description:
+          'Comparisons required for threshold and range assessments.',
+      },
+      weights: {
+        type: 'array',
+        minItems: 1,
+        items: {
+          $ref: 'https://ifs-standards.org/v0.1/schemas/entities/assessment-weight.schema.json',
+        },
+        description: 'Metric weights required for weighted assessments.',
+      },
+      formula: {
+        type: 'string',
+        minLength: 1,
+        description: 'Expression required for formula assessments.',
+      },
+      version: {
+        type: 'string',
+        description: 'Version of this assessment definition.',
+      },
+    },
+    required: [
+      'id',
+      'entityType',
+      'entityDocumentationUrl',
+      'createdAt',
+      'name',
+      'metricIds',
+      'methodType',
+      'version',
+    ],
+    'x-ifs-relationships': [],
+  },
+  assessment_result: {
+    $schema: 'https://json-schema.org/draft/2020-12/schema',
+    $id: 'https://ifs-standards.org/v0.1/schemas/entities/assessment-result.schema.json',
+    title: 'AssessmentResult',
+    description:
+      "Records the outcome of applying a versioned assessment to a subject's measurements.",
+    type: 'object',
+    additionalProperties: true,
+    properties: {
+      id: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^AssessmentResult/[^/\\s]+$',
+        description: 'Globally unique identifier for this assessment result.',
+        allOf: [
+          {
+            type: 'string',
+            'x-ifs-id': true,
+            pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
+            description:
+              'Globally unique entity identifier in EntityType/ID form.',
+          },
+          {
+            type: 'string',
+            'x-ifs-id': true,
+            pattern: '^AssessmentResult/[^/\\s]+$',
+            description:
+              'Globally unique identifier for this assessment result.',
+          },
+        ],
+      },
+      entityType: {
+        type: 'string',
+        description:
+          'Entity type discriminator. Always "AssessmentResult" for AssessmentResult entities.',
+        const: 'AssessmentResult',
+      },
+      basedOn: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
+        description: 'Id of the object this object is derived from.',
+      },
+      entityDocumentationUrl: {
+        type: 'string',
+        format: 'uri',
+        description: 'URL for documentation about this entity type.',
+      },
+      documentationUrl: {
+        type: 'string',
+        format: 'uri',
+        description: 'URL for documentation about this object instance',
+      },
+      createdAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was created.',
+      },
+      labelCodes: {
+        type: 'array',
+        items: {
+          type: 'string',
+        },
+        description: 'Label codes associated with this entity.',
+      },
+      assessmentId: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^Assessment/[^/\\s]+$',
+        description: 'ID of the assessment applied.',
+      },
+      assessmentVersion: {
+        type: 'string',
+        description: 'Version of the assessment applied.',
+      },
+      measurementIds: {
+        type: 'array',
+        minItems: 1,
+        items: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^Measurement/[^/\\s]+$',
+        },
+        description: 'IDs of the measurements evaluated.',
+      },
+      subjectId: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
+        description: 'ID of the entity assessed.',
+      },
+      status: {
+        type: 'string',
+        description: 'Outcome assigned by the assessment.',
+      },
+      value: {
+        type: 'number',
+        description: 'Numeric score produced by the assessment, if applicable.',
+      },
+      explanation: {
+        type: 'string',
+        description: 'Reason for the assessment outcome.',
+      },
+      assessedById: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
+        description: 'ID of the entity that performed the assessment.',
+      },
+      assessedAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'When the assessment was performed.',
+      },
+    },
+    required: [
+      'id',
+      'entityType',
+      'entityDocumentationUrl',
+      'createdAt',
+      'assessmentId',
+      'assessmentVersion',
+      'measurementIds',
+      'subjectId',
+      'status',
+      'assessedAt',
+    ],
+    'x-ifs-relationships': [],
+  },
+  assessment_rule: {
+    $schema: 'https://json-schema.org/draft/2020-12/schema',
+    $id: 'https://ifs-standards.org/v0.1/schemas/entities/assessment-rule.schema.json',
+    title: 'AssessmentRule',
+    description:
+      'Assigns an assessment outcome when a measurement satisfies a comparison.',
+    type: 'object',
+    additionalProperties: true,
+    allOf: [
+      {
+        if: {
+          properties: {
+            operator: {
+              const: 'between',
+            },
+          },
+          required: ['operator'],
+        },
+        then: {
+          required: ['upperValue'],
+        },
+      },
+    ],
+    properties: {
+      id: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^AssessmentRule/[^/\\s]+$',
+        description: 'Globally unique identifier for this assessment rule.',
+        allOf: [
+          {
+            type: 'string',
+            'x-ifs-id': true,
+            pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
+            description:
+              'Globally unique entity identifier in EntityType/ID form.',
+          },
+          {
+            type: 'string',
+            'x-ifs-id': true,
+            pattern: '^AssessmentRule/[^/\\s]+$',
+            description: 'Globally unique identifier for this assessment rule.',
+          },
+        ],
+      },
+      entityType: {
+        type: 'string',
+        description:
+          'Entity type discriminator. Always "AssessmentRule" for AssessmentRule entities.',
+        const: 'AssessmentRule',
+      },
+      basedOn: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
+        description: 'Id of the object this object is derived from.',
+      },
+      entityDocumentationUrl: {
+        type: 'string',
+        format: 'uri',
+        description: 'URL for documentation about this entity type.',
+      },
+      documentationUrl: {
+        type: 'string',
+        format: 'uri',
+        description: 'URL for documentation about this object instance',
+      },
+      createdAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was created.',
+      },
+      labelCodes: {
+        type: 'array',
+        items: {
+          type: 'string',
+        },
+        description: 'Label codes associated with this entity.',
+      },
+      metricId: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^Metric/[^/\\s]+$',
+        description: 'ID of the metric to compare.',
+      },
+      operator: {
+        type: 'string',
+        enum: ['>', '>=', '<', '<=', '==', 'between'],
+        description: 'Comparison applied to the measured value.',
+      },
+      value: {
+        type: 'number',
+        description: 'Comparison threshold or lower bound for between.',
+      },
+      upperValue: {
+        type: 'number',
+        description: 'Upper bound required for between.',
+      },
+      result: {
+        type: 'string',
+        description: 'Status assigned when the comparison succeeds.',
+      },
+    },
+    required: [
+      'id',
+      'entityType',
+      'entityDocumentationUrl',
+      'createdAt',
+      'metricId',
+      'operator',
+      'value',
+      'result',
+    ],
+    'x-ifs-relationships': [],
+  },
+  assessment_weight: {
+    $schema: 'https://json-schema.org/draft/2020-12/schema',
+    $id: 'https://ifs-standards.org/v0.1/schemas/entities/assessment-weight.schema.json',
+    title: 'AssessmentWeight',
+    description:
+      'Specifies the weight assigned to a metric in a weighted assessment.',
+    type: 'object',
+    additionalProperties: true,
+    properties: {
+      id: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^AssessmentWeight/[^/\\s]+$',
+        description: 'Globally unique identifier for this assessment weight.',
+        allOf: [
+          {
+            type: 'string',
+            'x-ifs-id': true,
+            pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
+            description:
+              'Globally unique entity identifier in EntityType/ID form.',
+          },
+          {
+            type: 'string',
+            'x-ifs-id': true,
+            pattern: '^AssessmentWeight/[^/\\s]+$',
+            description:
+              'Globally unique identifier for this assessment weight.',
+          },
+        ],
+      },
+      entityType: {
+        type: 'string',
+        description:
+          'Entity type discriminator. Always "AssessmentWeight" for AssessmentWeight entities.',
+        const: 'AssessmentWeight',
+      },
+      basedOn: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
+        description: 'Id of the object this object is derived from.',
+      },
+      entityDocumentationUrl: {
+        type: 'string',
+        format: 'uri',
+        description: 'URL for documentation about this entity type.',
+      },
+      documentationUrl: {
+        type: 'string',
+        format: 'uri',
+        description: 'URL for documentation about this object instance',
+      },
+      createdAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was created.',
+      },
+      labelCodes: {
+        type: 'array',
+        items: {
+          type: 'string',
+        },
+        description: 'Label codes associated with this entity.',
+      },
+      metricId: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^Metric/[^/\\s]+$',
+        description: 'ID of the metric being weighted.',
+      },
+      weight: {
+        type: 'number',
+        description: "Weight applied to the metric's measured value.",
+      },
+    },
+    required: [
+      'id',
+      'entityType',
+      'entityDocumentationUrl',
+      'createdAt',
+      'metricId',
+      'weight',
+    ],
+    'x-ifs-relationships': [],
+  },
   change: {
     $schema: 'https://json-schema.org/draft/2020-12/schema',
     $id: 'https://ifs-standards.org/v0.1/schemas/entities/change.schema.json',
@@ -3304,6 +4491,74 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
     ],
     'x-ifs-relationships': [],
   },
+  function: {
+    $schema: 'https://json-schema.org/draft/2020-12/schema',
+    $id: 'https://ifs-standards.org/v0.1/schemas/entities/function.schema.json',
+    title: 'Function',
+    description:
+      'Identifies a reusable function that computes a result from inputs.',
+    type: 'object',
+    additionalProperties: true,
+    properties: {
+      id: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^Function/[^/\\s]+$',
+        description: 'Globally unique identifier for this function.',
+        allOf: [
+          {
+            type: 'string',
+            'x-ifs-id': true,
+            pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
+            description:
+              'Globally unique entity identifier in EntityType/ID form.',
+          },
+          {
+            type: 'string',
+            'x-ifs-id': true,
+            pattern: '^Function/[^/\\s]+$',
+            description: 'Globally unique identifier for this function.',
+          },
+        ],
+      },
+      entityType: {
+        type: 'string',
+        description:
+          'Entity type discriminator. Always "Function" for Function entities.',
+        const: 'Function',
+      },
+      basedOn: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
+        description: 'Id of the object this object is derived from.',
+      },
+      entityDocumentationUrl: {
+        type: 'string',
+        format: 'uri',
+        description: 'URL for documentation about this entity type.',
+      },
+      documentationUrl: {
+        type: 'string',
+        format: 'uri',
+        description: 'URL for documentation about this object instance',
+      },
+      createdAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was created.',
+      },
+      labelCodes: {
+        type: 'array',
+        items: {
+          type: 'string',
+        },
+        description: 'Label codes associated with this entity.',
+      },
+    },
+    required: ['id', 'entityType', 'entityDocumentationUrl', 'createdAt'],
+    'x-ifs-relationships': [],
+  },
   geographic_area: {
     $schema: 'https://json-schema.org/draft/2020-12/schema',
     $id: 'https://ifs-standards.org/v0.1/schemas/entities/geographic-area.schema.json',
@@ -3543,6 +4798,158 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
       },
     ],
   },
+  intelligence: {
+    $schema: 'https://json-schema.org/draft/2020-12/schema',
+    $id: 'https://ifs-standards.org/v0.1/schemas/entities/intelligence.schema.json',
+    title: 'Intelligence',
+    description:
+      'Identifies a configured intelligence capable of performing tasks.',
+    type: 'object',
+    additionalProperties: true,
+    properties: {
+      id: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^Intelligence/[^/\\s]+$',
+        description: 'Globally unique identifier for this intelligence.',
+        allOf: [
+          {
+            type: 'string',
+            'x-ifs-id': true,
+            pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
+            description:
+              'Globally unique entity identifier in EntityType/ID form.',
+          },
+          {
+            type: 'string',
+            'x-ifs-id': true,
+            pattern: '^Intelligence/[^/\\s]+$',
+            description: 'Globally unique identifier for this intelligence.',
+          },
+        ],
+      },
+      entityType: {
+        type: 'string',
+        description:
+          'Entity type discriminator. Always "Intelligence" for Intelligence entities.',
+        const: 'Intelligence',
+      },
+      basedOn: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
+        description: 'Id of the object this object is derived from.',
+      },
+      entityDocumentationUrl: {
+        type: 'string',
+        format: 'uri',
+        description: 'URL for documentation about this entity type.',
+      },
+      documentationUrl: {
+        type: 'string',
+        format: 'uri',
+        description: 'URL for documentation about this object instance',
+      },
+      createdAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was created.',
+      },
+      labelCodes: {
+        type: 'array',
+        items: {
+          type: 'string',
+        },
+        description: 'Label codes associated with this entity.',
+      },
+    },
+    required: ['id', 'entityType', 'entityDocumentationUrl', 'createdAt'],
+    'x-ifs-relationships': [],
+  },
+  invariant: {
+    $schema: 'https://json-schema.org/draft/2020-12/schema',
+    $id: 'https://ifs-standards.org/v0.1/schemas/entities/invariant.schema.json',
+    title: 'Invariant',
+    description:
+      "A fundamental, system-wide rule that applies to every part of IFS and takes precedence over all other rules, decisions, and authorities. Invariants protect individual freedom and form the foundation of the system's integrity. Individual Sovereignty and Equal Freedom are permanent, immutable foundational invariants: they can never be removed, modified, suspended, weakened, or overridden under any circumstances. Adding an invariant establishes a new system-wide constraint with the highest authority and requires exceptional scrutiny. A proposed invariant must never directly or indirectly conflict with, undermine, restrict, or weaken either foundational invariant. Not every individual violation threatens system integrity. A threat arises when actions, policies, or practices seek to undermine, weaken, or bypass invariants. An integrity breach occurs when the system itself violates an invariant, authorizes its violation, or systematically fails to uphold it. Integrity remains intact as long as the system continues to uphold and enforce its invariants, even when individual violations occur.",
+    type: 'object',
+    additionalProperties: true,
+    properties: {
+      id: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^Invariant/[^/\\s]+$',
+        description: 'Globally unique identifier for this invariant.',
+        allOf: [
+          {
+            type: 'string',
+            'x-ifs-id': true,
+            pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
+            description:
+              'Globally unique entity identifier in EntityType/ID form.',
+          },
+          {
+            type: 'string',
+            'x-ifs-id': true,
+            pattern: '^Invariant/[^/\\s]+$',
+            description: 'Globally unique identifier for this invariant.',
+          },
+        ],
+      },
+      entityType: {
+        type: 'string',
+        description:
+          'Entity type discriminator. Always "Invariant" for Invariant entities.',
+        const: 'Invariant',
+      },
+      basedOn: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
+        description: 'Id of the object this object is derived from.',
+      },
+      entityDocumentationUrl: {
+        type: 'string',
+        format: 'uri',
+        description: 'URL for documentation about this entity type.',
+      },
+      documentationUrl: {
+        type: 'string',
+        format: 'uri',
+        description: 'URL for documentation about this object instance',
+      },
+      createdAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was created.',
+      },
+      labelCodes: {
+        type: 'array',
+        items: {
+          type: 'string',
+        },
+        description: 'Label codes associated with this entity.',
+      },
+      name: {
+        type: 'string',
+        description: 'Human-readable name of the invariant.',
+      },
+      statement: {
+        type: 'string',
+        description: 'The actual principle that must always be upheld.',
+      },
+      description: {
+        type: 'string',
+        description: 'Detailed explanation of the principle and its meaning.',
+      },
+      rationale: {
+        type: 'string',
+        description: 'Why the invariant exists and what it protects.',
+      },
+    },
+    'x-ifs-relationships': [],
+    required: ['id', 'entityType', 'entityDocumentationUrl', 'createdAt'],
+  },
   label: {
     $schema: 'https://json-schema.org/draft/2020-12/schema',
     $id: 'https://ifs-standards.org/v0.1/schemas/entities/label.schema.json',
@@ -3638,6 +5045,444 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
     ],
     'x-ifs-relationships': [],
   },
+  measurement: {
+    $schema: 'https://json-schema.org/draft/2020-12/schema',
+    $id: 'https://ifs-standards.org/v0.1/schemas/entities/measurement.schema.json',
+    title: 'Measurement',
+    description:
+      "Records a metric's measured value for a subject and period, together with its provenance.",
+    type: 'object',
+    additionalProperties: true,
+    properties: {
+      id: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^Measurement/[^/\\s]+$',
+        description: 'Globally unique identifier for this measurement.',
+        allOf: [
+          {
+            type: 'string',
+            'x-ifs-id': true,
+            pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
+            description:
+              'Globally unique entity identifier in EntityType/ID form.',
+          },
+          {
+            type: 'string',
+            'x-ifs-id': true,
+            pattern: '^Measurement/[^/\\s]+$',
+            description: 'Globally unique identifier for this measurement.',
+          },
+        ],
+      },
+      entityType: {
+        type: 'string',
+        description:
+          'Entity type discriminator. Always "Measurement" for Measurement entities.',
+        const: 'Measurement',
+      },
+      basedOn: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
+        description: 'Id of the object this object is derived from.',
+      },
+      entityDocumentationUrl: {
+        type: 'string',
+        format: 'uri',
+        description: 'URL for documentation about this entity type.',
+      },
+      documentationUrl: {
+        type: 'string',
+        format: 'uri',
+        description: 'URL for documentation about this object instance',
+      },
+      createdAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was created.',
+      },
+      labelCodes: {
+        type: 'array',
+        items: {
+          type: 'string',
+        },
+        description: 'Label codes associated with this entity.',
+      },
+      metricId: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^Metric/[^/\\s]+$',
+        description: 'ID of the metric measured.',
+      },
+      methodologyVersion: {
+        type: 'string',
+        description: 'Version of the measurement procedure used.',
+      },
+      subjectId: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
+        description: 'ID of the entity measured.',
+      },
+      periodStart: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Start of the measured period.',
+      },
+      periodEnd: {
+        type: 'string',
+        format: 'date-time',
+        description: 'End of the measured period.',
+      },
+      value: {
+        type: 'number',
+        description: 'Observed or calculated value of the metric.',
+      },
+      confidence: {
+        type: 'number',
+        description: 'Confidence in the measured value.',
+      },
+      coverage: {
+        type: 'number',
+        description: 'Extent of the intended population or scope covered.',
+      },
+      sampleSize: {
+        type: 'integer',
+        minimum: 0,
+        description: 'Number of observations sampled.',
+      },
+      estimated: {
+        type: 'boolean',
+        description: 'Whether the value is an estimate.',
+      },
+      sourceIds: {
+        type: 'array',
+        items: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
+        },
+        description:
+          'IDs of observations or other entities supporting this measurement.',
+      },
+      measuredById: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
+        description: 'ID of the entity that performed the measurement.',
+      },
+      measuredAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'When the measurement was performed.',
+      },
+      status: {
+        type: 'string',
+        enum: ['provisional', 'verified', 'rejected'],
+        description: 'Verification status of the measured value.',
+      },
+    },
+    required: [
+      'id',
+      'entityType',
+      'entityDocumentationUrl',
+      'createdAt',
+      'metricId',
+      'methodologyVersion',
+      'subjectId',
+      'periodStart',
+      'periodEnd',
+      'value',
+      'measuredAt',
+      'status',
+    ],
+    'x-ifs-relationships': [],
+  },
+  measurement_calculation: {
+    $schema: 'https://json-schema.org/draft/2020-12/schema',
+    $id: 'https://ifs-standards.org/v0.1/schemas/entities/measurement-calculation.schema.json',
+    title: 'MeasurementCalculation',
+    description:
+      'Defines how and when collected inputs become a measured value.',
+    type: 'object',
+    additionalProperties: true,
+    properties: {
+      id: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^MeasurementCalculation/[^/\\s]+$',
+        description:
+          'Globally unique identifier for this measurement calculation.',
+        allOf: [
+          {
+            type: 'string',
+            'x-ifs-id': true,
+            pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
+            description:
+              'Globally unique entity identifier in EntityType/ID form.',
+          },
+          {
+            type: 'string',
+            'x-ifs-id': true,
+            pattern: '^MeasurementCalculation/[^/\\s]+$',
+            description:
+              'Globally unique identifier for this measurement calculation.',
+          },
+        ],
+      },
+      entityType: {
+        type: 'string',
+        description:
+          'Entity type discriminator. Always "MeasurementCalculation" for MeasurementCalculation entities.',
+        const: 'MeasurementCalculation',
+      },
+      basedOn: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
+        description: 'Id of the object this object is derived from.',
+      },
+      entityDocumentationUrl: {
+        type: 'string',
+        format: 'uri',
+        description: 'URL for documentation about this entity type.',
+      },
+      documentationUrl: {
+        type: 'string',
+        format: 'uri',
+        description: 'URL for documentation about this object instance',
+      },
+      createdAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was created.',
+      },
+      labelCodes: {
+        type: 'array',
+        items: {
+          type: 'string',
+        },
+        description: 'Label codes associated with this entity.',
+      },
+      way: {
+        type: 'string',
+        enum: ['manual', 'function', 'intelligence'],
+        description: 'How the calculation is performed.',
+      },
+      instructions: {
+        type: 'string',
+        description: 'Instructions for performing the calculation.',
+      },
+      formula: {
+        type: 'string',
+        description: 'Formula applied to the collected inputs.',
+      },
+      functionId: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^Function/[^/\\s]+$',
+        description: 'ID of the function used for the calculation.',
+      },
+      intelligenceId: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^Intelligence/[^/\\s]+$',
+        description: 'ID of the intelligence used for the calculation.',
+      },
+      when: {
+        $ref: 'https://ifs-standards.org/v0.1/schemas/entities/when.schema.json',
+        description:
+          'Schedule for calculating the measured value, independent of input collection.',
+      },
+    },
+    required: [
+      'id',
+      'entityType',
+      'entityDocumentationUrl',
+      'createdAt',
+      'way',
+    ],
+    'x-ifs-relationships': [],
+  },
+  measurement_collection: {
+    $schema: 'https://json-schema.org/draft/2020-12/schema',
+    $id: 'https://ifs-standards.org/v0.1/schemas/entities/measurement-collection.schema.json',
+    title: 'MeasurementCollection',
+    description: 'Defines how and when to collect a measurement input.',
+    type: 'object',
+    additionalProperties: true,
+    properties: {
+      id: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^MeasurementCollection/[^/\\s]+$',
+        description:
+          'Globally unique identifier for this measurement collection procedure.',
+        allOf: [
+          {
+            type: 'string',
+            'x-ifs-id': true,
+            pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
+            description:
+              'Globally unique entity identifier in EntityType/ID form.',
+          },
+          {
+            type: 'string',
+            'x-ifs-id': true,
+            pattern: '^MeasurementCollection/[^/\\s]+$',
+            description:
+              'Globally unique identifier for this measurement collection procedure.',
+          },
+        ],
+      },
+      entityType: {
+        type: 'string',
+        description:
+          'Entity type discriminator. Always "MeasurementCollection" for MeasurementCollection entities.',
+        const: 'MeasurementCollection',
+      },
+      basedOn: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
+        description: 'Id of the object this object is derived from.',
+      },
+      entityDocumentationUrl: {
+        type: 'string',
+        format: 'uri',
+        description: 'URL for documentation about this entity type.',
+      },
+      documentationUrl: {
+        type: 'string',
+        format: 'uri',
+        description: 'URL for documentation about this object instance',
+      },
+      createdAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was created.',
+      },
+      labelCodes: {
+        type: 'array',
+        items: {
+          type: 'string',
+        },
+        description: 'Label codes associated with this entity.',
+      },
+      method: {
+        type: 'string',
+        description: 'Instructions for obtaining the input.',
+      },
+      when: {
+        $ref: 'https://ifs-standards.org/v0.1/schemas/entities/when.schema.json',
+        description: 'Schedule for collecting the input.',
+      },
+    },
+    required: [
+      'id',
+      'entityType',
+      'entityDocumentationUrl',
+      'createdAt',
+      'method',
+    ],
+    'x-ifs-relationships': [],
+  },
+  measurement_input: {
+    $schema: 'https://json-schema.org/draft/2020-12/schema',
+    $id: 'https://ifs-standards.org/v0.1/schemas/entities/measurement-input.schema.json',
+    title: 'MeasurementInput',
+    description:
+      'Defines information needed for a measurement and how to collect it.',
+    type: 'object',
+    additionalProperties: true,
+    properties: {
+      id: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^MeasurementInput/[^/\\s]+$',
+        description: 'Globally unique identifier for this measurement input.',
+        allOf: [
+          {
+            type: 'string',
+            'x-ifs-id': true,
+            pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
+            description:
+              'Globally unique entity identifier in EntityType/ID form.',
+          },
+          {
+            type: 'string',
+            'x-ifs-id': true,
+            pattern: '^MeasurementInput/[^/\\s]+$',
+            description:
+              'Globally unique identifier for this measurement input.',
+          },
+        ],
+      },
+      entityType: {
+        type: 'string',
+        description:
+          'Entity type discriminator. Always "MeasurementInput" for MeasurementInput entities.',
+        const: 'MeasurementInput',
+      },
+      basedOn: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
+        description: 'Id of the object this object is derived from.',
+      },
+      entityDocumentationUrl: {
+        type: 'string',
+        format: 'uri',
+        description: 'URL for documentation about this entity type.',
+      },
+      documentationUrl: {
+        type: 'string',
+        format: 'uri',
+        description: 'URL for documentation about this object instance',
+      },
+      createdAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was created.',
+      },
+      labelCodes: {
+        type: 'array',
+        items: {
+          type: 'string',
+        },
+        description: 'Label codes associated with this entity.',
+      },
+      name: {
+        type: 'string',
+        description: 'Name of the measurement input.',
+      },
+      description: {
+        type: 'string',
+        description: 'Information this input provides.',
+      },
+      sourceId: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
+        description:
+          'ID of the entity supplying this input, in EntityType/ID form.',
+      },
+      collection: {
+        $ref: 'https://ifs-standards.org/v0.1/schemas/entities/measurement-collection.schema.json',
+        description: 'Procedure for collecting this input.',
+      },
+    },
+    required: [
+      'id',
+      'entityType',
+      'entityDocumentationUrl',
+      'createdAt',
+      'name',
+      'collection',
+    ],
+    'x-ifs-relationships': [],
+  },
   measurement_method: {
     $schema: 'https://json-schema.org/draft/2020-12/schema',
     $id: 'https://ifs-standards.org/v0.1/schemas/entities/measurement-method.schema.json',
@@ -3702,8 +5547,37 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         },
         description: 'Label codes associated with this entity.',
       },
+      name: {
+        type: 'string',
+        description: 'Name of the measurement method.',
+      },
+      description: {
+        type: 'string',
+        description: 'Purpose and scope of the measurement method.',
+      },
+      inputs: {
+        type: 'array',
+        minItems: 1,
+        items: {
+          $ref: 'https://ifs-standards.org/v0.1/schemas/entities/measurement-input.schema.json',
+        },
+        description: 'Inputs needed to calculate the measured value.',
+      },
+      calculation: {
+        $ref: 'https://ifs-standards.org/v0.1/schemas/entities/measurement-calculation.schema.json',
+        description:
+          'Procedure for converting collected inputs into a measured value.',
+      },
     },
-    required: ['id', 'entityType', 'entityDocumentationUrl', 'createdAt'],
+    required: [
+      'id',
+      'entityType',
+      'entityDocumentationUrl',
+      'createdAt',
+      'name',
+      'inputs',
+      'calculation',
+    ],
     'x-ifs-relationships': [],
   },
   member: {
@@ -3942,11 +5816,6 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         type: 'string',
         description: 'Description of the metric.',
       },
-      measurementWay: {
-        type: 'string',
-        enum: ['manual', 'function', 'intelligence'],
-        description: 'Way in which measurement is performed.',
-      },
       measurementType: {
         type: 'string',
         enum: ['count', 'ratio', 'rate', 'duration', 'score', 'composite'],
@@ -3983,7 +5852,6 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
       'createdAt',
       'name',
       'description',
-      'measurementWay',
       'measurementType',
       'method',
     ],

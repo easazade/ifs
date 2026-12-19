@@ -1,4 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { MeasurementCalculationResponseDto } from '../../measurement-calculation/dto/measurement-calculation-response.dto.js';
+import { MeasurementInputResponseDto } from '../../measurement-input/dto/measurement-input-response.dto.js';
 
 export class MeasurementMethodResponseDto {
   @ApiProperty({
@@ -55,6 +57,28 @@ export class MeasurementMethodResponseDto {
     type: [String],
   })
   labelCodes?: Array<string>;
+
+  @ApiProperty({ description: 'Name of the measurement method.' })
+  name: string;
+
+  @ApiPropertyOptional({
+    description: 'Purpose and scope of the measurement method.',
+  })
+  description?: string;
+
+  @ApiProperty({
+    description: 'Inputs needed to calculate the measured value.',
+    minItems: 1,
+    type: () => [MeasurementInputResponseDto],
+  })
+  inputs: Array<MeasurementInputResponseDto | { id: string }>;
+
+  @ApiProperty({
+    description:
+      'Procedure for converting collected inputs into a measured value.',
+    type: () => MeasurementCalculationResponseDto,
+  })
+  calculation: MeasurementCalculationResponseDto | { id: string };
 
   [key: string]: unknown;
 }
