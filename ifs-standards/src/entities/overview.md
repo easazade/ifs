@@ -24,6 +24,66 @@ erDiagram
     warnings string "optional"
     state string "required"
   }
+  ASSESSMENT {
+    id string PK "required"
+    entityType string "required"
+    basedOn string "optional"
+    entityDocumentationUrl string "required, uri"
+    documentationUrl string "uri"
+    createdAt string "required, date-time"
+    labelCodes array "optional"
+    name string "required"
+    description string "optional"
+    metricIds array FK "required"
+    methodType string "required"
+    rules array FK "AssessmentRule[]"
+    weights array FK "AssessmentWeight[]"
+    formula string "optional"
+    version string "required"
+  }
+  ASSESSMENTRESULT {
+    id string PK "required"
+    entityType string "required"
+    basedOn string "optional"
+    entityDocumentationUrl string "required, uri"
+    documentationUrl string "uri"
+    createdAt string "required, date-time"
+    labelCodes array "optional"
+    assessmentId string FK "required"
+    assessmentVersion string "required"
+    measurementIds array FK "required"
+    subjectId string "required"
+    status string "required"
+    value float "optional"
+    explanation string "optional"
+    assessedById string "optional"
+    assessedAt string "required, date-time"
+  }
+  ASSESSMENTRULE {
+    id string PK "required"
+    entityType string "required"
+    basedOn string "optional"
+    entityDocumentationUrl string "required, uri"
+    documentationUrl string "uri"
+    createdAt string "required, date-time"
+    labelCodes array "optional"
+    metricId string FK "required"
+    operator string "required"
+    value float "required"
+    upperValue float "optional"
+    result string "required"
+  }
+  ASSESSMENTWEIGHT {
+    id string PK "required"
+    entityType string "required"
+    basedOn string "optional"
+    entityDocumentationUrl string "required, uri"
+    documentationUrl string "uri"
+    createdAt string "required, date-time"
+    labelCodes array "optional"
+    metricId string FK "required"
+    weight float "required"
+  }
   CHANGE {
     id string PK "required"
     entityType string "required"
@@ -206,6 +266,29 @@ erDiagram
     color string "optional"
     code string "optional"
     updatedAt string "required, date-time"
+  }
+  MEASUREMENT {
+    id string PK "required"
+    entityType string "required"
+    basedOn string "optional"
+    entityDocumentationUrl string "required, uri"
+    documentationUrl string "uri"
+    createdAt string "required, date-time"
+    labelCodes array "optional"
+    metricId string FK "required"
+    methodologyVersion string "required"
+    subjectId string "required"
+    periodStart string "required, date-time"
+    periodEnd string "required, date-time"
+    value float "required"
+    confidence float "optional"
+    coverage float "optional"
+    sampleSize int "optional"
+    estimated boolean "optional"
+    sourceIds array "optional"
+    measuredById string "optional"
+    measuredAt string "required, date-time"
+    status string "required"
   }
   MEASUREMENTCALCULATION {
     id string PK "required"
@@ -498,6 +581,13 @@ erDiagram
     occurrences array FK "required, Occurrence[]"
     recurrences array FK "required, Recurrence[]"
   }
+  ASSESSMENT ||--o{ ASSESSMENTRULE : rules
+  ASSESSMENT ||--o{ ASSESSMENTWEIGHT : weights
+  ASSESSMENT ||--o{ METRIC : metricIds
+  ASSESSMENTRESULT ||--|| ASSESSMENT : assessmentId
+  ASSESSMENTRESULT ||--o{ MEASUREMENT : measurementIds
+  ASSESSMENTRULE ||--|| METRIC : metricId
+  ASSESSMENTWEIGHT ||--|| METRIC : metricId
   CHANGE ||--o{ CHANGEITEM : changes
   CHANGE ||--o{ COMMENT : comments
   CHANGE ||--|| DECISION : decision
@@ -508,6 +598,7 @@ erDiagram
   DECISION ||--o{ RULE : rules
   DECISION ||--o{ VOTE : votes_fk_decisionId
   DELEGATION ||--|| PERMISSION : permission_fk_permissionId
+  MEASUREMENT ||--|| METRIC : metricId
   MEASUREMENTCALCULATION ||--|| FUNCTION : functionId
   MEASUREMENTCALCULATION ||--|| INTELLIGENCE : intelligenceId
   MEASUREMENTCALCULATION ||--|| WHEN : when
@@ -535,6 +626,13 @@ erDiagram
 
 ## Relation fields
 
+- `Assessment.rules` → `AssessmentRule` ($ref, many)
+- `Assessment.weights` → `AssessmentWeight` ($ref, many)
+- `Assessment.metricIds` → `Metric` (id, many)
+- `AssessmentResult.assessmentId` → `Assessment` (id, one)
+- `AssessmentResult.measurementIds` → `Measurement` (id, many)
+- `AssessmentRule.metricId` → `Metric` (id, one)
+- `AssessmentWeight.metricId` → `Metric` (id, one)
 - `Change.changes` → `ChangeItem` ($ref, many)
 - `Change.comments` → `Comment` ($ref, many)
 - `Change.decision` → `Decision` ($ref, one)
@@ -552,6 +650,7 @@ erDiagram
 - `Vote.decisionId` → `Decision` (id, one)
 - `Delegation.permission` → `Permission` ($ref, one)
 - `Delegation.permissionId` → `Permission` (id, one)
+- `Measurement.metricId` → `Metric` (id, one)
 - `MeasurementCalculation.functionId` → `Function` (id, one)
 - `MeasurementCalculation.intelligenceId` → `Intelligence` (id, one)
 - `MeasurementCalculation.when` → `When` ($ref, one)

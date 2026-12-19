@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ifs-standards.org/v0.1/schemas/entities/measurement.schema.json",
+  "title": "Measurement",
+  "description": "Records a metric's measured value for a subject and period, together with its provenance.",
+  "type": "object",
+  "additionalProperties": true,
+  "allOf": [{ "$ref": "https://ifs-standards.org/v0.1/schemas/entities/entity.schema.json" }],
+  "properties": {
+    "id": {
+      "type": "string",
+      "x-ifs-id": true,
+      "pattern": "^Measurement/[^/\\s]+$",
+      "description": "Globally unique identifier for this measurement."
+    },
+    "entityType": {
+      "type": "string",
+      "const": "Measurement",
+      "description": "Entity type discriminator. Always \"Measurement\" for Measurement entities."
+    },
+    "metricId": {
+      "type": "string",
+      "x-ifs-id": true,
+      "pattern": "^Metric/[^/\\s]+$",
+      "description": "ID of the metric measured."
+    },
+    "methodologyVersion": { "type": "string", "description": "Version of the measurement procedure used." },
+    "subjectId": {
+      "type": "string",
+      "x-ifs-id": true,
+      "pattern": "^[A-Z][A-Za-z0-9]*/[^/\\s]+$",
+      "description": "ID of the entity measured."
+    },
+    "periodStart": { "type": "string", "format": "date-time", "description": "Start of the measured period." },
+    "periodEnd": { "type": "string", "format": "date-time", "description": "End of the measured period." },
+    "value": { "type": "number", "description": "Observed or calculated value of the metric." },
+    "confidence": { "type": "number", "description": "Confidence in the measured value." },
+    "coverage": { "type": "number", "description": "Extent of the intended population or scope covered." },
+    "sampleSize": { "type": "integer", "minimum": 0, "description": "Number of observations sampled." },
+    "estimated": { "type": "boolean", "description": "Whether the value is an estimate." },
+    "sourceIds": {
+      "type": "array",
+      "items": { "type": "string", "x-ifs-id": true, "pattern": "^[A-Z][A-Za-z0-9]*/[^/\\s]+$" },
+      "description": "IDs of observations or other entities supporting this measurement."
+    },
+    "measuredById": {
+      "type": "string",
+      "x-ifs-id": true,
+      "pattern": "^[A-Z][A-Za-z0-9]*/[^/\\s]+$",
+      "description": "ID of the entity that performed the measurement."
+    },
+    "measuredAt": { "type": "string", "format": "date-time", "description": "When the measurement was performed." },
+    "status": {
+      "type": "string",
+      "enum": ["provisional", "verified", "rejected"],
+      "description": "Verification status of the measured value."
+    }
+  },
+  "required": [
+    "metricId",
+    "methodologyVersion",
+    "subjectId",
+    "periodStart",
+    "periodEnd",
+    "value",
+    "measuredAt",
+    "status"
+  ],
+  "x-ifs-relationships": []
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ifs-standards.org/v0.1/schemas/entities/assessment-weight.schema.json",
+  "title": "AssessmentWeight",
+  "description": "Specifies the weight assigned to a metric in a weighted assessment.",
+  "type": "object",
+  "additionalProperties": true,
+  "allOf": [{ "$ref": "https://ifs-standards.org/v0.1/schemas/entities/entity.schema.json" }],
+  "properties": {
+    "id": {
+      "type": "string",
+      "x-ifs-id": true,
+      "pattern": "^AssessmentWeight/[^/\\s]+$",
+      "description": "Globally unique identifier for this assessment weight."
+    },
+    "entityType": {
+      "type": "string",
+      "const": "AssessmentWeight",
+      "description": "Entity type discriminator. Always \"AssessmentWeight\" for AssessmentWeight entities."
+    },
+    "metricId": {
+      "type": "string",
+      "x-ifs-id": true,
+      "pattern": "^Metric/[^/\\s]+$",
+      "description": "ID of the metric being weighted."
+    },
+    "weight": { "type": "number", "description": "Weight applied to the metric's measured value." }
+  },
+  "required": ["metricId", "weight"],
+  "x-ifs-relationships": []
+}

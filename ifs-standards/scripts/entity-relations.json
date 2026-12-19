@@ -1,5 +1,12 @@
 {
   "Action": [],
+  "Assessment": [
+    { "property": "rules", "type": "AssessmentRule" },
+    { "property": "weights", "type": "AssessmentWeight" }
+  ],
+  "AssessmentResult": [],
+  "AssessmentRule": [],
+  "AssessmentWeight": [],
   "Change": [
     { "property": "authors", "type": "Member" },
     { "property": "changes", "type": "ChangeItem" },
@@ -26,6 +33,7 @@
   "Intelligence": [],
   "Invariant": [],
   "Label": [],
+  "Measurement": [],
   "MeasurementCalculation": [{ "property": "when", "type": "When" }],
   "MeasurementCollection": [{ "property": "when", "type": "When" }],
   "MeasurementInput": [
