@@ -37,6 +37,13 @@ Use only existing `*.schema.json` files in `ifs-standards/src/entities/` as styl
 - Never create or generate entity examples, example instance files, `examples/` directories, or JSON Schema `examples` annotations. This prohibition also applies to basic related-entity schemas and derived generation.
 - Never reverse-engineer or update a schema from an `.mdx` file.
 
+## Flat entity fields (no inline object subschemas)
+
+- Do not introduce inline object subschemas for property values or array items. This includes anonymous objects, configuration bags, and maps keyed by dynamic names. Do not hide these shapes behind local `$defs`, composition, or JSON-encoded strings. Inline objects lose field-level DTO typing, and some map constraints such as `propertyNames` break OpenAPI generation.
+- Flatten simple groups into top-level scalar fields or arrays of scalars. For example, use `periodStart` and `periodEnd` instead of `period.start` and `period.end`.
+- For repeated structured records or independently identifiable concepts, reuse or propose a separate concrete entity. Use a direct entity `$ref`, `items.$ref`, or typed `Id`/`Ids` fields as appropriate. For example, use `AssessmentWeight` records with `metricId` and `weight` instead of a metric-keyed map.
+- This restriction concerns the shape of field values, not the root entity object, inherited `allOf`, or conditional validation of flat fields. Preserve unrelated existing fields on updates.
+
 ## Connection modeling and Relationship approval
 
 Classify each connection by its meaning, not by the number of possible relationships between the two entity types:
@@ -112,7 +119,7 @@ After the user answers:
 5. Name identifier fields with `Id` (singular) or `Ids` (plural), not `Ref`, `Reference`, or `Refs`. Do not add `ifsId`.
 6. Treat each concrete entity schema as one database object type; abstract `Entity` is not a database object type. If a property represents a relation to another database object/entity type, reference that entity type with `$ref`; do not embed the related object's shape inside the current entity schema.
 7. If the referenced entity exists, use a JSON Schema `$ref` to that entity schema `$id`. If the referenced entity does not exist, create a basic schema for it under `ifs-standards/src/entities/<kebab-case-related-entity>/<kebab-case-related-entity>.schema.json` and then `$ref` it. The basic related-entity schema must compose `Entity` and add concrete refinements; add other fields only when supplied or approved.
-8. If a property is arbitrary embedded value/config data and not a database object/entity relationship, keep it as `type: object` with appropriate `additionalProperties` and document why it is not a `$ref`.
+8. Apply the flat entity fields rule to requested and inferred properties, including configuration data. If the intended flat fields or related entity are unclear, propose alternatives in the numbered questionnaire before writing.
 9. If entity-object relation vs ID-string intent is ambiguous, ask a concise follow-up before writing files.
 10. If the user answered `yes` to inference:
 
@@ -177,7 +184,7 @@ Build entity schema `$id` values from `entitySchemaRoute` plus `<kebab-case-enti
 - `id` uses the entity's PascalCase type prefix. Do not add a separate `ifsId` or default ID values.
 - Concrete schemas locally refine `id` with their typed prefix pattern and `entityType` with `type: "string"` and `const` equal to the exact title. Requiredness comes from `Entity`. `allOf` intersects constraints; refinements never replace or weaken the base.
 - If a referenced concrete entity is missing, create its basic schema before generation using the same base composition and concrete refinements.
-- If keeping an embedded object instead of an entity reference, include `type: "object"` and document why it is not a `$ref`.
+- Before generation, check all new or changed fields, including array items and fields on new related entities, for inline object subschemas. Replace them with flat fields or named entity references.
 - Local `required` lists only additional required fields, based on user instructions and approved inference.
 - Keep property descriptions short and consistent with the unified ID format.
 
