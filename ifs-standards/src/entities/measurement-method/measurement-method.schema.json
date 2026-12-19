@@ -17,8 +17,20 @@
       "type": "string",
       "const": "MeasurementMethod",
       "description": "Entity type discriminator. Always \"MeasurementMethod\" for MeasurementMethod entities."
+    },
+    "name": { "type": "string", "description": "Name of the measurement method." },
+    "description": { "type": "string", "description": "Purpose and scope of the measurement method." },
+    "inputs": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/measurement-input.schema.json" },
+      "description": "Inputs needed to calculate the measured value."
+    },
+    "calculation": {
+      "$ref": "https://ifs-standards.org/v0.1/schemas/entities/measurement-calculation.schema.json",
+      "description": "Procedure for converting collected inputs into a measured value."
     }
   },
-  "required": [],
+  "required": ["name", "inputs", "calculation"],
   "x-ifs-relationships": []
 }

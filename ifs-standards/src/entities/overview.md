@@ -139,6 +139,15 @@ erDiagram
     name string "required"
     description string "optional"
   }
+  FUNCTION {
+    id string PK "required"
+    entityType string "required"
+    basedOn string "optional"
+    entityDocumentationUrl string "required, uri"
+    documentationUrl string "uri"
+    createdAt string "required, date-time"
+    labelCodes array "optional"
+  }
   GEOGRAPHICAREA {
     id string PK "required"
     entityType string "required"
@@ -161,6 +170,15 @@ erDiagram
     name string "required"
     description string "optional"
     updatedAt string "required, date-time"
+  }
+  INTELLIGENCE {
+    id string PK "required"
+    entityType string "required"
+    basedOn string "optional"
+    entityDocumentationUrl string "required, uri"
+    documentationUrl string "uri"
+    createdAt string "required, date-time"
+    labelCodes array "optional"
   }
   INVARIANT {
     id string PK "required"
@@ -189,6 +207,45 @@ erDiagram
     code string "optional"
     updatedAt string "required, date-time"
   }
+  MEASUREMENTCALCULATION {
+    id string PK "required"
+    entityType string "required"
+    basedOn string "optional"
+    entityDocumentationUrl string "required, uri"
+    documentationUrl string "uri"
+    createdAt string "required, date-time"
+    labelCodes array "optional"
+    way string "required"
+    instructions string "optional"
+    formula string "optional"
+    functionId string FK "optional"
+    intelligenceId string FK "optional"
+    when object FK "When"
+  }
+  MEASUREMENTCOLLECTION {
+    id string PK "required"
+    entityType string "required"
+    basedOn string "optional"
+    entityDocumentationUrl string "required, uri"
+    documentationUrl string "uri"
+    createdAt string "required, date-time"
+    labelCodes array "optional"
+    method string "required"
+    when object FK "When"
+  }
+  MEASUREMENTINPUT {
+    id string PK "required"
+    entityType string "required"
+    basedOn string "optional"
+    entityDocumentationUrl string "required, uri"
+    documentationUrl string "uri"
+    createdAt string "required, date-time"
+    labelCodes array "optional"
+    name string "required"
+    description string "optional"
+    sourceId string "optional"
+    collection object FK "required, MeasurementCollection"
+  }
   MEASUREMENTMETHOD {
     id string PK "required"
     entityType string "required"
@@ -197,6 +254,10 @@ erDiagram
     documentationUrl string "uri"
     createdAt string "required, date-time"
     labelCodes array "optional"
+    name string "required"
+    description string "optional"
+    inputs array FK "required, MeasurementInput[]"
+    calculation object FK "required, MeasurementCalculation"
   }
   MEMBER {
     id string PK "required"
@@ -223,7 +284,6 @@ erDiagram
     updatedAt string "date-time"
     name string "required"
     description string "required"
-    measurementWay string "required"
     measurementType string "required"
     compositionItems array FK "Metric[]"
     method object FK "required, MeasurementMethod"
@@ -448,6 +508,13 @@ erDiagram
   DECISION ||--o{ RULE : rules
   DECISION ||--o{ VOTE : votes_fk_decisionId
   DELEGATION ||--|| PERMISSION : permission_fk_permissionId
+  MEASUREMENTCALCULATION ||--|| FUNCTION : functionId
+  MEASUREMENTCALCULATION ||--|| INTELLIGENCE : intelligenceId
+  MEASUREMENTCALCULATION ||--|| WHEN : when
+  MEASUREMENTCOLLECTION ||--|| WHEN : when
+  MEASUREMENTINPUT ||--|| MEASUREMENTCOLLECTION : collection
+  MEASUREMENTMETHOD ||--|| MEASUREMENTCALCULATION : calculation
+  MEASUREMENTMETHOD ||--o{ MEASUREMENTINPUT : inputs
   MEMBER ||--o{ PERMISSION : permissions_fk_memberId
   MEMBER ||--o{ ROLE : roles_fk_memberId
   METRIC ||--|| MEASUREMENTMETHOD : method
@@ -485,6 +552,13 @@ erDiagram
 - `Vote.decisionId` → `Decision` (id, one)
 - `Delegation.permission` → `Permission` ($ref, one)
 - `Delegation.permissionId` → `Permission` (id, one)
+- `MeasurementCalculation.functionId` → `Function` (id, one)
+- `MeasurementCalculation.intelligenceId` → `Intelligence` (id, one)
+- `MeasurementCalculation.when` → `When` ($ref, one)
+- `MeasurementCollection.when` → `When` ($ref, one)
+- `MeasurementInput.collection` → `MeasurementCollection` ($ref, one)
+- `MeasurementMethod.calculation` → `MeasurementCalculation` ($ref, one)
+- `MeasurementMethod.inputs` → `MeasurementInput` ($ref, many)
 - `Member.permissions` → `Permission` ($ref, many)
 - `Permission.memberId` → `Member` (id, one)
 - `Member.roles` → `Role` ($ref, many)

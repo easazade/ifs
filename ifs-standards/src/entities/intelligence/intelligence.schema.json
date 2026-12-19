@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ifs-standards.org/v0.1/schemas/entities/intelligence.schema.json",
+  "title": "Intelligence",
+  "description": "Identifies a configured intelligence capable of performing tasks.",
+  "type": "object",
+  "additionalProperties": true,
+  "allOf": [{ "$ref": "https://ifs-standards.org/v0.1/schemas/entities/entity.schema.json" }],
+  "properties": {
+    "id": {
+      "type": "string",
+      "x-ifs-id": true,
+      "pattern": "^Intelligence/[^/\\s]+$",
+      "description": "Globally unique identifier for this intelligence."
+    },
+    "entityType": {
+      "type": "string",
+      "const": "Intelligence",
+      "description": "Entity type discriminator. Always \"Intelligence\" for Intelligence entities."
+    }
+  },
+  "required": [],
+  "x-ifs-relationships": []
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ifs-standards.org/v0.1/schemas/entities/function.schema.json",
+  "title": "Function",
+  "description": "Identifies a reusable function that computes a result from inputs.",
+  "type": "object",
+  "additionalProperties": true,
+  "allOf": [{ "$ref": "https://ifs-standards.org/v0.1/schemas/entities/entity.schema.json" }],
+  "properties": {
+    "id": {
+      "type": "string",
+      "x-ifs-id": true,
+      "pattern": "^Function/[^/\\s]+$",
+      "description": "Globally unique identifier for this function."
+    },
+    "entityType": {
+      "type": "string",
+      "const": "Function",
+      "description": "Entity type discriminator. Always \"Function\" for Function entities."
+    }
+  },
+  "required": [],
+  "x-ifs-relationships": []
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ifs-standards.org/v0.1/schemas/entities/measurement-collection.schema.json",
+  "title": "MeasurementCollection",
+  "description": "Defines how and when to collect a measurement input.",
+  "type": "object",
+  "additionalProperties": true,
+  "allOf": [{ "$ref": "https://ifs-standards.org/v0.1/schemas/entities/entity.schema.json" }],
+  "properties": {
+    "id": {
+      "type": "string",
+      "x-ifs-id": true,
+      "pattern": "^MeasurementCollection/[^/\\s]+$",
+      "description": "Globally unique identifier for this measurement collection procedure."
+    },
+    "entityType": {
+      "type": "string",
+      "const": "MeasurementCollection",
+      "description": "Entity type discriminator. Always \"MeasurementCollection\" for MeasurementCollection entities."
+    },
+    "method": { "type": "string", "description": "Instructions for obtaining the input." },
+    "when": {
+      "$ref": "https://ifs-standards.org/v0.1/schemas/entities/when.schema.json",
+      "description": "Schedule for collecting the input."
+    }
+  },
+  "required": ["method"],
+  "x-ifs-relationships": []
+}

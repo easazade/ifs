@@ -31,11 +31,6 @@
     },
     "name": { "type": "string", "description": "Name of the metric." },
     "description": { "type": "string", "description": "Description of the metric." },
-    "measurementWay": {
-      "type": "string",
-      "enum": ["manual", "function", "intelligence"],
-      "description": "Way in which measurement is performed."
-    },
     "measurementType": {
       "type": "string",
       "enum": ["count", "ratio", "rate", "duration", "score", "composite"],
@@ -57,6 +52,6 @@
       "description": "IDs of entities to which this metric applies, in EntityType/ID form."
     }
   },
-  "required": ["name", "description", "measurementWay", "measurementType", "method"],
+  "required": ["name", "description", "measurementType", "method"],
   "x-ifs-relationships": []
 }

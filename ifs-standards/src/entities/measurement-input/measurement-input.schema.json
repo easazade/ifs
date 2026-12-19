@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ifs-standards.org/v0.1/schemas/entities/measurement-input.schema.json",
+  "title": "MeasurementInput",
+  "description": "Defines information needed for a measurement and how to collect it.",
+  "type": "object",
+  "additionalProperties": true,
+  "allOf": [{ "$ref": "https://ifs-standards.org/v0.1/schemas/entities/entity.schema.json" }],
+  "properties": {
+    "id": {
+      "type": "string",
+      "x-ifs-id": true,
+      "pattern": "^MeasurementInput/[^/\\s]+$",
+      "description": "Globally unique identifier for this measurement input."
+    },
+    "entityType": {
+      "type": "string",
+      "const": "MeasurementInput",
+      "description": "Entity type discriminator. Always \"MeasurementInput\" for MeasurementInput entities."
+    },
+    "name": { "type": "string", "description": "Name of the measurement input." },
+    "description": { "type": "string", "description": "Information this input provides." },
+    "sourceId": {
+      "type": "string",
+      "x-ifs-id": true,
+      "pattern": "^[A-Z][A-Za-z0-9]*/[^/\\s]+$",
+      "description": "ID of the entity supplying this input, in EntityType/ID form."
+    },
+    "collection": {
+      "$ref": "https://ifs-standards.org/v0.1/schemas/entities/measurement-collection.schema.json",
+      "description": "Procedure for collecting this input."
+    }
+  },
+  "required": ["name", "collection"],
+  "x-ifs-relationships": []
+}
