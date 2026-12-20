@@ -39,16 +39,16 @@ export class NestedVoteDto {
   createdAt?: string;
 
   @ApiPropertyOptional({
+    description: 'Timestamp when this entity record was last updated.',
+    format: 'date-time',
+  })
+  updatedAt?: string;
+
+  @ApiPropertyOptional({
     description: 'Label codes associated with this entity.',
     type: [String],
   })
   labelCodes?: Array<string>;
-
-  @ApiPropertyOptional({
-    description: 'Timestamp when this vote record was last updated.',
-    format: 'date-time',
-  })
-  updatedAt?: string;
 
   @ApiPropertyOptional({
     description: 'Identifier of the decision this vote participates in.',

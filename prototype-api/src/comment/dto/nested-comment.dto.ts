@@ -40,16 +40,16 @@ export class NestedCommentDto {
   createdAt?: string;
 
   @ApiPropertyOptional({
+    description: 'Timestamp when this entity record was last updated.',
+    format: 'date-time',
+  })
+  updatedAt?: string;
+
+  @ApiPropertyOptional({
     description: 'Label codes associated with this entity.',
     type: [String],
   })
   labelCodes?: Array<string>;
-
-  @ApiPropertyOptional({
-    description: 'Timestamp when this comment was last updated.',
-    format: 'date-time',
-  })
-  updatedAt?: string;
 
   [key: string]: unknown;
 }

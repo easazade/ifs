@@ -25,11 +25,6 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
         description:
           'Entity type discriminator. Always "Action" for Action entities.',
       },
-      updatedAt: {
-        type: 'string',
-        format: 'date-time',
-        description: 'Timestamp when this action record was last updated.',
-      },
       name: {
         type: 'string',
         description: 'Human-readable name of the action.',
@@ -453,11 +448,6 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
         description:
           'Optional human-readable note explaining this specific item.',
       },
-      updatedAt: {
-        type: 'string',
-        format: 'date-time',
-        description: 'Timestamp when this change item was last updated.',
-      },
     },
     required: [
       'resourceType',
@@ -690,11 +680,6 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
         },
         description: 'Any links related to this change.',
       },
-      updatedAt: {
-        type: 'string',
-        format: 'date-time',
-        description: 'Timestamp when this change was last updated.',
-      },
       mergedAt: {
         type: 'string',
         format: 'date-time',
@@ -747,11 +732,6 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
         const: 'Comment',
         description:
           'Entity type discriminator. Always "Comment" for Comment entities.',
-      },
-      updatedAt: {
-        type: 'string',
-        format: 'date-time',
-        description: 'Timestamp when this comment was last updated.',
       },
     },
     required: ['updatedAt'],
@@ -892,11 +872,6 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
         description:
           'Optional timestamp when this decision was rejected or produced a rejected outcome.',
       },
-      updatedAt: {
-        type: 'string',
-        format: 'date-time',
-        description: 'Timestamp when this decision record was last updated.',
-      },
       decidedAt: {
         type: 'string',
         format: 'date-time',
@@ -940,11 +915,6 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
         const: 'Delegation',
         description:
           'Entity type discriminator. Always "Delegation" for Delegation entities.',
-      },
-      updatedAt: {
-        type: 'string',
-        format: 'date-time',
-        description: 'Timestamp when this delegation record was last updated.',
       },
       permissionId: {
         type: 'string',
@@ -1034,6 +1004,11 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
         format: 'date-time',
         description: 'Timestamp when this entity record was created.',
       },
+      updatedAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was last updated.',
+      },
       labelCodes: {
         type: 'array',
         items: {
@@ -1095,6 +1070,9 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
       {
         $ref: 'https://ifs-standards.org/v0.1/schemas/entities/entity.schema.json',
       },
+      {
+        $ref: 'https://ifs-standards.org/v0.1/schemas/entities/operation.schema.json',
+      },
     ],
     properties: {
       id: {
@@ -1137,12 +1115,6 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
           const: 'Geographic Area',
           description:
             'Entity type discriminator. Always "Geographic Area" for Geographic Area entities.',
-        },
-        updatedAt: {
-          type: 'string',
-          format: 'date-time',
-          description:
-            'Timestamp when this geographic area record was last updated.',
         },
         polygons: {
           type: 'array',
@@ -1204,11 +1176,6 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
       description: {
         type: 'string',
         description: 'Purpose and context of this group.',
-      },
-      updatedAt: {
-        type: 'string',
-        format: 'date-time',
-        description: 'Timestamp when this group record was last updated.',
       },
     },
     required: ['name', 'updatedAt'],
@@ -1377,11 +1344,6 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
       code: {
         type: 'string',
         description: 'Code for this label.',
-      },
-      updatedAt: {
-        type: 'string',
-        format: 'date-time',
-        description: 'Timestamp when this label was last updated.',
       },
     },
     required: ['updatedAt', 'name', 'description'],
@@ -1748,11 +1710,6 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
         description:
           'Whether this member is considered an owner of the system.',
       },
-      updatedAt: {
-        type: 'string',
-        format: 'date-time',
-        description: 'Timestamp when this member record was last updated.',
-      },
     },
     required: ['name', 'roles', 'permissions', 'isOwner', 'updatedAt'],
     'x-ifs-relationships': [
@@ -1837,11 +1794,6 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
         description:
           'Entity type discriminator. Always "Metric" for Metric entities.',
       },
-      updatedAt: {
-        type: 'string',
-        format: 'date-time',
-        description: 'Timestamp when this metric record was last updated.',
-      },
       name: {
         type: 'string',
         description: 'Name of the metric.',
@@ -1905,11 +1857,6 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
         const: 'Observation',
         description:
           'Entity type discriminator. Always "Observation" for Observation entities.',
-      },
-      updatedAt: {
-        type: 'string',
-        format: 'date-time',
-        description: 'Timestamp when this observation record was last updated.',
       },
       description: {
         type: 'string',
@@ -1985,6 +1932,43 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
     required: ['startsAt'],
     'x-ifs-relationships': [],
   },
+  'https://ifs-standards.org/v0.1/schemas/entities/operation.schema.json': {
+    $schema: 'https://json-schema.org/draft/2020-12/schema',
+    $id: 'https://ifs-standards.org/v0.1/schemas/entities/operation.schema.json',
+    title: 'Operation',
+    description:
+      'Abstract base for Function and Task. Defines a unit of work and its intended outcome independently of how or by whom it is performed. Each OperationExecution records the progress, actual outcome, report, and outputs of one execution.',
+    type: 'object',
+    additionalProperties: true,
+    'x-ifs-abstract': true,
+    allOf: [
+      {
+        $ref: 'https://ifs-standards.org/v0.1/schemas/entities/entity.schema.json',
+      },
+    ],
+    properties: {
+      name: {
+        type: 'string',
+        minLength: 1,
+        description: 'Human-readable name of the operation.',
+      },
+      description: {
+        type: 'string',
+        minLength: 1,
+        description: 'Work to be performed.',
+      },
+      intendedOutcome: {
+        type: 'string',
+        minLength: 1,
+        description: 'Result the operation is intended to achieve.',
+      },
+      when: {
+        $ref: 'https://ifs-standards.org/v0.1/schemas/entities/when.schema.json',
+        description: 'Schedule for performing the operation.',
+      },
+    },
+    required: ['name', 'description', 'intendedOutcome'],
+  },
   'https://ifs-standards.org/v0.1/schemas/entities/organization.schema.json': {
     $schema: 'https://json-schema.org/draft/2020-12/schema',
     $id: 'https://ifs-standards.org/v0.1/schemas/entities/organization.schema.json',
@@ -2010,12 +1994,6 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
         const: 'Organization',
         description:
           'Entity type discriminator. Always "Organization" for Organization entities.',
-      },
-      updatedAt: {
-        type: 'string',
-        format: 'date-time',
-        description:
-          'Timestamp when this organization record was last updated.',
       },
     },
     required: ['updatedAt'],
@@ -2145,11 +2123,6 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
         description:
           'Lifecycle state of the permission. Example values may include drafted, under-review, active, suspended, or revoked.',
       },
-      updatedAt: {
-        type: 'string',
-        format: 'date-time',
-        description: 'Timestamp when this permission record was last updated.',
-      },
       expiresAt: {
         type: 'string',
         format: 'date-time',
@@ -2185,11 +2158,6 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
         const: 'Place',
         description:
           'Entity type discriminator. Always "Place" for Place entities.',
-      },
-      updatedAt: {
-        type: 'string',
-        format: 'date-time',
-        description: 'Timestamp when this place record was last updated.',
       },
       name: {
         type: 'string',
@@ -2378,12 +2346,6 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
           description:
             'Entity type discriminator. Always "RelationshipType" for RelationshipType entities.',
         },
-        updatedAt: {
-          type: 'string',
-          format: 'date-time',
-          description:
-            'Timestamp when this relationship type was last updated.',
-        },
         type: {
           type: 'string',
           minLength: 1,
@@ -2464,12 +2426,6 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
         const: 'Relationship',
         description:
           'Entity type discriminator. Always "Relationship" for Relationship entities.',
-      },
-      updatedAt: {
-        type: 'string',
-        format: 'date-time',
-        description:
-          'Timestamp when this relationship record was last updated.',
       },
       relationshipTypeId: {
         type: 'string',
@@ -2552,11 +2508,6 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
           description:
             'Entity type discriminator. Always "ReviewComment" for ReviewComment entities.',
         },
-        updatedAt: {
-          type: 'string',
-          format: 'date-time',
-          description: 'Timestamp when this review comment was last updated.',
-        },
       },
       required: ['updatedAt'],
       'x-ifs-relationships': [],
@@ -2629,11 +2580,6 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
         ],
         description: 'Lifecycle state of the role.',
       },
-      updatedAt: {
-        type: 'string',
-        format: 'date-time',
-        description: 'Timestamp when this role record was last updated.',
-      },
       expiresAt: {
         type: 'string',
         format: 'date-time',
@@ -2675,11 +2621,6 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
         const: 'Rule',
         description:
           'Entity type discriminator. Always "Rule" for Rule entities.',
-      },
-      updatedAt: {
-        type: 'string',
-        format: 'date-time',
-        description: 'Timestamp when this rule record was last updated.',
       },
     },
     required: ['updatedAt'],
@@ -2773,11 +2714,6 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
         description:
           'Embedded scope-local rules for inclusion, exclusion, inheritance, or conflict resolution. This is not a referenced entity because boundary logic may be implementation-specific.',
       },
-      updatedAt: {
-        type: 'string',
-        format: 'date-time',
-        description: 'Timestamp when this scope record was last updated.',
-      },
     },
     required: ['name', 'type', 'state', 'updatedAt'],
     anyOf: [
@@ -2848,11 +2784,6 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
         description:
           'Entity type discriminator. Always "Vote" for Vote entities.',
       },
-      updatedAt: {
-        type: 'string',
-        format: 'date-time',
-        description: 'Timestamp when this vote record was last updated.',
-      },
       decisionId: {
         type: 'string',
         'x-ifs-id': true,
@@ -2906,13 +2837,6 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
         const: 'When',
         description:
           'Entity type discriminator. Always "When" for When entities.',
-      },
-      updatedAt: {
-        type: 'string',
-        format: 'date-time',
-        pattern: 'Z$',
-        description:
-          'UTC timestamp when this schedule record was last updated.',
       },
       timezone: {
         type: 'string',
@@ -3028,17 +2952,17 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         format: 'date-time',
         description: 'Timestamp when this entity record was created.',
       },
+      updatedAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was last updated.',
+      },
       labelCodes: {
         type: 'array',
         items: {
           type: 'string',
         },
         description: 'Label codes associated with this entity.',
-      },
-      updatedAt: {
-        type: 'string',
-        format: 'date-time',
-        description: 'Timestamp when this action record was last updated.',
       },
       name: {
         type: 'string',
@@ -3195,6 +3119,11 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         format: 'date-time',
         description: 'Timestamp when this entity record was created.',
       },
+      updatedAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was last updated.',
+      },
       labelCodes: {
         type: 'array',
         items: {
@@ -3321,6 +3250,11 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         type: 'string',
         format: 'date-time',
         description: 'Timestamp when this entity record was created.',
+      },
+      updatedAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was last updated.',
       },
       labelCodes: {
         type: 'array',
@@ -3465,6 +3399,11 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         format: 'date-time',
         description: 'Timestamp when this entity record was created.',
       },
+      updatedAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was last updated.',
+      },
       labelCodes: {
         type: 'array',
         items: {
@@ -3566,6 +3505,11 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         format: 'date-time',
         description: 'Timestamp when this entity record was created.',
       },
+      updatedAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was last updated.',
+      },
       labelCodes: {
         type: 'array',
         items: {
@@ -3648,6 +3592,11 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         type: 'string',
         format: 'date-time',
         description: 'Timestamp when this entity record was created.',
+      },
+      updatedAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was last updated.',
       },
       labelCodes: {
         type: 'array',
@@ -3779,11 +3728,6 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         },
         description: 'Any links related to this change.',
       },
-      updatedAt: {
-        type: 'string',
-        format: 'date-time',
-        description: 'Timestamp when this change was last updated.',
-      },
       mergedAt: {
         type: 'string',
         format: 'date-time',
@@ -3872,6 +3816,11 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         format: 'date-time',
         description: 'Timestamp when this entity record was created.',
       },
+      updatedAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was last updated.',
+      },
       labelCodes: {
         type: 'array',
         items: {
@@ -3915,11 +3864,6 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         type: 'string',
         description:
           'Optional human-readable note explaining this specific item.',
-      },
-      updatedAt: {
-        type: 'string',
-        format: 'date-time',
-        description: 'Timestamp when this change item was last updated.',
       },
     },
     required: [
@@ -4062,17 +4006,17 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         format: 'date-time',
         description: 'Timestamp when this entity record was created.',
       },
+      updatedAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was last updated.',
+      },
       labelCodes: {
         type: 'array',
         items: {
           type: 'string',
         },
         description: 'Label codes associated with this entity.',
-      },
-      updatedAt: {
-        type: 'string',
-        format: 'date-time',
-        description: 'Timestamp when this comment was last updated.',
       },
     },
     required: [
@@ -4138,6 +4082,11 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         type: 'string',
         format: 'date-time',
         description: 'Timestamp when this entity record was created.',
+      },
+      updatedAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was last updated.',
       },
       labelCodes: {
         type: 'array',
@@ -4257,11 +4206,6 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         description:
           'Optional timestamp when this decision was rejected or produced a rejected outcome.',
       },
-      updatedAt: {
-        type: 'string',
-        format: 'date-time',
-        description: 'Timestamp when this decision record was last updated.',
-      },
       decidedAt: {
         type: 'string',
         format: 'date-time',
@@ -4341,17 +4285,17 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         format: 'date-time',
         description: 'Timestamp when this entity record was created.',
       },
+      updatedAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was last updated.',
+      },
       labelCodes: {
         type: 'array',
         items: {
           type: 'string',
         },
         description: 'Label codes associated with this entity.',
-      },
-      updatedAt: {
-        type: 'string',
-        format: 'date-time',
-        description: 'Timestamp when this delegation record was last updated.',
       },
       permissionId: {
         type: 'string',
@@ -4465,6 +4409,11 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         format: 'date-time',
         description: 'Timestamp when this entity record was created.',
       },
+      updatedAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was last updated.',
+      },
       labelCodes: {
         type: 'array',
         items: {
@@ -4548,6 +4497,11 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         format: 'date-time',
         description: 'Timestamp when this entity record was created.',
       },
+      updatedAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was last updated.',
+      },
       labelCodes: {
         type: 'array',
         items: {
@@ -4555,8 +4509,35 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         },
         description: 'Label codes associated with this entity.',
       },
+      name: {
+        type: 'string',
+        minLength: 1,
+        description: 'Human-readable name of the operation.',
+      },
+      description: {
+        type: 'string',
+        minLength: 1,
+        description: 'Work to be performed.',
+      },
+      intendedOutcome: {
+        type: 'string',
+        minLength: 1,
+        description: 'Result the operation is intended to achieve.',
+      },
+      when: {
+        $ref: 'https://ifs-standards.org/v0.1/schemas/entities/when.schema.json',
+        description: 'Schedule for performing the operation.',
+      },
     },
-    required: ['id', 'entityType', 'entityDocumentationUrl', 'createdAt'],
+    required: [
+      'id',
+      'entityType',
+      'entityDocumentationUrl',
+      'createdAt',
+      'name',
+      'description',
+      'intendedOutcome',
+    ],
     'x-ifs-relationships': [],
   },
   geographic_area: {
@@ -4614,18 +4595,17 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         format: 'date-time',
         description: 'Timestamp when this entity record was created.',
       },
+      updatedAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was last updated.',
+      },
       labelCodes: {
         type: 'array',
         items: {
           type: 'string',
         },
         description: 'Label codes associated with this entity.',
-      },
-      updatedAt: {
-        type: 'string',
-        format: 'date-time',
-        description:
-          'Timestamp when this geographic area record was last updated.',
       },
       polygons: {
         type: 'array',
@@ -4717,6 +4697,11 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         format: 'date-time',
         description: 'Timestamp when this entity record was created.',
       },
+      updatedAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was last updated.',
+      },
       labelCodes: {
         type: 'array',
         items: {
@@ -4732,11 +4717,6 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
       description: {
         type: 'string',
         description: 'Purpose and context of this group.',
-      },
-      updatedAt: {
-        type: 'string',
-        format: 'date-time',
-        description: 'Timestamp when this group record was last updated.',
       },
     },
     required: [
@@ -4855,6 +4835,11 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         format: 'date-time',
         description: 'Timestamp when this entity record was created.',
       },
+      updatedAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was last updated.',
+      },
       labelCodes: {
         type: 'array',
         items: {
@@ -4922,6 +4907,11 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         type: 'string',
         format: 'date-time',
         description: 'Timestamp when this entity record was created.',
+      },
+      updatedAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was last updated.',
       },
       labelCodes: {
         type: 'array',
@@ -5005,6 +4995,11 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         format: 'date-time',
         description: 'Timestamp when this entity record was created.',
       },
+      updatedAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was last updated.',
+      },
       labelCodes: {
         type: 'array',
         items: {
@@ -5027,11 +5022,6 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
       code: {
         type: 'string',
         description: 'Code for this label.',
-      },
-      updatedAt: {
-        type: 'string',
-        format: 'date-time',
-        description: 'Timestamp when this label was last updated.',
       },
     },
     required: [
@@ -5101,6 +5091,11 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         type: 'string',
         format: 'date-time',
         description: 'Timestamp when this entity record was created.',
+      },
+      updatedAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was last updated.',
       },
       labelCodes: {
         type: 'array',
@@ -5258,6 +5253,11 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         format: 'date-time',
         description: 'Timestamp when this entity record was created.',
       },
+      updatedAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was last updated.',
+      },
       labelCodes: {
         type: 'array',
         items: {
@@ -5363,6 +5363,11 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         format: 'date-time',
         description: 'Timestamp when this entity record was created.',
       },
+      updatedAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was last updated.',
+      },
       labelCodes: {
         type: 'array',
         items: {
@@ -5445,6 +5450,11 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         type: 'string',
         format: 'date-time',
         description: 'Timestamp when this entity record was created.',
+      },
+      updatedAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was last updated.',
       },
       labelCodes: {
         type: 'array',
@@ -5539,6 +5549,11 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         type: 'string',
         format: 'date-time',
         description: 'Timestamp when this entity record was created.',
+      },
+      updatedAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was last updated.',
       },
       labelCodes: {
         type: 'array',
@@ -5635,6 +5650,11 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         format: 'date-time',
         description: 'Timestamp when this entity record was created.',
       },
+      updatedAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was last updated.',
+      },
       labelCodes: {
         type: 'array',
         items: {
@@ -5663,11 +5683,6 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         type: 'boolean',
         description:
           'Whether this member is considered an owner of the system.',
-      },
-      updatedAt: {
-        type: 'string',
-        format: 'date-time',
-        description: 'Timestamp when this member record was last updated.',
       },
     },
     required: [
@@ -5796,17 +5811,17 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         format: 'date-time',
         description: 'Timestamp when this entity record was created.',
       },
+      updatedAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was last updated.',
+      },
       labelCodes: {
         type: 'array',
         items: {
           type: 'string',
         },
         description: 'Label codes associated with this entity.',
-      },
-      updatedAt: {
-        type: 'string',
-        format: 'date-time',
-        description: 'Timestamp when this metric record was last updated.',
       },
       name: {
         type: 'string',
@@ -5912,17 +5927,17 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         format: 'date-time',
         description: 'Timestamp when this entity record was created.',
       },
+      updatedAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was last updated.',
+      },
       labelCodes: {
         type: 'array',
         items: {
           type: 'string',
         },
         description: 'Label codes associated with this entity.',
-      },
-      updatedAt: {
-        type: 'string',
-        format: 'date-time',
-        description: 'Timestamp when this observation record was last updated.',
       },
       description: {
         type: 'string',
@@ -6016,6 +6031,11 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         format: 'date-time',
         description: 'Timestamp when this entity record was created.',
       },
+      updatedAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was last updated.',
+      },
       labelCodes: {
         type: 'array',
         items: {
@@ -6103,18 +6123,17 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         format: 'date-time',
         description: 'Timestamp when this entity record was created.',
       },
+      updatedAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was last updated.',
+      },
       labelCodes: {
         type: 'array',
         items: {
           type: 'string',
         },
         description: 'Label codes associated with this entity.',
-      },
-      updatedAt: {
-        type: 'string',
-        format: 'date-time',
-        description:
-          'Timestamp when this organization record was last updated.',
       },
     },
     required: [
@@ -6234,6 +6253,11 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         format: 'date-time',
         description: 'Timestamp when this entity record was created.',
       },
+      updatedAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was last updated.',
+      },
       labelCodes: {
         type: 'array',
         items: {
@@ -6287,11 +6311,6 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         enum: ['granted', 'under-review', 'revoked', 'drafted'],
         description:
           'Lifecycle state of the permission. Example values may include drafted, under-review, active, suspended, or revoked.',
-      },
-      updatedAt: {
-        type: 'string',
-        format: 'date-time',
-        description: 'Timestamp when this permission record was last updated.',
       },
       expiresAt: {
         type: 'string',
@@ -6369,17 +6388,17 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         format: 'date-time',
         description: 'Timestamp when this entity record was created.',
       },
+      updatedAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was last updated.',
+      },
       labelCodes: {
         type: 'array',
         items: {
           type: 'string',
         },
         description: 'Label codes associated with this entity.',
-      },
-      updatedAt: {
-        type: 'string',
-        format: 'date-time',
-        description: 'Timestamp when this place record was last updated.',
       },
       name: {
         type: 'string',
@@ -6487,6 +6506,11 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         format: 'date-time',
         description: 'Timestamp when this entity record was created.',
       },
+      updatedAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was last updated.',
+      },
       labelCodes: {
         type: 'array',
         items: {
@@ -6568,6 +6592,11 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         type: 'string',
         format: 'date-time',
         description: 'Timestamp when this entity record was created.',
+      },
+      updatedAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was last updated.',
       },
       labelCodes: {
         type: 'array',
@@ -6735,18 +6764,17 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         format: 'date-time',
         description: 'Timestamp when this entity record was created.',
       },
+      updatedAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was last updated.',
+      },
       labelCodes: {
         type: 'array',
         items: {
           type: 'string',
         },
         description: 'Label codes associated with this entity.',
-      },
-      updatedAt: {
-        type: 'string',
-        format: 'date-time',
-        description:
-          'Timestamp when this relationship record was last updated.',
       },
       relationshipTypeId: {
         type: 'string',
@@ -6866,17 +6894,17 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         format: 'date-time',
         description: 'Timestamp when this entity record was created.',
       },
+      updatedAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was last updated.',
+      },
       labelCodes: {
         type: 'array',
         items: {
           type: 'string',
         },
         description: 'Label codes associated with this entity.',
-      },
-      updatedAt: {
-        type: 'string',
-        format: 'date-time',
-        description: 'Timestamp when this relationship type was last updated.',
       },
       type: {
         type: 'string',
@@ -6992,17 +7020,17 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         format: 'date-time',
         description: 'Timestamp when this entity record was created.',
       },
+      updatedAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was last updated.',
+      },
       labelCodes: {
         type: 'array',
         items: {
           type: 'string',
         },
         description: 'Label codes associated with this entity.',
-      },
-      updatedAt: {
-        type: 'string',
-        format: 'date-time',
-        description: 'Timestamp when this review comment was last updated.',
       },
     },
     required: [
@@ -7069,6 +7097,11 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         format: 'date-time',
         description: 'Timestamp when this entity record was created.',
       },
+      updatedAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was last updated.',
+      },
       labelCodes: {
         type: 'array',
         items: {
@@ -7119,11 +7152,6 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
           'expired',
         ],
         description: 'Lifecycle state of the role.',
-      },
-      updatedAt: {
-        type: 'string',
-        format: 'date-time',
-        description: 'Timestamp when this role record was last updated.',
       },
       expiresAt: {
         type: 'string',
@@ -7202,17 +7230,17 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         format: 'date-time',
         description: 'Timestamp when this entity record was created.',
       },
+      updatedAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was last updated.',
+      },
       labelCodes: {
         type: 'array',
         items: {
           type: 'string',
         },
         description: 'Label codes associated with this entity.',
-      },
-      updatedAt: {
-        type: 'string',
-        format: 'date-time',
-        description: 'Timestamp when this rule record was last updated.',
       },
     },
     required: [
@@ -7278,6 +7306,11 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         type: 'string',
         format: 'date-time',
         description: 'Timestamp when this entity record was created.',
+      },
+      updatedAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was last updated.',
       },
       labelCodes: {
         type: 'array',
@@ -7349,11 +7382,6 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         additionalProperties: true,
         description:
           'Embedded scope-local rules for inclusion, exclusion, inheritance, or conflict resolution. This is not a referenced entity because boundary logic may be implementation-specific.',
-      },
-      updatedAt: {
-        type: 'string',
-        format: 'date-time',
-        description: 'Timestamp when this scope record was last updated.',
       },
     },
     required: [
@@ -7437,17 +7465,17 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         format: 'date-time',
         description: 'Timestamp when this entity record was created.',
       },
+      updatedAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was last updated.',
+      },
       labelCodes: {
         type: 'array',
         items: {
           type: 'string',
         },
         description: 'Label codes associated with this entity.',
-      },
-      updatedAt: {
-        type: 'string',
-        format: 'date-time',
-        description: 'Timestamp when this vote record was last updated.',
       },
       decisionId: {
         type: 'string',
@@ -7543,19 +7571,17 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         format: 'date-time',
         description: 'Timestamp when this entity record was created.',
       },
+      updatedAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was last updated.',
+      },
       labelCodes: {
         type: 'array',
         items: {
           type: 'string',
         },
         description: 'Label codes associated with this entity.',
-      },
-      updatedAt: {
-        type: 'string',
-        format: 'date-time',
-        pattern: 'Z$',
-        description:
-          'UTC timestamp when this schedule record was last updated.',
       },
       timezone: {
         type: 'string',

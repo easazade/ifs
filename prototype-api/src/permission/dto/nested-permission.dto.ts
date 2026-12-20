@@ -41,6 +41,12 @@ export class NestedPermissionDto {
   createdAt?: string;
 
   @ApiPropertyOptional({
+    description: 'Timestamp when this entity record was last updated.',
+    format: 'date-time',
+  })
+  updatedAt?: string;
+
+  @ApiPropertyOptional({
     description: 'Label codes associated with this entity.',
     type: [String],
   })
@@ -91,12 +97,6 @@ export class NestedPermissionDto {
     enum: ['granted', 'under-review', 'revoked', 'drafted'],
   })
   state?: 'granted' | 'under-review' | 'revoked' | 'drafted';
-
-  @ApiPropertyOptional({
-    description: 'Timestamp when this permission record was last updated.',
-    format: 'date-time',
-  })
-  updatedAt?: string;
 
   @ApiPropertyOptional({
     description:

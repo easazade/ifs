@@ -16,11 +16,6 @@
       "type": "string",
       "const": "ReviewComment",
       "description": "Entity type discriminator. Always \"ReviewComment\" for ReviewComment entities."
-    },
-    "updatedAt": {
-      "type": "string",
-      "format": "date-time",
-      "description": "Timestamp when this review comment was last updated."
     }
   },
   "required": ["updatedAt"],

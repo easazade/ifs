@@ -50,6 +50,12 @@ export class GroupResponseDto {
   })
   createdAt: string;
 
+  @ApiProperty({
+    description: 'Timestamp when this entity record was last updated.',
+    format: 'date-time',
+  })
+  updatedAt: string;
+
   @ApiPropertyOptional({
     description: 'Label codes associated with this entity.',
     type: [String],
@@ -64,12 +70,6 @@ export class GroupResponseDto {
 
   @ApiPropertyOptional({ description: 'Purpose and context of this group.' })
   description?: string;
-
-  @ApiProperty({
-    description: 'Timestamp when this group record was last updated.',
-    format: 'date-time',
-  })
-  updatedAt: string;
 
   [key: string]: unknown;
 }

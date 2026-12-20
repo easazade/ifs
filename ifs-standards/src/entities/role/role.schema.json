@@ -45,11 +45,6 @@
       "enum": ["drafted", "under-review", "active", "suspended", "revoked", "expired"],
       "description": "Lifecycle state of the role."
     },
-    "updatedAt": {
-      "type": "string",
-      "format": "date-time",
-      "description": "Timestamp when this role record was last updated."
-    },
     "expiresAt": {
       "type": "string",
       "format": "date-time",

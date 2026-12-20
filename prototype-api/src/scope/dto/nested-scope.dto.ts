@@ -40,6 +40,12 @@ export class NestedScopeDto {
   createdAt?: string;
 
   @ApiPropertyOptional({
+    description: 'Timestamp when this entity record was last updated.',
+    format: 'date-time',
+  })
+  updatedAt?: string;
+
+  @ApiPropertyOptional({
     description: 'Label codes associated with this entity.',
     type: [String],
   })
@@ -103,12 +109,6 @@ export class NestedScopeDto {
     additionalProperties: true,
   })
   boundaryRules?: Record<string, unknown>;
-
-  @ApiPropertyOptional({
-    description: 'Timestamp when this scope record was last updated.',
-    format: 'date-time',
-  })
-  updatedAt?: string;
 
   [key: string]: unknown;
 }

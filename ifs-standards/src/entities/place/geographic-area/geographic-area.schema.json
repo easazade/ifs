@@ -17,11 +17,6 @@
       "const": "Geographic Area",
       "description": "Entity type discriminator. Always \"Geographic Area\" for Geographic Area entities."
     },
-    "updatedAt": {
-      "type": "string",
-      "format": "date-time",
-      "description": "Timestamp when this geographic area record was last updated."
-    },
     "polygons": {
       "type": "array",
       "items": {

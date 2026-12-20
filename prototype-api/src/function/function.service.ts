@@ -8,7 +8,14 @@ import { CreateFunctionDto } from './dto/create-function.dto.js';
 import { FunctionResponseDto } from './dto/function-response.dto.js';
 import { UpdateFunctionDto } from './dto/update-function.dto.js';
 
-const relations = [] as const;
+const relations = [
+  {
+    property: 'when',
+    table: 'when',
+    isArray: false,
+    readOnly: false,
+  },
+] as const;
 
 @Injectable()
 export class FunctionService {

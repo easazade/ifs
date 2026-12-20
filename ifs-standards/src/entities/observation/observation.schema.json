@@ -17,11 +17,6 @@
       "const": "Observation",
       "description": "Entity type discriminator. Always \"Observation\" for Observation entities."
     },
-    "updatedAt": {
-      "type": "string",
-      "format": "date-time",
-      "description": "Timestamp when this observation record was last updated."
-    },
     "description": { "type": "string", "description": "Description of what was observed." },
     "locations": {
       "type": "array",

@@ -1,4 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { WhenResponseDto } from '../../when/dto/when-response.dto.js';
 
 export class FunctionResponseDto {
   @ApiProperty({
@@ -51,10 +52,37 @@ export class FunctionResponseDto {
   createdAt: string;
 
   @ApiPropertyOptional({
+    description: 'Timestamp when this entity record was last updated.',
+    format: 'date-time',
+  })
+  updatedAt?: string;
+
+  @ApiPropertyOptional({
     description: 'Label codes associated with this entity.',
     type: [String],
   })
   labelCodes?: Array<string>;
+
+  @ApiProperty({
+    description: 'Human-readable name of the operation.',
+    minLength: 1,
+  })
+  name: string;
+
+  @ApiProperty({ description: 'Work to be performed.', minLength: 1 })
+  description: string;
+
+  @ApiProperty({
+    description: 'Result the operation is intended to achieve.',
+    minLength: 1,
+  })
+  intendedOutcome: string;
+
+  @ApiPropertyOptional({
+    description: 'Schedule for performing the operation.',
+    type: () => WhenResponseDto,
+  })
+  when?: WhenResponseDto | { id: string };
 
   [key: string]: unknown;
 }

@@ -17,11 +17,6 @@
       "const": "Delegation",
       "description": "Entity type discriminator. Always \"Delegation\" for Delegation entities."
     },
-    "updatedAt": {
-      "type": "string",
-      "format": "date-time",
-      "description": "Timestamp when this delegation record was last updated."
-    },
     "permissionId": {
       "type": "string",
       "x-ifs-id": true,

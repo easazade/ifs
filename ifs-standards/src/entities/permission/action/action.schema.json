@@ -17,11 +17,6 @@
       "const": "Action",
       "description": "Entity type discriminator. Always \"Action\" for Action entities."
     },
-    "updatedAt": {
-      "type": "string",
-      "format": "date-time",
-      "description": "Timestamp when this action record was last updated."
-    },
     "name": { "type": "string", "description": "Human-readable name of the action." },
     "uniqueName": {
       "type": "string",

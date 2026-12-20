@@ -51,17 +51,17 @@ export class ObservationResponseDto {
   })
   createdAt: string;
 
+  @ApiProperty({
+    description: 'Timestamp when this entity record was last updated.',
+    format: 'date-time',
+  })
+  updatedAt: string;
+
   @ApiPropertyOptional({
     description: 'Label codes associated with this entity.',
     type: [String],
   })
   labelCodes?: Array<string>;
-
-  @ApiProperty({
-    description: 'Timestamp when this observation record was last updated.',
-    format: 'date-time',
-  })
-  updatedAt: string;
 
   @ApiProperty({ description: 'Description of what was observed.' })
   description: string;

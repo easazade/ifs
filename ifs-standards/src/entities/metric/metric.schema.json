@@ -24,11 +24,6 @@
       "const": "Metric",
       "description": "Entity type discriminator. Always \"Metric\" for Metric entities."
     },
-    "updatedAt": {
-      "type": "string",
-      "format": "date-time",
-      "description": "Timestamp when this metric record was last updated."
-    },
     "name": { "type": "string", "description": "Name of the metric." },
     "description": { "type": "string", "description": "Description of the metric." },
     "measurementType": {

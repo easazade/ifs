@@ -26,11 +26,6 @@
     "when": {
       "$ref": "https://ifs-standards.org/v0.1/schemas/entities/when.schema.json",
       "description": "Schedule for performing the operation."
-    },
-    "updatedAt": {
-      "type": "string",
-      "format": "date-time",
-      "description": "Timestamp when the operation definition was last updated."
     }
   },
   "required": ["name", "description", "intendedOutcome"]

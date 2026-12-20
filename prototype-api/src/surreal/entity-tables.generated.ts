@@ -155,7 +155,14 @@ export const entityRelations: Record<
     },
   ],
   forum: [],
-  function: [],
+  function: [
+    {
+      property: 'when',
+      table: 'when',
+      isArray: false,
+      readOnly: false,
+    },
+  ],
   geographic_area: [],
   group: [],
   intelligence: [],

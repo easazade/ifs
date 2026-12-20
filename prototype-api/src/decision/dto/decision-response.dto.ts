@@ -53,6 +53,12 @@ export class DecisionResponseDto {
   })
   createdAt: string;
 
+  @ApiProperty({
+    description: 'Timestamp when this entity record was last updated.',
+    format: 'date-time',
+  })
+  updatedAt: string;
+
   @ApiPropertyOptional({
     description: 'Label codes associated with this entity.',
     type: [String],
@@ -177,12 +183,6 @@ export class DecisionResponseDto {
     format: 'date-time',
   })
   rejectedAt?: string;
-
-  @ApiProperty({
-    description: 'Timestamp when this decision record was last updated.',
-    format: 'date-time',
-  })
-  updatedAt: string;
 
   @ApiPropertyOptional({
     description: 'Timestamp when this decision record was decided.',

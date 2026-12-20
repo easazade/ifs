@@ -40,6 +40,12 @@ export class NestedLabelDto {
   createdAt?: string;
 
   @ApiPropertyOptional({
+    description: 'Timestamp when this entity record was last updated.',
+    format: 'date-time',
+  })
+  updatedAt?: string;
+
+  @ApiPropertyOptional({
     description: 'Label codes associated with this entity.',
     type: [String],
   })
@@ -56,12 +62,6 @@ export class NestedLabelDto {
 
   @ApiPropertyOptional({ description: 'Code for this label.' })
   code?: string;
-
-  @ApiPropertyOptional({
-    description: 'Timestamp when this label was last updated.',
-    format: 'date-time',
-  })
-  updatedAt?: string;
 
   [key: string]: unknown;
 }

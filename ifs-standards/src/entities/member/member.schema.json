@@ -27,12 +27,7 @@
       "type": "array",
       "items": { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/permission.schema.json" }
     },
-    "isOwner": { "type": "boolean", "description": "Whether this member is considered an owner of the system." },
-    "updatedAt": {
-      "type": "string",
-      "format": "date-time",
-      "description": "Timestamp when this member record was last updated."
-    }
+    "isOwner": { "type": "boolean", "description": "Whether this member is considered an owner of the system." }
   },
   "required": ["name", "roles", "permissions", "isOwner", "updatedAt"],
   "x-ifs-relationships": [

@@ -1,4 +1,5 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
+import { NestedWhenDto } from '../../when/dto/nested-when.dto.js';
 
 export class NestedFunctionDto {
   @ApiPropertyOptional({
@@ -40,10 +41,37 @@ export class NestedFunctionDto {
   createdAt?: string;
 
   @ApiPropertyOptional({
+    description: 'Timestamp when this entity record was last updated.',
+    format: 'date-time',
+  })
+  updatedAt?: string;
+
+  @ApiPropertyOptional({
     description: 'Label codes associated with this entity.',
     type: [String],
   })
   labelCodes?: Array<string>;
+
+  @ApiPropertyOptional({
+    description: 'Human-readable name of the operation.',
+    minLength: 1,
+  })
+  name?: string;
+
+  @ApiPropertyOptional({ description: 'Work to be performed.', minLength: 1 })
+  description?: string;
+
+  @ApiPropertyOptional({
+    description: 'Result the operation is intended to achieve.',
+    minLength: 1,
+  })
+  intendedOutcome?: string;
+
+  @ApiPropertyOptional({
+    description: 'Schedule for performing the operation.',
+    type: () => NestedWhenDto,
+  })
+  when?: NestedWhenDto;
 
   [key: string]: unknown;
 }

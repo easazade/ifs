@@ -39,6 +39,7 @@ describe('abstract Entity base schema', () => {
       'entityDocumentationUrl',
       'documentationUrl',
       'createdAt',
+      'updatedAt',
     ]);
     expect(schema.required).toEqual(['id', 'entityType', 'entityDocumentationUrl', 'createdAt']);
     expect(schema.properties.entityType).not.toHaveProperty('const');
@@ -81,6 +82,8 @@ describe('abstract Entity base schema', () => {
     expect(validate({ ...record, entityType: 1 })).toBe(false);
     expect(validate({ ...record, entityDocumentationUrl: 'not a URI' })).toBe(false);
     expect(validate({ ...record, createdAt: 'not a timestamp' })).toBe(false);
+    expect(validateAction({ ...record, name: 'Approve', updatedAt: record.createdAt })).toBe(true);
+    expect(validateAction({ ...record, name: 'Approve', updatedAt: 'not a timestamp' })).toBe(false);
   });
 
   it('supports flat composition with concrete ID and discriminator refinements', () => {

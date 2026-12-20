@@ -43,6 +43,12 @@ export class NestedDecisionDto {
   createdAt?: string;
 
   @ApiPropertyOptional({
+    description: 'Timestamp when this entity record was last updated.',
+    format: 'date-time',
+  })
+  updatedAt?: string;
+
+  @ApiPropertyOptional({
     description: 'Label codes associated with this entity.',
     type: [String],
   })
@@ -166,12 +172,6 @@ export class NestedDecisionDto {
     format: 'date-time',
   })
   rejectedAt?: string;
-
-  @ApiPropertyOptional({
-    description: 'Timestamp when this decision record was last updated.',
-    format: 'date-time',
-  })
-  updatedAt?: string;
 
   @ApiPropertyOptional({
     description: 'Timestamp when this decision record was decided.',

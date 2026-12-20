@@ -55,6 +55,12 @@ export class CreateChangeDto {
   })
   createdAt: string;
 
+  @ApiProperty({
+    description: 'Timestamp when this entity record was last updated.',
+    format: 'date-time',
+  })
+  updatedAt: string;
+
   @ApiPropertyOptional({
     description: 'Label codes associated with this entity.',
     type: [String],
@@ -187,12 +193,6 @@ export class CreateChangeDto {
     type: [String],
   })
   links?: Array<string>;
-
-  @ApiProperty({
-    description: 'Timestamp when this change was last updated.',
-    format: 'date-time',
-  })
-  updatedAt: string;
 
   @ApiPropertyOptional({
     description: 'Optional timestamp when this change was merged.',

@@ -45,6 +45,12 @@ export class NestedChangeDto {
   createdAt?: string;
 
   @ApiPropertyOptional({
+    description: 'Timestamp when this entity record was last updated.',
+    format: 'date-time',
+  })
+  updatedAt?: string;
+
+  @ApiPropertyOptional({
     description: 'Label codes associated with this entity.',
     type: [String],
   })
@@ -176,12 +182,6 @@ export class NestedChangeDto {
     type: [String],
   })
   links?: Array<string>;
-
-  @ApiPropertyOptional({
-    description: 'Timestamp when this change was last updated.',
-    format: 'date-time',
-  })
-  updatedAt?: string;
 
   @ApiPropertyOptional({
     description: 'Optional timestamp when this change was merged.',

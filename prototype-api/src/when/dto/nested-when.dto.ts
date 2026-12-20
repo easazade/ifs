@@ -41,17 +41,16 @@ export class NestedWhenDto {
   createdAt?: string;
 
   @ApiPropertyOptional({
+    description: 'Timestamp when this entity record was last updated.',
+    format: 'date-time',
+  })
+  updatedAt?: string;
+
+  @ApiPropertyOptional({
     description: 'Label codes associated with this entity.',
     type: [String],
   })
   labelCodes?: Array<string>;
-
-  @ApiPropertyOptional({
-    description: 'UTC timestamp when this schedule record was last updated.',
-    format: 'date-time',
-    pattern: 'Z$',
-  })
-  updatedAt?: string;
 
   @ApiPropertyOptional({
     description:

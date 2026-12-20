@@ -19,12 +19,7 @@
       "description": "Entity type discriminator. Always \"Group\" for Group entities."
     },
     "name": { "type": "string", "minLength": 1, "description": "Human-readable name of this group." },
-    "description": { "type": "string", "description": "Purpose and context of this group." },
-    "updatedAt": {
-      "type": "string",
-      "format": "date-time",
-      "description": "Timestamp when this group record was last updated."
-    }
+    "description": { "type": "string", "description": "Purpose and context of this group." }
   },
   "required": ["name", "updatedAt"],
   "x-ifs-relationships": [

@@ -40,6 +40,12 @@ export class NestedChangeItemDto {
   createdAt?: string;
 
   @ApiPropertyOptional({
+    description: 'Timestamp when this entity record was last updated.',
+    format: 'date-time',
+  })
+  updatedAt?: string;
+
+  @ApiPropertyOptional({
     description: 'Label codes associated with this entity.',
     type: [String],
   })
@@ -85,12 +91,6 @@ export class NestedChangeItemDto {
     description: 'Optional human-readable note explaining this specific item.',
   })
   description?: string;
-
-  @ApiPropertyOptional({
-    description: 'Timestamp when this change item was last updated.',
-    format: 'date-time',
-  })
-  updatedAt?: string;
 
   [key: string]: unknown;
 }

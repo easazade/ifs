@@ -51,6 +51,12 @@ export class CreateMemberDto {
   })
   createdAt: string;
 
+  @ApiProperty({
+    description: 'Timestamp when this entity record was last updated.',
+    format: 'date-time',
+  })
+  updatedAt: string;
+
   @ApiPropertyOptional({
     description: 'Label codes associated with this entity.',
     type: [String],
@@ -67,12 +73,6 @@ export class CreateMemberDto {
     description: 'Whether this member is considered an owner of the system.',
   })
   isOwner: boolean;
-
-  @ApiProperty({
-    description: 'Timestamp when this member record was last updated.',
-    format: 'date-time',
-  })
-  updatedAt: string;
 
   [key: string]: unknown;
 }

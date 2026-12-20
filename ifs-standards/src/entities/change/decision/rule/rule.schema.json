@@ -16,11 +16,6 @@
       "type": "string",
       "const": "Rule",
       "description": "Entity type discriminator. Always \"Rule\" for Rule entities."
-    },
-    "updatedAt": {
-      "type": "string",
-      "format": "date-time",
-      "description": "Timestamp when this rule record was last updated."
     }
   },
   "required": ["updatedAt"],

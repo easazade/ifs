@@ -51,10 +51,10 @@ export interface CreateActionDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
-  /** Timestamp when this action record was last updated. */
-  updatedAt: string;
   /** Human-readable name of the action. */
   name: string;
   /** Stable unique name used by IFS implementations to identify this action. */
@@ -118,10 +118,10 @@ export interface ActionResponseDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
-  /** Timestamp when this action record was last updated. */
-  updatedAt: string;
   /** Human-readable name of the action. */
   name: string;
   /** Stable unique name used by IFS implementations to identify this action. */
@@ -173,10 +173,10 @@ export interface RelationshipResponseDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
-  /** Timestamp when this relationship record was last updated. */
-  updatedAt: string;
   /**
    * ID of the RelationshipType defining this relationship's type, inverse type, and allowed source and target types.
    * @pattern ^RelationshipType/[^/\s]+$
@@ -256,10 +256,10 @@ export interface UpdateActionDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
-  /** Timestamp when this action record was last updated. */
-  updatedAt?: string;
   /** Human-readable name of the action. */
   name?: string;
   /** Stable unique name used by IFS implementations to identify this action. */
@@ -326,6 +326,8 @@ export interface NestedAssessmentRuleDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /**
@@ -376,6 +378,8 @@ export interface NestedAssessmentWeightDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /**
@@ -435,6 +439,8 @@ export type CreateAssessmentDto = unknown &
     documentationUrl?: string;
     /** Timestamp when this entity record was created. */
     createdAt: string;
+    /** Timestamp when this entity record was last updated. */
+    updatedAt?: string;
     /** Label codes associated with this entity. */
     labelCodes?: string[];
     /** Name of the assessment. */
@@ -516,6 +522,8 @@ export type AssessmentRuleResponseDto = unknown & {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /**
@@ -566,6 +574,8 @@ export interface AssessmentWeightResponseDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /**
@@ -645,6 +655,8 @@ export type AssessmentResponseDto = unknown &
     documentationUrl?: string;
     /** Timestamp when this entity record was created. */
     createdAt: string;
+    /** Timestamp when this entity record was last updated. */
+    updatedAt?: string;
     /** Label codes associated with this entity. */
     labelCodes?: string[];
     /** Name of the assessment. */
@@ -724,6 +736,8 @@ export interface UpdateAssessmentDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /** Name of the assessment. */
@@ -790,6 +804,8 @@ export interface CreateAssessmentResultDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /**
@@ -858,6 +874,8 @@ export interface AssessmentResultResponseDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /**
@@ -926,6 +944,8 @@ export interface UpdateAssessmentResultDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /**
@@ -1009,6 +1029,8 @@ export type CreateAssessmentRuleDto = unknown & {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /**
@@ -1074,6 +1096,8 @@ export interface UpdateAssessmentRuleDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /**
@@ -1124,6 +1148,8 @@ export interface CreateAssessmentWeightDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /**
@@ -1168,6 +1194,8 @@ export interface UpdateAssessmentWeightDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /**
@@ -1225,6 +1253,8 @@ export interface NestedChangeItemDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /** Resource category for this change item, such as rule, scope, protocol, record, or resource. */
@@ -1251,8 +1281,6 @@ export interface NestedChangeItemDto {
   proposedId?: string | null;
   /** Optional human-readable note explaining this specific item. */
   description?: string;
-  /** Timestamp when this change item was last updated. */
-  updatedAt?: string;
   [key: string]: unknown;
 }
 
@@ -1303,10 +1331,10 @@ export interface NestedActionDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
-  /** Timestamp when this action record was last updated. */
-  updatedAt?: string;
   /** Human-readable name of the action. */
   name?: string;
   /** Stable unique name used by IFS implementations to identify this action. */
@@ -1376,6 +1404,8 @@ export interface NestedPermissionDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /**
@@ -1404,8 +1434,6 @@ export interface NestedPermissionDto {
   scope?: NestedPermissionDtoScope;
   /** Lifecycle state of the permission. Example values may include drafted, under-review, active, suspended, or revoked. */
   state?: NestedPermissionDtoState;
-  /** Timestamp when this permission record was last updated. */
-  updatedAt?: string;
   /** Optional timestamp after which this permission no longer applies. */
   expiresAt?: string;
   [key: string]: unknown;
@@ -1443,6 +1471,8 @@ export interface NestedMemberDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /** Human-readable name of the member. */
@@ -1450,8 +1480,6 @@ export interface NestedMemberDto {
   permissions?: NestedPermissionDto[];
   /** Whether this member is considered an owner of the system. */
   isOwner?: boolean;
-  /** Timestamp when this member record was last updated. */
-  updatedAt?: string;
   [key: string]: unknown;
 }
 
@@ -1487,10 +1515,10 @@ export interface NestedVoteDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
-  /** Timestamp when this vote record was last updated. */
-  updatedAt?: string;
   /**
    * Identifier of the decision this vote participates in.
    * @pattern ^Decision/[^/\s]+$
@@ -1543,10 +1571,10 @@ export interface NestedRuleDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
-  /** Timestamp when this rule record was last updated. */
-  updatedAt?: string;
   [key: string]: unknown;
 }
 
@@ -1595,6 +1623,8 @@ export interface NestedDecisionDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /**
@@ -1651,8 +1681,6 @@ export interface NestedDecisionDto {
   approvedAt?: string;
   /** Optional timestamp when this decision was rejected or produced a rejected outcome. */
   rejectedAt?: string;
-  /** Timestamp when this decision record was last updated. */
-  updatedAt?: string;
   /** Timestamp when this decision record was decided. */
   decidedAt?: string;
   [key: string]: unknown;
@@ -1690,10 +1718,10 @@ export interface NestedCommentDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
-  /** Timestamp when this comment was last updated. */
-  updatedAt?: string;
   [key: string]: unknown;
 }
 
@@ -1729,10 +1757,10 @@ export interface NestedReviewCommentDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
-  /** Timestamp when this review comment was last updated. */
-  updatedAt?: string;
   [key: string]: unknown;
 }
 
@@ -1780,6 +1808,8 @@ export interface CreateChangeDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /** Human-readable title summarizing the proposed change. */
@@ -1828,8 +1858,6 @@ export interface CreateChangeDto {
   hasConflict: boolean;
   /** Any links related to this change. */
   links?: string[];
-  /** Timestamp when this change was last updated. */
-  updatedAt: string;
   /** Optional timestamp when this change was merged. */
   mergedAt?: string;
   /** Optional timestamp when this change was closed without being merged. */
@@ -1905,6 +1933,8 @@ export type ChangeItemResponseDto = (
     documentationUrl?: string;
     /** Timestamp when this entity record was created. */
     createdAt: string;
+    /** Timestamp when this entity record was last updated. */
+    updatedAt: string;
     /** Label codes associated with this entity. */
     labelCodes?: string[];
     /** Resource category for this change item, such as rule, scope, protocol, record, or resource. */
@@ -1931,8 +1961,6 @@ export type ChangeItemResponseDto = (
     proposedId: string | null;
     /** Optional human-readable note explaining this specific item. */
     description?: string;
-    /** Timestamp when this change item was last updated. */
-    updatedAt: string;
     [key: string]: unknown;
   };
 
@@ -1970,6 +1998,8 @@ export type ScopeResponseDto = unknown & {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /** Human-readable name of the scope. */
@@ -1996,8 +2026,6 @@ export type ScopeResponseDto = unknown & {
   childScopeIds?: string[];
   /** Embedded scope-local rules for inclusion, exclusion, inheritance, or conflict resolution. This is not a referenced entity because boundary logic may be implementation-specific. */
   boundaryRules?: ScopeResponseDtoBoundaryRules;
-  /** Timestamp when this scope record was last updated. */
-  updatedAt: string;
   [key: string]: unknown;
 };
 
@@ -2058,6 +2086,8 @@ export interface PermissionResponseDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /**
@@ -2086,8 +2116,6 @@ export interface PermissionResponseDto {
   scope?: PermissionResponseDtoScope;
   /** Lifecycle state of the permission. Example values may include drafted, under-review, active, suspended, or revoked. */
   state: PermissionResponseDtoState;
-  /** Timestamp when this permission record was last updated. */
-  updatedAt?: string;
   /** Optional timestamp after which this permission no longer applies. */
   expiresAt: string;
   [key: string]: unknown;
@@ -2160,6 +2188,8 @@ export interface RoleResponseDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /** Human-readable name of the role. */
@@ -2182,8 +2212,6 @@ export interface RoleResponseDto {
   permissions: RoleResponseDtoPermissionsItem[];
   /** Lifecycle state of the role. */
   state: RoleResponseDtoState;
-  /** Timestamp when this role record was last updated. */
-  updatedAt: string;
   /** Optional timestamp after which this role no longer applies. */
   expiresAt?: string;
   [key: string]: unknown;
@@ -2238,6 +2266,8 @@ export interface MemberResponseDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /** Human-readable name of the member. */
@@ -2246,8 +2276,6 @@ export interface MemberResponseDto {
   permissions: MemberResponseDtoPermissionsItem[];
   /** Whether this member is considered an owner of the system. */
   isOwner: boolean;
-  /** Timestamp when this member record was last updated. */
-  updatedAt: string;
   [key: string]: unknown;
 }
 
@@ -2280,10 +2308,10 @@ export interface VoteResponseDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
-  /** Timestamp when this vote record was last updated. */
-  updatedAt: string;
   /**
    * Identifier of the decision this vote participates in.
    * @pattern ^Decision/[^/\s]+$
@@ -2333,10 +2361,10 @@ export interface RuleResponseDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
-  /** Timestamp when this rule record was last updated. */
-  updatedAt: string;
   [key: string]: unknown;
 }
 
@@ -2422,6 +2450,8 @@ export interface DecisionResponseDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /**
@@ -2478,8 +2508,6 @@ export interface DecisionResponseDto {
   approvedAt?: string;
   /** Optional timestamp when this decision was rejected or produced a rejected outcome. */
   rejectedAt?: string;
-  /** Timestamp when this decision record was last updated. */
-  updatedAt: string;
   /** Timestamp when this decision record was decided. */
   decidedAt?: string;
   [key: string]: unknown;
@@ -2527,10 +2555,10 @@ export interface CommentResponseDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
-  /** Timestamp when this comment was last updated. */
-  updatedAt: string;
   [key: string]: unknown;
 }
 
@@ -2563,10 +2591,10 @@ export interface ReviewCommentResponseDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
-  /** Timestamp when this review comment was last updated. */
-  updatedAt: string;
   [key: string]: unknown;
 }
 
@@ -2690,6 +2718,8 @@ export interface ChangeResponseDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /** Human-readable title summarizing the proposed change. */
@@ -2738,8 +2768,6 @@ export interface ChangeResponseDto {
   hasConflict: boolean;
   /** Any links related to this change. */
   links?: string[];
-  /** Timestamp when this change was last updated. */
-  updatedAt: string;
   /** Optional timestamp when this change was merged. */
   mergedAt?: string;
   /** Optional timestamp when this change was closed without being merged. */
@@ -2794,6 +2822,8 @@ export interface UpdateChangeDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /** Human-readable title summarizing the proposed change. */
@@ -2842,8 +2872,6 @@ export interface UpdateChangeDto {
   hasConflict?: boolean;
   /** Any links related to this change. */
   links?: string[];
-  /** Timestamp when this change was last updated. */
-  updatedAt?: string;
   /** Optional timestamp when this change was merged. */
   mergedAt?: string;
   /** Optional timestamp when this change was closed without being merged. */
@@ -2919,6 +2947,8 @@ export type CreateChangeItemDto = (
     documentationUrl?: string;
     /** Timestamp when this entity record was created. */
     createdAt: string;
+    /** Timestamp when this entity record was last updated. */
+    updatedAt: string;
     /** Label codes associated with this entity. */
     labelCodes?: string[];
     /** Resource category for this change item, such as rule, scope, protocol, record, or resource. */
@@ -2945,8 +2975,6 @@ export type CreateChangeItemDto = (
     proposedId: string | null;
     /** Optional human-readable note explaining this specific item. */
     description?: string;
-    /** Timestamp when this change item was last updated. */
-    updatedAt: string;
     [key: string]: unknown;
   };
 
@@ -2995,6 +3023,8 @@ export interface UpdateChangeItemDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /** Resource category for this change item, such as rule, scope, protocol, record, or resource. */
@@ -3021,8 +3051,6 @@ export interface UpdateChangeItemDto {
   proposedId?: string | null;
   /** Optional human-readable note explaining this specific item. */
   description?: string;
-  /** Timestamp when this change item was last updated. */
-  updatedAt?: string;
   [key: string]: unknown;
 }
 
@@ -3055,10 +3083,10 @@ export interface CreateCommentDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
-  /** Timestamp when this comment was last updated. */
-  updatedAt: string;
   [key: string]: unknown;
 }
 
@@ -3094,10 +3122,10 @@ export interface UpdateCommentDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
-  /** Timestamp when this comment was last updated. */
-  updatedAt?: string;
   [key: string]: unknown;
 }
 
@@ -3143,6 +3171,8 @@ export interface CreateDecisionDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /**
@@ -3199,8 +3229,6 @@ export interface CreateDecisionDto {
   approvedAt?: string;
   /** Optional timestamp when this decision was rejected or produced a rejected outcome. */
   rejectedAt?: string;
-  /** Timestamp when this decision record was last updated. */
-  updatedAt: string;
   /** Timestamp when this decision record was decided. */
   decidedAt?: string;
   [key: string]: unknown;
@@ -3251,6 +3279,8 @@ export interface UpdateDecisionDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /**
@@ -3307,8 +3337,6 @@ export interface UpdateDecisionDto {
   approvedAt?: string;
   /** Optional timestamp when this decision was rejected or produced a rejected outcome. */
   rejectedAt?: string;
-  /** Timestamp when this decision record was last updated. */
-  updatedAt?: string;
   /** Timestamp when this decision record was decided. */
   decidedAt?: string;
   [key: string]: unknown;
@@ -3355,10 +3383,10 @@ export interface CreateDelegationDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
-  /** Timestamp when this delegation record was last updated. */
-  updatedAt?: string;
   /**
    * Identifier of the permission delegated from the delegator to the delegate.
    * @pattern ^Permission/[^/\s]+$
@@ -3439,10 +3467,10 @@ export interface DelegationResponseDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
-  /** Timestamp when this delegation record was last updated. */
-  updatedAt?: string;
   /**
    * Identifier of the permission delegated from the delegator to the delegate.
    * @pattern ^Permission/[^/\s]+$
@@ -3513,10 +3541,10 @@ export interface UpdateDelegationDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
-  /** Timestamp when this delegation record was last updated. */
-  updatedAt?: string;
   /**
    * Identifier of the permission delegated from the delegator to the delegate.
    * @pattern ^Permission/[^/\s]+$
@@ -3575,6 +3603,8 @@ export interface CreateForumDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /**
@@ -3619,6 +3649,8 @@ export interface ForumResponseDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /**
@@ -3663,6 +3695,8 @@ export interface UpdateForumDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /**
@@ -3672,6 +3706,187 @@ export interface UpdateForumDto {
   name?: string;
   /** Purpose and scope of discussion in this forum. */
   description?: string;
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "Occurrence" for Occurrence entities.
+ */
+export type NestedOccurrenceDtoEntityType =
+  (typeof NestedOccurrenceDtoEntityType)[keyof typeof NestedOccurrenceDtoEntityType];
+
+export const NestedOccurrenceDtoEntityType = {
+  Occurrence: 'Occurrence',
+} as const;
+
+/**
+ * An individually scheduled event time associated with a When schedule.. Partial write; the complete resulting entity is validated before commit.
+ */
+export interface NestedOccurrenceDto {
+  /**
+   * Existing ID, or omit/use null or an empty string to create a new entity. ID-only objects link existing entities; supplied fields are merged or created.
+   * @nullable
+   */
+  id?: string | null;
+  /** Entity type discriminator. Always "Occurrence" for Occurrence entities. */
+  entityType?: NestedOccurrenceDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl?: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /**
+   * UTC timestamp when the event starts.
+   * @pattern Z$
+   */
+  startsAt?: string;
+  /**
+   * Nonnegative ISO 8601 event duration overriding When.duration; omission inherits the schedule default.
+   * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
+   */
+  duration?: string;
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "Recurrence" for Recurrence entities.
+ */
+export type NestedRecurrenceDtoEntityType =
+  (typeof NestedRecurrenceDtoEntityType)[keyof typeof NestedRecurrenceDtoEntityType];
+
+export const NestedRecurrenceDtoEntityType = {
+  Recurrence: 'Recurrence',
+} as const;
+
+export type NestedRecurrenceDtoDaysOfWeekItem =
+  (typeof NestedRecurrenceDtoDaysOfWeekItem)[keyof typeof NestedRecurrenceDtoDaysOfWeekItem];
+
+export const NestedRecurrenceDtoDaysOfWeekItem = {
+  monday: 'monday',
+  tuesday: 'tuesday',
+  wednesday: 'wednesday',
+  thursday: 'thursday',
+  friday: 'friday',
+  saturday: 'saturday',
+  sunday: 'sunday',
+} as const;
+
+/**
+ * A repeating event schedule calculated in UTC. Named frequencies use UTC calendar units; ISO 8601 frequencies specify a repeating duration. Interval multiplies either frequency form and is treated as 1 when omitted. At least one of interval or daysOfWeek is required; daysOfWeek requires weekly frequency. Events start on or after startsAt and, when supplied, on or before endsAt; endsAt must not precede startsAt.. Partial write; the complete resulting entity is validated before commit.
+ */
+export interface NestedRecurrenceDto {
+  /**
+   * Existing ID, or omit/use null or an empty string to create a new entity. ID-only objects link existing entities; supplied fields are merged or created.
+   * @nullable
+   */
+  id?: string | null;
+  /** Entity type discriminator. Always "Recurrence" for Recurrence entities. */
+  entityType?: NestedRecurrenceDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl?: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /**
+   * UTC timestamp anchoring the recurrence and its earliest permitted event start.
+   * @pattern Z$
+   */
+  startsAt?: string;
+  /**
+   * Inclusive UTC limit on event start times; omission leaves the recurrence unbounded.
+   * @pattern Z$
+   */
+  endsAt?: string;
+  /** Named UTC calendar frequency or a strictly positive ISO 8601 repeating duration. */
+  frequency?: string;
+  /**
+   * Positive multiplier applied to the frequency; treated as 1 when omitted.
+   * @minimum 1
+   */
+  interval?: number;
+  /**
+   * UTC weekday filter for weekly event starts; requires weekly frequency. Weeks begin on Monday.
+   * @minItems 1
+   */
+  daysOfWeek?: NestedRecurrenceDtoDaysOfWeekItem[];
+  /**
+   * Event duration overriding When.duration; omission inherits the schedule default, not frequency.
+   * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
+   */
+  duration?: string;
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "When" for When entities.
+ */
+export type NestedWhenDtoEntityType =
+  (typeof NestedWhenDtoEntityType)[keyof typeof NestedWhenDtoEntityType];
+
+export const NestedWhenDtoEntityType = {
+  When: 'When',
+} as const;
+
+/**
+ * An event schedule with individual occurrences and repeating recurrences. Scheduled timestamps and recurrence calculations use UTC; timezone is display metadata. Child durations override the default duration.. Partial write; the complete resulting entity is validated before commit.
+ */
+export interface NestedWhenDto {
+  /**
+   * Existing ID, or omit/use null or an empty string to create a new entity. ID-only objects link existing entities; supplied fields are merged or created.
+   * @nullable
+   */
+  id?: string | null;
+  /** Entity type discriminator. Always "When" for When entities. */
+  entityType?: NestedWhenDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl?: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /**
+   * IANA timezone name for displaying UTC schedule timestamps; does not change recurrence timing.
+   * @minLength 1
+   */
+  timezone?: string;
+  /**
+   * Nonnegative ISO 8601 event duration used when a child entity omits its duration.
+   * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
+   */
+  duration?: string;
+  /** Occurrence entities defining individual scheduled event times. */
+  occurrences?: NestedOccurrenceDto[];
+  /** Recurrence entities defining repeating event schedules. */
+  recurrences?: NestedRecurrenceDto[];
   [key: string]: unknown;
 }
 
@@ -3707,10 +3922,282 @@ export interface CreateFunctionDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
+  /**
+   * Human-readable name of the operation.
+   * @minLength 1
+   */
+  name: string;
+  /**
+   * Work to be performed.
+   * @minLength 1
+   */
+  description: string;
+  /**
+   * Result the operation is intended to achieve.
+   * @minLength 1
+   */
+  intendedOutcome: string;
+  /** Schedule for performing the operation. */
+  when?: NestedWhenDto;
   [key: string]: unknown;
 }
+
+/**
+ * Entity type discriminator. Always "Occurrence" for Occurrence entities.
+ */
+export type OccurrenceResponseDtoEntityType =
+  (typeof OccurrenceResponseDtoEntityType)[keyof typeof OccurrenceResponseDtoEntityType];
+
+export const OccurrenceResponseDtoEntityType = {
+  Occurrence: 'Occurrence',
+} as const;
+
+/**
+ * An individually scheduled event time associated with a When schedule.
+ */
+export interface OccurrenceResponseDto {
+  /**
+   * Globally unique identifier for this occurrence.
+   * @pattern ^Occurrence/[^/\s]+$
+   */
+  id: string;
+  /** Entity type discriminator. Always "Occurrence" for Occurrence entities. */
+  entityType: OccurrenceResponseDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /**
+   * UTC timestamp when the event starts.
+   * @pattern Z$
+   */
+  startsAt: string;
+  /**
+   * Nonnegative ISO 8601 event duration overriding When.duration; omission inherits the schedule default.
+   * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
+   */
+  duration?: string;
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "Recurrence" for Recurrence entities.
+ */
+export type RecurrenceResponseDtoEntityType =
+  (typeof RecurrenceResponseDtoEntityType)[keyof typeof RecurrenceResponseDtoEntityType];
+
+export const RecurrenceResponseDtoEntityType = {
+  Recurrence: 'Recurrence',
+} as const;
+
+export type RecurrenceResponseDtoDaysOfWeekItem =
+  (typeof RecurrenceResponseDtoDaysOfWeekItem)[keyof typeof RecurrenceResponseDtoDaysOfWeekItem];
+
+export const RecurrenceResponseDtoDaysOfWeekItem = {
+  monday: 'monday',
+  tuesday: 'tuesday',
+  wednesday: 'wednesday',
+  thursday: 'thursday',
+  friday: 'friday',
+  saturday: 'saturday',
+  sunday: 'sunday',
+} as const;
+
+/**
+ * A repeating event schedule calculated in UTC. Named frequencies use UTC calendar units; ISO 8601 frequencies specify a repeating duration. Interval multiplies either frequency form and is treated as 1 when omitted. At least one of interval or daysOfWeek is required; daysOfWeek requires weekly frequency. Events start on or after startsAt and, when supplied, on or before endsAt; endsAt must not precede startsAt.
+ */
+export type RecurrenceResponseDto = (
+  | unknown
+  | {
+      frequency?: 'weekly';
+    }
+) &
+  (unknown & {
+    /**
+     * Globally unique identifier for this recurrence.
+     * @pattern ^Recurrence/[^/\s]+$
+     */
+    id: string;
+    /** Entity type discriminator. Always "Recurrence" for Recurrence entities. */
+    entityType: RecurrenceResponseDtoEntityType;
+    /**
+     * Id of the object this object is derived from.
+     * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+     */
+    basedOn?: string;
+    /** URL for documentation about this entity type. */
+    entityDocumentationUrl: string;
+    /** URL for documentation about this object instance */
+    documentationUrl?: string;
+    /** Timestamp when this entity record was created. */
+    createdAt: string;
+    /** Timestamp when this entity record was last updated. */
+    updatedAt?: string;
+    /** Label codes associated with this entity. */
+    labelCodes?: string[];
+    /**
+     * UTC timestamp anchoring the recurrence and its earliest permitted event start.
+     * @pattern Z$
+     */
+    startsAt: string;
+    /**
+     * Inclusive UTC limit on event start times; omission leaves the recurrence unbounded.
+     * @pattern Z$
+     */
+    endsAt?: string;
+    /** Named UTC calendar frequency or a strictly positive ISO 8601 repeating duration. */
+    frequency: string;
+    /**
+     * Positive multiplier applied to the frequency; treated as 1 when omitted.
+     * @minimum 1
+     */
+    interval?: number;
+    /**
+     * UTC weekday filter for weekly event starts; requires weekly frequency. Weeks begin on Monday.
+     * @minItems 1
+     */
+    daysOfWeek?: RecurrenceResponseDtoDaysOfWeekItem[];
+    /**
+     * Event duration overriding When.duration; omission inherits the schedule default, not frequency.
+     * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
+     */
+    duration?: string;
+    [key: string]: unknown;
+  });
+
+/**
+ * Entity type discriminator. Always "When" for When entities.
+ */
+export type WhenResponseDtoEntityType =
+  (typeof WhenResponseDtoEntityType)[keyof typeof WhenResponseDtoEntityType];
+
+export const WhenResponseDtoEntityType = {
+  When: 'When',
+} as const;
+
+export type WhenResponseDtoOccurrencesItem =
+  | OccurrenceResponseDto
+  | {
+      /**
+       * Globally unique identifier for this occurrence.
+       * @pattern ^Occurrence/[^/\s]+$
+       */
+      id: string;
+    };
+
+export type WhenResponseDtoRecurrencesItem =
+  | RecurrenceResponseDto
+  | {
+      /**
+       * Globally unique identifier for this recurrence.
+       * @pattern ^Recurrence/[^/\s]+$
+       */
+      id: string;
+    };
+
+/**
+ * An event schedule with individual occurrences and repeating recurrences. Scheduled timestamps and recurrence calculations use UTC; timezone is display metadata. Child durations override the default duration.
+ */
+export type WhenResponseDto =
+  | ({
+      /** @minItems 1 */
+      occurrences?: unknown[];
+    } & {
+      /**
+       * Globally unique identifier for this schedule.
+       * @pattern ^When/[^/\s]+$
+       */
+      id: string;
+      /** Entity type discriminator. Always "When" for When entities. */
+      entityType: WhenResponseDtoEntityType;
+      /**
+       * Id of the object this object is derived from.
+       * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+       */
+      basedOn?: string;
+      /** URL for documentation about this entity type. */
+      entityDocumentationUrl: string;
+      /** URL for documentation about this object instance */
+      documentationUrl?: string;
+      /** Timestamp when this entity record was created. */
+      createdAt: string;
+      /** Timestamp when this entity record was last updated. */
+      updatedAt: string;
+      /** Label codes associated with this entity. */
+      labelCodes?: string[];
+      /**
+       * IANA timezone name for displaying UTC schedule timestamps; does not change recurrence timing.
+       * @minLength 1
+       */
+      timezone: string;
+      /**
+       * Nonnegative ISO 8601 event duration used when a child entity omits its duration.
+       * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
+       */
+      duration: string;
+      /** Occurrence entities defining individual scheduled event times. */
+      occurrences: WhenResponseDtoOccurrencesItem[];
+      /** Recurrence entities defining repeating event schedules. */
+      recurrences: WhenResponseDtoRecurrencesItem[];
+      [key: string]: unknown;
+    })
+  | ({
+      /** @minItems 1 */
+      recurrences?: unknown[];
+    } & {
+      /**
+       * Globally unique identifier for this schedule.
+       * @pattern ^When/[^/\s]+$
+       */
+      id: string;
+      /** Entity type discriminator. Always "When" for When entities. */
+      entityType: WhenResponseDtoEntityType;
+      /**
+       * Id of the object this object is derived from.
+       * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+       */
+      basedOn?: string;
+      /** URL for documentation about this entity type. */
+      entityDocumentationUrl: string;
+      /** URL for documentation about this object instance */
+      documentationUrl?: string;
+      /** Timestamp when this entity record was created. */
+      createdAt: string;
+      /** Timestamp when this entity record was last updated. */
+      updatedAt: string;
+      /** Label codes associated with this entity. */
+      labelCodes?: string[];
+      /**
+       * IANA timezone name for displaying UTC schedule timestamps; does not change recurrence timing.
+       * @minLength 1
+       */
+      timezone: string;
+      /**
+       * Nonnegative ISO 8601 event duration used when a child entity omits its duration.
+       * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
+       */
+      duration: string;
+      /** Occurrence entities defining individual scheduled event times. */
+      occurrences: WhenResponseDtoOccurrencesItem[];
+      /** Recurrence entities defining repeating event schedules. */
+      recurrences: WhenResponseDtoRecurrencesItem[];
+      [key: string]: unknown;
+    });
 
 /**
  * Entity type discriminator. Always "Function" for Function entities.
@@ -3721,6 +4208,19 @@ export type FunctionResponseDtoEntityType =
 export const FunctionResponseDtoEntityType = {
   Function: 'Function',
 } as const;
+
+/**
+ * Schedule for performing the operation.
+ */
+export type FunctionResponseDtoWhen =
+  | WhenResponseDto
+  | {
+      /**
+       * Globally unique identifier for this schedule.
+       * @pattern ^When/[^/\s]+$
+       */
+      id: string;
+    };
 
 /**
  * Identifies a reusable function that computes a result from inputs.
@@ -3744,8 +4244,27 @@ export interface FunctionResponseDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
+  /**
+   * Human-readable name of the operation.
+   * @minLength 1
+   */
+  name: string;
+  /**
+   * Work to be performed.
+   * @minLength 1
+   */
+  description: string;
+  /**
+   * Result the operation is intended to achieve.
+   * @minLength 1
+   */
+  intendedOutcome: string;
+  /** Schedule for performing the operation. */
+  when?: FunctionResponseDtoWhen;
   [key: string]: unknown;
 }
 
@@ -3781,8 +4300,27 @@ export interface UpdateFunctionDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
+  /**
+   * Human-readable name of the operation.
+   * @minLength 1
+   */
+  name?: string;
+  /**
+   * Work to be performed.
+   * @minLength 1
+   */
+  description?: string;
+  /**
+   * Result the operation is intended to achieve.
+   * @minLength 1
+   */
+  intendedOutcome?: string;
+  /** Schedule for performing the operation. */
+  when?: NestedWhenDto;
   [key: string]: unknown;
 }
 
@@ -3815,10 +4353,10 @@ export interface CreateGeographicAreaDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
-  /** Timestamp when this geographic area record was last updated. */
-  updatedAt: string;
   /**
    * Polygon geometries making up this area. Separate polygons can represent disconnected regions. Coordinates use [longitude, latitude, optional altitude] positions.
    * @items.items.minItems 4
@@ -3858,10 +4396,10 @@ export interface GeographicAreaResponseDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
-  /** Timestamp when this geographic area record was last updated. */
-  updatedAt: string;
   /**
    * Polygon geometries making up this area. Separate polygons can represent disconnected regions. Coordinates use [longitude, latitude, optional altitude] positions.
    * @items.items.minItems 4
@@ -3904,10 +4442,10 @@ export interface UpdateGeographicAreaDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
-  /** Timestamp when this geographic area record was last updated. */
-  updatedAt?: string;
   /**
    * Polygon geometries making up this area. Separate polygons can represent disconnected regions. Coordinates use [longitude, latitude, optional altitude] positions.
    * @items.items.minItems 4
@@ -3950,6 +4488,8 @@ export interface CreateGroupDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /**
@@ -3959,8 +4499,6 @@ export interface CreateGroupDto {
   name: string;
   /** Purpose and context of this group. */
   description?: string;
-  /** Timestamp when this group record was last updated. */
-  updatedAt: string;
   [key: string]: unknown;
 }
 
@@ -3996,6 +4534,8 @@ export interface GroupResponseDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /**
@@ -4005,8 +4545,6 @@ export interface GroupResponseDto {
   name: string;
   /** Purpose and context of this group. */
   description?: string;
-  /** Timestamp when this group record was last updated. */
-  updatedAt: string;
   [key: string]: unknown;
 }
 
@@ -4042,6 +4580,8 @@ export interface UpdateGroupDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /**
@@ -4051,8 +4591,6 @@ export interface UpdateGroupDto {
   name?: string;
   /** Purpose and context of this group. */
   description?: string;
-  /** Timestamp when this group record was last updated. */
-  updatedAt?: string;
   [key: string]: unknown;
 }
 
@@ -4088,6 +4626,8 @@ export interface CreateIntelligenceDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   [key: string]: unknown;
@@ -4125,6 +4665,8 @@ export interface IntelligenceResponseDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   [key: string]: unknown;
@@ -4162,6 +4704,8 @@ export interface UpdateIntelligenceDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   [key: string]: unknown;
@@ -4199,6 +4743,8 @@ export interface CreateInvariantDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /** Human-readable name of the invariant. */
@@ -4244,6 +4790,8 @@ export interface InvariantResponseDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /** Human-readable name of the invariant. */
@@ -4289,6 +4837,8 @@ export interface UpdateInvariantDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /** Human-readable name of the invariant. */
@@ -4331,6 +4881,8 @@ export interface CreateLabelDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /** Name of this label. */
@@ -4341,8 +4893,6 @@ export interface CreateLabelDto {
   color?: string;
   /** Code for this label. */
   code?: string;
-  /** Timestamp when this label was last updated. */
-  updatedAt: string;
   [key: string]: unknown;
 }
 
@@ -4375,6 +4925,8 @@ export interface LabelResponseDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /** Name of this label. */
@@ -4385,8 +4937,6 @@ export interface LabelResponseDto {
   color?: string;
   /** Code for this label. */
   code?: string;
-  /** Timestamp when this label was last updated. */
-  updatedAt: string;
   [key: string]: unknown;
 }
 
@@ -4422,6 +4972,8 @@ export interface UpdateLabelDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /** Name of this label. */
@@ -4432,8 +4984,6 @@ export interface UpdateLabelDto {
   color?: string;
   /** Code for this label. */
   code?: string;
-  /** Timestamp when this label was last updated. */
-  updatedAt?: string;
   [key: string]: unknown;
 }
 
@@ -4481,6 +5031,8 @@ export interface CreateMeasurementDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /**
@@ -4573,6 +5125,8 @@ export interface MeasurementResponseDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /**
@@ -4665,6 +5219,8 @@ export interface UpdateMeasurementDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /**
@@ -4714,186 +5270,6 @@ export interface UpdateMeasurementDto {
 }
 
 /**
- * Entity type discriminator. Always "Occurrence" for Occurrence entities.
- */
-export type NestedOccurrenceDtoEntityType =
-  (typeof NestedOccurrenceDtoEntityType)[keyof typeof NestedOccurrenceDtoEntityType];
-
-export const NestedOccurrenceDtoEntityType = {
-  Occurrence: 'Occurrence',
-} as const;
-
-/**
- * An individually scheduled event time associated with a When schedule.. Partial write; the complete resulting entity is validated before commit.
- */
-export interface NestedOccurrenceDto {
-  /**
-   * Existing ID, or omit/use null or an empty string to create a new entity. ID-only objects link existing entities; supplied fields are merged or created.
-   * @nullable
-   */
-  id?: string | null;
-  /** Entity type discriminator. Always "Occurrence" for Occurrence entities. */
-  entityType?: NestedOccurrenceDtoEntityType;
-  /**
-   * Id of the object this object is derived from.
-   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-   */
-  basedOn?: string;
-  /** URL for documentation about this entity type. */
-  entityDocumentationUrl?: string;
-  /** URL for documentation about this object instance */
-  documentationUrl?: string;
-  /** Timestamp when this entity record was created. */
-  createdAt?: string;
-  /** Label codes associated with this entity. */
-  labelCodes?: string[];
-  /**
-   * UTC timestamp when the event starts.
-   * @pattern Z$
-   */
-  startsAt?: string;
-  /**
-   * Nonnegative ISO 8601 event duration overriding When.duration; omission inherits the schedule default.
-   * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
-   */
-  duration?: string;
-  [key: string]: unknown;
-}
-
-/**
- * Entity type discriminator. Always "Recurrence" for Recurrence entities.
- */
-export type NestedRecurrenceDtoEntityType =
-  (typeof NestedRecurrenceDtoEntityType)[keyof typeof NestedRecurrenceDtoEntityType];
-
-export const NestedRecurrenceDtoEntityType = {
-  Recurrence: 'Recurrence',
-} as const;
-
-export type NestedRecurrenceDtoDaysOfWeekItem =
-  (typeof NestedRecurrenceDtoDaysOfWeekItem)[keyof typeof NestedRecurrenceDtoDaysOfWeekItem];
-
-export const NestedRecurrenceDtoDaysOfWeekItem = {
-  monday: 'monday',
-  tuesday: 'tuesday',
-  wednesday: 'wednesday',
-  thursday: 'thursday',
-  friday: 'friday',
-  saturday: 'saturday',
-  sunday: 'sunday',
-} as const;
-
-/**
- * A repeating event schedule calculated in UTC. Named frequencies use UTC calendar units; ISO 8601 frequencies specify a repeating duration. Interval multiplies either frequency form and is treated as 1 when omitted. At least one of interval or daysOfWeek is required; daysOfWeek requires weekly frequency. Events start on or after startsAt and, when supplied, on or before endsAt; endsAt must not precede startsAt.. Partial write; the complete resulting entity is validated before commit.
- */
-export interface NestedRecurrenceDto {
-  /**
-   * Existing ID, or omit/use null or an empty string to create a new entity. ID-only objects link existing entities; supplied fields are merged or created.
-   * @nullable
-   */
-  id?: string | null;
-  /** Entity type discriminator. Always "Recurrence" for Recurrence entities. */
-  entityType?: NestedRecurrenceDtoEntityType;
-  /**
-   * Id of the object this object is derived from.
-   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-   */
-  basedOn?: string;
-  /** URL for documentation about this entity type. */
-  entityDocumentationUrl?: string;
-  /** URL for documentation about this object instance */
-  documentationUrl?: string;
-  /** Timestamp when this entity record was created. */
-  createdAt?: string;
-  /** Label codes associated with this entity. */
-  labelCodes?: string[];
-  /**
-   * UTC timestamp anchoring the recurrence and its earliest permitted event start.
-   * @pattern Z$
-   */
-  startsAt?: string;
-  /**
-   * Inclusive UTC limit on event start times; omission leaves the recurrence unbounded.
-   * @pattern Z$
-   */
-  endsAt?: string;
-  /** Named UTC calendar frequency or a strictly positive ISO 8601 repeating duration. */
-  frequency?: string;
-  /**
-   * Positive multiplier applied to the frequency; treated as 1 when omitted.
-   * @minimum 1
-   */
-  interval?: number;
-  /**
-   * UTC weekday filter for weekly event starts; requires weekly frequency. Weeks begin on Monday.
-   * @minItems 1
-   */
-  daysOfWeek?: NestedRecurrenceDtoDaysOfWeekItem[];
-  /**
-   * Event duration overriding When.duration; omission inherits the schedule default, not frequency.
-   * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
-   */
-  duration?: string;
-  [key: string]: unknown;
-}
-
-/**
- * Entity type discriminator. Always "When" for When entities.
- */
-export type NestedWhenDtoEntityType =
-  (typeof NestedWhenDtoEntityType)[keyof typeof NestedWhenDtoEntityType];
-
-export const NestedWhenDtoEntityType = {
-  When: 'When',
-} as const;
-
-/**
- * An event schedule with individual occurrences and repeating recurrences. Scheduled timestamps and recurrence calculations use UTC; timezone is display metadata. Child durations override the default duration.. Partial write; the complete resulting entity is validated before commit.
- */
-export interface NestedWhenDto {
-  /**
-   * Existing ID, or omit/use null or an empty string to create a new entity. ID-only objects link existing entities; supplied fields are merged or created.
-   * @nullable
-   */
-  id?: string | null;
-  /** Entity type discriminator. Always "When" for When entities. */
-  entityType?: NestedWhenDtoEntityType;
-  /**
-   * Id of the object this object is derived from.
-   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-   */
-  basedOn?: string;
-  /** URL for documentation about this entity type. */
-  entityDocumentationUrl?: string;
-  /** URL for documentation about this object instance */
-  documentationUrl?: string;
-  /** Timestamp when this entity record was created. */
-  createdAt?: string;
-  /** Label codes associated with this entity. */
-  labelCodes?: string[];
-  /**
-   * UTC timestamp when this schedule record was last updated.
-   * @pattern Z$
-   */
-  updatedAt?: string;
-  /**
-   * IANA timezone name for displaying UTC schedule timestamps; does not change recurrence timing.
-   * @minLength 1
-   */
-  timezone?: string;
-  /**
-   * Nonnegative ISO 8601 event duration used when a child entity omits its duration.
-   * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
-   */
-  duration?: string;
-  /** Occurrence entities defining individual scheduled event times. */
-  occurrences?: NestedOccurrenceDto[];
-  /** Recurrence entities defining repeating event schedules. */
-  recurrences?: NestedRecurrenceDto[];
-  [key: string]: unknown;
-}
-
-/**
  * Entity type discriminator. Always "MeasurementCalculation" for MeasurementCalculation entities.
  */
 export type CreateMeasurementCalculationDtoEntityType =
@@ -4937,6 +5313,8 @@ export interface CreateMeasurementCalculationDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /** How the calculation is performed. */
@@ -4959,261 +5337,6 @@ export interface CreateMeasurementCalculationDto {
   when?: NestedWhenDto;
   [key: string]: unknown;
 }
-
-/**
- * Entity type discriminator. Always "Occurrence" for Occurrence entities.
- */
-export type OccurrenceResponseDtoEntityType =
-  (typeof OccurrenceResponseDtoEntityType)[keyof typeof OccurrenceResponseDtoEntityType];
-
-export const OccurrenceResponseDtoEntityType = {
-  Occurrence: 'Occurrence',
-} as const;
-
-/**
- * An individually scheduled event time associated with a When schedule.
- */
-export interface OccurrenceResponseDto {
-  /**
-   * Globally unique identifier for this occurrence.
-   * @pattern ^Occurrence/[^/\s]+$
-   */
-  id: string;
-  /** Entity type discriminator. Always "Occurrence" for Occurrence entities. */
-  entityType: OccurrenceResponseDtoEntityType;
-  /**
-   * Id of the object this object is derived from.
-   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-   */
-  basedOn?: string;
-  /** URL for documentation about this entity type. */
-  entityDocumentationUrl: string;
-  /** URL for documentation about this object instance */
-  documentationUrl?: string;
-  /** Timestamp when this entity record was created. */
-  createdAt: string;
-  /** Label codes associated with this entity. */
-  labelCodes?: string[];
-  /**
-   * UTC timestamp when the event starts.
-   * @pattern Z$
-   */
-  startsAt: string;
-  /**
-   * Nonnegative ISO 8601 event duration overriding When.duration; omission inherits the schedule default.
-   * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
-   */
-  duration?: string;
-  [key: string]: unknown;
-}
-
-/**
- * Entity type discriminator. Always "Recurrence" for Recurrence entities.
- */
-export type RecurrenceResponseDtoEntityType =
-  (typeof RecurrenceResponseDtoEntityType)[keyof typeof RecurrenceResponseDtoEntityType];
-
-export const RecurrenceResponseDtoEntityType = {
-  Recurrence: 'Recurrence',
-} as const;
-
-export type RecurrenceResponseDtoDaysOfWeekItem =
-  (typeof RecurrenceResponseDtoDaysOfWeekItem)[keyof typeof RecurrenceResponseDtoDaysOfWeekItem];
-
-export const RecurrenceResponseDtoDaysOfWeekItem = {
-  monday: 'monday',
-  tuesday: 'tuesday',
-  wednesday: 'wednesday',
-  thursday: 'thursday',
-  friday: 'friday',
-  saturday: 'saturday',
-  sunday: 'sunday',
-} as const;
-
-/**
- * A repeating event schedule calculated in UTC. Named frequencies use UTC calendar units; ISO 8601 frequencies specify a repeating duration. Interval multiplies either frequency form and is treated as 1 when omitted. At least one of interval or daysOfWeek is required; daysOfWeek requires weekly frequency. Events start on or after startsAt and, when supplied, on or before endsAt; endsAt must not precede startsAt.
- */
-export type RecurrenceResponseDto = (
-  | unknown
-  | {
-      frequency?: 'weekly';
-    }
-) &
-  (unknown & {
-    /**
-     * Globally unique identifier for this recurrence.
-     * @pattern ^Recurrence/[^/\s]+$
-     */
-    id: string;
-    /** Entity type discriminator. Always "Recurrence" for Recurrence entities. */
-    entityType: RecurrenceResponseDtoEntityType;
-    /**
-     * Id of the object this object is derived from.
-     * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-     */
-    basedOn?: string;
-    /** URL for documentation about this entity type. */
-    entityDocumentationUrl: string;
-    /** URL for documentation about this object instance */
-    documentationUrl?: string;
-    /** Timestamp when this entity record was created. */
-    createdAt: string;
-    /** Label codes associated with this entity. */
-    labelCodes?: string[];
-    /**
-     * UTC timestamp anchoring the recurrence and its earliest permitted event start.
-     * @pattern Z$
-     */
-    startsAt: string;
-    /**
-     * Inclusive UTC limit on event start times; omission leaves the recurrence unbounded.
-     * @pattern Z$
-     */
-    endsAt?: string;
-    /** Named UTC calendar frequency or a strictly positive ISO 8601 repeating duration. */
-    frequency: string;
-    /**
-     * Positive multiplier applied to the frequency; treated as 1 when omitted.
-     * @minimum 1
-     */
-    interval?: number;
-    /**
-     * UTC weekday filter for weekly event starts; requires weekly frequency. Weeks begin on Monday.
-     * @minItems 1
-     */
-    daysOfWeek?: RecurrenceResponseDtoDaysOfWeekItem[];
-    /**
-     * Event duration overriding When.duration; omission inherits the schedule default, not frequency.
-     * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
-     */
-    duration?: string;
-    [key: string]: unknown;
-  });
-
-/**
- * Entity type discriminator. Always "When" for When entities.
- */
-export type WhenResponseDtoEntityType =
-  (typeof WhenResponseDtoEntityType)[keyof typeof WhenResponseDtoEntityType];
-
-export const WhenResponseDtoEntityType = {
-  When: 'When',
-} as const;
-
-export type WhenResponseDtoOccurrencesItem =
-  | OccurrenceResponseDto
-  | {
-      /**
-       * Globally unique identifier for this occurrence.
-       * @pattern ^Occurrence/[^/\s]+$
-       */
-      id: string;
-    };
-
-export type WhenResponseDtoRecurrencesItem =
-  | RecurrenceResponseDto
-  | {
-      /**
-       * Globally unique identifier for this recurrence.
-       * @pattern ^Recurrence/[^/\s]+$
-       */
-      id: string;
-    };
-
-/**
- * An event schedule with individual occurrences and repeating recurrences. Scheduled timestamps and recurrence calculations use UTC; timezone is display metadata. Child durations override the default duration.
- */
-export type WhenResponseDto =
-  | ({
-      /** @minItems 1 */
-      occurrences?: unknown[];
-    } & {
-      /**
-       * Globally unique identifier for this schedule.
-       * @pattern ^When/[^/\s]+$
-       */
-      id: string;
-      /** Entity type discriminator. Always "When" for When entities. */
-      entityType: WhenResponseDtoEntityType;
-      /**
-       * Id of the object this object is derived from.
-       * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-       */
-      basedOn?: string;
-      /** URL for documentation about this entity type. */
-      entityDocumentationUrl: string;
-      /** URL for documentation about this object instance */
-      documentationUrl?: string;
-      /** Timestamp when this entity record was created. */
-      createdAt: string;
-      /** Label codes associated with this entity. */
-      labelCodes?: string[];
-      /**
-       * UTC timestamp when this schedule record was last updated.
-       * @pattern Z$
-       */
-      updatedAt: string;
-      /**
-       * IANA timezone name for displaying UTC schedule timestamps; does not change recurrence timing.
-       * @minLength 1
-       */
-      timezone: string;
-      /**
-       * Nonnegative ISO 8601 event duration used when a child entity omits its duration.
-       * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
-       */
-      duration: string;
-      /** Occurrence entities defining individual scheduled event times. */
-      occurrences: WhenResponseDtoOccurrencesItem[];
-      /** Recurrence entities defining repeating event schedules. */
-      recurrences: WhenResponseDtoRecurrencesItem[];
-      [key: string]: unknown;
-    })
-  | ({
-      /** @minItems 1 */
-      recurrences?: unknown[];
-    } & {
-      /**
-       * Globally unique identifier for this schedule.
-       * @pattern ^When/[^/\s]+$
-       */
-      id: string;
-      /** Entity type discriminator. Always "When" for When entities. */
-      entityType: WhenResponseDtoEntityType;
-      /**
-       * Id of the object this object is derived from.
-       * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-       */
-      basedOn?: string;
-      /** URL for documentation about this entity type. */
-      entityDocumentationUrl: string;
-      /** URL for documentation about this object instance */
-      documentationUrl?: string;
-      /** Timestamp when this entity record was created. */
-      createdAt: string;
-      /** Label codes associated with this entity. */
-      labelCodes?: string[];
-      /**
-       * UTC timestamp when this schedule record was last updated.
-       * @pattern Z$
-       */
-      updatedAt: string;
-      /**
-       * IANA timezone name for displaying UTC schedule timestamps; does not change recurrence timing.
-       * @minLength 1
-       */
-      timezone: string;
-      /**
-       * Nonnegative ISO 8601 event duration used when a child entity omits its duration.
-       * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
-       */
-      duration: string;
-      /** Occurrence entities defining individual scheduled event times. */
-      occurrences: WhenResponseDtoOccurrencesItem[];
-      /** Recurrence entities defining repeating event schedules. */
-      recurrences: WhenResponseDtoRecurrencesItem[];
-      [key: string]: unknown;
-    });
 
 /**
  * Entity type discriminator. Always "MeasurementCalculation" for MeasurementCalculation entities.
@@ -5272,6 +5395,8 @@ export interface MeasurementCalculationResponseDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /** How the calculation is performed. */
@@ -5339,6 +5464,8 @@ export interface UpdateMeasurementCalculationDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /** How the calculation is performed. */
@@ -5394,6 +5521,8 @@ export interface CreateMeasurementCollectionDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /** Instructions for obtaining the input. */
@@ -5448,6 +5577,8 @@ export interface MeasurementCollectionResponseDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /** Instructions for obtaining the input. */
@@ -5489,6 +5620,8 @@ export interface UpdateMeasurementCollectionDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /** Instructions for obtaining the input. */
@@ -5530,6 +5663,8 @@ export interface NestedMeasurementCollectionDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /** Instructions for obtaining the input. */
@@ -5571,6 +5706,8 @@ export interface CreateMeasurementInputDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /** Name of the measurement input. */
@@ -5632,6 +5769,8 @@ export interface MeasurementInputResponseDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /** Name of the measurement input. */
@@ -5680,6 +5819,8 @@ export interface UpdateMeasurementInputDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /** Name of the measurement input. */
@@ -5728,6 +5869,8 @@ export interface NestedMeasurementInputDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /** Name of the measurement input. */
@@ -5788,6 +5931,8 @@ export interface NestedMeasurementCalculationDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /** How the calculation is performed. */
@@ -5843,6 +5988,8 @@ export interface CreateMeasurementMethodDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /** Name of the measurement method. */
@@ -5914,6 +6061,8 @@ export interface MeasurementMethodResponseDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /** Name of the measurement method. */
@@ -5962,6 +6111,8 @@ export interface UpdateMeasurementMethodDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /** Name of the measurement method. */
@@ -6007,6 +6158,8 @@ export interface CreateMemberDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /** Human-readable name of the member. */
@@ -6014,8 +6167,6 @@ export interface CreateMemberDto {
   permissions: NestedPermissionDto[];
   /** Whether this member is considered an owner of the system. */
   isOwner: boolean;
-  /** Timestamp when this member record was last updated. */
-  updatedAt: string;
   [key: string]: unknown;
 }
 
@@ -6051,6 +6202,8 @@ export interface UpdateMemberDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /** Human-readable name of the member. */
@@ -6058,8 +6211,6 @@ export interface UpdateMemberDto {
   permissions?: NestedPermissionDto[];
   /** Whether this member is considered an owner of the system. */
   isOwner?: boolean;
-  /** Timestamp when this member record was last updated. */
-  updatedAt?: string;
   [key: string]: unknown;
 }
 
@@ -6095,6 +6246,8 @@ export interface NestedMeasurementMethodDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /** Name of the measurement method. */
@@ -6158,10 +6311,10 @@ export interface NestedMetricDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
-  /** Timestamp when this metric record was last updated. */
-  updatedAt?: string;
   /** Name of the metric. */
   name?: string;
   /** Description of the metric. */
@@ -6230,10 +6383,10 @@ export type CreateMetricDto = unknown & {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
-  /** Timestamp when this metric record was last updated. */
-  updatedAt?: string;
   /** Name of the metric. */
   name: string;
   /** Description of the metric. */
@@ -6315,10 +6468,10 @@ export type MetricResponseDto = unknown & {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
-  /** Timestamp when this metric record was last updated. */
-  updatedAt?: string;
   /** Name of the metric. */
   name: string;
   /** Description of the metric. */
@@ -6397,10 +6550,10 @@ export interface UpdateMetricDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
-  /** Timestamp when this metric record was last updated. */
-  updatedAt?: string;
   /** Name of the metric. */
   name?: string;
   /** Description of the metric. */
@@ -6451,10 +6604,10 @@ export interface CreateObservationDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
-  /** Timestamp when this observation record was last updated. */
-  updatedAt: string;
   /** Description of what was observed. */
   description: string;
   /** Location identifiers or names where the observation occurred. */
@@ -6508,10 +6661,10 @@ export interface ObservationResponseDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
-  /** Timestamp when this observation record was last updated. */
-  updatedAt: string;
   /** Description of what was observed. */
   description: string;
   /** Location identifiers or names where the observation occurred. */
@@ -6555,10 +6708,10 @@ export interface UpdateObservationDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
-  /** Timestamp when this observation record was last updated. */
-  updatedAt?: string;
   /** Description of what was observed. */
   description?: string;
   /** Location identifiers or names where the observation occurred. */
@@ -6602,6 +6755,8 @@ export interface CreateOccurrenceDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /**
@@ -6649,6 +6804,8 @@ export interface UpdateOccurrenceDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /**
@@ -6696,10 +6853,10 @@ export interface CreateOrganizationDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
-  /** Timestamp when this organization record was last updated. */
-  updatedAt: string;
   [key: string]: unknown;
 }
 
@@ -6735,10 +6892,10 @@ export interface OrganizationResponseDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
-  /** Timestamp when this organization record was last updated. */
-  updatedAt: string;
   [key: string]: unknown;
 }
 
@@ -6774,10 +6931,10 @@ export interface UpdateOrganizationDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
-  /** Timestamp when this organization record was last updated. */
-  updatedAt?: string;
   [key: string]: unknown;
 }
 
@@ -6828,6 +6985,8 @@ export interface CreatePermissionDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /**
@@ -6856,8 +7015,6 @@ export interface CreatePermissionDto {
   scope?: CreatePermissionDtoScope;
   /** Lifecycle state of the permission. Example values may include drafted, under-review, active, suspended, or revoked. */
   state: CreatePermissionDtoState;
-  /** Timestamp when this permission record was last updated. */
-  updatedAt?: string;
   /** Optional timestamp after which this permission no longer applies. */
   expiresAt: string;
   [key: string]: unknown;
@@ -6913,6 +7070,8 @@ export interface UpdatePermissionDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /**
@@ -6941,8 +7100,6 @@ export interface UpdatePermissionDto {
   scope?: UpdatePermissionDtoScope;
   /** Lifecycle state of the permission. Example values may include drafted, under-review, active, suspended, or revoked. */
   state?: UpdatePermissionDtoState;
-  /** Timestamp when this permission record was last updated. */
-  updatedAt?: string;
   /** Optional timestamp after which this permission no longer applies. */
   expiresAt?: string;
   [key: string]: unknown;
@@ -6980,10 +7137,10 @@ export interface NestedGeographicAreaDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
-  /** Timestamp when this geographic area record was last updated. */
-  updatedAt?: string;
   /**
    * Polygon geometries making up this area. Separate polygons can represent disconnected regions. Coordinates use [longitude, latitude, optional altitude] positions.
    * @items.items.minItems 4
@@ -7031,6 +7188,8 @@ export interface NestedScopeDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /** Human-readable name of the scope. */
@@ -7057,8 +7216,6 @@ export interface NestedScopeDto {
   childScopeIds?: string[];
   /** Embedded scope-local rules for inclusion, exclusion, inheritance, or conflict resolution. This is not a referenced entity because boundary logic may be implementation-specific. */
   boundaryRules?: NestedScopeDtoBoundaryRules;
-  /** Timestamp when this scope record was last updated. */
-  updatedAt?: string;
   [key: string]: unknown;
 }
 
@@ -7109,6 +7266,8 @@ export interface NestedRoleDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /** Human-readable name of the role. */
@@ -7131,8 +7290,6 @@ export interface NestedRoleDto {
   permissions?: NestedPermissionDto[];
   /** Lifecycle state of the role. */
   state?: NestedRoleDtoState;
-  /** Timestamp when this role record was last updated. */
-  updatedAt?: string;
   /** Optional timestamp after which this role no longer applies. */
   expiresAt?: string;
   [key: string]: unknown;
@@ -7170,10 +7327,10 @@ export interface CreatePlaceDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
-  /** Timestamp when this place record was last updated. */
-  updatedAt: string;
   /** Human-readable name of the real-world place. */
   name: string;
   /** Optional latitude, longitude, and altitude location, represented as a comma-separated string. */
@@ -7240,10 +7397,10 @@ export interface PlaceResponseDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
-  /** Timestamp when this place record was last updated. */
-  updatedAt: string;
   /** Human-readable name of the real-world place. */
   name: string;
   /** Optional latitude, longitude, and altitude location, represented as a comma-separated string. */
@@ -7287,10 +7444,10 @@ export interface UpdatePlaceDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
-  /** Timestamp when this place record was last updated. */
-  updatedAt?: string;
   /** Human-readable name of the real-world place. */
   name?: string;
   /** Optional latitude, longitude, and altitude location, represented as a comma-separated string. */
@@ -7331,6 +7488,8 @@ export interface CreateProtocolDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   [key: string]: unknown;
@@ -7365,6 +7524,8 @@ export interface ProtocolResponseDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   [key: string]: unknown;
@@ -7402,6 +7563,8 @@ export interface UpdateProtocolDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   [key: string]: unknown;
@@ -7458,6 +7621,8 @@ export type CreateRecurrenceDto = (
     documentationUrl?: string;
     /** Timestamp when this entity record was created. */
     createdAt: string;
+    /** Timestamp when this entity record was last updated. */
+    updatedAt?: string;
     /** Label codes associated with this entity. */
     labelCodes?: string[];
     /**
@@ -7535,6 +7700,8 @@ export interface UpdateRecurrenceDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /**
@@ -7599,10 +7766,10 @@ export interface CreateRelationshipDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
-  /** Timestamp when this relationship record was last updated. */
-  updatedAt: string;
   /**
    * ID of the RelationshipType defining this relationship's type, inverse type, and allowed source and target types.
    * @pattern ^RelationshipType/[^/\s]+$
@@ -7667,10 +7834,10 @@ export interface UpdateRelationshipDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
-  /** Timestamp when this relationship record was last updated. */
-  updatedAt?: string;
   /**
    * ID of the RelationshipType defining this relationship's type, inverse type, and allowed source and target types.
    * @pattern ^RelationshipType/[^/\s]+$
@@ -7725,10 +7892,10 @@ export interface CreateRelationshipTypeDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
-  /** Timestamp when this relationship type was last updated. */
-  updatedAt: string;
   /**
    * Relationship name, such as partnered, governed by, or resides in.
    * @minLength 1
@@ -7790,10 +7957,10 @@ export interface RelationshipTypeResponseDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
-  /** Timestamp when this relationship type was last updated. */
-  updatedAt: string;
   /**
    * Relationship name, such as partnered, governed by, or resides in.
    * @minLength 1
@@ -7855,10 +8022,10 @@ export interface UpdateRelationshipTypeDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
-  /** Timestamp when this relationship type was last updated. */
-  updatedAt?: string;
   /**
    * Relationship name, such as partnered, governed by, or resides in.
    * @minLength 1
@@ -7917,10 +8084,10 @@ export interface CreateReviewCommentDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
-  /** Timestamp when this review comment was last updated. */
-  updatedAt: string;
   [key: string]: unknown;
 }
 
@@ -7956,10 +8123,10 @@ export interface UpdateReviewCommentDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
-  /** Timestamp when this review comment was last updated. */
-  updatedAt?: string;
   [key: string]: unknown;
 }
 
@@ -8007,6 +8174,8 @@ export interface CreateRoleDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /** Human-readable name of the role. */
@@ -8029,8 +8198,6 @@ export interface CreateRoleDto {
   permissions: NestedPermissionDto[];
   /** Lifecycle state of the role. */
   state: CreateRoleDtoState;
-  /** Timestamp when this role record was last updated. */
-  updatedAt: string;
   /** Optional timestamp after which this role no longer applies. */
   expiresAt?: string;
   [key: string]: unknown;
@@ -8083,6 +8250,8 @@ export interface UpdateRoleDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /** Human-readable name of the role. */
@@ -8105,8 +8274,6 @@ export interface UpdateRoleDto {
   permissions?: NestedPermissionDto[];
   /** Lifecycle state of the role. */
   state?: UpdateRoleDtoState;
-  /** Timestamp when this role record was last updated. */
-  updatedAt?: string;
   /** Optional timestamp after which this role no longer applies. */
   expiresAt?: string;
   [key: string]: unknown;
@@ -8141,10 +8308,10 @@ export interface CreateRuleDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
-  /** Timestamp when this rule record was last updated. */
-  updatedAt: string;
   [key: string]: unknown;
 }
 
@@ -8180,10 +8347,10 @@ export interface UpdateRuleDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
-  /** Timestamp when this rule record was last updated. */
-  updatedAt?: string;
   [key: string]: unknown;
 }
 
@@ -8221,6 +8388,8 @@ export type CreateScopeDto = unknown & {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /** Human-readable name of the scope. */
@@ -8247,8 +8416,6 @@ export type CreateScopeDto = unknown & {
   childScopeIds?: string[];
   /** Embedded scope-local rules for inclusion, exclusion, inheritance, or conflict resolution. This is not a referenced entity because boundary logic may be implementation-specific. */
   boundaryRules?: CreateScopeDtoBoundaryRules;
-  /** Timestamp when this scope record was last updated. */
-  updatedAt: string;
   [key: string]: unknown;
 };
 
@@ -8289,6 +8456,8 @@ export interface UpdateScopeDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /** Human-readable name of the scope. */
@@ -8315,8 +8484,6 @@ export interface UpdateScopeDto {
   childScopeIds?: string[];
   /** Embedded scope-local rules for inclusion, exclusion, inheritance, or conflict resolution. This is not a referenced entity because boundary logic may be implementation-specific. */
   boundaryRules?: UpdateScopeDtoBoundaryRules;
-  /** Timestamp when this scope record was last updated. */
-  updatedAt?: string;
   [key: string]: unknown;
 }
 
@@ -8349,10 +8516,10 @@ export interface CreateVoteDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
-  /** Timestamp when this vote record was last updated. */
-  updatedAt: string;
   /**
    * Identifier of the decision this vote participates in.
    * @pattern ^Decision/[^/\s]+$
@@ -8405,10 +8572,10 @@ export interface UpdateVoteDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
-  /** Timestamp when this vote record was last updated. */
-  updatedAt?: string;
   /**
    * Identifier of the decision this vote participates in.
    * @pattern ^Decision/[^/\s]+$
@@ -8465,13 +8632,10 @@ export type CreateWhenDto =
       documentationUrl?: string;
       /** Timestamp when this entity record was created. */
       createdAt: string;
+      /** Timestamp when this entity record was last updated. */
+      updatedAt: string;
       /** Label codes associated with this entity. */
       labelCodes?: string[];
-      /**
-       * UTC timestamp when this schedule record was last updated.
-       * @pattern Z$
-       */
-      updatedAt: string;
       /**
        * IANA timezone name for displaying UTC schedule timestamps; does not change recurrence timing.
        * @minLength 1
@@ -8510,13 +8674,10 @@ export type CreateWhenDto =
       documentationUrl?: string;
       /** Timestamp when this entity record was created. */
       createdAt: string;
+      /** Timestamp when this entity record was last updated. */
+      updatedAt: string;
       /** Label codes associated with this entity. */
       labelCodes?: string[];
-      /**
-       * UTC timestamp when this schedule record was last updated.
-       * @pattern Z$
-       */
-      updatedAt: string;
       /**
        * IANA timezone name for displaying UTC schedule timestamps; does not change recurrence timing.
        * @minLength 1
@@ -8566,13 +8727,10 @@ export interface UpdateWhenDto {
   documentationUrl?: string;
   /** Timestamp when this entity record was created. */
   createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
-  /**
-   * UTC timestamp when this schedule record was last updated.
-   * @pattern Z$
-   */
-  updatedAt?: string;
   /**
    * IANA timezone name for displaying UTC schedule timestamps; does not change recurrence timing.
    * @minLength 1

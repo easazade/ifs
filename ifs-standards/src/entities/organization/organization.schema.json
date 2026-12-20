@@ -17,11 +17,6 @@
       "type": "string",
       "const": "Organization",
       "description": "Entity type discriminator. Always \"Organization\" for Organization entities."
-    },
-    "updatedAt": {
-      "type": "string",
-      "format": "date-time",
-      "description": "Timestamp when this organization record was last updated."
     }
   },
   "required": ["updatedAt"],

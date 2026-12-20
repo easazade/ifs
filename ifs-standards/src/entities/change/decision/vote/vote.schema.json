@@ -17,11 +17,6 @@
       "const": "Vote",
       "description": "Entity type discriminator. Always \"Vote\" for Vote entities."
     },
-    "updatedAt": {
-      "type": "string",
-      "format": "date-time",
-      "description": "Timestamp when this vote record was last updated."
-    },
     "decisionId": {
       "type": "string",
       "x-ifs-id": true,

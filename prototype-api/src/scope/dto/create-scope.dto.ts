@@ -50,6 +50,12 @@ export class CreateScopeDto {
   })
   createdAt: string;
 
+  @ApiProperty({
+    description: 'Timestamp when this entity record was last updated.',
+    format: 'date-time',
+  })
+  updatedAt: string;
+
   @ApiPropertyOptional({
     description: 'Label codes associated with this entity.',
     type: [String],
@@ -114,12 +120,6 @@ export class CreateScopeDto {
     additionalProperties: true,
   })
   boundaryRules?: Record<string, unknown>;
-
-  @ApiProperty({
-    description: 'Timestamp when this scope record was last updated.',
-    format: 'date-time',
-  })
-  updatedAt: string;
 
   [key: string]: unknown;
 }

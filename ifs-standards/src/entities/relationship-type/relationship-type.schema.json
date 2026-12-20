@@ -18,11 +18,6 @@
       "const": "RelationshipType",
       "description": "Entity type discriminator. Always \"RelationshipType\" for RelationshipType entities."
     },
-    "updatedAt": {
-      "type": "string",
-      "format": "date-time",
-      "description": "Timestamp when this relationship type was last updated."
-    },
     "type": {
       "type": "string",
       "minLength": 1,

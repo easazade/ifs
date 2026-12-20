@@ -16,11 +16,6 @@
       "type": "string",
       "const": "Comment",
       "description": "Entity type discriminator. Always \"Comment\" for Comment entities."
-    },
-    "updatedAt": {
-      "type": "string",
-      "format": "date-time",
-      "description": "Timestamp when this comment was last updated."
     }
   },
   "required": ["updatedAt"],

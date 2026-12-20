@@ -42,16 +42,16 @@ export class NestedPlaceDto {
   createdAt?: string;
 
   @ApiPropertyOptional({
+    description: 'Timestamp when this entity record was last updated.',
+    format: 'date-time',
+  })
+  updatedAt?: string;
+
+  @ApiPropertyOptional({
     description: 'Label codes associated with this entity.',
     type: [String],
   })
   labelCodes?: Array<string>;
-
-  @ApiPropertyOptional({
-    description: 'Timestamp when this place record was last updated.',
-    format: 'date-time',
-  })
-  updatedAt?: string;
 
   @ApiPropertyOptional({
     description: 'Human-readable name of the real-world place.',

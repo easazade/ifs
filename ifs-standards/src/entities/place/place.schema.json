@@ -18,11 +18,6 @@
       "const": "Place",
       "description": "Entity type discriminator. Always \"Place\" for Place entities."
     },
-    "updatedAt": {
-      "type": "string",
-      "format": "date-time",
-      "description": "Timestamp when this place record was last updated."
-    },
     "name": { "type": "string", "description": "Human-readable name of the real-world place." },
     "coordinate": {
       "type": "string",

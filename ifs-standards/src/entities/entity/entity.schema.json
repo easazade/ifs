@@ -38,6 +38,11 @@
       "format": "date-time",
       "description": "Timestamp when this entity record was created."
     },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when this entity record was last updated."
+    },
     "labelCodes": {
       "type": "array",
       "items": {

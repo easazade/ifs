@@ -43,12 +43,7 @@
       "pattern": "^[A-Z][A-Za-z0-9]*/[^/\\s]+$",
       "description": "ID of the proposed object or version. Null for delete operations."
     },
-    "description": { "type": "string", "description": "Optional human-readable note explaining this specific item." },
-    "updatedAt": {
-      "type": "string",
-      "format": "date-time",
-      "description": "Timestamp when this change item was last updated."
-    }
+    "description": { "type": "string", "description": "Optional human-readable note explaining this specific item." }
   },
   "required": ["resourceType", "operation", "targetId", "baseId", "proposedId", "updatedAt"],
   "allOf": [

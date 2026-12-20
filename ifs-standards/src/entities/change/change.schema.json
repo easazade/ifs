@@ -102,11 +102,6 @@
       "items": { "type": "string", "format": "uri" },
       "description": "Any links related to this change."
     },
-    "updatedAt": {
-      "type": "string",
-      "format": "date-time",
-      "description": "Timestamp when this change was last updated."
-    },
     "mergedAt": {
       "type": "string",
       "format": "date-time",

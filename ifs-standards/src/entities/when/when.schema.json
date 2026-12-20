@@ -18,12 +18,6 @@
       "const": "When",
       "description": "Entity type discriminator. Always \"When\" for When entities."
     },
-    "updatedAt": {
-      "type": "string",
-      "format": "date-time",
-      "pattern": "Z$",
-      "description": "UTC timestamp when this schedule record was last updated."
-    },
     "timezone": {
       "type": "string",
       "minLength": 1,

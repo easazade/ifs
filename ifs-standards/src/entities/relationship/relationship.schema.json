@@ -18,11 +18,6 @@
       "const": "Relationship",
       "description": "Entity type discriminator. Always \"Relationship\" for Relationship entities."
     },
-    "updatedAt": {
-      "type": "string",
-      "format": "date-time",
-      "description": "Timestamp when this relationship record was last updated."
-    },
     "relationshipTypeId": {
       "type": "string",
       "x-ifs-id": true,

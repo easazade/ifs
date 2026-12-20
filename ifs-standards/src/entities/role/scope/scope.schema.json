@@ -57,11 +57,6 @@
       "type": "object",
       "additionalProperties": true,
       "description": "Embedded scope-local rules for inclusion, exclusion, inheritance, or conflict resolution. This is not a referenced entity because boundary logic may be implementation-specific."
-    },
-    "updatedAt": {
-      "type": "string",
-      "format": "date-time",
-      "description": "Timestamp when this scope record was last updated."
     }
   },
   "required": ["name", "type", "state", "updatedAt"],
