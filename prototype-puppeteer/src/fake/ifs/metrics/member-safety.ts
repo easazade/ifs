@@ -36,7 +36,7 @@ export const memberSafetyMetric: CreateMetricDto = {
   description:
     'Share of members who experienced no physical harm from violence during seven simulated days, expressed as a ratio from 0 to 1.',
   measurementType: 'ratio',
-  method: {
+  measurementMethod: {
     id: 'MeasurementMethod/member-safety-v1',
     entityType: 'MeasurementMethod',
     entityDocumentationUrl: `${schemaRoute}measurement-method.schema.json`,

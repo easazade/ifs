@@ -16,7 +16,7 @@ const relations = [
     readOnly: false,
   },
   {
-    property: 'method',
+    property: 'measurementMethod',
     table: 'measurement_method',
     isArray: false,
     readOnly: false,

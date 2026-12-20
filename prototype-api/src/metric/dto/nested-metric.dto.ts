@@ -77,7 +77,7 @@ export class NestedMetricDto {
     description: 'Method used to measure this metric.',
     type: () => NestedMeasurementMethodDto,
   })
-  method?: NestedMeasurementMethodDto;
+  measurementMethod?: NestedMeasurementMethodDto;
 
   @ApiPropertyOptional({
     description:

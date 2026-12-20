@@ -19775,7 +19775,7 @@
             },
             "description": "Component metrics. Required for composite measurements; nonempty when supplied."
           },
-          "method": {
+          "measurementMethod": {
             "description": "Method used to measure this metric.",
             "allOf": [
               {
@@ -19908,7 +19908,7 @@
             },
             "description": "Component metrics. Required for composite measurements; nonempty when supplied."
           },
-          "method": {
+          "measurementMethod": {
             "description": "Method used to measure this metric.",
             "allOf": [
               {
@@ -19933,7 +19933,7 @@
           "name",
           "description",
           "measurementType",
-          "method"
+          "measurementMethod"
         ]
       },
       "MetricResponseDto": {
@@ -20081,7 +20081,7 @@
             },
             "description": "Component metrics. Required for composite measurements; nonempty when supplied."
           },
-          "method": {
+          "measurementMethod": {
             "description": "Method used to measure this metric.",
             "allOf": [
               {
@@ -20136,7 +20136,7 @@
           "name",
           "description",
           "measurementType",
-          "method"
+          "measurementMethod"
         ]
       },
       "UpdateMetricDto": {
@@ -20229,7 +20229,7 @@
             },
             "description": "Component metrics. Required for composite measurements; nonempty when supplied."
           },
-          "method": {
+          "measurementMethod": {
             "description": "Method used to measure this metric.",
             "allOf": [
               {

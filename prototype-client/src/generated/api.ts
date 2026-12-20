@@ -6174,7 +6174,7 @@ export interface NestedMetricDto {
    */
   compositionItems?: NestedMetricDto[];
   /** Method used to measure this metric. */
-  method?: NestedMeasurementMethodDto;
+  measurementMethod?: NestedMeasurementMethodDto;
   /**
    * IDs of entities to which this metric applies, in EntityType/ID form.
    * @items.pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
@@ -6246,7 +6246,7 @@ export type CreateMetricDto = unknown & {
    */
   compositionItems?: NestedMetricDto[];
   /** Method used to measure this metric. */
-  method: NestedMeasurementMethodDto;
+  measurementMethod: NestedMeasurementMethodDto;
   /**
    * IDs of entities to which this metric applies, in EntityType/ID form.
    * @items.pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
@@ -6283,7 +6283,7 @@ export const MetricResponseDtoMeasurementType = {
 /**
  * Method used to measure this metric.
  */
-export type MetricResponseDtoMethod =
+export type MetricResponseDtoMeasurementMethod =
   | MeasurementMethodResponseDto
   | {
       /**
@@ -6331,7 +6331,7 @@ export type MetricResponseDto = unknown & {
    */
   compositionItems?: MetricResponseDtoCompositionItemsItem[];
   /** Method used to measure this metric. */
-  method: MetricResponseDtoMethod;
+  measurementMethod: MetricResponseDtoMeasurementMethod;
   /**
    * IDs of entities to which this metric applies, in EntityType/ID form.
    * @items.pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
@@ -6413,7 +6413,7 @@ export interface UpdateMetricDto {
    */
   compositionItems?: NestedMetricDto[];
   /** Method used to measure this metric. */
-  method?: NestedMeasurementMethodDto;
+  measurementMethod?: NestedMeasurementMethodDto;
   /**
    * IDs of entities to which this metric applies, in EntityType/ID form.
    * @items.pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$

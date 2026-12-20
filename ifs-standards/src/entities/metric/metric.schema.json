@@ -42,7 +42,7 @@
       "items": { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/metric.schema.json" },
       "description": "Component metrics. Required for composite measurements; nonempty when supplied."
     },
-    "method": {
+    "measurementMethod": {
       "$ref": "https://ifs-standards.org/v0.1/schemas/entities/measurement-method.schema.json",
       "description": "Method used to measure this metric."
     },
@@ -52,6 +52,6 @@
       "description": "IDs of entities to which this metric applies, in EntityType/ID form."
     }
   },
-  "required": ["name", "description", "measurementType", "method"],
+  "required": ["name", "description", "measurementType", "measurementMethod"],
   "x-ifs-relationships": []
 }

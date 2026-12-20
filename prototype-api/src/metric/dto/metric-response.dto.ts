@@ -88,7 +88,7 @@ export class MetricResponseDto {
     description: 'Method used to measure this metric.',
     type: () => MeasurementMethodResponseDto,
   })
-  method: MeasurementMethodResponseDto | { id: string };
+  measurementMethod: MeasurementMethodResponseDto | { id: string };
 
   @ApiPropertyOptional({
     description:

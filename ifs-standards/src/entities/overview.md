@@ -369,7 +369,7 @@ erDiagram
     description string "required"
     measurementType string "required"
     compositionItems array FK "Metric[]"
-    method object FK "required, MeasurementMethod"
+    measurementMethod object FK "required, MeasurementMethod"
     applicableEntityIds array "optional"
   }
   OBSERVATION {
@@ -608,7 +608,7 @@ erDiagram
   MEASUREMENTMETHOD ||--o{ MEASUREMENTINPUT : inputs
   MEMBER ||--o{ PERMISSION : permissions_fk_memberId
   MEMBER ||--o{ ROLE : roles_fk_memberId
-  METRIC ||--|| MEASUREMENTMETHOD : method
+  METRIC ||--|| MEASUREMENTMETHOD : measurementMethod
   METRIC ||--o{ METRIC : compositionItems
   OBSERVATION ||--|| MEMBER : observer
   PERMISSION ||--o{ ACTION : actions_fk_actionIds
@@ -662,7 +662,7 @@ erDiagram
 - `Permission.memberId` → `Member` (id, one)
 - `Member.roles` → `Role` ($ref, many)
 - `Role.memberId` → `Member` (id, one)
-- `Metric.method` → `MeasurementMethod` ($ref, one)
+- `Metric.measurementMethod` → `MeasurementMethod` ($ref, one)
 - `Metric.compositionItems` → `Metric` ($ref, many)
 - `Observation.observer` → `Member` ($ref, one)
 - `Permission.actions` → `Action` ($ref, many)

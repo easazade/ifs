@@ -1864,7 +1864,7 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
         description:
           'Component metrics. Required for composite measurements; nonempty when supplied.',
       },
-      method: {
+      measurementMethod: {
         $ref: 'https://ifs-standards.org/v0.1/schemas/entities/measurement-method.schema.json',
         description: 'Method used to measure this metric.',
       },
@@ -1879,7 +1879,7 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
           'IDs of entities to which this metric applies, in EntityType/ID form.',
       },
     },
-    required: ['name', 'description', 'measurementType', 'method'],
+    required: ['name', 'description', 'measurementType', 'measurementMethod'],
     'x-ifs-relationships': [],
   },
   'https://ifs-standards.org/v0.1/schemas/entities/observation.schema.json': {
@@ -5830,7 +5830,7 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         description:
           'Component metrics. Required for composite measurements; nonempty when supplied.',
       },
-      method: {
+      measurementMethod: {
         $ref: 'https://ifs-standards.org/v0.1/schemas/entities/measurement-method.schema.json',
         description: 'Method used to measure this metric.',
       },
@@ -5853,7 +5853,7 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
       'name',
       'description',
       'measurementType',
-      'method',
+      'measurementMethod',
     ],
     'x-ifs-relationships': [],
   },
