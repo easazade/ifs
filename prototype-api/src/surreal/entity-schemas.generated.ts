@@ -125,6 +125,16 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
             pattern: '^Measurement/[^/\\s]+$',
           },
           description: 'IDs of the measurements evaluated.',
+          uniqueItems: true,
+        },
+        measurements: {
+          type: 'array',
+          readOnly: true,
+          'x-ifs-expands': 'measurementIds',
+          description: 'Expanded entities referenced by measurementIds.',
+          items: {
+            $ref: 'https://ifs-standards.org/v0.1/schemas/entities/measurement.schema.json',
+          },
         },
         subjectId: {
           type: 'string',
@@ -296,7 +306,7 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
           required: ['methodType'],
         },
         then: {
-          required: ['rules'],
+          required: ['ruleIds'],
         },
       },
       {
@@ -309,7 +319,7 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
           required: ['methodType'],
         },
         then: {
-          required: ['weights'],
+          required: ['weightIds'],
         },
       },
       {
@@ -356,28 +366,61 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
           pattern: '^Metric/[^/\\s]+$',
         },
         description: 'IDs of the metrics required for evaluation.',
+        uniqueItems: true,
+      },
+      metrics: {
+        type: 'array',
+        readOnly: true,
+        'x-ifs-expands': 'metricIds',
+        description: 'Expanded entities referenced by metricIds.',
+        items: {
+          $ref: 'https://ifs-standards.org/v0.1/schemas/entities/metric.schema.json',
+        },
       },
       methodType: {
         type: 'string',
         enum: ['threshold', 'range', 'weighted', 'formula'],
         description: 'How the measurement values are evaluated.',
       },
-      rules: {
+      ruleIds: {
         type: 'array',
         minItems: 1,
+        items: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^AssessmentRule/[^/\\s]+$',
+        },
+        description: 'IDs of comparisons for threshold and range assessments.',
+        uniqueItems: true,
+      },
+      rules: {
+        type: 'array',
+        readOnly: true,
+        'x-ifs-expands': 'ruleIds',
+        description: 'Expanded entities referenced by ruleIds.',
         items: {
           $ref: 'https://ifs-standards.org/v0.1/schemas/entities/assessment-rule.schema.json',
         },
-        description:
-          'Comparisons required for threshold and range assessments.',
       },
-      weights: {
+      weightIds: {
         type: 'array',
         minItems: 1,
         items: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^AssessmentWeight/[^/\\s]+$',
+        },
+        description: 'IDs of metric weights for a weighted assessment.',
+        uniqueItems: true,
+      },
+      weights: {
+        type: 'array',
+        readOnly: true,
+        'x-ifs-expands': 'weightIds',
+        description: 'Expanded entities referenced by weightIds.',
+        items: {
           $ref: 'https://ifs-standards.org/v0.1/schemas/entities/assessment-weight.schema.json',
         },
-        description: 'Metric weights required for weighted assessments.',
       },
       formula: {
         type: 'string',
@@ -575,25 +618,49 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
         type: 'string',
         description: 'explanation of why this change is being proposed.',
       },
-      changes: {
+      changeItemIds: {
         type: 'array',
+        items: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^ChangeItem/[^/\\s]+$',
+        },
+        description:
+          'IDs of the change items describing the proposed operations.',
+        uniqueItems: true,
+      },
+      changeItems: {
+        type: 'array',
+        readOnly: true,
+        'x-ifs-expands': 'changeItemIds',
+        description:
+          'ChangeItem entities describing each proposed object-level operation in this change.',
         items: {
           $ref: 'https://ifs-standards.org/v0.1/schemas/entities/change-item.schema.json',
         },
-        description:
-          'ChangeItem entities describing each proposed object-level operation in this change.',
       },
       decision: {
         $ref: 'https://ifs-standards.org/v0.1/schemas/entities/decision.schema.json',
         description: 'Current decision about this change',
       },
+      commentIds: {
+        type: 'array',
+        items: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^Comment/[^/\\s]+$',
+        },
+        description: 'IDs of comments on this change.',
+        uniqueItems: true,
+      },
       comments: {
         type: 'array',
+        readOnly: true,
+        'x-ifs-expands': 'commentIds',
+        description: 'Expanded entities referenced by commentIds.',
         items: {
           $ref: 'https://ifs-standards.org/v0.1/schemas/entities/comment.schema.json',
         },
-        description:
-          'Recent Comment entities for this change, such as the first page of comments.',
       },
       commentsUrl: {
         type: 'string',
@@ -601,21 +668,45 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
         description:
           'URL where the full comment thread for this change can be fetched or viewed.',
       },
+      reviewCommentIds: {
+        type: 'array',
+        items: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^ReviewComment/[^/\\s]+$',
+        },
+        description: 'IDs of review comments on this change.',
+        uniqueItems: true,
+      },
       reviewComments: {
         type: 'array',
+        readOnly: true,
+        'x-ifs-expands': 'reviewCommentIds',
+        description:
+          'ReviewComment entities tied to changed objects, fields, records, or diff entries.',
         items: {
           $ref: 'https://ifs-standards.org/v0.1/schemas/entities/review-comment.schema.json',
         },
-        description:
-          'ReviewComment entities tied to changed objects, fields, records, or diff entries.',
+      },
+      authorIds: {
+        type: 'array',
+        items: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^Member/[^/\\s]+$',
+        },
+        description: 'IDs of the members who authored this change.',
+        uniqueItems: true,
       },
       authors: {
         type: 'array',
+        readOnly: true,
+        'x-ifs-expands': 'authorIds',
+        description:
+          'Member entities that authored or co-authored this change.',
         items: {
           $ref: 'https://ifs-standards.org/v0.1/schemas/entities/member.schema.json',
         },
-        description:
-          'Member entities that authored or co-authored this change.',
       },
       mainAuthorId: {
         type: 'string',
@@ -628,13 +719,26 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
         $ref: 'https://ifs-standards.org/v0.1/schemas/entities/member.schema.json',
         description: 'Primary member responsible for this change.',
       },
+      reviewerIds: {
+        type: 'array',
+        items: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^Member/[^/\\s]+$',
+        },
+        description:
+          'IDs of the members requested or assigned to review this change.',
+        uniqueItems: true,
+      },
       reviewers: {
         type: 'array',
+        readOnly: true,
+        'x-ifs-expands': 'reviewerIds',
+        description:
+          'Member entities requested or assigned to review this change.',
         items: {
           $ref: 'https://ifs-standards.org/v0.1/schemas/entities/member.schema.json',
         },
-        description:
-          'Member entities requested or assigned to review this change.',
       },
       status: {
         type: 'string',
@@ -696,8 +800,8 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
       'title',
       'description',
       'reason',
-      'changes',
-      'authors',
+      'changeItemIds',
+      'authorIds',
       'mainAuthorId',
       'mainAuthor',
       'status',
@@ -785,37 +889,84 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
         description:
           'Current outcome of the decision, if the decision has produced an outcome at least once.',
       },
+      eligibleMemberIds: {
+        type: 'array',
+        items: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^Member/[^/\\s]+$',
+        },
+        description: 'IDs of members eligible to participate in this decision.',
+        uniqueItems: true,
+      },
       eligibleMembers: {
         type: 'array',
+        readOnly: true,
+        'x-ifs-expands': 'eligibleMemberIds',
+        description:
+          'Member entities eligible to participate in this decision.',
         items: {
           $ref: 'https://ifs-standards.org/v0.1/schemas/entities/member.schema.json',
         },
-        description:
-          'Member entities eligible to participate in this decision.',
+      },
+      affectedMemberIds: {
+        type: 'array',
+        items: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^Member/[^/\\s]+$',
+        },
+        description: 'IDs of members affected under the IFS scope rule.',
+        uniqueItems: true,
       },
       affectedMembers: {
         type: 'array',
+        readOnly: true,
+        'x-ifs-expands': 'affectedMemberIds',
+        description:
+          'Member entities affected by this decision under the IFS scope rule.',
         items: {
           $ref: 'https://ifs-standards.org/v0.1/schemas/entities/member.schema.json',
         },
-        description:
-          'Member entities affected by this decision under the IFS scope rule.',
+      },
+      voteIds: {
+        type: 'array',
+        items: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^Vote/[^/\\s]+$',
+        },
+        description: 'IDs of votes cast directly or by delegates.',
+        uniqueItems: true,
       },
       votes: {
         type: 'array',
+        readOnly: true,
+        'x-ifs-expands': 'voteIds',
+        description:
+          'Vote entities cast directly by members or by delegates acting on their behalf.',
         items: {
           $ref: 'https://ifs-standards.org/v0.1/schemas/entities/vote.schema.json',
         },
-        description:
-          'Vote entities cast directly by members or by delegates acting on their behalf.',
+      },
+      ruleIds: {
+        type: 'array',
+        items: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^Rule/[^/\\s]+$',
+        },
+        description: 'IDs of the rules governing this decision.',
+        uniqueItems: true,
       },
       rules: {
         type: 'array',
+        readOnly: true,
+        'x-ifs-expands': 'ruleIds',
+        description: 'Expanded entities referenced by ruleIds.',
         items: {
           $ref: 'https://ifs-standards.org/v0.1/schemas/entities/rule.schema.json',
         },
-        description:
-          'Rule entities that govern eligibility, delegation, quorum, thresholds, timing, or outcome calculation for this decision.',
       },
       eligibleMemberCount: {
         type: 'integer',
@@ -881,9 +1032,9 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
     required: [
       'subject',
       'state',
-      'eligibleMembers',
-      'affectedMembers',
-      'votes',
+      'eligibleMemberIds',
+      'affectedMemberIds',
+      'voteIds',
       'eligibleMemberCount',
       'affectedMemberCount',
       'voteCount',
@@ -1058,6 +1209,67 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
     required: ['name'],
     'x-ifs-relationships': [],
   },
+  'https://ifs-standards.org/v0.1/schemas/entities/function-execution.schema.json':
+    {
+      $schema: 'https://json-schema.org/draft/2020-12/schema',
+      $id: 'https://ifs-standards.org/v0.1/schemas/entities/function-execution.schema.json',
+      title: 'FunctionExecution',
+      description: 'Records a single execution of a function.',
+      type: 'object',
+      additionalProperties: true,
+      allOf: [
+        {
+          $ref: 'https://ifs-standards.org/v0.1/schemas/entities/entity.schema.json',
+        },
+      ],
+      properties: {
+        id: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^FunctionExecution/[^/\\s]+$',
+          description:
+            'Globally unique identifier for this function execution.',
+        },
+        entityType: {
+          type: 'string',
+          const: 'FunctionExecution',
+          description:
+            'Entity type discriminator. Always "FunctionExecution" for FunctionExecution entities.',
+        },
+        functionId: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^Function/[^/\\s]+$',
+          description: 'ID of the function being executed.',
+        },
+        status: {
+          type: 'string',
+          enum: ['pending', 'in-progress', 'completed', 'failed'],
+          description: 'Current status of this execution.',
+        },
+        report: {
+          type: 'string',
+          description:
+            'Human-readable account of what happened during this execution.',
+        },
+        change: {
+          $ref: 'https://ifs-standards.org/v0.1/schemas/entities/change.schema.json',
+          description: 'Change proposed by this execution.',
+        },
+        startedAt: {
+          type: 'string',
+          format: 'date-time',
+          description: 'When the function began running.',
+        },
+        endedAt: {
+          type: 'string',
+          format: 'date-time',
+          description: 'When the function completed or failed.',
+        },
+      },
+      required: ['functionId', 'status'],
+      'x-ifs-relationships': [],
+    },
   'https://ifs-standards.org/v0.1/schemas/entities/function.schema.json': {
     $schema: 'https://json-schema.org/draft/2020-12/schema',
     $id: 'https://ifs-standards.org/v0.1/schemas/entities/function.schema.json',
@@ -1069,9 +1281,6 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
     allOf: [
       {
         $ref: 'https://ifs-standards.org/v0.1/schemas/entities/entity.schema.json',
-      },
-      {
-        $ref: 'https://ifs-standards.org/v0.1/schemas/entities/operation.schema.json',
       },
     ],
     properties: {
@@ -1086,6 +1295,25 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
         const: 'Function',
         description:
           'Entity type discriminator. Always "Function" for Function entities.',
+      },
+      name: {
+        type: 'string',
+        minLength: 1,
+        description: 'Human-readable name of the function.',
+      },
+      description: {
+        type: 'string',
+        minLength: 1,
+        description: 'Computation performed by the function.',
+      },
+      intendedOutcome: {
+        type: 'string',
+        minLength: 1,
+        description: 'Result the function is intended to achieve.',
+      },
+      when: {
+        $ref: 'https://ifs-standards.org/v0.1/schemas/entities/when.schema.json',
+        description: 'Schedule for running the function.',
       },
       implementationUrl: {
         type: 'string',
@@ -1104,7 +1332,13 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
           'Whether this version always produces the same results when it reads the same system data.',
       },
     },
-    required: ['version', 'deterministic'],
+    required: [
+      'name',
+      'description',
+      'intendedOutcome',
+      'version',
+      'deterministic',
+    ],
     'x-ifs-relationships': [],
   },
   'https://ifs-standards.org/v0.1/schemas/entities/geographic-area.schema.json':
@@ -1551,13 +1785,26 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
           type: 'string',
           description: 'Purpose and scope of the measurement method.',
         },
-        inputs: {
+        inputIds: {
           type: 'array',
           minItems: 1,
           items: {
+            type: 'string',
+            'x-ifs-id': true,
+            pattern: '^MeasurementInput/[^/\\s]+$',
+          },
+          description:
+            'IDs of the inputs needed to calculate the measured value.',
+          uniqueItems: true,
+        },
+        inputs: {
+          type: 'array',
+          readOnly: true,
+          'x-ifs-expands': 'inputIds',
+          description: 'Inputs needed to calculate the measured value.',
+          items: {
             $ref: 'https://ifs-standards.org/v0.1/schemas/entities/measurement-input.schema.json',
           },
-          description: 'Inputs needed to calculate the measured value.',
         },
         calculation: {
           $ref: 'https://ifs-standards.org/v0.1/schemas/entities/measurement-calculation.schema.json',
@@ -1565,7 +1812,7 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
             'Procedure for converting collected inputs into a measured value.',
         },
       },
-      required: ['name', 'inputs', 'calculation'],
+      required: ['name', 'inputIds', 'calculation'],
       'x-ifs-relationships': [],
     },
   'https://ifs-standards.org/v0.1/schemas/entities/measurement.schema.json': {
@@ -1650,6 +1897,16 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
         },
         description:
           'IDs of observations or other entities supporting this measurement.',
+        uniqueItems: true,
+      },
+      sources: {
+        type: 'array',
+        readOnly: true,
+        'x-ifs-expands': 'sourceIds',
+        description: 'Expanded entities referenced by sourceIds.',
+        items: {
+          $ref: 'https://ifs-standards.org/v0.1/schemas/entities/entity.schema.json',
+        },
       },
       measuredById: {
         type: 'string',
@@ -1708,15 +1965,40 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
         type: 'string',
         description: 'Human-readable name of the member.',
       },
+      roleIds: {
+        type: 'array',
+        items: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^Role/[^/\\s]+$',
+        },
+        description: 'IDs of roles held by this member.',
+        uniqueItems: true,
+      },
       roles: {
         type: 'array',
+        readOnly: true,
+        'x-ifs-expands': 'roleIds',
+        description: 'Expanded entities referenced by roleIds.',
         items: {
           $ref: 'https://ifs-standards.org/v0.1/schemas/entities/role.schema.json',
         },
-        readOnly: true,
+      },
+      permissionIds: {
+        type: 'array',
+        items: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^Permission/[^/\\s]+$',
+        },
+        description: 'IDs of permissions granted to this member.',
+        uniqueItems: true,
       },
       permissions: {
         type: 'array',
+        readOnly: true,
+        'x-ifs-expands': 'permissionIds',
+        description: 'Expanded entities referenced by permissionIds.',
         items: {
           $ref: 'https://ifs-standards.org/v0.1/schemas/entities/permission.schema.json',
         },
@@ -1727,7 +2009,7 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
           'Whether this member is considered an owner of the system.',
       },
     },
-    required: ['name', 'roles', 'permissions', 'isOwner', 'updatedAt'],
+    required: ['name', 'roleIds', 'permissionIds', 'isOwner', 'updatedAt'],
     'x-ifs-relationships': [
       {
         relationshipTypeId: 'RelationshipType/ifs.employed-by',
@@ -1793,7 +2075,7 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
           required: ['measurementType'],
         },
         then: {
-          required: ['compositionItems'],
+          required: ['compositionItemIds'],
         },
       },
     ],
@@ -1823,28 +2105,30 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
         enum: ['count', 'ratio', 'rate', 'duration', 'score', 'composite'],
         description: 'Type of measurement defined by this metric.',
       },
-      compositionItems: {
+      compositionItemIds: {
         type: 'array',
         minItems: 1,
         items: {
-          $ref: 'https://ifs-standards.org/v0.1/schemas/entities/metric.schema.json',
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^Metric/[^/\\s]+$',
         },
         description:
-          'Component metrics. Required for composite measurements; nonempty when supplied.',
+          'IDs of component metrics. Required for composite measurements.',
+        uniqueItems: true,
+      },
+      compositionItems: {
+        type: 'array',
+        readOnly: true,
+        'x-ifs-expands': 'compositionItemIds',
+        description: 'Expanded entities referenced by compositionItemIds.',
+        items: {
+          $ref: 'https://ifs-standards.org/v0.1/schemas/entities/metric.schema.json',
+        },
       },
       measurementMethod: {
         $ref: 'https://ifs-standards.org/v0.1/schemas/entities/measurement-method.schema.json',
         description: 'Method used to measure this metric.',
-      },
-      applicableEntityIds: {
-        type: 'array',
-        items: {
-          type: 'string',
-          'x-ifs-id': true,
-          pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
-        },
-        description:
-          'IDs of entities to which this metric applies, in EntityType/ID form.',
       },
     },
     required: ['name', 'description', 'measurementType', 'measurementMethod'],
@@ -1947,76 +2231,6 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
     },
     required: ['startsAt'],
     'x-ifs-relationships': [],
-  },
-  'https://ifs-standards.org/v0.1/schemas/entities/operation-execution.schema.json':
-    {
-      $schema: 'https://json-schema.org/draft/2020-12/schema',
-      $id: 'https://ifs-standards.org/v0.1/schemas/entities/operation-execution.schema.json',
-      title: 'OperationExecution',
-      description:
-        'Abstract base for FunctionExecution and TaskExecution. Records a single execution of an operation.',
-      type: 'object',
-      additionalProperties: true,
-      'x-ifs-abstract': true,
-      allOf: [
-        {
-          $ref: 'https://ifs-standards.org/v0.1/schemas/entities/entity.schema.json',
-        },
-      ],
-      properties: {
-        status: {
-          type: 'string',
-          enum: ['pending', 'in-progress', 'completed', 'failed'],
-          description: 'Current status of this execution.',
-        },
-        report: {
-          type: 'string',
-          description:
-            'Human-readable account of what happened during this execution.',
-        },
-        change: {
-          $ref: 'https://ifs-standards.org/v0.1/schemas/entities/change.schema.json',
-          description: 'Change proposed by this execution.',
-        },
-      },
-      required: ['status'],
-    },
-  'https://ifs-standards.org/v0.1/schemas/entities/operation.schema.json': {
-    $schema: 'https://json-schema.org/draft/2020-12/schema',
-    $id: 'https://ifs-standards.org/v0.1/schemas/entities/operation.schema.json',
-    title: 'Operation',
-    description:
-      'Abstract base for Function and Task. Defines a unit of work and its intended outcome independently of how or by whom it is performed. Each OperationExecution records the status of one execution and may include a report and a proposed change.',
-    type: 'object',
-    additionalProperties: true,
-    'x-ifs-abstract': true,
-    allOf: [
-      {
-        $ref: 'https://ifs-standards.org/v0.1/schemas/entities/entity.schema.json',
-      },
-    ],
-    properties: {
-      name: {
-        type: 'string',
-        minLength: 1,
-        description: 'Human-readable name of the operation.',
-      },
-      description: {
-        type: 'string',
-        minLength: 1,
-        description: 'Work to be performed.',
-      },
-      intendedOutcome: {
-        type: 'string',
-        minLength: 1,
-        description: 'Result the operation is intended to achieve.',
-      },
-      when: {
-        $ref: 'https://ifs-standards.org/v0.1/schemas/entities/when.schema.json',
-        description: 'Schedule for performing the operation.',
-      },
-    },
-    required: ['name', 'description', 'intendedOutcome'],
   },
   'https://ifs-standards.org/v0.1/schemas/entities/organization.schema.json': {
     $schema: 'https://json-schema.org/draft/2020-12/schema',
@@ -2133,13 +2347,16 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
           pattern: '^Action/[^/\\s]+$',
         },
         description: 'ID list of actions that this permission allows',
+        uniqueItems: true,
       },
       actions: {
         type: 'array',
+        readOnly: true,
+        'x-ifs-expands': 'actionIds',
+        description: 'Expanded entities referenced by actionIds.',
         items: {
           $ref: 'https://ifs-standards.org/v0.1/schemas/entities/action.schema.json',
         },
-        description: 'List of actions that this permission allows',
       },
       memberId: {
         type: 'string',
@@ -2222,13 +2439,26 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
         description:
           'Geographic area occupied by this place, including disconnected areas when applicable.',
       },
+      roleIds: {
+        type: 'array',
+        items: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^Role/[^/\\s]+$',
+        },
+        description:
+          'IDs of roles with responsibilities or authority regarding this place.',
+        uniqueItems: true,
+      },
       roles: {
         type: 'array',
+        readOnly: true,
+        'x-ifs-expands': 'roleIds',
+        description:
+          'Role entities held by parties with responsibilities or authority regarding this place, such as stewardship, protection, management, improvement, construction, promotion, etc.',
         items: {
           $ref: 'https://ifs-standards.org/v0.1/schemas/entities/role.schema.json',
         },
-        description:
-          'Role entities held by parties with responsibilities or authority regarding this place, such as stewardship, protection, management, improvement, construction, promotion, etc.',
       },
     },
     required: ['updatedAt', 'name', 'coordinate'],
@@ -2610,12 +2840,24 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
         $ref: 'https://ifs-standards.org/v0.1/schemas/entities/scope.schema.json',
         description: 'Scope entity describing where this role applies.',
       },
+      permissionIds: {
+        type: 'array',
+        items: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^Permission/[^/\\s]+$',
+        },
+        description: 'IDs of permissions bundled into this role.',
+        uniqueItems: true,
+      },
       permissions: {
         type: 'array',
+        readOnly: true,
+        'x-ifs-expands': 'permissionIds',
+        description: 'Permission entities bundled into this role.',
         items: {
           $ref: 'https://ifs-standards.org/v0.1/schemas/entities/permission.schema.json',
         },
-        description: 'Permission entities bundled into this role.',
       },
       state: {
         type: 'string',
@@ -2641,7 +2883,7 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
       'memberId',
       'scopeId',
       'scope',
-      'permissions',
+      'permissionIds',
       'state',
       'updatedAt',
     ],
@@ -2756,6 +2998,16 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
         },
         description:
           'Identifiers of narrower child scopes contained by this scope.',
+        uniqueItems: true,
+      },
+      childScopes: {
+        type: 'array',
+        readOnly: true,
+        'x-ifs-expands': 'childScopeIds',
+        description: 'Expanded entities referenced by childScopeIds.',
+        items: {
+          $ref: 'https://ifs-standards.org/v0.1/schemas/entities/scope.schema.json',
+        },
       },
       boundaryRules: {
         type: 'object',
@@ -2779,6 +3031,185 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
         required: ['entities'],
       },
     ],
+    'x-ifs-relationships': [],
+  },
+  'https://ifs-standards.org/v0.1/schemas/entities/task-execution.schema.json':
+    {
+      $schema: 'https://json-schema.org/draft/2020-12/schema',
+      $id: 'https://ifs-standards.org/v0.1/schemas/entities/task-execution.schema.json',
+      title: 'TaskExecution',
+      description: 'Records a single attempt to perform a task.',
+      type: 'object',
+      additionalProperties: true,
+      allOf: [
+        {
+          $ref: 'https://ifs-standards.org/v0.1/schemas/entities/entity.schema.json',
+        },
+      ],
+      properties: {
+        id: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^TaskExecution/[^/\\s]+$',
+          description: 'Globally unique identifier for this task execution.',
+        },
+        entityType: {
+          type: 'string',
+          const: 'TaskExecution',
+          description:
+            'Entity type discriminator. Always "TaskExecution" for TaskExecution entities.',
+        },
+        taskId: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^Task/[^/\\s]+$',
+          description: 'ID of the task being performed.',
+        },
+        performerIds: {
+          type: 'array',
+          minItems: 1,
+          uniqueItems: true,
+          items: {
+            type: 'string',
+            'x-ifs-id': true,
+            pattern: '^(Member|Intelligence|Group|Organization)/[^/\\s]+$',
+          },
+          description:
+            'IDs of the members, intelligences, groups, or organizations performing the task.',
+        },
+        performers: {
+          type: 'array',
+          readOnly: true,
+          'x-ifs-expands': 'performerIds',
+          description: 'Expanded entities referenced by performerIds.',
+          items: {
+            oneOf: [
+              {
+                $ref: 'https://ifs-standards.org/v0.1/schemas/entities/member.schema.json',
+              },
+              {
+                $ref: 'https://ifs-standards.org/v0.1/schemas/entities/intelligence.schema.json',
+              },
+              {
+                $ref: 'https://ifs-standards.org/v0.1/schemas/entities/group.schema.json',
+              },
+              {
+                $ref: 'https://ifs-standards.org/v0.1/schemas/entities/organization.schema.json',
+              },
+            ],
+          },
+        },
+        status: {
+          type: 'string',
+          enum: ['pending', 'in-progress', 'completed', 'failed'],
+          description: 'Current status of this execution.',
+        },
+        report: {
+          type: 'string',
+          description: 'Human-readable account of the work and its outcome.',
+        },
+        change: {
+          $ref: 'https://ifs-standards.org/v0.1/schemas/entities/change.schema.json',
+          description: 'Change proposed by this execution.',
+        },
+        evidenceUrls: {
+          type: 'array',
+          uniqueItems: true,
+          items: {
+            type: 'string',
+            format: 'uri',
+          },
+          description: 'URLs of evidence documenting the work or its outcome.',
+        },
+        startedAt: {
+          type: 'string',
+          format: 'date-time',
+          description: 'When work began.',
+        },
+        endedAt: {
+          type: 'string',
+          format: 'date-time',
+          description: 'When work ended.',
+        },
+        dueAt: {
+          type: 'string',
+          format: 'date-time',
+          description: 'Deadline for completing this execution.',
+        },
+        where: {
+          $ref: 'https://ifs-standards.org/v0.1/schemas/entities/where.schema.json',
+          description: 'Where this execution takes place.',
+        },
+      },
+      required: ['taskId', 'performerIds', 'status'],
+      'x-ifs-relationships': [],
+    },
+  'https://ifs-standards.org/v0.1/schemas/entities/task.schema.json': {
+    $schema: 'https://json-schema.org/draft/2020-12/schema',
+    $id: 'https://ifs-standards.org/v0.1/schemas/entities/task.schema.json',
+    title: 'Task',
+    description:
+      'Defines reusable physical, intellectual, or computational work performed by people or other intelligences outside the IFS execution engine.',
+    type: 'object',
+    additionalProperties: true,
+    allOf: [
+      {
+        $ref: 'https://ifs-standards.org/v0.1/schemas/entities/entity.schema.json',
+      },
+    ],
+    properties: {
+      id: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^Task/[^/\\s]+$',
+        description: 'Globally unique identifier for this task.',
+      },
+      entityType: {
+        type: 'string',
+        const: 'Task',
+        description:
+          'Entity type discriminator. Always "Task" for Task entities.',
+      },
+      name: {
+        type: 'string',
+        minLength: 1,
+        description: 'Human-readable name of the task.',
+      },
+      description: {
+        type: 'string',
+        minLength: 1,
+        description: 'Work the task requires.',
+      },
+      intendedOutcome: {
+        type: 'string',
+        minLength: 1,
+        description: 'Result the task is intended to achieve.',
+      },
+      instructions: {
+        type: 'string',
+        minLength: 1,
+        description: 'How to perform the task.',
+      },
+      acceptedCriteria: {
+        type: 'string',
+        minLength: 1,
+        description: 'Conditions for considering the task complete.',
+      },
+      when: {
+        $ref: 'https://ifs-standards.org/v0.1/schemas/entities/when.schema.json',
+        description: 'One-time or recurring schedule for performing the task.',
+      },
+      where: {
+        $ref: 'https://ifs-standards.org/v0.1/schemas/entities/where.schema.json',
+        description: 'Where the task should be performed.',
+      },
+      version: {
+        type: 'string',
+        minLength: 1,
+        description: 'Version of this task definition.',
+      },
+    },
+    required: ['name', 'description', 'intendedOutcome'],
     'x-ifs-relationships': [],
   },
   'https://ifs-standards.org/v0.1/schemas/entities/user.schema.json': {
@@ -2900,33 +3331,57 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
         description:
           'Nonnegative ISO 8601 event duration used when a child entity omits its duration.',
       },
+      occurrenceIds: {
+        type: 'array',
+        items: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^Occurrence/[^/\\s]+$',
+        },
+        description: 'IDs of individual scheduled occurrences.',
+        uniqueItems: true,
+      },
       occurrences: {
         type: 'array',
+        readOnly: true,
+        'x-ifs-expands': 'occurrenceIds',
+        description:
+          'Occurrence entities defining individual scheduled event times.',
         items: {
           $ref: 'https://ifs-standards.org/v0.1/schemas/entities/occurrence.schema.json',
         },
-        description:
-          'Occurrence entities defining individual scheduled event times.',
+      },
+      recurrenceIds: {
+        type: 'array',
+        items: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^Recurrence/[^/\\s]+$',
+        },
+        description: 'IDs of repeating schedules.',
+        uniqueItems: true,
       },
       recurrences: {
         type: 'array',
+        readOnly: true,
+        'x-ifs-expands': 'recurrenceIds',
+        description: 'Recurrence entities defining repeating event schedules.',
         items: {
           $ref: 'https://ifs-standards.org/v0.1/schemas/entities/recurrence.schema.json',
         },
-        description: 'Recurrence entities defining repeating event schedules.',
       },
     },
     required: [
       'updatedAt',
       'timezone',
       'duration',
-      'occurrences',
-      'recurrences',
+      'occurrenceIds',
+      'recurrenceIds',
     ],
     anyOf: [
       {
         properties: {
-          occurrences: {
+          occurrenceIds: {
             type: 'array',
             minItems: 1,
           },
@@ -2934,13 +3389,43 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
       },
       {
         properties: {
-          recurrences: {
+          recurrenceIds: {
             type: 'array',
             minItems: 1,
           },
         },
       },
     ],
+    'x-ifs-relationships': [],
+  },
+  'https://ifs-standards.org/v0.1/schemas/entities/where.schema.json': {
+    $schema: 'https://json-schema.org/draft/2020-12/schema',
+    $id: 'https://ifs-standards.org/v0.1/schemas/entities/where.schema.json',
+    title: 'Where',
+    description: 'Identifies where an activity is planned or takes place.',
+    type: 'object',
+    additionalProperties: true,
+    allOf: [
+      {
+        $ref: 'https://ifs-standards.org/v0.1/schemas/entities/entity.schema.json',
+      },
+    ],
+    properties: {
+      id: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^Where/[^/\\s]+$',
+        description:
+          'Globally unique identifier for this location specification.',
+      },
+      entityType: {
+        type: 'string',
+        const: 'Where',
+        description:
+          'Entity type discriminator. Always "Where" for Where entities.',
+      },
+    },
+    required: [],
     'x-ifs-relationships': [],
   },
 };
@@ -3089,7 +3574,7 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
           required: ['methodType'],
         },
         then: {
-          required: ['rules'],
+          required: ['ruleIds'],
         },
       },
       {
@@ -3102,7 +3587,7 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
           required: ['methodType'],
         },
         then: {
-          required: ['weights'],
+          required: ['weightIds'],
         },
       },
       {
@@ -3197,28 +3682,61 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
           pattern: '^Metric/[^/\\s]+$',
         },
         description: 'IDs of the metrics required for evaluation.',
+        uniqueItems: true,
+      },
+      metrics: {
+        type: 'array',
+        readOnly: true,
+        'x-ifs-expands': 'metricIds',
+        description: 'Expanded entities referenced by metricIds.',
+        items: {
+          $ref: 'https://ifs-standards.org/v0.1/schemas/entities/metric.schema.json',
+        },
       },
       methodType: {
         type: 'string',
         enum: ['threshold', 'range', 'weighted', 'formula'],
         description: 'How the measurement values are evaluated.',
       },
-      rules: {
+      ruleIds: {
         type: 'array',
         minItems: 1,
+        items: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^AssessmentRule/[^/\\s]+$',
+        },
+        description: 'IDs of comparisons for threshold and range assessments.',
+        uniqueItems: true,
+      },
+      rules: {
+        type: 'array',
+        readOnly: true,
+        'x-ifs-expands': 'ruleIds',
+        description: 'Expanded entities referenced by ruleIds.',
         items: {
           $ref: 'https://ifs-standards.org/v0.1/schemas/entities/assessment-rule.schema.json',
         },
-        description:
-          'Comparisons required for threshold and range assessments.',
       },
-      weights: {
+      weightIds: {
         type: 'array',
         minItems: 1,
         items: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^AssessmentWeight/[^/\\s]+$',
+        },
+        description: 'IDs of metric weights for a weighted assessment.',
+        uniqueItems: true,
+      },
+      weights: {
+        type: 'array',
+        readOnly: true,
+        'x-ifs-expands': 'weightIds',
+        description: 'Expanded entities referenced by weightIds.',
+        items: {
           $ref: 'https://ifs-standards.org/v0.1/schemas/entities/assessment-weight.schema.json',
         },
-        description: 'Metric weights required for weighted assessments.',
       },
       formula: {
         type: 'string',
@@ -3331,6 +3849,16 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
           pattern: '^Measurement/[^/\\s]+$',
         },
         description: 'IDs of the measurements evaluated.',
+        uniqueItems: true,
+      },
+      measurements: {
+        type: 'array',
+        readOnly: true,
+        'x-ifs-expands': 'measurementIds',
+        description: 'Expanded entities referenced by measurementIds.',
+        items: {
+          $ref: 'https://ifs-standards.org/v0.1/schemas/entities/measurement.schema.json',
+        },
       },
       subjectId: {
         type: 'string',
@@ -3672,25 +4200,49 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         type: 'string',
         description: 'explanation of why this change is being proposed.',
       },
-      changes: {
+      changeItemIds: {
         type: 'array',
+        items: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^ChangeItem/[^/\\s]+$',
+        },
+        description:
+          'IDs of the change items describing the proposed operations.',
+        uniqueItems: true,
+      },
+      changeItems: {
+        type: 'array',
+        readOnly: true,
+        'x-ifs-expands': 'changeItemIds',
+        description:
+          'ChangeItem entities describing each proposed object-level operation in this change.',
         items: {
           $ref: 'https://ifs-standards.org/v0.1/schemas/entities/change-item.schema.json',
         },
-        description:
-          'ChangeItem entities describing each proposed object-level operation in this change.',
       },
       decision: {
         $ref: 'https://ifs-standards.org/v0.1/schemas/entities/decision.schema.json',
         description: 'Current decision about this change',
       },
+      commentIds: {
+        type: 'array',
+        items: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^Comment/[^/\\s]+$',
+        },
+        description: 'IDs of comments on this change.',
+        uniqueItems: true,
+      },
       comments: {
         type: 'array',
+        readOnly: true,
+        'x-ifs-expands': 'commentIds',
+        description: 'Expanded entities referenced by commentIds.',
         items: {
           $ref: 'https://ifs-standards.org/v0.1/schemas/entities/comment.schema.json',
         },
-        description:
-          'Recent Comment entities for this change, such as the first page of comments.',
       },
       commentsUrl: {
         type: 'string',
@@ -3698,21 +4250,45 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         description:
           'URL where the full comment thread for this change can be fetched or viewed.',
       },
+      reviewCommentIds: {
+        type: 'array',
+        items: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^ReviewComment/[^/\\s]+$',
+        },
+        description: 'IDs of review comments on this change.',
+        uniqueItems: true,
+      },
       reviewComments: {
         type: 'array',
+        readOnly: true,
+        'x-ifs-expands': 'reviewCommentIds',
+        description:
+          'ReviewComment entities tied to changed objects, fields, records, or diff entries.',
         items: {
           $ref: 'https://ifs-standards.org/v0.1/schemas/entities/review-comment.schema.json',
         },
-        description:
-          'ReviewComment entities tied to changed objects, fields, records, or diff entries.',
+      },
+      authorIds: {
+        type: 'array',
+        items: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^Member/[^/\\s]+$',
+        },
+        description: 'IDs of the members who authored this change.',
+        uniqueItems: true,
       },
       authors: {
         type: 'array',
+        readOnly: true,
+        'x-ifs-expands': 'authorIds',
+        description:
+          'Member entities that authored or co-authored this change.',
         items: {
           $ref: 'https://ifs-standards.org/v0.1/schemas/entities/member.schema.json',
         },
-        description:
-          'Member entities that authored or co-authored this change.',
       },
       mainAuthorId: {
         type: 'string',
@@ -3725,13 +4301,26 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         $ref: 'https://ifs-standards.org/v0.1/schemas/entities/member.schema.json',
         description: 'Primary member responsible for this change.',
       },
+      reviewerIds: {
+        type: 'array',
+        items: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^Member/[^/\\s]+$',
+        },
+        description:
+          'IDs of the members requested or assigned to review this change.',
+        uniqueItems: true,
+      },
       reviewers: {
         type: 'array',
+        readOnly: true,
+        'x-ifs-expands': 'reviewerIds',
+        description:
+          'Member entities requested or assigned to review this change.',
         items: {
           $ref: 'https://ifs-standards.org/v0.1/schemas/entities/member.schema.json',
         },
-        description:
-          'Member entities requested or assigned to review this change.',
       },
       status: {
         type: 'string',
@@ -3797,8 +4386,8 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
       'title',
       'description',
       'reason',
-      'changes',
-      'authors',
+      'changeItemIds',
+      'authorIds',
       'mainAuthorId',
       'mainAuthor',
       'status',
@@ -4168,37 +4757,84 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         description:
           'Current outcome of the decision, if the decision has produced an outcome at least once.',
       },
+      eligibleMemberIds: {
+        type: 'array',
+        items: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^Member/[^/\\s]+$',
+        },
+        description: 'IDs of members eligible to participate in this decision.',
+        uniqueItems: true,
+      },
       eligibleMembers: {
         type: 'array',
+        readOnly: true,
+        'x-ifs-expands': 'eligibleMemberIds',
+        description:
+          'Member entities eligible to participate in this decision.',
         items: {
           $ref: 'https://ifs-standards.org/v0.1/schemas/entities/member.schema.json',
         },
-        description:
-          'Member entities eligible to participate in this decision.',
+      },
+      affectedMemberIds: {
+        type: 'array',
+        items: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^Member/[^/\\s]+$',
+        },
+        description: 'IDs of members affected under the IFS scope rule.',
+        uniqueItems: true,
       },
       affectedMembers: {
         type: 'array',
+        readOnly: true,
+        'x-ifs-expands': 'affectedMemberIds',
+        description:
+          'Member entities affected by this decision under the IFS scope rule.',
         items: {
           $ref: 'https://ifs-standards.org/v0.1/schemas/entities/member.schema.json',
         },
-        description:
-          'Member entities affected by this decision under the IFS scope rule.',
+      },
+      voteIds: {
+        type: 'array',
+        items: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^Vote/[^/\\s]+$',
+        },
+        description: 'IDs of votes cast directly or by delegates.',
+        uniqueItems: true,
       },
       votes: {
         type: 'array',
+        readOnly: true,
+        'x-ifs-expands': 'voteIds',
+        description:
+          'Vote entities cast directly by members or by delegates acting on their behalf.',
         items: {
           $ref: 'https://ifs-standards.org/v0.1/schemas/entities/vote.schema.json',
         },
-        description:
-          'Vote entities cast directly by members or by delegates acting on their behalf.',
+      },
+      ruleIds: {
+        type: 'array',
+        items: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^Rule/[^/\\s]+$',
+        },
+        description: 'IDs of the rules governing this decision.',
+        uniqueItems: true,
       },
       rules: {
         type: 'array',
+        readOnly: true,
+        'x-ifs-expands': 'ruleIds',
+        description: 'Expanded entities referenced by ruleIds.',
         items: {
           $ref: 'https://ifs-standards.org/v0.1/schemas/entities/rule.schema.json',
         },
-        description:
-          'Rule entities that govern eligibility, delegation, quorum, thresholds, timing, or outcome calculation for this decision.',
       },
       eligibleMemberCount: {
         type: 'integer',
@@ -4268,9 +4904,9 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
       'createdAt',
       'subject',
       'state',
-      'eligibleMembers',
-      'affectedMembers',
-      'votes',
+      'eligibleMemberIds',
+      'affectedMemberIds',
+      'voteIds',
       'eligibleMemberCount',
       'affectedMemberCount',
       'voteCount',
@@ -4561,21 +5197,21 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
       name: {
         type: 'string',
         minLength: 1,
-        description: 'Human-readable name of the operation.',
+        description: 'Human-readable name of the function.',
       },
       description: {
         type: 'string',
         minLength: 1,
-        description: 'Work to be performed.',
+        description: 'Computation performed by the function.',
       },
       intendedOutcome: {
         type: 'string',
         minLength: 1,
-        description: 'Result the operation is intended to achieve.',
+        description: 'Result the function is intended to achieve.',
       },
       when: {
         $ref: 'https://ifs-standards.org/v0.1/schemas/entities/when.schema.json',
-        description: 'Schedule for performing the operation.',
+        description: 'Schedule for running the function.',
       },
       implementationUrl: {
         type: 'string',
@@ -4604,6 +5240,116 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
       'intendedOutcome',
       'version',
       'deterministic',
+    ],
+    'x-ifs-relationships': [],
+  },
+  function_execution: {
+    $schema: 'https://json-schema.org/draft/2020-12/schema',
+    $id: 'https://ifs-standards.org/v0.1/schemas/entities/function-execution.schema.json',
+    title: 'FunctionExecution',
+    description: 'Records a single execution of a function.',
+    type: 'object',
+    additionalProperties: true,
+    properties: {
+      id: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^FunctionExecution/[^/\\s]+$',
+        description: 'Globally unique identifier for this function execution.',
+        allOf: [
+          {
+            type: 'string',
+            'x-ifs-id': true,
+            pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
+            description:
+              'Globally unique entity identifier in EntityType/ID form.',
+          },
+          {
+            type: 'string',
+            'x-ifs-id': true,
+            pattern: '^FunctionExecution/[^/\\s]+$',
+            description:
+              'Globally unique identifier for this function execution.',
+          },
+        ],
+      },
+      entityType: {
+        type: 'string',
+        description:
+          'Entity type discriminator. Always "FunctionExecution" for FunctionExecution entities.',
+        const: 'FunctionExecution',
+      },
+      basedOn: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
+        description: 'Id of the object this object is derived from.',
+      },
+      entityDocumentationUrl: {
+        type: 'string',
+        format: 'uri',
+        description: 'URL for documentation about this entity type.',
+      },
+      documentationUrl: {
+        type: 'string',
+        format: 'uri',
+        description: 'URL for documentation about this object instance',
+      },
+      createdAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was created.',
+      },
+      updatedAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was last updated.',
+      },
+      labelCodes: {
+        type: 'array',
+        items: {
+          type: 'string',
+        },
+        description: 'Label codes associated with this entity.',
+      },
+      functionId: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^Function/[^/\\s]+$',
+        description: 'ID of the function being executed.',
+      },
+      status: {
+        type: 'string',
+        enum: ['pending', 'in-progress', 'completed', 'failed'],
+        description: 'Current status of this execution.',
+      },
+      report: {
+        type: 'string',
+        description:
+          'Human-readable account of what happened during this execution.',
+      },
+      change: {
+        $ref: 'https://ifs-standards.org/v0.1/schemas/entities/change.schema.json',
+        description: 'Change proposed by this execution.',
+      },
+      startedAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'When the function began running.',
+      },
+      endedAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'When the function completed or failed.',
+      },
+    },
+    required: [
+      'id',
+      'entityType',
+      'entityDocumentationUrl',
+      'createdAt',
+      'functionId',
+      'status',
     ],
     'x-ifs-relationships': [],
   },
@@ -5227,6 +5973,16 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         },
         description:
           'IDs of observations or other entities supporting this measurement.',
+        uniqueItems: true,
+      },
+      sources: {
+        type: 'array',
+        readOnly: true,
+        'x-ifs-expands': 'sourceIds',
+        description: 'Expanded entities referenced by sourceIds.',
+        items: {
+          $ref: 'https://ifs-standards.org/v0.1/schemas/entities/entity.schema.json',
+        },
       },
       measuredById: {
         type: 'string',
@@ -5637,13 +6393,26 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         type: 'string',
         description: 'Purpose and scope of the measurement method.',
       },
-      inputs: {
+      inputIds: {
         type: 'array',
         minItems: 1,
         items: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^MeasurementInput/[^/\\s]+$',
+        },
+        description:
+          'IDs of the inputs needed to calculate the measured value.',
+        uniqueItems: true,
+      },
+      inputs: {
+        type: 'array',
+        readOnly: true,
+        'x-ifs-expands': 'inputIds',
+        description: 'Inputs needed to calculate the measured value.',
+        items: {
           $ref: 'https://ifs-standards.org/v0.1/schemas/entities/measurement-input.schema.json',
         },
-        description: 'Inputs needed to calculate the measured value.',
       },
       calculation: {
         $ref: 'https://ifs-standards.org/v0.1/schemas/entities/measurement-calculation.schema.json',
@@ -5657,7 +6426,7 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
       'entityDocumentationUrl',
       'createdAt',
       'name',
-      'inputs',
+      'inputIds',
       'calculation',
     ],
     'x-ifs-relationships': [],
@@ -5733,15 +6502,40 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         type: 'string',
         description: 'Human-readable name of the member.',
       },
+      roleIds: {
+        type: 'array',
+        items: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^Role/[^/\\s]+$',
+        },
+        description: 'IDs of roles held by this member.',
+        uniqueItems: true,
+      },
       roles: {
         type: 'array',
+        readOnly: true,
+        'x-ifs-expands': 'roleIds',
+        description: 'Expanded entities referenced by roleIds.',
         items: {
           $ref: 'https://ifs-standards.org/v0.1/schemas/entities/role.schema.json',
         },
-        readOnly: true,
+      },
+      permissionIds: {
+        type: 'array',
+        items: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^Permission/[^/\\s]+$',
+        },
+        description: 'IDs of permissions granted to this member.',
+        uniqueItems: true,
       },
       permissions: {
         type: 'array',
+        readOnly: true,
+        'x-ifs-expands': 'permissionIds',
+        description: 'Expanded entities referenced by permissionIds.',
         items: {
           $ref: 'https://ifs-standards.org/v0.1/schemas/entities/permission.schema.json',
         },
@@ -5758,8 +6552,8 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
       'entityDocumentationUrl',
       'createdAt',
       'name',
-      'roles',
-      'permissions',
+      'roleIds',
+      'permissionIds',
       'isOwner',
       'updatedAt',
     ],
@@ -5825,7 +6619,7 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
           required: ['measurementType'],
         },
         then: {
-          required: ['compositionItems'],
+          required: ['compositionItemIds'],
         },
       },
     ],
@@ -5903,28 +6697,30 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         enum: ['count', 'ratio', 'rate', 'duration', 'score', 'composite'],
         description: 'Type of measurement defined by this metric.',
       },
-      compositionItems: {
+      compositionItemIds: {
         type: 'array',
         minItems: 1,
         items: {
-          $ref: 'https://ifs-standards.org/v0.1/schemas/entities/metric.schema.json',
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^Metric/[^/\\s]+$',
         },
         description:
-          'Component metrics. Required for composite measurements; nonempty when supplied.',
+          'IDs of component metrics. Required for composite measurements.',
+        uniqueItems: true,
+      },
+      compositionItems: {
+        type: 'array',
+        readOnly: true,
+        'x-ifs-expands': 'compositionItemIds',
+        description: 'Expanded entities referenced by compositionItemIds.',
+        items: {
+          $ref: 'https://ifs-standards.org/v0.1/schemas/entities/metric.schema.json',
+        },
       },
       measurementMethod: {
         $ref: 'https://ifs-standards.org/v0.1/schemas/entities/measurement-method.schema.json',
         description: 'Method used to measure this metric.',
-      },
-      applicableEntityIds: {
-        type: 'array',
-        items: {
-          type: 'string',
-          'x-ifs-id': true,
-          pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
-        },
-        description:
-          'IDs of entities to which this metric applies, in EntityType/ID form.',
       },
     },
     required: [
@@ -6340,13 +7136,16 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
           pattern: '^Action/[^/\\s]+$',
         },
         description: 'ID list of actions that this permission allows',
+        uniqueItems: true,
       },
       actions: {
         type: 'array',
+        readOnly: true,
+        'x-ifs-expands': 'actionIds',
+        description: 'Expanded entities referenced by actionIds.',
         items: {
           $ref: 'https://ifs-standards.org/v0.1/schemas/entities/action.schema.json',
         },
-        description: 'List of actions that this permission allows',
       },
       memberId: {
         type: 'string',
@@ -6481,13 +7280,26 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         description:
           'Geographic area occupied by this place, including disconnected areas when applicable.',
       },
+      roleIds: {
+        type: 'array',
+        items: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^Role/[^/\\s]+$',
+        },
+        description:
+          'IDs of roles with responsibilities or authority regarding this place.',
+        uniqueItems: true,
+      },
       roles: {
         type: 'array',
+        readOnly: true,
+        'x-ifs-expands': 'roleIds',
+        description:
+          'Role entities held by parties with responsibilities or authority regarding this place, such as stewardship, protection, management, improvement, construction, promotion, etc.',
         items: {
           $ref: 'https://ifs-standards.org/v0.1/schemas/entities/role.schema.json',
         },
-        description:
-          'Role entities held by parties with responsibilities or authority regarding this place, such as stewardship, protection, management, improvement, construction, promotion, etc.',
       },
     },
     required: [
@@ -7201,12 +8013,24 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         $ref: 'https://ifs-standards.org/v0.1/schemas/entities/scope.schema.json',
         description: 'Scope entity describing where this role applies.',
       },
+      permissionIds: {
+        type: 'array',
+        items: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^Permission/[^/\\s]+$',
+        },
+        description: 'IDs of permissions bundled into this role.',
+        uniqueItems: true,
+      },
       permissions: {
         type: 'array',
+        readOnly: true,
+        'x-ifs-expands': 'permissionIds',
+        description: 'Permission entities bundled into this role.',
         items: {
           $ref: 'https://ifs-standards.org/v0.1/schemas/entities/permission.schema.json',
         },
-        description: 'Permission entities bundled into this role.',
       },
       state: {
         type: 'string',
@@ -7236,7 +8060,7 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
       'memberId',
       'scopeId',
       'scope',
-      'permissions',
+      'permissionIds',
       'state',
       'updatedAt',
     ],
@@ -7443,6 +8267,16 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         },
         description:
           'Identifiers of narrower child scopes contained by this scope.',
+        uniqueItems: true,
+      },
+      childScopes: {
+        type: 'array',
+        readOnly: true,
+        'x-ifs-expands': 'childScopeIds',
+        description: 'Expanded entities referenced by childScopeIds.',
+        items: {
+          $ref: 'https://ifs-standards.org/v0.1/schemas/entities/scope.schema.json',
+        },
       },
       boundaryRules: {
         type: 'object',
@@ -7474,6 +8308,286 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
       {
         required: ['entities'],
       },
+    ],
+    'x-ifs-relationships': [],
+  },
+  task: {
+    $schema: 'https://json-schema.org/draft/2020-12/schema',
+    $id: 'https://ifs-standards.org/v0.1/schemas/entities/task.schema.json',
+    title: 'Task',
+    description:
+      'Defines reusable physical, intellectual, or computational work performed by people or other intelligences outside the IFS execution engine.',
+    type: 'object',
+    additionalProperties: true,
+    properties: {
+      id: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^Task/[^/\\s]+$',
+        description: 'Globally unique identifier for this task.',
+        allOf: [
+          {
+            type: 'string',
+            'x-ifs-id': true,
+            pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
+            description:
+              'Globally unique entity identifier in EntityType/ID form.',
+          },
+          {
+            type: 'string',
+            'x-ifs-id': true,
+            pattern: '^Task/[^/\\s]+$',
+            description: 'Globally unique identifier for this task.',
+          },
+        ],
+      },
+      entityType: {
+        type: 'string',
+        description:
+          'Entity type discriminator. Always "Task" for Task entities.',
+        const: 'Task',
+      },
+      basedOn: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
+        description: 'Id of the object this object is derived from.',
+      },
+      entityDocumentationUrl: {
+        type: 'string',
+        format: 'uri',
+        description: 'URL for documentation about this entity type.',
+      },
+      documentationUrl: {
+        type: 'string',
+        format: 'uri',
+        description: 'URL for documentation about this object instance',
+      },
+      createdAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was created.',
+      },
+      updatedAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was last updated.',
+      },
+      labelCodes: {
+        type: 'array',
+        items: {
+          type: 'string',
+        },
+        description: 'Label codes associated with this entity.',
+      },
+      name: {
+        type: 'string',
+        minLength: 1,
+        description: 'Human-readable name of the task.',
+      },
+      description: {
+        type: 'string',
+        minLength: 1,
+        description: 'Work the task requires.',
+      },
+      intendedOutcome: {
+        type: 'string',
+        minLength: 1,
+        description: 'Result the task is intended to achieve.',
+      },
+      instructions: {
+        type: 'string',
+        minLength: 1,
+        description: 'How to perform the task.',
+      },
+      acceptedCriteria: {
+        type: 'string',
+        minLength: 1,
+        description: 'Conditions for considering the task complete.',
+      },
+      when: {
+        $ref: 'https://ifs-standards.org/v0.1/schemas/entities/when.schema.json',
+        description: 'One-time or recurring schedule for performing the task.',
+      },
+      where: {
+        $ref: 'https://ifs-standards.org/v0.1/schemas/entities/where.schema.json',
+        description: 'Where the task should be performed.',
+      },
+      version: {
+        type: 'string',
+        minLength: 1,
+        description: 'Version of this task definition.',
+      },
+    },
+    required: [
+      'id',
+      'entityType',
+      'entityDocumentationUrl',
+      'createdAt',
+      'name',
+      'description',
+      'intendedOutcome',
+    ],
+    'x-ifs-relationships': [],
+  },
+  task_execution: {
+    $schema: 'https://json-schema.org/draft/2020-12/schema',
+    $id: 'https://ifs-standards.org/v0.1/schemas/entities/task-execution.schema.json',
+    title: 'TaskExecution',
+    description: 'Records a single attempt to perform a task.',
+    type: 'object',
+    additionalProperties: true,
+    properties: {
+      id: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^TaskExecution/[^/\\s]+$',
+        description: 'Globally unique identifier for this task execution.',
+        allOf: [
+          {
+            type: 'string',
+            'x-ifs-id': true,
+            pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
+            description:
+              'Globally unique entity identifier in EntityType/ID form.',
+          },
+          {
+            type: 'string',
+            'x-ifs-id': true,
+            pattern: '^TaskExecution/[^/\\s]+$',
+            description: 'Globally unique identifier for this task execution.',
+          },
+        ],
+      },
+      entityType: {
+        type: 'string',
+        description:
+          'Entity type discriminator. Always "TaskExecution" for TaskExecution entities.',
+        const: 'TaskExecution',
+      },
+      basedOn: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
+        description: 'Id of the object this object is derived from.',
+      },
+      entityDocumentationUrl: {
+        type: 'string',
+        format: 'uri',
+        description: 'URL for documentation about this entity type.',
+      },
+      documentationUrl: {
+        type: 'string',
+        format: 'uri',
+        description: 'URL for documentation about this object instance',
+      },
+      createdAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was created.',
+      },
+      updatedAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was last updated.',
+      },
+      labelCodes: {
+        type: 'array',
+        items: {
+          type: 'string',
+        },
+        description: 'Label codes associated with this entity.',
+      },
+      taskId: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^Task/[^/\\s]+$',
+        description: 'ID of the task being performed.',
+      },
+      performerIds: {
+        type: 'array',
+        minItems: 1,
+        uniqueItems: true,
+        items: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^(Member|Intelligence|Group|Organization)/[^/\\s]+$',
+        },
+        description:
+          'IDs of the members, intelligences, groups, or organizations performing the task.',
+      },
+      performers: {
+        type: 'array',
+        readOnly: true,
+        'x-ifs-expands': 'performerIds',
+        description: 'Expanded entities referenced by performerIds.',
+        items: {
+          oneOf: [
+            {
+              $ref: 'https://ifs-standards.org/v0.1/schemas/entities/member.schema.json',
+            },
+            {
+              $ref: 'https://ifs-standards.org/v0.1/schemas/entities/intelligence.schema.json',
+            },
+            {
+              $ref: 'https://ifs-standards.org/v0.1/schemas/entities/group.schema.json',
+            },
+            {
+              $ref: 'https://ifs-standards.org/v0.1/schemas/entities/organization.schema.json',
+            },
+          ],
+        },
+      },
+      status: {
+        type: 'string',
+        enum: ['pending', 'in-progress', 'completed', 'failed'],
+        description: 'Current status of this execution.',
+      },
+      report: {
+        type: 'string',
+        description: 'Human-readable account of the work and its outcome.',
+      },
+      change: {
+        $ref: 'https://ifs-standards.org/v0.1/schemas/entities/change.schema.json',
+        description: 'Change proposed by this execution.',
+      },
+      evidenceUrls: {
+        type: 'array',
+        uniqueItems: true,
+        items: {
+          type: 'string',
+          format: 'uri',
+        },
+        description: 'URLs of evidence documenting the work or its outcome.',
+      },
+      startedAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'When work began.',
+      },
+      endedAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'When work ended.',
+      },
+      dueAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Deadline for completing this execution.',
+      },
+      where: {
+        $ref: 'https://ifs-standards.org/v0.1/schemas/entities/where.schema.json',
+        description: 'Where this execution takes place.',
+      },
+    },
+    required: [
+      'id',
+      'entityType',
+      'entityDocumentationUrl',
+      'createdAt',
+      'taskId',
+      'performerIds',
+      'status',
     ],
     'x-ifs-relationships': [],
   },
@@ -7663,20 +8777,44 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         description:
           'Nonnegative ISO 8601 event duration used when a child entity omits its duration.',
       },
+      occurrenceIds: {
+        type: 'array',
+        items: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^Occurrence/[^/\\s]+$',
+        },
+        description: 'IDs of individual scheduled occurrences.',
+        uniqueItems: true,
+      },
       occurrences: {
         type: 'array',
+        readOnly: true,
+        'x-ifs-expands': 'occurrenceIds',
+        description:
+          'Occurrence entities defining individual scheduled event times.',
         items: {
           $ref: 'https://ifs-standards.org/v0.1/schemas/entities/occurrence.schema.json',
         },
-        description:
-          'Occurrence entities defining individual scheduled event times.',
+      },
+      recurrenceIds: {
+        type: 'array',
+        items: {
+          type: 'string',
+          'x-ifs-id': true,
+          pattern: '^Recurrence/[^/\\s]+$',
+        },
+        description: 'IDs of repeating schedules.',
+        uniqueItems: true,
       },
       recurrences: {
         type: 'array',
+        readOnly: true,
+        'x-ifs-expands': 'recurrenceIds',
+        description: 'Recurrence entities defining repeating event schedules.',
         items: {
           $ref: 'https://ifs-standards.org/v0.1/schemas/entities/recurrence.schema.json',
         },
-        description: 'Recurrence entities defining repeating event schedules.',
       },
     },
     required: [
@@ -7687,13 +8825,13 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
       'updatedAt',
       'timezone',
       'duration',
-      'occurrences',
-      'recurrences',
+      'occurrenceIds',
+      'recurrenceIds',
     ],
     anyOf: [
       {
         properties: {
-          occurrences: {
+          occurrenceIds: {
             type: 'array',
             minItems: 1,
           },
@@ -7701,13 +8839,87 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
       },
       {
         properties: {
-          recurrences: {
+          recurrenceIds: {
             type: 'array',
             minItems: 1,
           },
         },
       },
     ],
+    'x-ifs-relationships': [],
+  },
+  where: {
+    $schema: 'https://json-schema.org/draft/2020-12/schema',
+    $id: 'https://ifs-standards.org/v0.1/schemas/entities/where.schema.json',
+    title: 'Where',
+    description: 'Identifies where an activity is planned or takes place.',
+    type: 'object',
+    additionalProperties: true,
+    properties: {
+      id: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^Where/[^/\\s]+$',
+        description:
+          'Globally unique identifier for this location specification.',
+        allOf: [
+          {
+            type: 'string',
+            'x-ifs-id': true,
+            pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
+            description:
+              'Globally unique entity identifier in EntityType/ID form.',
+          },
+          {
+            type: 'string',
+            'x-ifs-id': true,
+            pattern: '^Where/[^/\\s]+$',
+            description:
+              'Globally unique identifier for this location specification.',
+          },
+        ],
+      },
+      entityType: {
+        type: 'string',
+        description:
+          'Entity type discriminator. Always "Where" for Where entities.',
+        const: 'Where',
+      },
+      basedOn: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
+        description: 'Id of the object this object is derived from.',
+      },
+      entityDocumentationUrl: {
+        type: 'string',
+        format: 'uri',
+        description: 'URL for documentation about this entity type.',
+      },
+      documentationUrl: {
+        type: 'string',
+        format: 'uri',
+        description: 'URL for documentation about this object instance',
+      },
+      createdAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was created.',
+      },
+      updatedAt: {
+        type: 'string',
+        format: 'date-time',
+        description: 'Timestamp when this entity record was last updated.',
+      },
+      labelCodes: {
+        type: 'array',
+        items: {
+          type: 'string',
+        },
+        description: 'Label codes associated with this entity.',
+      },
+    },
+    required: ['id', 'entityType', 'entityDocumentationUrl', 'createdAt'],
     'x-ifs-relationships': [],
   },
 };

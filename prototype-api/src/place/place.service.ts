@@ -19,7 +19,7 @@ const relations = [
     property: 'roles',
     table: 'role',
     isArray: true,
-    readOnly: false,
+    readOnly: true,
   },
 ] as const;
 

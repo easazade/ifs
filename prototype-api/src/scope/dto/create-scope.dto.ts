@@ -109,6 +109,7 @@ export class CreateScopeDto {
   @ApiPropertyOptional({
     description:
       'Identifiers of narrower child scopes contained by this scope.',
+    uniqueItems: true,
     type: [String],
   })
   childScopeIds?: Array<string>;

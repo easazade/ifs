@@ -35,10 +35,18 @@
       "$ref": "https://ifs-standards.org/v0.1/schemas/entities/scope.schema.json",
       "description": "Scope entity describing where this role applies."
     },
+    "permissionIds": {
+      "type": "array",
+      "items": { "type": "string", "x-ifs-id": true, "pattern": "^Permission/[^/\\s]+$" },
+      "description": "IDs of permissions bundled into this role.",
+      "uniqueItems": true
+    },
     "permissions": {
       "type": "array",
-      "items": { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/permission.schema.json" },
-      "description": "Permission entities bundled into this role."
+      "readOnly": true,
+      "x-ifs-expands": "permissionIds",
+      "description": "Permission entities bundled into this role.",
+      "items": { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/permission.schema.json" }
     },
     "state": {
       "type": "string",
@@ -51,6 +59,6 @@
       "description": "Optional timestamp after which this role no longer applies."
     }
   },
-  "required": ["name", "memberId", "scopeId", "scope", "permissions", "state", "updatedAt"],
+  "required": ["name", "memberId", "scopeId", "scope", "permissionIds", "state", "updatedAt"],
   "x-ifs-relationships": []
 }

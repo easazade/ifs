@@ -90,11 +90,19 @@ export class ChangeResponseDto {
   reason: string;
 
   @ApiProperty({
+    description: 'IDs of the change items describing the proposed operations.',
+    uniqueItems: true,
+    type: [String],
+  })
+  changeItemIds: Array<string>;
+
+  @ApiPropertyOptional({
     description:
       'ChangeItem entities describing each proposed object-level operation in this change.',
+    readOnly: true,
     type: () => [ChangeItemResponseDto],
   })
-  changes: Array<ChangeItemResponseDto | { id: string }>;
+  changeItems?: Array<ChangeItemResponseDto | { id: string }>;
 
   @ApiPropertyOptional({
     description: 'Current decision about this change',
@@ -103,8 +111,15 @@ export class ChangeResponseDto {
   decision?: DecisionResponseDto | { id: string };
 
   @ApiPropertyOptional({
-    description:
-      'Recent Comment entities for this change, such as the first page of comments.',
+    description: 'IDs of comments on this change.',
+    uniqueItems: true,
+    type: [String],
+  })
+  commentIds?: Array<string>;
+
+  @ApiPropertyOptional({
+    description: 'Expanded entities referenced by commentIds.',
+    readOnly: true,
     type: () => [CommentResponseDto],
   })
   comments?: Array<CommentResponseDto | { id: string }>;
@@ -117,17 +132,33 @@ export class ChangeResponseDto {
   commentsUrl?: string;
 
   @ApiPropertyOptional({
+    description: 'IDs of review comments on this change.',
+    uniqueItems: true,
+    type: [String],
+  })
+  reviewCommentIds?: Array<string>;
+
+  @ApiPropertyOptional({
     description:
       'ReviewComment entities tied to changed objects, fields, records, or diff entries.',
+    readOnly: true,
     type: () => [ReviewCommentResponseDto],
   })
   reviewComments?: Array<ReviewCommentResponseDto | { id: string }>;
 
   @ApiProperty({
+    description: 'IDs of the members who authored this change.',
+    uniqueItems: true,
+    type: [String],
+  })
+  authorIds: Array<string>;
+
+  @ApiPropertyOptional({
     description: 'Member entities that authored or co-authored this change.',
+    readOnly: true,
     type: () => [MemberResponseDto],
   })
-  authors: Array<MemberResponseDto | { id: string }>;
+  authors?: Array<MemberResponseDto | { id: string }>;
 
   @ApiProperty({
     description:
@@ -143,7 +174,16 @@ export class ChangeResponseDto {
   mainAuthor: MemberResponseDto | { id: string };
 
   @ApiPropertyOptional({
+    description:
+      'IDs of the members requested or assigned to review this change.',
+    uniqueItems: true,
+    type: [String],
+  })
+  reviewerIds?: Array<string>;
+
+  @ApiPropertyOptional({
     description: 'Member entities requested or assigned to review this change.',
+    readOnly: true,
     type: () => [MemberResponseDto],
   })
   reviewers?: Array<MemberResponseDto | { id: string }>;

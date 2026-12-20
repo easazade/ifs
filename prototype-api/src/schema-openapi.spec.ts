@@ -19,6 +19,10 @@ function document() {
           'NestedOccurrenceDto',
           'MetricResponseDto',
           'MeasurementMethodResponseDto',
+          'MeasurementInputResponseDto',
+          'MeasurementCalculationResponseDto',
+          'MeasurementCollectionResponseDto',
+          'OccurrenceResponseDto',
         ].map((name) => [name, {}]),
       ),
     },
@@ -63,9 +67,11 @@ describe('canonical OpenAPI conversion', () => {
     expect((schemas.CreateWhenDto as any).anyOf).toEqual(
       entityContracts.when.anyOf,
     );
-    expect(
-      (schemas.CreateWhenDto as any).properties.occurrences.items.$ref,
-    ).toBe('#/components/schemas/NestedOccurrenceDto');
+    expect(schemas.CreateWhenDto).not.toHaveProperty('properties.occurrences');
+    expect(schemas.CreateWhenDto).toHaveProperty(
+      'properties.occurrenceIds.items.type',
+      'string',
+    );
     expect(
       (schemas.WhenResponseDto as any).properties.occurrences.items.anyOf[0]
         .$ref,
@@ -105,9 +111,9 @@ describe('canonical OpenAPI conversion', () => {
       ...baseEntity('Metric', 'cycle'),
       name: 'Composite',
       description: 'Test',
-      measurementWay: 'manual',
       measurementType: 'composite',
-      method: baseEntity('MeasurementMethod', 'method'),
+      measurementMethod: { id: 'MeasurementMethod/method' },
+      compositionItemIds: ['Metric/cycle'],
       compositionItems: [{ id: 'Metric/cycle' }],
     };
     expect(validate(metric)).toBe(true);

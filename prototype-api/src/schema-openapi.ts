@@ -1,5 +1,8 @@
 import type { OpenAPIObject, SchemaObject } from '@nestjs/swagger';
-import { entityContracts } from './surreal/entity-schemas.generated.js';
+import {
+  entityContracts,
+  entitySchemas,
+} from './surreal/entity-schemas.generated.js';
 import { graphEdges } from './surreal/entity-storage.js';
 
 type Schema = Record<string, unknown>;
@@ -52,6 +55,11 @@ export function toOpenApiSchema(
     }
     switch (key) {
       case '$ref': {
+        const base = entitySchemas[String(child)];
+        if (base?.['x-ifs-abstract']) {
+          conditional.push(toOpenApiSchema(base, mode));
+          break;
+        }
         const target = Object.values(entityContracts).find(
           (contract) => contract.$id === child,
         );

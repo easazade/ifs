@@ -1,6 +1,5 @@
 [
   "action",
-  "assessment-result",
   "assessment-rule",
   "assessment-weight",
   "change-item",
@@ -23,7 +22,7 @@
   "scope",
   "vote",
   "where",
-  "assessment",
+  "assessment-result",
   "permission",
   "when",
   "delegation",
@@ -40,6 +39,7 @@
   "observation",
   "change",
   "metric",
+  "assessment",
   "function-execution",
   "task-execution"
 ]

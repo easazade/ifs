@@ -12,6 +12,7 @@ import { DecisionModule } from './decision/decision.module.js';
 import { DelegationModule } from './delegation/delegation.module.js';
 import { ForumModule } from './forum/forum.module.js';
 import { FunctionModule } from './function/function.module.js';
+import { FunctionExecutionModule } from './function-execution/function-execution.module.js';
 import { GeographicAreaModule } from './geographic-area/geographic-area.module.js';
 import { GroupModule } from './group/group.module.js';
 import { IntelligenceModule } from './intelligence/intelligence.module.js';
@@ -37,8 +38,11 @@ import { ReviewCommentModule } from './review-comment/review-comment.module.js';
 import { RoleModule } from './role/role.module.js';
 import { RuleModule } from './rule/rule.module.js';
 import { ScopeModule } from './scope/scope.module.js';
+import { TaskModule } from './task/task.module.js';
+import { TaskExecutionModule } from './task-execution/task-execution.module.js';
 import { VoteModule } from './vote/vote.module.js';
 import { WhenModule } from './when/when.module.js';
+import { WhereModule } from './where/where.module.js';
 
 @Module({
   imports: [
@@ -54,6 +58,7 @@ import { WhenModule } from './when/when.module.js';
     DelegationModule,
     ForumModule,
     FunctionModule,
+    FunctionExecutionModule,
     GeographicAreaModule,
     GroupModule,
     IntelligenceModule,
@@ -79,8 +84,11 @@ import { WhenModule } from './when/when.module.js';
     RoleModule,
     RuleModule,
     ScopeModule,
+    TaskModule,
+    TaskExecutionModule,
     VoteModule,
     WhenModule,
+    WhereModule,
   ],
 })
 export class GeneratedResourcesModule {}

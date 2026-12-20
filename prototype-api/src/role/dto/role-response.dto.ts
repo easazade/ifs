@@ -91,10 +91,18 @@ export class RoleResponseDto {
   scope: ScopeResponseDto | { id: string };
 
   @ApiProperty({
+    description: 'IDs of permissions bundled into this role.',
+    uniqueItems: true,
+    type: [String],
+  })
+  permissionIds: Array<string>;
+
+  @ApiPropertyOptional({
     description: 'Permission entities bundled into this role.',
+    readOnly: true,
     type: () => [PermissionResponseDto],
   })
-  permissions: Array<PermissionResponseDto | { id: string }>;
+  permissions?: Array<PermissionResponseDto | { id: string }>;
 
   @ApiProperty({
     description: 'Lifecycle state of the role.',

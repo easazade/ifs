@@ -1,6 +1,5 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import { NestedGeographicAreaDto } from '../../geographic-area/dto/nested-geographic-area.dto.js';
-import { NestedRoleDto } from '../../role/dto/nested-role.dto.js';
 
 export class NestedPlaceDto {
   @ApiPropertyOptional({
@@ -73,10 +72,11 @@ export class NestedPlaceDto {
 
   @ApiPropertyOptional({
     description:
-      'Role entities held by parties with responsibilities or authority regarding this place, such as stewardship, protection, management, improvement, construction, promotion, etc.',
-    type: () => [NestedRoleDto],
+      'IDs of roles with responsibilities or authority regarding this place.',
+    uniqueItems: true,
+    type: [String],
   })
-  roles?: Array<NestedRoleDto>;
+  roleIds?: Array<string>;
 
   [key: string]: unknown;
 }

@@ -12,6 +12,7 @@ export const entityTables: Record<string, string> = {
   Delegation: 'delegation',
   Forum: 'forum',
   Function: 'function',
+  FunctionExecution: 'function_execution',
   GeographicArea: 'geographic_area',
   Group: 'group',
   Intelligence: 'intelligence',
@@ -37,8 +38,11 @@ export const entityTables: Record<string, string> = {
   Role: 'role',
   Rule: 'rule',
   Scope: 'scope',
+  Task: 'task',
+  TaskExecution: 'task_execution',
   Vote: 'vote',
   When: 'when',
+  Where: 'where',
 };
 
 export const entityRelations: Record<
@@ -53,27 +57,40 @@ export const entityRelations: Record<
   action: [],
   assessment: [
     {
+      property: 'metrics',
+      table: 'metric',
+      isArray: true,
+      readOnly: true,
+    },
+    {
       property: 'rules',
       table: 'assessment_rule',
       isArray: true,
-      readOnly: false,
+      readOnly: true,
     },
     {
       property: 'weights',
       table: 'assessment_weight',
       isArray: true,
-      readOnly: false,
+      readOnly: true,
     },
   ],
-  assessment_result: [],
+  assessment_result: [
+    {
+      property: 'measurements',
+      table: 'measurement',
+      isArray: true,
+      readOnly: true,
+    },
+  ],
   assessment_rule: [],
   assessment_weight: [],
   change: [
     {
-      property: 'changes',
+      property: 'changeItems',
       table: 'change_item',
       isArray: true,
-      readOnly: false,
+      readOnly: true,
     },
     {
       property: 'decision',
@@ -85,19 +102,19 @@ export const entityRelations: Record<
       property: 'comments',
       table: 'comment',
       isArray: true,
-      readOnly: false,
+      readOnly: true,
     },
     {
       property: 'reviewComments',
       table: 'review_comment',
       isArray: true,
-      readOnly: false,
+      readOnly: true,
     },
     {
       property: 'authors',
       table: 'member',
       isArray: true,
-      readOnly: false,
+      readOnly: true,
     },
     {
       property: 'mainAuthor',
@@ -109,7 +126,7 @@ export const entityRelations: Record<
       property: 'reviewers',
       table: 'member',
       isArray: true,
-      readOnly: false,
+      readOnly: true,
     },
   ],
   change_item: [],
@@ -125,25 +142,25 @@ export const entityRelations: Record<
       property: 'eligibleMembers',
       table: 'member',
       isArray: true,
-      readOnly: false,
+      readOnly: true,
     },
     {
       property: 'affectedMembers',
       table: 'member',
       isArray: true,
-      readOnly: false,
+      readOnly: true,
     },
     {
       property: 'votes',
       table: 'vote',
       isArray: true,
-      readOnly: false,
+      readOnly: true,
     },
     {
       property: 'rules',
       table: 'rule',
       isArray: true,
-      readOnly: false,
+      readOnly: true,
     },
   ],
   delegation: [
@@ -159,6 +176,14 @@ export const entityRelations: Record<
     {
       property: 'when',
       table: 'when',
+      isArray: false,
+      readOnly: false,
+    },
+  ],
+  function_execution: [
+    {
+      property: 'change',
+      table: 'change',
       isArray: false,
       readOnly: false,
     },
@@ -198,7 +223,7 @@ export const entityRelations: Record<
       property: 'inputs',
       table: 'measurement_input',
       isArray: true,
-      readOnly: false,
+      readOnly: true,
     },
     {
       property: 'calculation',
@@ -218,7 +243,7 @@ export const entityRelations: Record<
       property: 'permissions',
       table: 'permission',
       isArray: true,
-      readOnly: false,
+      readOnly: true,
     },
   ],
   metric: [
@@ -226,7 +251,7 @@ export const entityRelations: Record<
       property: 'compositionItems',
       table: 'metric',
       isArray: true,
-      readOnly: false,
+      readOnly: true,
     },
     {
       property: 'measurementMethod',
@@ -250,7 +275,7 @@ export const entityRelations: Record<
       property: 'actions',
       table: 'action',
       isArray: true,
-      readOnly: false,
+      readOnly: true,
     },
   ],
   place: [
@@ -264,7 +289,7 @@ export const entityRelations: Record<
       property: 'roles',
       table: 'role',
       isArray: true,
-      readOnly: false,
+      readOnly: true,
     },
   ],
   protocol: [],
@@ -283,24 +308,60 @@ export const entityRelations: Record<
       property: 'permissions',
       table: 'permission',
       isArray: true,
-      readOnly: false,
+      readOnly: true,
     },
   ],
   rule: [],
-  scope: [],
+  scope: [
+    {
+      property: 'childScopes',
+      table: 'scope',
+      isArray: true,
+      readOnly: true,
+    },
+  ],
+  task: [
+    {
+      property: 'when',
+      table: 'when',
+      isArray: false,
+      readOnly: false,
+    },
+    {
+      property: 'where',
+      table: 'where',
+      isArray: false,
+      readOnly: false,
+    },
+  ],
+  task_execution: [
+    {
+      property: 'change',
+      table: 'change',
+      isArray: false,
+      readOnly: false,
+    },
+    {
+      property: 'where',
+      table: 'where',
+      isArray: false,
+      readOnly: false,
+    },
+  ],
   vote: [],
   when: [
     {
       property: 'occurrences',
       table: 'occurrence',
       isArray: true,
-      readOnly: false,
+      readOnly: true,
     },
     {
       property: 'recurrences',
       table: 'recurrence',
       isArray: true,
-      readOnly: false,
+      readOnly: true,
     },
   ],
+  where: [],
 };

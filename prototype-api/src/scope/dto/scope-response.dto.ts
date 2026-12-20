@@ -109,9 +109,17 @@ export class ScopeResponseDto {
   @ApiPropertyOptional({
     description:
       'Identifiers of narrower child scopes contained by this scope.',
+    uniqueItems: true,
     type: [String],
   })
   childScopeIds?: Array<string>;
+
+  @ApiPropertyOptional({
+    description: 'Expanded entities referenced by childScopeIds.',
+    readOnly: true,
+    type: () => [ScopeResponseDto],
+  })
+  childScopes?: Array<ScopeResponseDto | { id: string }>;
 
   @ApiPropertyOptional({
     description:

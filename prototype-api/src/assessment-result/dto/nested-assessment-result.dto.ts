@@ -63,6 +63,7 @@ export class NestedAssessmentResultDto {
   @ApiPropertyOptional({
     description: 'IDs of the measurements evaluated.',
     minItems: 1,
+    uniqueItems: true,
     type: [String],
   })
   measurementIds?: Array<string>;

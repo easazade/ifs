@@ -20,12 +20,15 @@
     "actionIds": {
       "type": "array",
       "items": { "type": "string", "x-ifs-id": true, "pattern": "^Action/[^/\\s]+$" },
-      "description": "ID list of actions that this permission allows"
+      "description": "ID list of actions that this permission allows",
+      "uniqueItems": true
     },
     "actions": {
       "type": "array",
-      "items": { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/action.schema.json" },
-      "description": "List of actions that this permission allows"
+      "readOnly": true,
+      "x-ifs-expands": "actionIds",
+      "description": "Expanded entities referenced by actionIds.",
+      "items": { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/action.schema.json" }
     },
     "memberId": {
       "type": "string",

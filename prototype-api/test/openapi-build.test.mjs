@@ -126,19 +126,33 @@ test('compiled OpenAPI export is deterministic and does not connect to SurrealDB
       );
     }
     assert.equal(
-      schemas.CreateWhenDto.properties.occurrences.items.$ref,
-      '#/components/schemas/NestedOccurrenceDto',
+      schemas.CreateWhenDto.properties.occurrenceIds.items.type,
+      'string',
     );
     assert.equal(
       schemas.WhenResponseDto.properties.occurrences.items.anyOf[0].$ref,
       '#/components/schemas/OccurrenceResponseDto',
     );
-    assert.equal(schemas.NestedOccurrenceDto.properties.id.type, 'string');
-    assert.equal(schemas.NestedOccurrenceDto.properties.id.nullable, true);
-    assert.ok(!schemas.NestedOccurrenceDto.required?.length);
+    assert.ok(!schemas.CreateWhenDto.properties.occurrences);
+    assert.equal(schemas.NestedWhenDto.properties.id.type, 'string');
+    assert.equal(schemas.NestedWhenDto.properties.id.nullable, true);
+    assert.ok(!schemas.NestedWhenDto.required?.length);
     assert.equal(
-      schemas.NestedMetricDto.properties.compositionItems.items.$ref,
-      '#/components/schemas/NestedMetricDto',
+      schemas.MetricResponseDto.properties.compositionItems.items.anyOf[0].$ref,
+      '#/components/schemas/MetricResponseDto',
+    );
+    const sources = schemas.MeasurementResponseDto.properties.sources;
+    assert.equal(sources.readOnly, true);
+    assert.equal(sources.items.properties.entityType.type, 'string');
+    assert.ok(sources.items.required.includes('id'));
+    assert.ok(!schemas.CreateMeasurementDto.properties.sources);
+    assert.deepEqual(
+      schemas.TaskExecutionResponseDto.properties.performers.items.oneOf.map(
+        (branch) => branch.anyOf[0].$ref,
+      ),
+      ['Member', 'Intelligence', 'Group', 'Organization'].map(
+        (name) => `#/components/schemas/${name}ResponseDto`,
+      ),
     );
     assert.ok(!schemas.OccurrenceResponseDto.properties.id.nullable);
     assert.ok(!spec.paths['/entities']);

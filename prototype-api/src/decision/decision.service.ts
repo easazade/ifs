@@ -13,13 +13,13 @@ const relations = [
     property: 'affectedMembers',
     table: 'member',
     isArray: true,
-    readOnly: false,
+    readOnly: true,
   },
   {
     property: 'eligibleMembers',
     table: 'member',
     isArray: true,
-    readOnly: false,
+    readOnly: true,
   },
   {
     property: 'previousRevision',
@@ -31,13 +31,13 @@ const relations = [
     property: 'rules',
     table: 'rule',
     isArray: true,
-    readOnly: false,
+    readOnly: true,
   },
   {
     property: 'votes',
     table: 'vote',
     isArray: true,
-    readOnly: false,
+    readOnly: true,
   },
 ] as const;
 

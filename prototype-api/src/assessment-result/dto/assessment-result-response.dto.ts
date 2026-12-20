@@ -1,4 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { MeasurementResponseDto } from '../../measurement/dto/measurement-response.dto.js';
 
 export class AssessmentResultResponseDto {
   @ApiProperty({
@@ -74,9 +75,17 @@ export class AssessmentResultResponseDto {
   @ApiProperty({
     description: 'IDs of the measurements evaluated.',
     minItems: 1,
+    uniqueItems: true,
     type: [String],
   })
   measurementIds: Array<string>;
+
+  @ApiPropertyOptional({
+    description: 'Expanded entities referenced by measurementIds.',
+    readOnly: true,
+    type: () => [MeasurementResponseDto],
+  })
+  measurements?: Array<MeasurementResponseDto | { id: string }>;
 
   @ApiProperty({
     description: 'ID of the entity assessed.',

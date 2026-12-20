@@ -73,11 +73,19 @@ export class MeasurementMethodResponseDto {
   description?: string;
 
   @ApiProperty({
-    description: 'Inputs needed to calculate the measured value.',
+    description: 'IDs of the inputs needed to calculate the measured value.',
     minItems: 1,
+    uniqueItems: true,
+    type: [String],
+  })
+  inputIds: Array<string>;
+
+  @ApiPropertyOptional({
+    description: 'Inputs needed to calculate the measured value.',
+    readOnly: true,
     type: () => [MeasurementInputResponseDto],
   })
-  inputs: Array<MeasurementInputResponseDto | { id: string }>;
+  inputs?: Array<MeasurementInputResponseDto | { id: string }>;
 
   @ApiProperty({
     description:

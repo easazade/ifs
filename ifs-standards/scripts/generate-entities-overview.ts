@@ -116,7 +116,10 @@ function collectRelations(entities: Entity[], entityByRef: EntityIndex): Diagram
         addRelation(relations, relationKeys, {
           source: entity,
           target,
-          propertyPath: [propertyName, ...ref.path].join('.'),
+          propertyPath:
+            typeof propertySchema === 'object' && 'x-ifs-expands' in propertySchema
+              ? propertyName
+              : [propertyName, ...ref.path].join('.'),
           kind: '$ref',
           isArray: ref.isArray || (typeof propertySchema === 'object' && propertySchema.type === 'array'),
         });

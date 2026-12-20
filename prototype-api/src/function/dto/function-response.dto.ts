@@ -64,22 +64,25 @@ export class FunctionResponseDto {
   labelCodes?: Array<string>;
 
   @ApiProperty({
-    description: 'Human-readable name of the operation.',
+    description: 'Human-readable name of the function.',
     minLength: 1,
   })
   name: string;
 
-  @ApiProperty({ description: 'Work to be performed.', minLength: 1 })
+  @ApiProperty({
+    description: 'Computation performed by the function.',
+    minLength: 1,
+  })
   description: string;
 
   @ApiProperty({
-    description: 'Result the operation is intended to achieve.',
+    description: 'Result the function is intended to achieve.',
     minLength: 1,
   })
   intendedOutcome: string;
 
   @ApiPropertyOptional({
-    description: 'Schedule for performing the operation.',
+    description: 'Schedule for running the function.',
     type: () => WhenResponseDto,
   })
   when?: WhenResponseDto | { id: string };

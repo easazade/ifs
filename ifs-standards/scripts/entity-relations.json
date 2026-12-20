@@ -1,15 +1,16 @@
 {
   "Action": [],
   "Assessment": [
+    { "property": "metrics", "type": "Metric" },
     { "property": "rules", "type": "AssessmentRule" },
     { "property": "weights", "type": "AssessmentWeight" }
   ],
-  "AssessmentResult": [],
+  "AssessmentResult": [{ "property": "measurements", "type": "Measurement" }],
   "AssessmentRule": [],
   "AssessmentWeight": [],
   "Change": [
     { "property": "authors", "type": "Member" },
-    { "property": "changes", "type": "ChangeItem" },
+    { "property": "changeItems", "type": "ChangeItem" },
     { "property": "comments", "type": "Comment" },
     { "property": "decision", "type": "Decision" },
     { "property": "mainAuthor", "type": "Member" },
@@ -70,13 +71,17 @@
     { "property": "scope", "type": "Scope" }
   ],
   "Rule": [],
-  "Scope": [],
+  "Scope": [{ "property": "childScopes", "type": "Scope" }],
   "Task": [
     { "property": "when", "type": "When" },
     { "property": "where", "type": "Where" }
   ],
   "TaskExecution": [
     { "property": "change", "type": "Change" },
+    { "property": "performers", "type": "Group" },
+    { "property": "performers", "type": "Intelligence" },
+    { "property": "performers", "type": "Member" },
+    { "property": "performers", "type": "Organization" },
     { "property": "where", "type": "Where" }
   ],
   "Vote": [],

@@ -67,11 +67,33 @@ export class MemberResponseDto {
   @ApiProperty({ description: 'Human-readable name of the member.' })
   name: string;
 
-  @ApiProperty({ readOnly: true, type: () => [RoleResponseDto] })
-  roles: Array<RoleResponseDto | { id: string }>;
+  @ApiProperty({
+    description: 'IDs of roles held by this member.',
+    uniqueItems: true,
+    type: [String],
+  })
+  roleIds: Array<string>;
 
-  @ApiProperty({ type: () => [PermissionResponseDto] })
-  permissions: Array<PermissionResponseDto | { id: string }>;
+  @ApiPropertyOptional({
+    description: 'Expanded entities referenced by roleIds.',
+    readOnly: true,
+    type: () => [RoleResponseDto],
+  })
+  roles?: Array<RoleResponseDto | { id: string }>;
+
+  @ApiProperty({
+    description: 'IDs of permissions granted to this member.',
+    uniqueItems: true,
+    type: [String],
+  })
+  permissionIds: Array<string>;
+
+  @ApiPropertyOptional({
+    description: 'Expanded entities referenced by permissionIds.',
+    readOnly: true,
+    type: () => [PermissionResponseDto],
+  })
+  permissions?: Array<PermissionResponseDto | { id: string }>;
 
   @ApiProperty({
     description: 'Whether this member is considered an owner of the system.',

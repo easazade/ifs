@@ -19,7 +19,7 @@ const relations = [
     property: 'inputs',
     table: 'measurement_input',
     isArray: true,
-    readOnly: false,
+    readOnly: true,
   },
 ] as const;
 

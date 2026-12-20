@@ -9,11 +9,11 @@
     { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/entity.schema.json" },
     {
       "if": { "properties": { "methodType": { "enum": ["threshold", "range"] } }, "required": ["methodType"] },
-      "then": { "required": ["rules"] }
+      "then": { "required": ["ruleIds"] }
     },
     {
       "if": { "properties": { "methodType": { "const": "weighted" } }, "required": ["methodType"] },
-      "then": { "required": ["weights"] }
+      "then": { "required": ["weightIds"] }
     },
     {
       "if": { "properties": { "methodType": { "const": "formula" } }, "required": ["methodType"] },
@@ -38,24 +38,48 @@
       "type": "array",
       "minItems": 1,
       "items": { "type": "string", "x-ifs-id": true, "pattern": "^Metric/[^/\\s]+$" },
-      "description": "IDs of the metrics required for evaluation."
+      "description": "IDs of the metrics required for evaluation.",
+      "uniqueItems": true
+    },
+    "metrics": {
+      "type": "array",
+      "readOnly": true,
+      "x-ifs-expands": "metricIds",
+      "description": "Expanded entities referenced by metricIds.",
+      "items": { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/metric.schema.json" }
     },
     "methodType": {
       "type": "string",
       "enum": ["threshold", "range", "weighted", "formula"],
       "description": "How the measurement values are evaluated."
     },
-    "rules": {
+    "ruleIds": {
       "type": "array",
       "minItems": 1,
-      "items": { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/assessment-rule.schema.json" },
-      "description": "Comparisons required for threshold and range assessments."
+      "items": { "type": "string", "x-ifs-id": true, "pattern": "^AssessmentRule/[^/\\s]+$" },
+      "description": "IDs of comparisons for threshold and range assessments.",
+      "uniqueItems": true
+    },
+    "rules": {
+      "type": "array",
+      "readOnly": true,
+      "x-ifs-expands": "ruleIds",
+      "description": "Expanded entities referenced by ruleIds.",
+      "items": { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/assessment-rule.schema.json" }
+    },
+    "weightIds": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "x-ifs-id": true, "pattern": "^AssessmentWeight/[^/\\s]+$" },
+      "description": "IDs of metric weights for a weighted assessment.",
+      "uniqueItems": true
     },
     "weights": {
       "type": "array",
-      "minItems": 1,
-      "items": { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/assessment-weight.schema.json" },
-      "description": "Metric weights required for weighted assessments."
+      "readOnly": true,
+      "x-ifs-expands": "weightIds",
+      "description": "Expanded entities referenced by weightIds.",
+      "items": { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/assessment-weight.schema.json" }
     },
     "formula": { "type": "string", "minLength": 1, "description": "Expression required for formula assessments." },
     "version": { "type": "string", "description": "Version of this assessment definition." }

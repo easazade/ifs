@@ -78,8 +78,16 @@ export class MetricResponseDto {
 
   @ApiPropertyOptional({
     description:
-      'Component metrics. Required for composite measurements; nonempty when supplied.',
+      'IDs of component metrics. Required for composite measurements.',
     minItems: 1,
+    uniqueItems: true,
+    type: [String],
+  })
+  compositionItemIds?: Array<string>;
+
+  @ApiPropertyOptional({
+    description: 'Expanded entities referenced by compositionItemIds.',
+    readOnly: true,
     type: () => [MetricResponseDto],
   })
   compositionItems?: Array<MetricResponseDto | { id: string }>;
@@ -89,13 +97,6 @@ export class MetricResponseDto {
     type: () => MeasurementMethodResponseDto,
   })
   measurementMethod: MeasurementMethodResponseDto | { id: string };
-
-  @ApiPropertyOptional({
-    description:
-      'IDs of entities to which this metric applies, in EntityType/ID form.',
-    type: [String],
-  })
-  applicableEntityIds?: Array<string>;
 
   [key: string]: unknown;
 }

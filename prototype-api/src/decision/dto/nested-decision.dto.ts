@@ -1,7 +1,4 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
-import { NestedMemberDto } from '../../member/dto/nested-member.dto.js';
-import { NestedRuleDto } from '../../rule/dto/nested-rule.dto.js';
-import { NestedVoteDto } from '../../vote/dto/nested-vote.dto.js';
 
 export class NestedDecisionDto {
   @ApiPropertyOptional({
@@ -82,31 +79,32 @@ export class NestedDecisionDto {
   previousRevision?: NestedDecisionDto;
 
   @ApiPropertyOptional({
-    description: 'Member entities eligible to participate in this decision.',
-    type: () => [NestedMemberDto],
+    description: 'IDs of members eligible to participate in this decision.',
+    uniqueItems: true,
+    type: [String],
   })
-  eligibleMembers?: Array<NestedMemberDto>;
+  eligibleMemberIds?: Array<string>;
 
   @ApiPropertyOptional({
-    description:
-      'Member entities affected by this decision under the IFS scope rule.',
-    type: () => [NestedMemberDto],
+    description: 'IDs of members affected under the IFS scope rule.',
+    uniqueItems: true,
+    type: [String],
   })
-  affectedMembers?: Array<NestedMemberDto>;
+  affectedMemberIds?: Array<string>;
 
   @ApiPropertyOptional({
-    description:
-      'Vote entities cast directly by members or by delegates acting on their behalf.',
-    type: () => [NestedVoteDto],
+    description: 'IDs of votes cast directly or by delegates.',
+    uniqueItems: true,
+    type: [String],
   })
-  votes?: Array<NestedVoteDto>;
+  voteIds?: Array<string>;
 
   @ApiPropertyOptional({
-    description:
-      'Rule entities that govern eligibility, delegation, quorum, thresholds, timing, or outcome calculation for this decision.',
-    type: () => [NestedRuleDto],
+    description: 'IDs of the rules governing this decision.',
+    uniqueItems: true,
+    type: [String],
   })
-  rules?: Array<NestedRuleDto>;
+  ruleIds?: Array<string>;
 
   @ApiPropertyOptional({
     description: 'Snapshot count of members eligible to participate.',

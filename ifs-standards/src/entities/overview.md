@@ -36,8 +36,11 @@ erDiagram
     name string "required"
     description string "optional"
     metricIds array FK "required"
+    metrics array FK "Metric[]"
     methodType string "required"
+    ruleIds array FK "optional"
     rules array FK "AssessmentRule[]"
+    weightIds array "optional"
     weights array FK "AssessmentWeight[]"
     formula string "optional"
     version string "required"
@@ -54,6 +57,7 @@ erDiagram
     assessmentId string FK "required"
     assessmentVersion string "required"
     measurementIds array FK "required"
+    measurements array FK "Measurement[]"
     subjectId string "required"
     status string "required"
     value float "optional"
@@ -101,14 +105,19 @@ erDiagram
     description string "required"
     summary string "optional"
     reason string "required"
-    changes array FK "required, ChangeItem[]"
+    changeItemIds array FK "required"
+    changeItems array FK "ChangeItem[]"
     decision object FK "Decision"
+    commentIds array FK "optional"
     comments array FK "Comment[]"
     commentsUrl string "uri"
+    reviewCommentIds array FK "optional"
     reviewComments array FK "ReviewComment[]"
-    authors array FK "required, Member[]"
+    authorIds array "required"
+    authors array FK "Member[]"
     mainAuthorId string FK "required"
     mainAuthor object FK "required, Member"
+    reviewerIds array "optional"
     reviewers array FK "Member[]"
     status string "required"
     diffUrl string "uri"
@@ -159,9 +168,13 @@ erDiagram
     state string "required"
     previousRevisionId string FK "optional"
     previousRevision object FK "Decision"
-    eligibleMembers array FK "required, Member[]"
-    affectedMembers array FK "required, Member[]"
-    votes array FK "required, Vote[]"
+    eligibleMemberIds array FK "required"
+    eligibleMembers array FK "Member[]"
+    affectedMemberIds array FK "required"
+    affectedMembers array FK "Member[]"
+    voteIds array FK "required"
+    votes array FK "Vote[]"
+    ruleIds array FK "optional"
     rules array FK "Rule[]"
     eligibleMemberCount int "required"
     affectedMemberCount int "required"
@@ -318,6 +331,7 @@ erDiagram
     sampleSize int "optional"
     estimated boolean "optional"
     sourceIds array "optional"
+    sources array "Entity[]"
     measuredById string "optional"
     measuredAt string "required, date-time"
     status string "required"
@@ -375,7 +389,8 @@ erDiagram
     labelCodes array "optional"
     name string "required"
     description string "optional"
-    inputs array FK "required, MeasurementInput[]"
+    inputIds array "required"
+    inputs array FK "MeasurementInput[]"
     calculation object FK "required, MeasurementCalculation"
   }
   MEMBER {
@@ -388,8 +403,10 @@ erDiagram
     updatedAt string "required, date-time"
     labelCodes array "optional"
     name string "required"
-    roles array FK "required, Role[]"
-    permissions array FK "required, Permission[]"
+    roleIds array FK "required"
+    roles array FK "Role[]"
+    permissionIds array FK "required"
+    permissions array FK "Permission[]"
     isOwner boolean "required"
   }
   METRIC {
@@ -404,9 +421,9 @@ erDiagram
     name string "required"
     description string "required"
     measurementType string "required"
+    compositionItemIds array "optional"
     compositionItems array FK "Metric[]"
     measurementMethod object FK "required, MeasurementMethod"
-    applicableEntityIds array "optional"
   }
   OBSERVATION {
     id string PK "required"
@@ -474,6 +491,7 @@ erDiagram
     name string "required"
     coordinate string "required"
     geographicArea object FK "GeographicArea"
+    roleIds array FK "optional"
     roles array FK "Role[]"
   }
   PROTOCOL {
@@ -559,7 +577,8 @@ erDiagram
     memberId string FK "required"
     scopeId string FK "required"
     scope object FK "required, Scope"
-    permissions array FK "required, Permission[]"
+    permissionIds array FK "required"
+    permissions array FK "Permission[]"
     state string "required"
     expiresAt string "date-time"
   }
@@ -590,6 +609,7 @@ erDiagram
     entities array "optional"
     parentScopeId string FK "optional"
     childScopeIds array FK "optional"
+    childScopes array FK "Scope[]"
     boundaryRules object "optional"
   }
   TASK {
@@ -621,6 +641,7 @@ erDiagram
     labelCodes array "optional"
     taskId string FK "required"
     performerIds array "required"
+    performers array FK "optional"
     status string "required"
     report string "optional"
     change object FK "Change"
@@ -655,8 +676,10 @@ erDiagram
     labelCodes array "optional"
     timezone string "required"
     duration string "required"
-    occurrences array FK "required, Occurrence[]"
-    recurrences array FK "required, Recurrence[]"
+    occurrenceIds array FK "required"
+    occurrences array FK "Occurrence[]"
+    recurrenceIds array FK "required"
+    recurrences array FK "Recurrence[]"
   }
   WHERE {
     id string PK "required"
@@ -670,20 +693,21 @@ erDiagram
   }
   ASSESSMENT ||--o{ ASSESSMENTRULE : rules
   ASSESSMENT ||--o{ ASSESSMENTWEIGHT : weights
-  ASSESSMENT ||--o{ METRIC : metricIds
+  ASSESSMENT ||--o{ METRIC : metrics_fk_metricIds
+  ASSESSMENT ||--o{ RULE : ruleIds
   ASSESSMENTRESULT ||--|| ASSESSMENT : assessmentId
-  ASSESSMENTRESULT ||--o{ MEASUREMENT : measurementIds
+  ASSESSMENTRESULT ||--o{ MEASUREMENT : measurements_fk_measurementIds
   ASSESSMENTRULE ||--|| METRIC : metricId
   ASSESSMENTWEIGHT ||--|| METRIC : metricId
-  CHANGE ||--o{ CHANGEITEM : changes
-  CHANGE ||--o{ COMMENT : comments
+  CHANGE ||--o{ CHANGEITEM : changeItems_fk_changeItemIds
+  CHANGE ||--o{ COMMENT : comments_fk_commentIds_and_reviewCommentIds
   CHANGE ||--|| DECISION : decision
   CHANGE ||--o{ MEMBER : authors_fk_mainAuthorId_also_mainAuthor_and_reviewers
   CHANGE ||--o{ REVIEWCOMMENT : reviewComments
   DECISION ||--|| DECISION : previousRevision_fk_previousRevisionId
-  DECISION ||--o{ MEMBER : eligibleMembers_also_affectedMembers
-  DECISION ||--o{ RULE : rules
-  DECISION ||--o{ VOTE : votes_fk_decisionId
+  DECISION ||--o{ MEMBER : eligibleMembers_fk_eligibleMemberIds_and_affectedMemberIds_also_affectedMembers
+  DECISION ||--o{ RULE : rules_fk_ruleIds
+  DECISION ||--o{ VOTE : votes_fk_voteIds_and_decisionId
   DELEGATION ||--|| PERMISSION : permission_fk_permissionId
   FUNCTION ||--|| WHEN : when
   FUNCTIONEXECUTION ||--|| CHANGE : change
@@ -696,40 +720,50 @@ erDiagram
   MEASUREMENTINPUT ||--|| MEASUREMENTCOLLECTION : collection
   MEASUREMENTMETHOD ||--|| MEASUREMENTCALCULATION : calculation
   MEASUREMENTMETHOD ||--o{ MEASUREMENTINPUT : inputs
-  MEMBER ||--o{ PERMISSION : permissions_fk_memberId
-  MEMBER ||--o{ ROLE : roles_fk_memberId
+  MEMBER ||--o{ PERMISSION : permissions_fk_permissionIds_and_memberId
+  MEMBER ||--o{ ROLE : roles_fk_roleIds_and_memberId
   METRIC ||--|| MEASUREMENTMETHOD : measurementMethod
   METRIC ||--o{ METRIC : compositionItems
   OBSERVATION ||--|| MEMBER : observer
   PERMISSION ||--o{ ACTION : actions_fk_actionIds
   PERMISSION ||--|| SCOPE : scopeId
   PLACE ||--|| GEOGRAPHICAREA : geographicArea
-  PLACE ||--o{ ROLE : roles
+  PLACE ||--o{ ROLE : roles_fk_roleIds
   RELATIONSHIP ||--|| RELATIONSHIPTYPE : relationshipTypeId
-  ROLE ||--o{ PERMISSION : permissions_fk_roleId
+  ROLE ||--o{ PERMISSION : permissions_fk_roleId_and_permissionIds
   ROLE ||--|| SCOPE : scope_fk_scopeId
-  SCOPE ||--o{ SCOPE : childScopeIds_fk_parentScopeId
+  SCOPE ||--o{ SCOPE : childScopes_fk_parentScopeId_and_childScopeIds
   TASK ||--|| WHEN : when
   TASK ||--|| WHERE : where
   TASKEXECUTION ||--|| CHANGE : change
+  TASKEXECUTION ||--o{ GROUP : performers
+  TASKEXECUTION ||--o{ INTELLIGENCE : performers
+  TASKEXECUTION ||--o{ MEMBER : performers
+  TASKEXECUTION ||--o{ ORGANIZATION : performers
   TASKEXECUTION ||--|| TASK : taskId
   TASKEXECUTION ||--|| WHERE : where
   VOTE ||--|| MEMBER : memberId
-  WHEN ||--o{ OCCURRENCE : occurrences
-  WHEN ||--o{ RECURRENCE : recurrences
+  WHEN ||--o{ OCCURRENCE : occurrences_fk_occurrenceIds
+  WHEN ||--o{ RECURRENCE : recurrences_fk_recurrenceIds
 ```
 
 ## Relation fields
 
 - `Assessment.rules` → `AssessmentRule` ($ref, many)
 - `Assessment.weights` → `AssessmentWeight` ($ref, many)
+- `Assessment.metrics` → `Metric` ($ref, many)
 - `Assessment.metricIds` → `Metric` (id, many)
+- `Assessment.ruleIds` → `Rule` (id, many)
 - `AssessmentResult.assessmentId` → `Assessment` (id, one)
+- `AssessmentResult.measurements` → `Measurement` ($ref, many)
 - `AssessmentResult.measurementIds` → `Measurement` (id, many)
 - `AssessmentRule.metricId` → `Metric` (id, one)
 - `AssessmentWeight.metricId` → `Metric` (id, one)
-- `Change.changes` → `ChangeItem` ($ref, many)
+- `Change.changeItems` → `ChangeItem` ($ref, many)
+- `Change.changeItemIds` → `ChangeItem` (id, many)
 - `Change.comments` → `Comment` ($ref, many)
+- `Change.commentIds` → `Comment` (id, many)
+- `Change.reviewCommentIds` → `Comment` (id, many)
 - `Change.decision` → `Decision` ($ref, one)
 - `Change.authors` → `Member` ($ref, many)
 - `Change.mainAuthor` → `Member` ($ref, one)
@@ -740,8 +774,12 @@ erDiagram
 - `Decision.previousRevisionId` → `Decision` (id, one)
 - `Decision.eligibleMembers` → `Member` ($ref, many)
 - `Decision.affectedMembers` → `Member` ($ref, many)
+- `Decision.eligibleMemberIds` → `Member` (id, many)
+- `Decision.affectedMemberIds` → `Member` (id, many)
 - `Decision.rules` → `Rule` ($ref, many)
+- `Decision.ruleIds` → `Rule` (id, many)
 - `Decision.votes` → `Vote` ($ref, many)
+- `Decision.voteIds` → `Vote` (id, many)
 - `Vote.decisionId` → `Decision` (id, one)
 - `Delegation.permission` → `Permission` ($ref, one)
 - `Delegation.permissionId` → `Permission` (id, one)
@@ -757,8 +795,10 @@ erDiagram
 - `MeasurementMethod.calculation` → `MeasurementCalculation` ($ref, one)
 - `MeasurementMethod.inputs` → `MeasurementInput` ($ref, many)
 - `Member.permissions` → `Permission` ($ref, many)
+- `Member.permissionIds` → `Permission` (id, many)
 - `Permission.memberId` → `Member` (id, one)
 - `Member.roles` → `Role` ($ref, many)
+- `Member.roleIds` → `Role` (id, many)
 - `Role.memberId` → `Member` (id, one)
 - `Metric.measurementMethod` → `MeasurementMethod` ($ref, one)
 - `Metric.compositionItems` → `Metric` ($ref, many)
@@ -768,18 +808,27 @@ erDiagram
 - `Permission.scopeId` → `Scope` (id, one)
 - `Place.geographicArea` → `Geographic Area` ($ref, one)
 - `Place.roles` → `Role` ($ref, many)
+- `Place.roleIds` → `Role` (id, many)
 - `Relationship.relationshipTypeId` → `RelationshipType` (id, one)
 - `Permission.roleId` → `Role` (id, one)
 - `Role.permissions` → `Permission` ($ref, many)
+- `Role.permissionIds` → `Permission` (id, many)
 - `Role.scope` → `Scope` ($ref, one)
 - `Role.scopeId` → `Scope` (id, one)
+- `Scope.childScopes` → `Scope` ($ref, many)
 - `Scope.parentScopeId` → `Scope` (id, one)
 - `Scope.childScopeIds` → `Scope` (id, many)
 - `Task.when` → `When` ($ref, one)
 - `Task.where` → `Where` ($ref, one)
 - `TaskExecution.change` → `Change` ($ref, one)
+- `TaskExecution.performers` → `Group` ($ref, many)
+- `TaskExecution.performers` → `Intelligence` ($ref, many)
+- `TaskExecution.performers` → `Member` ($ref, many)
+- `TaskExecution.performers` → `Organization` ($ref, many)
 - `TaskExecution.taskId` → `Task` (id, one)
 - `TaskExecution.where` → `Where` ($ref, one)
 - `Vote.memberId` → `Member` (id, one)
 - `When.occurrences` → `Occurrence` ($ref, many)
+- `When.occurrenceIds` → `Occurrence` (id, many)
 - `When.recurrences` → `Recurrence` ($ref, many)
+- `When.recurrenceIds` → `Recurrence` (id, many)

@@ -1,5 +1,4 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { NestedPermissionDto } from '../../permission/dto/nested-permission.dto.js';
 
 export class CreateMemberDto {
   @ApiProperty({
@@ -66,8 +65,19 @@ export class CreateMemberDto {
   @ApiProperty({ description: 'Human-readable name of the member.' })
   name: string;
 
-  @ApiProperty({ type: () => [NestedPermissionDto] })
-  permissions: Array<NestedPermissionDto>;
+  @ApiProperty({
+    description: 'IDs of roles held by this member.',
+    uniqueItems: true,
+    type: [String],
+  })
+  roleIds: Array<string>;
+
+  @ApiProperty({
+    description: 'IDs of permissions granted to this member.',
+    uniqueItems: true,
+    type: [String],
+  })
+  permissionIds: Array<string>;
 
   @ApiProperty({
     description: 'Whether this member is considered an owner of the system.',

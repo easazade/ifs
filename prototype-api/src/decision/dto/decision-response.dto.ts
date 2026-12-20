@@ -93,28 +93,59 @@ export class DecisionResponseDto {
   previousRevision?: DecisionResponseDto | { id: string };
 
   @ApiProperty({
+    description: 'IDs of members eligible to participate in this decision.',
+    uniqueItems: true,
+    type: [String],
+  })
+  eligibleMemberIds: Array<string>;
+
+  @ApiPropertyOptional({
     description: 'Member entities eligible to participate in this decision.',
+    readOnly: true,
     type: () => [MemberResponseDto],
   })
-  eligibleMembers: Array<MemberResponseDto | { id: string }>;
+  eligibleMembers?: Array<MemberResponseDto | { id: string }>;
 
   @ApiProperty({
-    description:
-      'Member entities affected by this decision under the IFS scope rule.',
-    type: () => [MemberResponseDto],
+    description: 'IDs of members affected under the IFS scope rule.',
+    uniqueItems: true,
+    type: [String],
   })
-  affectedMembers: Array<MemberResponseDto | { id: string }>;
-
-  @ApiProperty({
-    description:
-      'Vote entities cast directly by members or by delegates acting on their behalf.',
-    type: () => [VoteResponseDto],
-  })
-  votes: Array<VoteResponseDto | { id: string }>;
+  affectedMemberIds: Array<string>;
 
   @ApiPropertyOptional({
     description:
-      'Rule entities that govern eligibility, delegation, quorum, thresholds, timing, or outcome calculation for this decision.',
+      'Member entities affected by this decision under the IFS scope rule.',
+    readOnly: true,
+    type: () => [MemberResponseDto],
+  })
+  affectedMembers?: Array<MemberResponseDto | { id: string }>;
+
+  @ApiProperty({
+    description: 'IDs of votes cast directly or by delegates.',
+    uniqueItems: true,
+    type: [String],
+  })
+  voteIds: Array<string>;
+
+  @ApiPropertyOptional({
+    description:
+      'Vote entities cast directly by members or by delegates acting on their behalf.',
+    readOnly: true,
+    type: () => [VoteResponseDto],
+  })
+  votes?: Array<VoteResponseDto | { id: string }>;
+
+  @ApiPropertyOptional({
+    description: 'IDs of the rules governing this decision.',
+    uniqueItems: true,
+    type: [String],
+  })
+  ruleIds?: Array<string>;
+
+  @ApiPropertyOptional({
+    description: 'Expanded entities referenced by ruleIds.',
+    readOnly: true,
     type: () => [RuleResponseDto],
   })
   rules?: Array<RuleResponseDto | { id: string }>;

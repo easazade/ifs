@@ -1,5 +1,4 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
-import { NestedActionDto } from '../../action/dto/nested-action.dto.js';
 
 export class NestedPermissionDto {
   @ApiPropertyOptional({
@@ -54,15 +53,10 @@ export class NestedPermissionDto {
 
   @ApiPropertyOptional({
     description: 'ID list of actions that this permission allows',
+    uniqueItems: true,
     type: [String],
   })
   actionIds?: Array<string>;
-
-  @ApiPropertyOptional({
-    description: 'List of actions that this permission allows',
-    type: () => [NestedActionDto],
-  })
-  actions?: Array<NestedActionDto>;
 
   @ApiPropertyOptional({
     description: 'Identifier of the member receiving this permission.',

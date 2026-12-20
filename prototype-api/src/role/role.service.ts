@@ -13,7 +13,7 @@ const relations = [
     property: 'permissions',
     table: 'permission',
     isArray: true,
-    readOnly: false,
+    readOnly: true,
   },
   {
     property: 'scope',

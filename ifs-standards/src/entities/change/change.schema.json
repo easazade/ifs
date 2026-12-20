@@ -27,34 +27,66 @@
       "description": "Short explanation of what this change proposes and why it is needed."
     },
     "reason": { "type": "string", "description": "explanation of why this change is being proposed." },
-    "changes": {
+    "changeItemIds": {
       "type": "array",
-      "items": { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/change-item.schema.json" },
-      "description": "ChangeItem entities describing each proposed object-level operation in this change."
+      "items": { "type": "string", "x-ifs-id": true, "pattern": "^ChangeItem/[^/\\s]+$" },
+      "description": "IDs of the change items describing the proposed operations.",
+      "uniqueItems": true
+    },
+    "changeItems": {
+      "type": "array",
+      "readOnly": true,
+      "x-ifs-expands": "changeItemIds",
+      "description": "ChangeItem entities describing each proposed object-level operation in this change.",
+      "items": { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/change-item.schema.json" }
     },
     "decision": {
       "$ref": "https://ifs-standards.org/v0.1/schemas/entities/decision.schema.json",
       "description": "Current decision about this change"
     },
+    "commentIds": {
+      "type": "array",
+      "items": { "type": "string", "x-ifs-id": true, "pattern": "^Comment/[^/\\s]+$" },
+      "description": "IDs of comments on this change.",
+      "uniqueItems": true
+    },
     "comments": {
       "type": "array",
-      "items": { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/comment.schema.json" },
-      "description": "Recent Comment entities for this change, such as the first page of comments."
+      "readOnly": true,
+      "x-ifs-expands": "commentIds",
+      "description": "Expanded entities referenced by commentIds.",
+      "items": { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/comment.schema.json" }
     },
     "commentsUrl": {
       "type": "string",
       "format": "uri",
       "description": "URL where the full comment thread for this change can be fetched or viewed."
     },
+    "reviewCommentIds": {
+      "type": "array",
+      "items": { "type": "string", "x-ifs-id": true, "pattern": "^ReviewComment/[^/\\s]+$" },
+      "description": "IDs of review comments on this change.",
+      "uniqueItems": true
+    },
     "reviewComments": {
       "type": "array",
-      "items": { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/review-comment.schema.json" },
-      "description": "ReviewComment entities tied to changed objects, fields, records, or diff entries."
+      "readOnly": true,
+      "x-ifs-expands": "reviewCommentIds",
+      "description": "ReviewComment entities tied to changed objects, fields, records, or diff entries.",
+      "items": { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/review-comment.schema.json" }
+    },
+    "authorIds": {
+      "type": "array",
+      "items": { "type": "string", "x-ifs-id": true, "pattern": "^Member/[^/\\s]+$" },
+      "description": "IDs of the members who authored this change.",
+      "uniqueItems": true
     },
     "authors": {
       "type": "array",
-      "items": { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/member.schema.json" },
-      "description": "Member entities that authored or co-authored this change."
+      "readOnly": true,
+      "x-ifs-expands": "authorIds",
+      "description": "Member entities that authored or co-authored this change.",
+      "items": { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/member.schema.json" }
     },
     "mainAuthorId": {
       "type": "string",
@@ -66,10 +98,18 @@
       "$ref": "https://ifs-standards.org/v0.1/schemas/entities/member.schema.json",
       "description": "Primary member responsible for this change."
     },
+    "reviewerIds": {
+      "type": "array",
+      "items": { "type": "string", "x-ifs-id": true, "pattern": "^Member/[^/\\s]+$" },
+      "description": "IDs of the members requested or assigned to review this change.",
+      "uniqueItems": true
+    },
     "reviewers": {
       "type": "array",
-      "items": { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/member.schema.json" },
-      "description": "Member entities requested or assigned to review this change."
+      "readOnly": true,
+      "x-ifs-expands": "reviewerIds",
+      "description": "Member entities requested or assigned to review this change.",
+      "items": { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/member.schema.json" }
     },
     "status": {
       "type": "string",
@@ -117,8 +157,8 @@
     "title",
     "description",
     "reason",
-    "changes",
-    "authors",
+    "changeItemIds",
+    "authorIds",
     "mainAuthorId",
     "mainAuthor",
     "status",

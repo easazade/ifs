@@ -1,5 +1,4 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { NestedPermissionDto } from '../../permission/dto/nested-permission.dto.js';
 import { NestedScopeDto } from '../../scope/dto/nested-scope.dto.js';
 
 export class CreateRoleDto {
@@ -91,10 +90,11 @@ export class CreateRoleDto {
   scope: NestedScopeDto;
 
   @ApiProperty({
-    description: 'Permission entities bundled into this role.',
-    type: () => [NestedPermissionDto],
+    description: 'IDs of permissions bundled into this role.',
+    uniqueItems: true,
+    type: [String],
   })
-  permissions: Array<NestedPermissionDto>;
+  permissionIds: Array<string>;
 
   @ApiProperty({
     description: 'Lifecycle state of the role.',

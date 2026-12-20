@@ -27,10 +27,18 @@
       "$ref": "https://ifs-standards.org/v0.1/schemas/entities/geographic-area.schema.json",
       "description": "Geographic area occupied by this place, including disconnected areas when applicable."
     },
+    "roleIds": {
+      "type": "array",
+      "items": { "type": "string", "x-ifs-id": true, "pattern": "^Role/[^/\\s]+$" },
+      "description": "IDs of roles with responsibilities or authority regarding this place.",
+      "uniqueItems": true
+    },
     "roles": {
       "type": "array",
-      "items": { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/role.schema.json" },
-      "description": "Role entities held by parties with responsibilities or authority regarding this place, such as stewardship, protection, management, improvement, construction, promotion, etc."
+      "readOnly": true,
+      "x-ifs-expands": "roleIds",
+      "description": "Role entities held by parties with responsibilities or authority regarding this place, such as stewardship, protection, management, improvement, construction, promotion, etc.",
+      "items": { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/role.schema.json" }
     }
   },
   "required": ["updatedAt", "name", "coordinate"],

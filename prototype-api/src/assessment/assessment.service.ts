@@ -10,16 +10,22 @@ import { UpdateAssessmentDto } from './dto/update-assessment.dto.js';
 
 const relations = [
   {
+    property: 'metrics',
+    table: 'metric',
+    isArray: true,
+    readOnly: true,
+  },
+  {
     property: 'rules',
     table: 'assessment_rule',
     isArray: true,
-    readOnly: false,
+    readOnly: true,
   },
   {
     property: 'weights',
     table: 'assessment_weight',
     isArray: true,
-    readOnly: false,
+    readOnly: true,
   },
 ] as const;
 

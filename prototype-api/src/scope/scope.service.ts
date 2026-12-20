@@ -8,7 +8,14 @@ import { CreateScopeDto } from './dto/create-scope.dto.js';
 import { ScopeResponseDto } from './dto/scope-response.dto.js';
 import { UpdateScopeDto } from './dto/update-scope.dto.js';
 
-const relations = [] as const;
+const relations = [
+  {
+    property: 'childScopes',
+    table: 'scope',
+    isArray: true,
+    readOnly: true,
+  },
+] as const;
 
 @Injectable()
 export class ScopeService {

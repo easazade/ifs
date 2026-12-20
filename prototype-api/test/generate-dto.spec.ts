@@ -108,10 +108,11 @@ describe('DTO generator', () => {
     run(api, 'when');
     const create = source(api, 'when', 'create-when.dto.ts');
     const response = source(api, 'when', 'when-response.dto.ts');
-    expect(create).toContain('occurrences: Array<NestedOccurrenceDto>');
-    expect(create).toContain('recurrences: Array<NestedRecurrenceDto>');
+    expect(create).toContain('occurrenceIds: Array<string>');
+    expect(create).toContain('recurrenceIds: Array<string>');
+    expect(create).not.toContain('occurrences:');
     expect(response).toContain(
-      'occurrences: Array<OccurrenceResponseDto | { id: string }>',
+      'occurrences?: Array<OccurrenceResponseDto | { id: string }>',
     );
     const nested = source(api, 'occurrence', 'nested-occurrence.dto.ts');
     expect(nested).toContain('id?: string | null;');
@@ -137,8 +138,10 @@ describe('DTO generator', () => {
     ])
       run(api, entity);
     const nested = source(api, 'metric', 'nested-metric.dto.ts');
-    expect(nested).toContain('compositionItems?: Array<NestedMetricDto>');
-    expect(nested).toContain('type: () => [NestedMetricDto]');
+    expect(nested).toContain('compositionItemIds?: Array<string>');
+    expect(nested).not.toContain('compositionItems?:');
+    const response = source(api, 'metric', 'metric-response.dto.ts');
+    expect(response).toContain('type: () => [MetricResponseDto]');
     expect(nested).not.toContain("from './nested-metric.dto.js'");
     expect(nested).not.toContain('extends');
   });
@@ -161,12 +164,14 @@ describe('DTO generator', () => {
     run(api);
     const create = source(api, 'member', 'create-member.dto.ts');
     const response = source(api, 'member', 'member-response.dto.ts');
+    expect(create).toContain('roleIds: Array<string>');
+    expect(create).toContain('permissionIds: Array<string>');
     expect(create).not.toContain('\n  roles:');
     expect(response).toContain(
-      'roles: Array<RoleResponseDto | { id: string }>',
+      'roles?: Array<RoleResponseDto | { id: string }>',
     );
     expect(response).toContain(
-      'permissions: Array<PermissionResponseDto | { id: string }>',
+      'permissions?: Array<PermissionResponseDto | { id: string }>',
     );
     run(api);
     expect(source(api, 'member', 'member-response.dto.ts')).toBe(response);
@@ -267,6 +272,19 @@ describe('DTO generator', () => {
       expect(existsSync(join(api, 'src/recurrence'))).toBe(false);
     },
   );
+  it('inlines shared fields for open expansions without generating an abstract DTO', () => {
+    const api = fixture();
+    run(api, 'measurement');
+    const response = source(api, 'measurement', 'measurement-response.dto.ts');
+    expect(response).toContain(
+      'sources?: Array<{ id: string; entityType: string;',
+    );
+    expect(response).not.toContain('EntityResponseDto');
+    expect(existsSync(join(api, 'src/entity'))).toBe(false);
+    const create = source(api, 'measurement', 'create-measurement.dto.ts');
+    expect(create).toContain('sourceIds?: Array<string>');
+    expect(create).not.toContain('sources?:');
+  });
   it('rejects the abstract base before writing DTOs', () => {
     const api = fixture();
     const result = spawnSync(

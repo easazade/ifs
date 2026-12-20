@@ -4,10 +4,11 @@ import { fileURLToPath } from 'node:url';
 import { isAbstractEntity } from './entity-metadata';
 import { entitySchemaPaths } from './entity-schema';
 
-type Relations = Record<string, { type: string }[]>;
+type Relations = Record<string, { type: string; property?: string }[]>;
 
 export function organizeEntities(root: string, relations: Relations): number {
   const folders = new Map<string, string>();
+  const polymorphicFields = new Map<string, Set<string>>();
   const owners = new Map<string, Set<string>>();
   for (const [name, path] of entitySchemaPaths(root)) {
     const schema = JSON.parse(readFileSync(path, 'utf8'));
@@ -15,11 +16,18 @@ export function organizeEntities(root: string, relations: Relations): number {
     if (basename(dirname(path)) !== name || folders.has(title))
       throw new Error(`Invalid entity folder or duplicate title: ${path}`);
     folders.set(title, dirname(path));
+    // A mixed list of possible targets doesn't imply ownership of each target type.
+    const fields = schema.properties ?? {};
+    polymorphicFields.set(
+      title,
+      new Set(Object.keys(fields).filter((key) => fields[key]['x-ifs-expands'] && fields[key].items?.oneOf))
+    );
     if (!isAbstractEntity(schema)) owners.set(title, new Set());
   }
   for (const [source, edges] of Object.entries(relations)) {
     if (!owners.has(source)) throw new Error(`Unknown relation source: ${source}`);
-    for (const { type } of edges) {
+    for (const { type, property } of edges) {
+      if (property && polymorphicFields.get(source)?.has(property)) continue;
       const users = owners.get(type);
       if (!users) throw new Error(`Unknown relation target: ${type}`);
       if (source !== type) users.add(source);

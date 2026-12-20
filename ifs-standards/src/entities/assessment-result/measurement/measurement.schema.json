@@ -41,7 +41,15 @@
     "sourceIds": {
       "type": "array",
       "items": { "type": "string", "x-ifs-id": true, "pattern": "^[A-Z][A-Za-z0-9]*/[^/\\s]+$" },
-      "description": "IDs of observations or other entities supporting this measurement."
+      "description": "IDs of observations or other entities supporting this measurement.",
+      "uniqueItems": true
+    },
+    "sources": {
+      "type": "array",
+      "readOnly": true,
+      "x-ifs-expands": "sourceIds",
+      "description": "Expanded entities referenced by sourceIds.",
+      "items": { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/entity.schema.json" }
     },
     "measuredById": {
       "type": "string",

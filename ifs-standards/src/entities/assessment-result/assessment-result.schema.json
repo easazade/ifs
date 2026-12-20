@@ -29,7 +29,15 @@
       "type": "array",
       "minItems": 1,
       "items": { "type": "string", "x-ifs-id": true, "pattern": "^Measurement/[^/\\s]+$" },
-      "description": "IDs of the measurements evaluated."
+      "description": "IDs of the measurements evaluated.",
+      "uniqueItems": true
+    },
+    "measurements": {
+      "type": "array",
+      "readOnly": true,
+      "x-ifs-expands": "measurementIds",
+      "description": "Expanded entities referenced by measurementIds.",
+      "items": { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/measurement.schema.json" }
     },
     "subjectId": {
       "type": "string",

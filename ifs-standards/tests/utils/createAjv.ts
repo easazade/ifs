@@ -14,6 +14,7 @@ export function createAjv() {
   ajv.addKeyword({ keyword: 'x-ifs-relationships', schemaType: 'array', valid: true });
   ajv.addKeyword({ keyword: 'x-ifs-id', schemaType: 'boolean', valid: true });
   ajv.addKeyword({ keyword: 'x-ifs-abstract', schemaType: 'boolean', valid: true });
+  ajv.addKeyword({ keyword: 'x-ifs-expands', schemaType: 'string', valid: true });
   addFormats(ajv);
 
   // Register canonical IDs locally, including circular entity relations; never fetch schema URLs.

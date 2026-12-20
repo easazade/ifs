@@ -112,9 +112,77 @@ export class MeasurementResponseDto {
   @ApiPropertyOptional({
     description:
       'IDs of observations or other entities supporting this measurement.',
+    uniqueItems: true,
     type: [String],
   })
   sourceIds?: Array<string>;
+
+  @ApiPropertyOptional({
+    description: 'Expanded entities referenced by sourceIds.',
+    readOnly: true,
+    type: 'array',
+    items: {
+      type: 'object',
+      description:
+        'Abstract base schema for IFS entities. Concrete schemas define their own entityType and ID prefix.',
+      required: ['id', 'entityType', 'entityDocumentationUrl', 'createdAt'],
+      additionalProperties: true,
+      properties: {
+        id: {
+          type: 'string',
+          description:
+            'Globally unique entity identifier in EntityType/ID form.',
+          pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
+        },
+        entityType: {
+          type: 'string',
+          description:
+            'Entity type discriminator, fixed by the concrete entity schema.',
+        },
+        basedOn: {
+          type: 'string',
+          description: 'Id of the object this object is derived from.',
+          pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
+        },
+        entityDocumentationUrl: {
+          type: 'string',
+          description: 'URL for documentation about this entity type.',
+          format: 'uri',
+        },
+        documentationUrl: {
+          type: 'string',
+          description: 'URL for documentation about this object instance',
+          format: 'uri',
+        },
+        createdAt: {
+          type: 'string',
+          description: 'Timestamp when this entity record was created.',
+          format: 'date-time',
+        },
+        updatedAt: {
+          type: 'string',
+          description: 'Timestamp when this entity record was last updated.',
+          format: 'date-time',
+        },
+        labelCodes: {
+          type: 'array',
+          description: 'Label codes associated with this entity.',
+          items: { type: 'string' },
+        },
+      },
+    },
+  })
+  sources?: Array<{
+    id: string;
+    entityType: string;
+    basedOn?: string;
+    entityDocumentationUrl: string;
+    documentationUrl?: string;
+    createdAt: string;
+    updatedAt?: string;
+    labelCodes?: Array<string>;
+    [key: string]: unknown;
+  }>;
 
   @ApiPropertyOptional({
     description: 'ID of the entity that performed the measurement.',

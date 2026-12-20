@@ -13,7 +13,7 @@ const relations = [
     property: 'compositionItems',
     table: 'metric',
     isArray: true,
-    readOnly: false,
+    readOnly: true,
   },
   {
     property: 'measurementMethod',

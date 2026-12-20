@@ -280,119 +280,6 @@ export interface UpdateActionDto {
 }
 
 /**
- * Entity type discriminator. Always "AssessmentRule" for AssessmentRule entities.
- */
-export type NestedAssessmentRuleDtoEntityType =
-  (typeof NestedAssessmentRuleDtoEntityType)[keyof typeof NestedAssessmentRuleDtoEntityType];
-
-export const NestedAssessmentRuleDtoEntityType = {
-  AssessmentRule: 'AssessmentRule',
-} as const;
-
-/**
- * Comparison applied to the measured value.
- */
-export type NestedAssessmentRuleDtoOperator =
-  (typeof NestedAssessmentRuleDtoOperator)[keyof typeof NestedAssessmentRuleDtoOperator];
-
-export const NestedAssessmentRuleDtoOperator = {
-  '>': '>',
-  '>=': '>=',
-  '<': '<',
-  '<=': '<=',
-  '==': '==',
-  between: 'between',
-} as const;
-
-/**
- * Assigns an assessment outcome when a measurement satisfies a comparison.. Partial write; the complete resulting entity is validated before commit.
- */
-export interface NestedAssessmentRuleDto {
-  /**
-   * Existing ID, or omit/use null or an empty string to create a new entity. ID-only objects link existing entities; supplied fields are merged or created.
-   * @nullable
-   */
-  id?: string | null;
-  /** Entity type discriminator. Always "AssessmentRule" for AssessmentRule entities. */
-  entityType?: NestedAssessmentRuleDtoEntityType;
-  /**
-   * Id of the object this object is derived from.
-   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-   */
-  basedOn?: string;
-  /** URL for documentation about this entity type. */
-  entityDocumentationUrl?: string;
-  /** URL for documentation about this object instance */
-  documentationUrl?: string;
-  /** Timestamp when this entity record was created. */
-  createdAt?: string;
-  /** Timestamp when this entity record was last updated. */
-  updatedAt?: string;
-  /** Label codes associated with this entity. */
-  labelCodes?: string[];
-  /**
-   * ID of the metric to compare.
-   * @pattern ^Metric/[^/\s]+$
-   */
-  metricId?: string;
-  /** Comparison applied to the measured value. */
-  operator?: NestedAssessmentRuleDtoOperator;
-  /** Comparison threshold or lower bound for between. */
-  value?: number;
-  /** Upper bound required for between. */
-  upperValue?: number;
-  /** Status assigned when the comparison succeeds. */
-  result?: string;
-  [key: string]: unknown;
-}
-
-/**
- * Entity type discriminator. Always "AssessmentWeight" for AssessmentWeight entities.
- */
-export type NestedAssessmentWeightDtoEntityType =
-  (typeof NestedAssessmentWeightDtoEntityType)[keyof typeof NestedAssessmentWeightDtoEntityType];
-
-export const NestedAssessmentWeightDtoEntityType = {
-  AssessmentWeight: 'AssessmentWeight',
-} as const;
-
-/**
- * Specifies the weight assigned to a metric in a weighted assessment.. Partial write; the complete resulting entity is validated before commit.
- */
-export interface NestedAssessmentWeightDto {
-  /**
-   * Existing ID, or omit/use null or an empty string to create a new entity. ID-only objects link existing entities; supplied fields are merged or created.
-   * @nullable
-   */
-  id?: string | null;
-  /** Entity type discriminator. Always "AssessmentWeight" for AssessmentWeight entities. */
-  entityType?: NestedAssessmentWeightDtoEntityType;
-  /**
-   * Id of the object this object is derived from.
-   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-   */
-  basedOn?: string;
-  /** URL for documentation about this entity type. */
-  entityDocumentationUrl?: string;
-  /** URL for documentation about this object instance */
-  documentationUrl?: string;
-  /** Timestamp when this entity record was created. */
-  createdAt?: string;
-  /** Timestamp when this entity record was last updated. */
-  updatedAt?: string;
-  /** Label codes associated with this entity. */
-  labelCodes?: string[];
-  /**
-   * ID of the metric being weighted.
-   * @pattern ^Metric/[^/\s]+$
-   */
-  metricId?: string;
-  /** Weight applied to the metric's measured value. */
-  weight?: number;
-  [key: string]: unknown;
-}
-
-/**
  * Entity type discriminator. Always "Assessment" for Assessment entities.
  */
 export type CreateAssessmentDtoEntityType =
@@ -456,15 +343,17 @@ export type CreateAssessmentDto = unknown &
     /** How the measurement values are evaluated. */
     methodType: CreateAssessmentDtoMethodType;
     /**
-     * Comparisons required for threshold and range assessments.
+     * IDs of comparisons for threshold and range assessments.
      * @minItems 1
+     * @items.pattern ^AssessmentRule/[^/\s]+$
      */
-    rules?: NestedAssessmentRuleDto[];
+    ruleIds?: string[];
     /**
-     * Metric weights required for weighted assessments.
+     * IDs of metric weights for a weighted assessment.
      * @minItems 1
+     * @items.pattern ^AssessmentWeight/[^/\s]+$
      */
-    weights?: NestedAssessmentWeightDto[];
+    weightIds?: string[];
     /**
      * Expression required for formula assessments.
      * @minLength 1
@@ -474,6 +363,649 @@ export type CreateAssessmentDto = unknown &
     version: string;
     [key: string]: unknown;
   };
+
+/**
+ * Entity type discriminator. Always "Occurrence" for Occurrence entities.
+ */
+export type OccurrenceResponseDtoEntityType =
+  (typeof OccurrenceResponseDtoEntityType)[keyof typeof OccurrenceResponseDtoEntityType];
+
+export const OccurrenceResponseDtoEntityType = {
+  Occurrence: 'Occurrence',
+} as const;
+
+/**
+ * An individually scheduled event time associated with a When schedule.
+ */
+export interface OccurrenceResponseDto {
+  /**
+   * Globally unique identifier for this occurrence.
+   * @pattern ^Occurrence/[^/\s]+$
+   */
+  id: string;
+  /** Entity type discriminator. Always "Occurrence" for Occurrence entities. */
+  entityType: OccurrenceResponseDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /**
+   * UTC timestamp when the event starts.
+   * @pattern Z$
+   */
+  startsAt: string;
+  /**
+   * Nonnegative ISO 8601 event duration overriding When.duration; omission inherits the schedule default.
+   * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
+   */
+  duration?: string;
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "Recurrence" for Recurrence entities.
+ */
+export type RecurrenceResponseDtoEntityType =
+  (typeof RecurrenceResponseDtoEntityType)[keyof typeof RecurrenceResponseDtoEntityType];
+
+export const RecurrenceResponseDtoEntityType = {
+  Recurrence: 'Recurrence',
+} as const;
+
+export type RecurrenceResponseDtoDaysOfWeekItem =
+  (typeof RecurrenceResponseDtoDaysOfWeekItem)[keyof typeof RecurrenceResponseDtoDaysOfWeekItem];
+
+export const RecurrenceResponseDtoDaysOfWeekItem = {
+  monday: 'monday',
+  tuesday: 'tuesday',
+  wednesday: 'wednesday',
+  thursday: 'thursday',
+  friday: 'friday',
+  saturday: 'saturday',
+  sunday: 'sunday',
+} as const;
+
+/**
+ * A repeating event schedule calculated in UTC. Named frequencies use UTC calendar units; ISO 8601 frequencies specify a repeating duration. Interval multiplies either frequency form and is treated as 1 when omitted. At least one of interval or daysOfWeek is required; daysOfWeek requires weekly frequency. Events start on or after startsAt and, when supplied, on or before endsAt; endsAt must not precede startsAt.
+ */
+export type RecurrenceResponseDto = (
+  | unknown
+  | {
+      frequency?: 'weekly';
+    }
+) &
+  (unknown & {
+    /**
+     * Globally unique identifier for this recurrence.
+     * @pattern ^Recurrence/[^/\s]+$
+     */
+    id: string;
+    /** Entity type discriminator. Always "Recurrence" for Recurrence entities. */
+    entityType: RecurrenceResponseDtoEntityType;
+    /**
+     * Id of the object this object is derived from.
+     * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+     */
+    basedOn?: string;
+    /** URL for documentation about this entity type. */
+    entityDocumentationUrl: string;
+    /** URL for documentation about this object instance */
+    documentationUrl?: string;
+    /** Timestamp when this entity record was created. */
+    createdAt: string;
+    /** Timestamp when this entity record was last updated. */
+    updatedAt?: string;
+    /** Label codes associated with this entity. */
+    labelCodes?: string[];
+    /**
+     * UTC timestamp anchoring the recurrence and its earliest permitted event start.
+     * @pattern Z$
+     */
+    startsAt: string;
+    /**
+     * Inclusive UTC limit on event start times; omission leaves the recurrence unbounded.
+     * @pattern Z$
+     */
+    endsAt?: string;
+    /** Named UTC calendar frequency or a strictly positive ISO 8601 repeating duration. */
+    frequency: string;
+    /**
+     * Positive multiplier applied to the frequency; treated as 1 when omitted.
+     * @minimum 1
+     */
+    interval?: number;
+    /**
+     * UTC weekday filter for weekly event starts; requires weekly frequency. Weeks begin on Monday.
+     * @minItems 1
+     */
+    daysOfWeek?: RecurrenceResponseDtoDaysOfWeekItem[];
+    /**
+     * Event duration overriding When.duration; omission inherits the schedule default, not frequency.
+     * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
+     */
+    duration?: string;
+    [key: string]: unknown;
+  });
+
+/**
+ * Entity type discriminator. Always "When" for When entities.
+ */
+export type WhenResponseDtoEntityType =
+  (typeof WhenResponseDtoEntityType)[keyof typeof WhenResponseDtoEntityType];
+
+export const WhenResponseDtoEntityType = {
+  When: 'When',
+} as const;
+
+export type WhenResponseDtoOccurrencesItem =
+  | OccurrenceResponseDto
+  | {
+      /**
+       * Globally unique identifier for this occurrence.
+       * @pattern ^Occurrence/[^/\s]+$
+       */
+      id: string;
+    };
+
+export type WhenResponseDtoRecurrencesItem =
+  | RecurrenceResponseDto
+  | {
+      /**
+       * Globally unique identifier for this recurrence.
+       * @pattern ^Recurrence/[^/\s]+$
+       */
+      id: string;
+    };
+
+/**
+ * An event schedule with individual occurrences and repeating recurrences. Scheduled timestamps and recurrence calculations use UTC; timezone is display metadata. Child durations override the default duration.
+ */
+export type WhenResponseDto =
+  | ({
+      /** @minItems 1 */
+      occurrenceIds?: unknown[];
+    } & {
+      /**
+       * Globally unique identifier for this schedule.
+       * @pattern ^When/[^/\s]+$
+       */
+      id: string;
+      /** Entity type discriminator. Always "When" for When entities. */
+      entityType: WhenResponseDtoEntityType;
+      /**
+       * Id of the object this object is derived from.
+       * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+       */
+      basedOn?: string;
+      /** URL for documentation about this entity type. */
+      entityDocumentationUrl: string;
+      /** URL for documentation about this object instance */
+      documentationUrl?: string;
+      /** Timestamp when this entity record was created. */
+      createdAt: string;
+      /** Timestamp when this entity record was last updated. */
+      updatedAt: string;
+      /** Label codes associated with this entity. */
+      labelCodes?: string[];
+      /**
+       * IANA timezone name for displaying UTC schedule timestamps; does not change recurrence timing.
+       * @minLength 1
+       */
+      timezone: string;
+      /**
+       * Nonnegative ISO 8601 event duration used when a child entity omits its duration.
+       * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
+       */
+      duration: string;
+      /**
+       * IDs of individual scheduled occurrences.
+       * @items.pattern ^Occurrence/[^/\s]+$
+       */
+      occurrenceIds: string[];
+      /** Occurrence entities defining individual scheduled event times. */
+      readonly occurrences?: readonly WhenResponseDtoOccurrencesItem[];
+      /**
+       * IDs of repeating schedules.
+       * @items.pattern ^Recurrence/[^/\s]+$
+       */
+      recurrenceIds: string[];
+      /** Recurrence entities defining repeating event schedules. */
+      readonly recurrences?: readonly WhenResponseDtoRecurrencesItem[];
+      [key: string]: unknown;
+    })
+  | ({
+      /** @minItems 1 */
+      recurrenceIds?: unknown[];
+    } & {
+      /**
+       * Globally unique identifier for this schedule.
+       * @pattern ^When/[^/\s]+$
+       */
+      id: string;
+      /** Entity type discriminator. Always "When" for When entities. */
+      entityType: WhenResponseDtoEntityType;
+      /**
+       * Id of the object this object is derived from.
+       * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+       */
+      basedOn?: string;
+      /** URL for documentation about this entity type. */
+      entityDocumentationUrl: string;
+      /** URL for documentation about this object instance */
+      documentationUrl?: string;
+      /** Timestamp when this entity record was created. */
+      createdAt: string;
+      /** Timestamp when this entity record was last updated. */
+      updatedAt: string;
+      /** Label codes associated with this entity. */
+      labelCodes?: string[];
+      /**
+       * IANA timezone name for displaying UTC schedule timestamps; does not change recurrence timing.
+       * @minLength 1
+       */
+      timezone: string;
+      /**
+       * Nonnegative ISO 8601 event duration used when a child entity omits its duration.
+       * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
+       */
+      duration: string;
+      /**
+       * IDs of individual scheduled occurrences.
+       * @items.pattern ^Occurrence/[^/\s]+$
+       */
+      occurrenceIds: string[];
+      /** Occurrence entities defining individual scheduled event times. */
+      readonly occurrences?: readonly WhenResponseDtoOccurrencesItem[];
+      /**
+       * IDs of repeating schedules.
+       * @items.pattern ^Recurrence/[^/\s]+$
+       */
+      recurrenceIds: string[];
+      /** Recurrence entities defining repeating event schedules. */
+      readonly recurrences?: readonly WhenResponseDtoRecurrencesItem[];
+      [key: string]: unknown;
+    });
+
+/**
+ * Entity type discriminator. Always "MeasurementCollection" for MeasurementCollection entities.
+ */
+export type MeasurementCollectionResponseDtoEntityType =
+  (typeof MeasurementCollectionResponseDtoEntityType)[keyof typeof MeasurementCollectionResponseDtoEntityType];
+
+export const MeasurementCollectionResponseDtoEntityType = {
+  MeasurementCollection: 'MeasurementCollection',
+} as const;
+
+/**
+ * Schedule for collecting the input.
+ */
+export type MeasurementCollectionResponseDtoWhen =
+  | WhenResponseDto
+  | {
+      /**
+       * Globally unique identifier for this schedule.
+       * @pattern ^When/[^/\s]+$
+       */
+      id: string;
+    };
+
+/**
+ * Defines how and when to collect a measurement input.
+ */
+export interface MeasurementCollectionResponseDto {
+  /**
+   * Globally unique identifier for this measurement collection procedure.
+   * @pattern ^MeasurementCollection/[^/\s]+$
+   */
+  id: string;
+  /** Entity type discriminator. Always "MeasurementCollection" for MeasurementCollection entities. */
+  entityType: MeasurementCollectionResponseDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /** Instructions for obtaining the input. */
+  method: string;
+  /** Schedule for collecting the input. */
+  when?: MeasurementCollectionResponseDtoWhen;
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "MeasurementInput" for MeasurementInput entities.
+ */
+export type MeasurementInputResponseDtoEntityType =
+  (typeof MeasurementInputResponseDtoEntityType)[keyof typeof MeasurementInputResponseDtoEntityType];
+
+export const MeasurementInputResponseDtoEntityType = {
+  MeasurementInput: 'MeasurementInput',
+} as const;
+
+/**
+ * Procedure for collecting this input.
+ */
+export type MeasurementInputResponseDtoCollection =
+  | MeasurementCollectionResponseDto
+  | {
+      /**
+       * Globally unique identifier for this measurement collection procedure.
+       * @pattern ^MeasurementCollection/[^/\s]+$
+       */
+      id: string;
+    };
+
+/**
+ * Defines information needed for a measurement and how to collect it.
+ */
+export interface MeasurementInputResponseDto {
+  /**
+   * Globally unique identifier for this measurement input.
+   * @pattern ^MeasurementInput/[^/\s]+$
+   */
+  id: string;
+  /** Entity type discriminator. Always "MeasurementInput" for MeasurementInput entities. */
+  entityType: MeasurementInputResponseDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /** Name of the measurement input. */
+  name: string;
+  /** Information this input provides. */
+  description?: string;
+  /**
+   * ID of the entity supplying this input, in EntityType/ID form.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  sourceId?: string;
+  /** Procedure for collecting this input. */
+  collection: MeasurementInputResponseDtoCollection;
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "MeasurementCalculation" for MeasurementCalculation entities.
+ */
+export type MeasurementCalculationResponseDtoEntityType =
+  (typeof MeasurementCalculationResponseDtoEntityType)[keyof typeof MeasurementCalculationResponseDtoEntityType];
+
+export const MeasurementCalculationResponseDtoEntityType = {
+  MeasurementCalculation: 'MeasurementCalculation',
+} as const;
+
+/**
+ * How the calculation is performed.
+ */
+export type MeasurementCalculationResponseDtoWay =
+  (typeof MeasurementCalculationResponseDtoWay)[keyof typeof MeasurementCalculationResponseDtoWay];
+
+export const MeasurementCalculationResponseDtoWay = {
+  manual: 'manual',
+  function: 'function',
+  intelligence: 'intelligence',
+} as const;
+
+/**
+ * Schedule for calculating the measured value, independent of input collection.
+ */
+export type MeasurementCalculationResponseDtoWhen =
+  | WhenResponseDto
+  | {
+      /**
+       * Globally unique identifier for this schedule.
+       * @pattern ^When/[^/\s]+$
+       */
+      id: string;
+    };
+
+/**
+ * Defines how and when collected inputs become a measured value.
+ */
+export interface MeasurementCalculationResponseDto {
+  /**
+   * Globally unique identifier for this measurement calculation.
+   * @pattern ^MeasurementCalculation/[^/\s]+$
+   */
+  id: string;
+  /** Entity type discriminator. Always "MeasurementCalculation" for MeasurementCalculation entities. */
+  entityType: MeasurementCalculationResponseDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /** How the calculation is performed. */
+  way: MeasurementCalculationResponseDtoWay;
+  /** Instructions for performing the calculation. */
+  instructions?: string;
+  /** Formula applied to the collected inputs. */
+  formula?: string;
+  /**
+   * ID of the function used for the calculation.
+   * @pattern ^Function/[^/\s]+$
+   */
+  functionId?: string;
+  /**
+   * ID of the intelligence used for the calculation.
+   * @pattern ^Intelligence/[^/\s]+$
+   */
+  intelligenceId?: string;
+  /** Schedule for calculating the measured value, independent of input collection. */
+  when?: MeasurementCalculationResponseDtoWhen;
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "MeasurementMethod" for MeasurementMethod entities.
+ */
+export type MeasurementMethodResponseDtoEntityType =
+  (typeof MeasurementMethodResponseDtoEntityType)[keyof typeof MeasurementMethodResponseDtoEntityType];
+
+export const MeasurementMethodResponseDtoEntityType = {
+  MeasurementMethod: 'MeasurementMethod',
+} as const;
+
+export type MeasurementMethodResponseDtoInputsItem =
+  | MeasurementInputResponseDto
+  | {
+      /**
+       * Globally unique identifier for this measurement input.
+       * @pattern ^MeasurementInput/[^/\s]+$
+       */
+      id: string;
+    };
+
+/**
+ * Procedure for converting collected inputs into a measured value.
+ */
+export type MeasurementMethodResponseDtoCalculation =
+  | MeasurementCalculationResponseDto
+  | {
+      /**
+       * Globally unique identifier for this measurement calculation.
+       * @pattern ^MeasurementCalculation/[^/\s]+$
+       */
+      id: string;
+    };
+
+/**
+ * Defines a method used to measure a metric.
+ */
+export interface MeasurementMethodResponseDto {
+  /**
+   * Globally unique identifier for this measurement method.
+   * @pattern ^MeasurementMethod/[^/\s]+$
+   */
+  id: string;
+  /** Entity type discriminator. Always "MeasurementMethod" for MeasurementMethod entities. */
+  entityType: MeasurementMethodResponseDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /** Name of the measurement method. */
+  name: string;
+  /** Purpose and scope of the measurement method. */
+  description?: string;
+  /**
+   * IDs of the inputs needed to calculate the measured value.
+   * @minItems 1
+   * @items.pattern ^MeasurementInput/[^/\s]+$
+   */
+  inputIds: string[];
+  /** Inputs needed to calculate the measured value. */
+  readonly inputs?: readonly MeasurementMethodResponseDtoInputsItem[];
+  /** Procedure for converting collected inputs into a measured value. */
+  calculation: MeasurementMethodResponseDtoCalculation;
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "Metric" for Metric entities.
+ */
+export type MetricResponseDtoEntityType =
+  (typeof MetricResponseDtoEntityType)[keyof typeof MetricResponseDtoEntityType];
+
+export const MetricResponseDtoEntityType = {
+  Metric: 'Metric',
+} as const;
+
+/**
+ * Type of measurement defined by this metric.
+ */
+export type MetricResponseDtoMeasurementType =
+  (typeof MetricResponseDtoMeasurementType)[keyof typeof MetricResponseDtoMeasurementType];
+
+export const MetricResponseDtoMeasurementType = {
+  count: 'count',
+  ratio: 'ratio',
+  rate: 'rate',
+  duration: 'duration',
+  score: 'score',
+  composite: 'composite',
+} as const;
+
+/**
+ * Method used to measure this metric.
+ */
+export type MetricResponseDtoMeasurementMethod =
+  | MeasurementMethodResponseDto
+  | {
+      /**
+       * Globally unique identifier for this measurement method.
+       * @pattern ^MeasurementMethod/[^/\s]+$
+       */
+      id: string;
+    };
+
+/**
+ * Defines what is measured and how measurement is performed within the system.
+ */
+export type MetricResponseDto = unknown & {
+  /**
+   * Globally unique identifier for this metric.
+   * @pattern ^Metric/[^/\s]+$
+   */
+  id: string;
+  /** Entity type discriminator. Always "Metric" for Metric entities. */
+  entityType: MetricResponseDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /** Name of the metric. */
+  name: string;
+  /** Description of the metric. */
+  description: string;
+  /** Type of measurement defined by this metric. */
+  measurementType: MetricResponseDtoMeasurementType;
+  /**
+   * IDs of component metrics. Required for composite measurements.
+   * @minItems 1
+   * @items.pattern ^Metric/[^/\s]+$
+   */
+  compositionItemIds?: string[];
+  /** Expanded entities referenced by compositionItemIds. */
+  readonly compositionItems?: readonly MetricResponseDtoCompositionItemsItem[];
+  /** Method used to measure this metric. */
+  measurementMethod: MetricResponseDtoMeasurementMethod;
+  [key: string]: unknown;
+};
+
+export type MetricResponseDtoCompositionItemsItem =
+  | MetricResponseDto
+  | {
+      /**
+       * Globally unique identifier for this metric.
+       * @pattern ^Metric/[^/\s]+$
+       */
+      id: string;
+    };
 
 /**
  * Entity type discriminator. Always "AssessmentRule" for AssessmentRule entities.
@@ -598,6 +1130,16 @@ export const AssessmentResponseDtoEntityType = {
   Assessment: 'Assessment',
 } as const;
 
+export type AssessmentResponseDtoMetricsItem =
+  | MetricResponseDto
+  | {
+      /**
+       * Globally unique identifier for this metric.
+       * @pattern ^Metric/[^/\s]+$
+       */
+      id: string;
+    };
+
 /**
  * How the measurement values are evaluated.
  */
@@ -669,18 +1211,26 @@ export type AssessmentResponseDto = unknown &
      * @items.pattern ^Metric/[^/\s]+$
      */
     metricIds: string[];
+    /** Expanded entities referenced by metricIds. */
+    readonly metrics?: readonly AssessmentResponseDtoMetricsItem[];
     /** How the measurement values are evaluated. */
     methodType: AssessmentResponseDtoMethodType;
     /**
-     * Comparisons required for threshold and range assessments.
+     * IDs of comparisons for threshold and range assessments.
      * @minItems 1
+     * @items.pattern ^AssessmentRule/[^/\s]+$
      */
-    rules?: AssessmentResponseDtoRulesItem[];
+    ruleIds?: string[];
+    /** Expanded entities referenced by ruleIds. */
+    readonly rules?: readonly AssessmentResponseDtoRulesItem[];
     /**
-     * Metric weights required for weighted assessments.
+     * IDs of metric weights for a weighted assessment.
      * @minItems 1
+     * @items.pattern ^AssessmentWeight/[^/\s]+$
      */
-    weights?: AssessmentResponseDtoWeightsItem[];
+    weightIds?: string[];
+    /** Expanded entities referenced by weightIds. */
+    readonly weights?: readonly AssessmentResponseDtoWeightsItem[];
     /**
      * Expression required for formula assessments.
      * @minLength 1
@@ -753,15 +1303,17 @@ export interface UpdateAssessmentDto {
   /** How the measurement values are evaluated. */
   methodType?: UpdateAssessmentDtoMethodType;
   /**
-   * Comparisons required for threshold and range assessments.
+   * IDs of comparisons for threshold and range assessments.
    * @minItems 1
+   * @items.pattern ^AssessmentRule/[^/\s]+$
    */
-  rules?: NestedAssessmentRuleDto[];
+  ruleIds?: string[];
   /**
-   * Metric weights required for weighted assessments.
+   * IDs of metric weights for a weighted assessment.
    * @minItems 1
+   * @items.pattern ^AssessmentWeight/[^/\s]+$
    */
-  weights?: NestedAssessmentWeightDto[];
+  weightIds?: string[];
   /**
    * Expression required for formula assessments.
    * @minLength 1
@@ -843,6 +1395,131 @@ export interface CreateAssessmentResultDto {
 }
 
 /**
+ * Entity type discriminator. Always "Measurement" for Measurement entities.
+ */
+export type MeasurementResponseDtoEntityType =
+  (typeof MeasurementResponseDtoEntityType)[keyof typeof MeasurementResponseDtoEntityType];
+
+export const MeasurementResponseDtoEntityType = {
+  Measurement: 'Measurement',
+} as const;
+
+/**
+ * Abstract base schema for IFS entities. Concrete schemas define their own entityType and ID prefix.
+ */
+export type MeasurementResponseDtoSourcesItem = {
+  /**
+   * Globally unique entity identifier in EntityType/ID form.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  id: string;
+  /** Entity type discriminator, fixed by the concrete entity schema. */
+  entityType: string;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  [key: string]: unknown;
+};
+
+/**
+ * Verification status of the measured value.
+ */
+export type MeasurementResponseDtoStatus =
+  (typeof MeasurementResponseDtoStatus)[keyof typeof MeasurementResponseDtoStatus];
+
+export const MeasurementResponseDtoStatus = {
+  provisional: 'provisional',
+  verified: 'verified',
+  rejected: 'rejected',
+} as const;
+
+/**
+ * Records a metric's measured value for a subject and period, together with its provenance.
+ */
+export interface MeasurementResponseDto {
+  /**
+   * Globally unique identifier for this measurement.
+   * @pattern ^Measurement/[^/\s]+$
+   */
+  id: string;
+  /** Entity type discriminator. Always "Measurement" for Measurement entities. */
+  entityType: MeasurementResponseDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /**
+   * ID of the metric measured.
+   * @pattern ^Metric/[^/\s]+$
+   */
+  metricId: string;
+  /** Version of the measurement procedure used. */
+  methodologyVersion: string;
+  /**
+   * ID of the entity measured.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  subjectId: string;
+  /** Start of the measured period. */
+  periodStart: string;
+  /** End of the measured period. */
+  periodEnd: string;
+  /** Observed or calculated value of the metric. */
+  value: number;
+  /** Confidence in the measured value. */
+  confidence?: number;
+  /** Extent of the intended population or scope covered. */
+  coverage?: number;
+  /**
+   * Number of observations sampled.
+   * @minimum 0
+   */
+  sampleSize?: number;
+  /** Whether the value is an estimate. */
+  estimated?: boolean;
+  /**
+   * IDs of observations or other entities supporting this measurement.
+   * @items.pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  sourceIds?: string[];
+  /** Expanded entities referenced by sourceIds. */
+  readonly sources?: readonly MeasurementResponseDtoSourcesItem[];
+  /**
+   * ID of the entity that performed the measurement.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  measuredById?: string;
+  /** When the measurement was performed. */
+  measuredAt: string;
+  /** Verification status of the measured value. */
+  status: MeasurementResponseDtoStatus;
+  [key: string]: unknown;
+}
+
+/**
  * Entity type discriminator. Always "AssessmentResult" for AssessmentResult entities.
  */
 export type AssessmentResultResponseDtoEntityType =
@@ -851,6 +1528,16 @@ export type AssessmentResultResponseDtoEntityType =
 export const AssessmentResultResponseDtoEntityType = {
   AssessmentResult: 'AssessmentResult',
 } as const;
+
+export type AssessmentResultResponseDtoMeasurementsItem =
+  | MeasurementResponseDto
+  | {
+      /**
+       * Globally unique identifier for this measurement.
+       * @pattern ^Measurement/[^/\s]+$
+       */
+      id: string;
+    };
 
 /**
  * Records the outcome of applying a versioned assessment to a subject's measurements.
@@ -891,6 +1578,8 @@ export interface AssessmentResultResponseDto {
    * @items.pattern ^Measurement/[^/\s]+$
    */
   measurementIds: string[];
+  /** Expanded entities referenced by measurementIds. */
+  readonly measurements?: readonly AssessmentResultResponseDtoMeasurementsItem[];
   /**
    * ID of the entity assessed.
    * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
@@ -1209,376 +1898,6 @@ export interface UpdateAssessmentWeightDto {
 }
 
 /**
- * Entity type discriminator. Always "ChangeItem" for ChangeItem entities.
- */
-export type NestedChangeItemDtoEntityType =
-  (typeof NestedChangeItemDtoEntityType)[keyof typeof NestedChangeItemDtoEntityType];
-
-export const NestedChangeItemDtoEntityType = {
-  ChangeItem: 'ChangeItem',
-} as const;
-
-/**
- * Type of operation this item proposes for the target object.
- */
-export type NestedChangeItemDtoOperation =
-  (typeof NestedChangeItemDtoOperation)[keyof typeof NestedChangeItemDtoOperation];
-
-export const NestedChangeItemDtoOperation = {
-  update: 'update',
-  create: 'create',
-  delete: 'delete',
-  replace: 'replace',
-} as const;
-
-/**
- * ChangeItem. Partial write; the complete resulting entity is validated before commit.
- */
-export interface NestedChangeItemDto {
-  /**
-   * Existing ID, or omit/use null or an empty string to create a new entity. ID-only objects link existing entities; supplied fields are merged or created.
-   * @nullable
-   */
-  id?: string | null;
-  /** Entity type discriminator. Always "ChangeItem" for ChangeItem entities. */
-  entityType?: NestedChangeItemDtoEntityType;
-  /**
-   * Id of the object this object is derived from.
-   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-   */
-  basedOn?: string;
-  /** URL for documentation about this entity type. */
-  entityDocumentationUrl?: string;
-  /** URL for documentation about this object instance */
-  documentationUrl?: string;
-  /** Timestamp when this entity record was created. */
-  createdAt?: string;
-  /** Timestamp when this entity record was last updated. */
-  updatedAt?: string;
-  /** Label codes associated with this entity. */
-  labelCodes?: string[];
-  /** Resource category for this change item, such as rule, scope, protocol, record, or resource. */
-  resourceType?: string;
-  /** Type of operation this item proposes for the target object. */
-  operation?: NestedChangeItemDtoOperation;
-  /**
-   * ID of the logical object being changed. Null for create operations.
-   * @nullable
-   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-   */
-  targetId?: string | null;
-  /**
-   * ID of the active version observed when authored, for conflict detection. Null for create operations.
-   * @nullable
-   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-   */
-  baseId?: string | null;
-  /**
-   * ID of the proposed object or version. Null for delete operations.
-   * @nullable
-   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-   */
-  proposedId?: string | null;
-  /** Optional human-readable note explaining this specific item. */
-  description?: string;
-  [key: string]: unknown;
-}
-
-/**
- * Entity type discriminator. Always "Action" for Action entities.
- */
-export type NestedActionDtoEntityType =
-  (typeof NestedActionDtoEntityType)[keyof typeof NestedActionDtoEntityType];
-
-export const NestedActionDtoEntityType = {
-  Action: 'Action',
-} as const;
-
-/**
- * Lifecycle state of the action.
- */
-export type NestedActionDtoState =
-  (typeof NestedActionDtoState)[keyof typeof NestedActionDtoState];
-
-export const NestedActionDtoState = {
-  drafted: 'drafted',
-  'under-review': 'under-review',
-  active: 'active',
-  suspended: 'suspended',
-  revoked: 'revoked',
-  deprecated: 'deprecated',
-} as const;
-
-/**
- * Action. Partial write; the complete resulting entity is validated before commit.
- */
-export interface NestedActionDto {
-  /**
-   * Existing ID, or omit/use null or an empty string to create a new entity. ID-only objects link existing entities; supplied fields are merged or created.
-   * @nullable
-   */
-  id?: string | null;
-  /** Entity type discriminator. Always "Action" for Action entities. */
-  entityType?: NestedActionDtoEntityType;
-  /**
-   * Id of the object this object is derived from.
-   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-   */
-  basedOn?: string;
-  /** URL for documentation about this entity type. */
-  entityDocumentationUrl?: string;
-  /** URL for documentation about this object instance */
-  documentationUrl?: string;
-  /** Timestamp when this entity record was created. */
-  createdAt?: string;
-  /** Timestamp when this entity record was last updated. */
-  updatedAt?: string;
-  /** Label codes associated with this entity. */
-  labelCodes?: string[];
-  /** Human-readable name of the action. */
-  name?: string;
-  /** Stable unique name used by IFS implementations to identify this action. */
-  uniqueName?: string;
-  /** Whether a member or role must hold an applicable permission before performing this action. */
-  requiresPermission?: boolean;
-  /** Describes the action. */
-  description?: string;
-  /** Instructions for how to perform the action. */
-  instructions?: string;
-  /** Additional notes about this action. */
-  notes?: string;
-  /** Warnings, risks, or constraints to review before performing this action. */
-  warnings?: string;
-  /** Lifecycle state of the action. */
-  state?: NestedActionDtoState;
-  [key: string]: unknown;
-}
-
-/**
- * Entity type discriminator. Always "Permission" for Permission entities.
- */
-export type NestedPermissionDtoEntityType =
-  (typeof NestedPermissionDtoEntityType)[keyof typeof NestedPermissionDtoEntityType];
-
-export const NestedPermissionDtoEntityType = {
-  Permission: 'Permission',
-} as const;
-
-/**
- * Scope object describing the system, project, process, area, or other bounded context where this permission applies.
- */
-export type NestedPermissionDtoScope = { [key: string]: unknown };
-
-/**
- * Lifecycle state of the permission. Example values may include drafted, under-review, active, suspended, or revoked.
- */
-export type NestedPermissionDtoState =
-  (typeof NestedPermissionDtoState)[keyof typeof NestedPermissionDtoState];
-
-export const NestedPermissionDtoState = {
-  granted: 'granted',
-  'under-review': 'under-review',
-  revoked: 'revoked',
-  drafted: 'drafted',
-} as const;
-
-/**
- * Permission. Partial write; the complete resulting entity is validated before commit.
- */
-export interface NestedPermissionDto {
-  /**
-   * Existing ID, or omit/use null or an empty string to create a new entity. ID-only objects link existing entities; supplied fields are merged or created.
-   * @nullable
-   */
-  id?: string | null;
-  /** Entity type discriminator. Always "Permission" for Permission entities. */
-  entityType?: NestedPermissionDtoEntityType;
-  /**
-   * Id of the object this object is derived from.
-   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-   */
-  basedOn?: string;
-  /** URL for documentation about this entity type. */
-  entityDocumentationUrl?: string;
-  /** URL for documentation about this object instance */
-  documentationUrl?: string;
-  /** Timestamp when this entity record was created. */
-  createdAt?: string;
-  /** Timestamp when this entity record was last updated. */
-  updatedAt?: string;
-  /** Label codes associated with this entity. */
-  labelCodes?: string[];
-  /**
-   * ID list of actions that this permission allows
-   * @items.pattern ^Action/[^/\s]+$
-   */
-  actionIds?: string[];
-  /** List of actions that this permission allows */
-  actions?: NestedActionDto[];
-  /**
-   * Identifier of the member receiving this permission.
-   * @pattern ^Member/[^/\s]+$
-   */
-  memberId?: string;
-  /**
-   * Identifier of the role receiving this permission.
-   * @pattern ^Role/[^/\s]+$
-   */
-  roleId?: string;
-  /**
-   * Identifier of the scope object where this permission applies.
-   * @pattern ^Scope/[^/\s]+$
-   */
-  scopeId?: string;
-  /** Scope object describing the system, project, process, area, or other bounded context where this permission applies. */
-  scope?: NestedPermissionDtoScope;
-  /** Lifecycle state of the permission. Example values may include drafted, under-review, active, suspended, or revoked. */
-  state?: NestedPermissionDtoState;
-  /** Optional timestamp after which this permission no longer applies. */
-  expiresAt?: string;
-  [key: string]: unknown;
-}
-
-/**
- * Entity type discriminator. Always "Member" for Member entities.
- */
-export type NestedMemberDtoEntityType =
-  (typeof NestedMemberDtoEntityType)[keyof typeof NestedMemberDtoEntityType];
-
-export const NestedMemberDtoEntityType = {
-  Member: 'Member',
-} as const;
-
-/**
- * Member. Partial write; the complete resulting entity is validated before commit.
- */
-export interface NestedMemberDto {
-  /**
-   * Existing ID, or omit/use null or an empty string to create a new entity. ID-only objects link existing entities; supplied fields are merged or created.
-   * @nullable
-   */
-  id?: string | null;
-  /** Entity type discriminator. Always "Member" for Member entities. */
-  entityType?: NestedMemberDtoEntityType;
-  /**
-   * Id of the object this object is derived from.
-   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-   */
-  basedOn?: string;
-  /** URL for documentation about this entity type. */
-  entityDocumentationUrl?: string;
-  /** URL for documentation about this object instance */
-  documentationUrl?: string;
-  /** Timestamp when this entity record was created. */
-  createdAt?: string;
-  /** Timestamp when this entity record was last updated. */
-  updatedAt?: string;
-  /** Label codes associated with this entity. */
-  labelCodes?: string[];
-  /** Human-readable name of the member. */
-  name?: string;
-  permissions?: NestedPermissionDto[];
-  /** Whether this member is considered an owner of the system. */
-  isOwner?: boolean;
-  [key: string]: unknown;
-}
-
-/**
- * Entity type discriminator. Always "Vote" for Vote entities.
- */
-export type NestedVoteDtoEntityType =
-  (typeof NestedVoteDtoEntityType)[keyof typeof NestedVoteDtoEntityType];
-
-export const NestedVoteDtoEntityType = {
-  Vote: 'Vote',
-} as const;
-
-/**
- * Vote. Partial write; the complete resulting entity is validated before commit.
- */
-export interface NestedVoteDto {
-  /**
-   * Existing ID, or omit/use null or an empty string to create a new entity. ID-only objects link existing entities; supplied fields are merged or created.
-   * @nullable
-   */
-  id?: string | null;
-  /** Entity type discriminator. Always "Vote" for Vote entities. */
-  entityType?: NestedVoteDtoEntityType;
-  /**
-   * Id of the object this object is derived from.
-   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-   */
-  basedOn?: string;
-  /** URL for documentation about this entity type. */
-  entityDocumentationUrl?: string;
-  /** URL for documentation about this object instance */
-  documentationUrl?: string;
-  /** Timestamp when this entity record was created. */
-  createdAt?: string;
-  /** Timestamp when this entity record was last updated. */
-  updatedAt?: string;
-  /** Label codes associated with this entity. */
-  labelCodes?: string[];
-  /**
-   * Identifier of the decision this vote participates in.
-   * @pattern ^Decision/[^/\s]+$
-   */
-  decisionId?: string;
-  /**
-   * Identifier of the member who cast or owns this vote.
-   * @pattern ^Member/[^/\s]+$
-   */
-  memberId?: string;
-  /** Vote value recorded for the decision, such as an implementation-defined choice or consent signal. */
-  value?: string;
-  /**
-   * Identifier of the previous revision of this vote, if this vote amends an earlier vote.
-   * @pattern ^Vote/[^/\s]+$
-   */
-  previousRevisionId?: string;
-  [key: string]: unknown;
-}
-
-/**
- * Entity type discriminator. Always "Rule" for Rule entities.
- */
-export type NestedRuleDtoEntityType =
-  (typeof NestedRuleDtoEntityType)[keyof typeof NestedRuleDtoEntityType];
-
-export const NestedRuleDtoEntityType = {
-  Rule: 'Rule',
-} as const;
-
-/**
- * Rule. Partial write; the complete resulting entity is validated before commit.
- */
-export interface NestedRuleDto {
-  /**
-   * Existing ID, or omit/use null or an empty string to create a new entity. ID-only objects link existing entities; supplied fields are merged or created.
-   * @nullable
-   */
-  id?: string | null;
-  /** Entity type discriminator. Always "Rule" for Rule entities. */
-  entityType?: NestedRuleDtoEntityType;
-  /**
-   * Id of the object this object is derived from.
-   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-   */
-  basedOn?: string;
-  /** URL for documentation about this entity type. */
-  entityDocumentationUrl?: string;
-  /** URL for documentation about this object instance */
-  documentationUrl?: string;
-  /** Timestamp when this entity record was created. */
-  createdAt?: string;
-  /** Timestamp when this entity record was last updated. */
-  updatedAt?: string;
-  /** Label codes associated with this entity. */
-  labelCodes?: string[];
-  [key: string]: unknown;
-}
-
-/**
  * Entity type discriminator. Always "Decision" for Decision entities.
  */
 export type NestedDecisionDtoEntityType =
@@ -1641,14 +1960,26 @@ export interface NestedDecisionDto {
   previousRevisionId?: string;
   /** Current outcome of the decision, if the decision has produced an outcome at least once. */
   previousRevision?: NestedDecisionDto;
-  /** Member entities eligible to participate in this decision. */
-  eligibleMembers?: NestedMemberDto[];
-  /** Member entities affected by this decision under the IFS scope rule. */
-  affectedMembers?: NestedMemberDto[];
-  /** Vote entities cast directly by members or by delegates acting on their behalf. */
-  votes?: NestedVoteDto[];
-  /** Rule entities that govern eligibility, delegation, quorum, thresholds, timing, or outcome calculation for this decision. */
-  rules?: NestedRuleDto[];
+  /**
+   * IDs of members eligible to participate in this decision.
+   * @items.pattern ^Member/[^/\s]+$
+   */
+  eligibleMemberIds?: string[];
+  /**
+   * IDs of members affected under the IFS scope rule.
+   * @items.pattern ^Member/[^/\s]+$
+   */
+  affectedMemberIds?: string[];
+  /**
+   * IDs of votes cast directly or by delegates.
+   * @items.pattern ^Vote/[^/\s]+$
+   */
+  voteIds?: string[];
+  /**
+   * IDs of the rules governing this decision.
+   * @items.pattern ^Rule/[^/\s]+$
+   */
+  ruleIds?: string[];
   /**
    * Snapshot count of members eligible to participate.
    * @minimum 0
@@ -1687,26 +2018,26 @@ export interface NestedDecisionDto {
 }
 
 /**
- * Entity type discriminator. Always "Comment" for Comment entities.
+ * Entity type discriminator. Always "Member" for Member entities.
  */
-export type NestedCommentDtoEntityType =
-  (typeof NestedCommentDtoEntityType)[keyof typeof NestedCommentDtoEntityType];
+export type NestedMemberDtoEntityType =
+  (typeof NestedMemberDtoEntityType)[keyof typeof NestedMemberDtoEntityType];
 
-export const NestedCommentDtoEntityType = {
-  Comment: 'Comment',
+export const NestedMemberDtoEntityType = {
+  Member: 'Member',
 } as const;
 
 /**
- * Comment. Partial write; the complete resulting entity is validated before commit.
+ * Member. Partial write; the complete resulting entity is validated before commit.
  */
-export interface NestedCommentDto {
+export interface NestedMemberDto {
   /**
    * Existing ID, or omit/use null or an empty string to create a new entity. ID-only objects link existing entities; supplied fields are merged or created.
    * @nullable
    */
   id?: string | null;
-  /** Entity type discriminator. Always "Comment" for Comment entities. */
-  entityType?: NestedCommentDtoEntityType;
+  /** Entity type discriminator. Always "Member" for Member entities. */
+  entityType?: NestedMemberDtoEntityType;
   /**
    * Id of the object this object is derived from.
    * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
@@ -1722,45 +2053,20 @@ export interface NestedCommentDto {
   updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
-  [key: string]: unknown;
-}
-
-/**
- * Entity type discriminator. Always "ReviewComment" for ReviewComment entities.
- */
-export type NestedReviewCommentDtoEntityType =
-  (typeof NestedReviewCommentDtoEntityType)[keyof typeof NestedReviewCommentDtoEntityType];
-
-export const NestedReviewCommentDtoEntityType = {
-  ReviewComment: 'ReviewComment',
-} as const;
-
-/**
- * ReviewComment. Partial write; the complete resulting entity is validated before commit.
- */
-export interface NestedReviewCommentDto {
+  /** Human-readable name of the member. */
+  name?: string;
   /**
-   * Existing ID, or omit/use null or an empty string to create a new entity. ID-only objects link existing entities; supplied fields are merged or created.
-   * @nullable
+   * IDs of roles held by this member.
+   * @items.pattern ^Role/[^/\s]+$
    */
-  id?: string | null;
-  /** Entity type discriminator. Always "ReviewComment" for ReviewComment entities. */
-  entityType?: NestedReviewCommentDtoEntityType;
+  roleIds?: string[];
   /**
-   * Id of the object this object is derived from.
-   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   * IDs of permissions granted to this member.
+   * @items.pattern ^Permission/[^/\s]+$
    */
-  basedOn?: string;
-  /** URL for documentation about this entity type. */
-  entityDocumentationUrl?: string;
-  /** URL for documentation about this object instance */
-  documentationUrl?: string;
-  /** Timestamp when this entity record was created. */
-  createdAt?: string;
-  /** Timestamp when this entity record was last updated. */
-  updatedAt?: string;
-  /** Label codes associated with this entity. */
-  labelCodes?: string[];
+  permissionIds?: string[];
+  /** Whether this member is considered an owner of the system. */
+  isOwner?: boolean;
   [key: string]: unknown;
 }
 
@@ -1820,18 +2126,30 @@ export interface CreateChangeDto {
   summary?: string;
   /** explanation of why this change is being proposed. */
   reason: string;
-  /** ChangeItem entities describing each proposed object-level operation in this change. */
-  changes: NestedChangeItemDto[];
+  /**
+   * IDs of the change items describing the proposed operations.
+   * @items.pattern ^ChangeItem/[^/\s]+$
+   */
+  changeItemIds: string[];
   /** Current decision about this change */
   decision?: NestedDecisionDto;
-  /** Recent Comment entities for this change, such as the first page of comments. */
-  comments?: NestedCommentDto[];
+  /**
+   * IDs of comments on this change.
+   * @items.pattern ^Comment/[^/\s]+$
+   */
+  commentIds?: string[];
   /** URL where the full comment thread for this change can be fetched or viewed. */
   commentsUrl?: string;
-  /** ReviewComment entities tied to changed objects, fields, records, or diff entries. */
-  reviewComments?: NestedReviewCommentDto[];
-  /** Member entities that authored or co-authored this change. */
-  authors: NestedMemberDto[];
+  /**
+   * IDs of review comments on this change.
+   * @items.pattern ^ReviewComment/[^/\s]+$
+   */
+  reviewCommentIds?: string[];
+  /**
+   * IDs of the members who authored this change.
+   * @items.pattern ^Member/[^/\s]+$
+   */
+  authorIds: string[];
   /**
    * Identifier of the primary member responsible for this change.
    * @pattern ^Member/[^/\s]+$
@@ -1839,8 +2157,11 @@ export interface CreateChangeDto {
   mainAuthorId: string;
   /** Primary member responsible for this change. */
   mainAuthor: NestedMemberDto;
-  /** Member entities requested or assigned to review this change. */
-  reviewers?: NestedMemberDto[];
+  /**
+   * IDs of the members requested or assigned to review this change.
+   * @items.pattern ^Member/[^/\s]+$
+   */
+  reviewerIds?: string[];
   /** Lifecycle status of the change. */
   status: CreateChangeDtoStatus;
   /** URL showing a diff for all changed objects, similar to a GitHub pull request diff. */
@@ -2024,10 +2345,22 @@ export type ScopeResponseDto = unknown & {
    * @items.pattern ^Scope/[^/\s]+$
    */
   childScopeIds?: string[];
+  /** Expanded entities referenced by childScopeIds. */
+  readonly childScopes?: readonly ScopeResponseDtoChildScopesItem[];
   /** Embedded scope-local rules for inclusion, exclusion, inheritance, or conflict resolution. This is not a referenced entity because boundary logic may be implementation-specific. */
   boundaryRules?: ScopeResponseDtoBoundaryRules;
   [key: string]: unknown;
 };
+
+export type ScopeResponseDtoChildScopesItem =
+  | ScopeResponseDto
+  | {
+      /**
+       * Globally unique identifier for this scope.
+       * @pattern ^Scope/[^/\s]+$
+       */
+      id: string;
+    };
 
 /**
  * Entity type discriminator. Always "Permission" for Permission entities.
@@ -2095,8 +2428,8 @@ export interface PermissionResponseDto {
    * @items.pattern ^Action/[^/\s]+$
    */
   actionIds: string[];
-  /** List of actions that this permission allows */
-  actions?: PermissionResponseDtoActionsItem[];
+  /** Expanded entities referenced by actionIds. */
+  readonly actions?: readonly PermissionResponseDtoActionsItem[];
   /**
    * Identifier of the member receiving this permission.
    * @pattern ^Member/[^/\s]+$
@@ -2208,8 +2541,13 @@ export interface RoleResponseDto {
   scopeId: string;
   /** Scope entity describing where this role applies. */
   scope: RoleResponseDtoScope;
+  /**
+   * IDs of permissions bundled into this role.
+   * @items.pattern ^Permission/[^/\s]+$
+   */
+  permissionIds: string[];
   /** Permission entities bundled into this role. */
-  permissions: RoleResponseDtoPermissionsItem[];
+  readonly permissions?: readonly RoleResponseDtoPermissionsItem[];
   /** Lifecycle state of the role. */
   state: RoleResponseDtoState;
   /** Optional timestamp after which this role no longer applies. */
@@ -2272,8 +2610,20 @@ export interface MemberResponseDto {
   labelCodes?: string[];
   /** Human-readable name of the member. */
   name: string;
-  readonly roles: readonly MemberResponseDtoRolesItem[];
-  permissions: MemberResponseDtoPermissionsItem[];
+  /**
+   * IDs of roles held by this member.
+   * @items.pattern ^Role/[^/\s]+$
+   */
+  roleIds: string[];
+  /** Expanded entities referenced by roleIds. */
+  readonly roles?: readonly MemberResponseDtoRolesItem[];
+  /**
+   * IDs of permissions granted to this member.
+   * @items.pattern ^Permission/[^/\s]+$
+   */
+  permissionIds: string[];
+  /** Expanded entities referenced by permissionIds. */
+  readonly permissions?: readonly MemberResponseDtoPermissionsItem[];
   /** Whether this member is considered an owner of the system. */
   isOwner: boolean;
   [key: string]: unknown;
@@ -2468,14 +2818,34 @@ export interface DecisionResponseDto {
   previousRevisionId?: string;
   /** Current outcome of the decision, if the decision has produced an outcome at least once. */
   previousRevision?: DecisionResponseDtoPreviousRevision;
+  /**
+   * IDs of members eligible to participate in this decision.
+   * @items.pattern ^Member/[^/\s]+$
+   */
+  eligibleMemberIds: string[];
   /** Member entities eligible to participate in this decision. */
-  eligibleMembers: DecisionResponseDtoEligibleMembersItem[];
+  readonly eligibleMembers?: readonly DecisionResponseDtoEligibleMembersItem[];
+  /**
+   * IDs of members affected under the IFS scope rule.
+   * @items.pattern ^Member/[^/\s]+$
+   */
+  affectedMemberIds: string[];
   /** Member entities affected by this decision under the IFS scope rule. */
-  affectedMembers: DecisionResponseDtoAffectedMembersItem[];
+  readonly affectedMembers?: readonly DecisionResponseDtoAffectedMembersItem[];
+  /**
+   * IDs of votes cast directly or by delegates.
+   * @items.pattern ^Vote/[^/\s]+$
+   */
+  voteIds: string[];
   /** Vote entities cast directly by members or by delegates acting on their behalf. */
-  votes: DecisionResponseDtoVotesItem[];
-  /** Rule entities that govern eligibility, delegation, quorum, thresholds, timing, or outcome calculation for this decision. */
-  rules?: DecisionResponseDtoRulesItem[];
+  readonly votes?: readonly DecisionResponseDtoVotesItem[];
+  /**
+   * IDs of the rules governing this decision.
+   * @items.pattern ^Rule/[^/\s]+$
+   */
+  ruleIds?: string[];
+  /** Expanded entities referenced by ruleIds. */
+  readonly rules?: readonly DecisionResponseDtoRulesItem[];
   /**
    * Snapshot count of members eligible to participate.
    * @minimum 0
@@ -2608,7 +2978,7 @@ export const ChangeResponseDtoEntityType = {
   Change: 'Change',
 } as const;
 
-export type ChangeResponseDtoChangesItem =
+export type ChangeResponseDtoChangeItemsItem =
   | ChangeItemResponseDto
   | {
       /**
@@ -2730,18 +3100,38 @@ export interface ChangeResponseDto {
   summary?: string;
   /** explanation of why this change is being proposed. */
   reason: string;
+  /**
+   * IDs of the change items describing the proposed operations.
+   * @items.pattern ^ChangeItem/[^/\s]+$
+   */
+  changeItemIds: string[];
   /** ChangeItem entities describing each proposed object-level operation in this change. */
-  changes: ChangeResponseDtoChangesItem[];
+  readonly changeItems?: readonly ChangeResponseDtoChangeItemsItem[];
   /** Current decision about this change */
   decision?: ChangeResponseDtoDecision;
-  /** Recent Comment entities for this change, such as the first page of comments. */
-  comments?: ChangeResponseDtoCommentsItem[];
+  /**
+   * IDs of comments on this change.
+   * @items.pattern ^Comment/[^/\s]+$
+   */
+  commentIds?: string[];
+  /** Expanded entities referenced by commentIds. */
+  readonly comments?: readonly ChangeResponseDtoCommentsItem[];
   /** URL where the full comment thread for this change can be fetched or viewed. */
   commentsUrl?: string;
+  /**
+   * IDs of review comments on this change.
+   * @items.pattern ^ReviewComment/[^/\s]+$
+   */
+  reviewCommentIds?: string[];
   /** ReviewComment entities tied to changed objects, fields, records, or diff entries. */
-  reviewComments?: ChangeResponseDtoReviewCommentsItem[];
+  readonly reviewComments?: readonly ChangeResponseDtoReviewCommentsItem[];
+  /**
+   * IDs of the members who authored this change.
+   * @items.pattern ^Member/[^/\s]+$
+   */
+  authorIds: string[];
   /** Member entities that authored or co-authored this change. */
-  authors: ChangeResponseDtoAuthorsItem[];
+  readonly authors?: readonly ChangeResponseDtoAuthorsItem[];
   /**
    * Identifier of the primary member responsible for this change.
    * @pattern ^Member/[^/\s]+$
@@ -2749,8 +3139,13 @@ export interface ChangeResponseDto {
   mainAuthorId: string;
   /** Primary member responsible for this change. */
   mainAuthor: ChangeResponseDtoMainAuthor;
+  /**
+   * IDs of the members requested or assigned to review this change.
+   * @items.pattern ^Member/[^/\s]+$
+   */
+  reviewerIds?: string[];
   /** Member entities requested or assigned to review this change. */
-  reviewers?: ChangeResponseDtoReviewersItem[];
+  readonly reviewers?: readonly ChangeResponseDtoReviewersItem[];
   /** Lifecycle status of the change. */
   status: ChangeResponseDtoStatus;
   /** URL showing a diff for all changed objects, similar to a GitHub pull request diff. */
@@ -2834,18 +3229,30 @@ export interface UpdateChangeDto {
   summary?: string;
   /** explanation of why this change is being proposed. */
   reason?: string;
-  /** ChangeItem entities describing each proposed object-level operation in this change. */
-  changes?: NestedChangeItemDto[];
+  /**
+   * IDs of the change items describing the proposed operations.
+   * @items.pattern ^ChangeItem/[^/\s]+$
+   */
+  changeItemIds?: string[];
   /** Current decision about this change */
   decision?: NestedDecisionDto;
-  /** Recent Comment entities for this change, such as the first page of comments. */
-  comments?: NestedCommentDto[];
+  /**
+   * IDs of comments on this change.
+   * @items.pattern ^Comment/[^/\s]+$
+   */
+  commentIds?: string[];
   /** URL where the full comment thread for this change can be fetched or viewed. */
   commentsUrl?: string;
-  /** ReviewComment entities tied to changed objects, fields, records, or diff entries. */
-  reviewComments?: NestedReviewCommentDto[];
-  /** Member entities that authored or co-authored this change. */
-  authors?: NestedMemberDto[];
+  /**
+   * IDs of review comments on this change.
+   * @items.pattern ^ReviewComment/[^/\s]+$
+   */
+  reviewCommentIds?: string[];
+  /**
+   * IDs of the members who authored this change.
+   * @items.pattern ^Member/[^/\s]+$
+   */
+  authorIds?: string[];
   /**
    * Identifier of the primary member responsible for this change.
    * @pattern ^Member/[^/\s]+$
@@ -2853,8 +3260,11 @@ export interface UpdateChangeDto {
   mainAuthorId?: string;
   /** Primary member responsible for this change. */
   mainAuthor?: NestedMemberDto;
-  /** Member entities requested or assigned to review this change. */
-  reviewers?: NestedMemberDto[];
+  /**
+   * IDs of the members requested or assigned to review this change.
+   * @items.pattern ^Member/[^/\s]+$
+   */
+  reviewerIds?: string[];
   /** Lifecycle status of the change. */
   status?: UpdateChangeDtoStatus;
   /** URL showing a diff for all changed objects, similar to a GitHub pull request diff. */
@@ -3189,14 +3599,26 @@ export interface CreateDecisionDto {
   previousRevisionId?: string;
   /** Current outcome of the decision, if the decision has produced an outcome at least once. */
   previousRevision?: NestedDecisionDto;
-  /** Member entities eligible to participate in this decision. */
-  eligibleMembers: NestedMemberDto[];
-  /** Member entities affected by this decision under the IFS scope rule. */
-  affectedMembers: NestedMemberDto[];
-  /** Vote entities cast directly by members or by delegates acting on their behalf. */
-  votes: NestedVoteDto[];
-  /** Rule entities that govern eligibility, delegation, quorum, thresholds, timing, or outcome calculation for this decision. */
-  rules?: NestedRuleDto[];
+  /**
+   * IDs of members eligible to participate in this decision.
+   * @items.pattern ^Member/[^/\s]+$
+   */
+  eligibleMemberIds: string[];
+  /**
+   * IDs of members affected under the IFS scope rule.
+   * @items.pattern ^Member/[^/\s]+$
+   */
+  affectedMemberIds: string[];
+  /**
+   * IDs of votes cast directly or by delegates.
+   * @items.pattern ^Vote/[^/\s]+$
+   */
+  voteIds: string[];
+  /**
+   * IDs of the rules governing this decision.
+   * @items.pattern ^Rule/[^/\s]+$
+   */
+  ruleIds?: string[];
   /**
    * Snapshot count of members eligible to participate.
    * @minimum 0
@@ -3297,14 +3719,26 @@ export interface UpdateDecisionDto {
   previousRevisionId?: string;
   /** Current outcome of the decision, if the decision has produced an outcome at least once. */
   previousRevision?: NestedDecisionDto;
-  /** Member entities eligible to participate in this decision. */
-  eligibleMembers?: NestedMemberDto[];
-  /** Member entities affected by this decision under the IFS scope rule. */
-  affectedMembers?: NestedMemberDto[];
-  /** Vote entities cast directly by members or by delegates acting on their behalf. */
-  votes?: NestedVoteDto[];
-  /** Rule entities that govern eligibility, delegation, quorum, thresholds, timing, or outcome calculation for this decision. */
-  rules?: NestedRuleDto[];
+  /**
+   * IDs of members eligible to participate in this decision.
+   * @items.pattern ^Member/[^/\s]+$
+   */
+  eligibleMemberIds?: string[];
+  /**
+   * IDs of members affected under the IFS scope rule.
+   * @items.pattern ^Member/[^/\s]+$
+   */
+  affectedMemberIds?: string[];
+  /**
+   * IDs of votes cast directly or by delegates.
+   * @items.pattern ^Vote/[^/\s]+$
+   */
+  voteIds?: string[];
+  /**
+   * IDs of the rules governing this decision.
+   * @items.pattern ^Rule/[^/\s]+$
+   */
+  ruleIds?: string[];
   /**
    * Snapshot count of members eligible to participate.
    * @minimum 0
@@ -3339,6 +3773,89 @@ export interface UpdateDecisionDto {
   rejectedAt?: string;
   /** Timestamp when this decision record was decided. */
   decidedAt?: string;
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "Permission" for Permission entities.
+ */
+export type NestedPermissionDtoEntityType =
+  (typeof NestedPermissionDtoEntityType)[keyof typeof NestedPermissionDtoEntityType];
+
+export const NestedPermissionDtoEntityType = {
+  Permission: 'Permission',
+} as const;
+
+/**
+ * Scope object describing the system, project, process, area, or other bounded context where this permission applies.
+ */
+export type NestedPermissionDtoScope = { [key: string]: unknown };
+
+/**
+ * Lifecycle state of the permission. Example values may include drafted, under-review, active, suspended, or revoked.
+ */
+export type NestedPermissionDtoState =
+  (typeof NestedPermissionDtoState)[keyof typeof NestedPermissionDtoState];
+
+export const NestedPermissionDtoState = {
+  granted: 'granted',
+  'under-review': 'under-review',
+  revoked: 'revoked',
+  drafted: 'drafted',
+} as const;
+
+/**
+ * Permission. Partial write; the complete resulting entity is validated before commit.
+ */
+export interface NestedPermissionDto {
+  /**
+   * Existing ID, or omit/use null or an empty string to create a new entity. ID-only objects link existing entities; supplied fields are merged or created.
+   * @nullable
+   */
+  id?: string | null;
+  /** Entity type discriminator. Always "Permission" for Permission entities. */
+  entityType?: NestedPermissionDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl?: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /**
+   * ID list of actions that this permission allows
+   * @items.pattern ^Action/[^/\s]+$
+   */
+  actionIds?: string[];
+  /**
+   * Identifier of the member receiving this permission.
+   * @pattern ^Member/[^/\s]+$
+   */
+  memberId?: string;
+  /**
+   * Identifier of the role receiving this permission.
+   * @pattern ^Role/[^/\s]+$
+   */
+  roleId?: string;
+  /**
+   * Identifier of the scope object where this permission applies.
+   * @pattern ^Scope/[^/\s]+$
+   */
+  scopeId?: string;
+  /** Scope object describing the system, project, process, area, or other bounded context where this permission applies. */
+  scope?: NestedPermissionDtoScope;
+  /** Lifecycle state of the permission. Example values may include drafted, under-review, active, suspended, or revoked. */
+  state?: NestedPermissionDtoState;
+  /** Optional timestamp after which this permission no longer applies. */
+  expiresAt?: string;
   [key: string]: unknown;
 }
 
@@ -3710,134 +4227,6 @@ export interface UpdateForumDto {
 }
 
 /**
- * Entity type discriminator. Always "Occurrence" for Occurrence entities.
- */
-export type NestedOccurrenceDtoEntityType =
-  (typeof NestedOccurrenceDtoEntityType)[keyof typeof NestedOccurrenceDtoEntityType];
-
-export const NestedOccurrenceDtoEntityType = {
-  Occurrence: 'Occurrence',
-} as const;
-
-/**
- * An individually scheduled event time associated with a When schedule.. Partial write; the complete resulting entity is validated before commit.
- */
-export interface NestedOccurrenceDto {
-  /**
-   * Existing ID, or omit/use null or an empty string to create a new entity. ID-only objects link existing entities; supplied fields are merged or created.
-   * @nullable
-   */
-  id?: string | null;
-  /** Entity type discriminator. Always "Occurrence" for Occurrence entities. */
-  entityType?: NestedOccurrenceDtoEntityType;
-  /**
-   * Id of the object this object is derived from.
-   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-   */
-  basedOn?: string;
-  /** URL for documentation about this entity type. */
-  entityDocumentationUrl?: string;
-  /** URL for documentation about this object instance */
-  documentationUrl?: string;
-  /** Timestamp when this entity record was created. */
-  createdAt?: string;
-  /** Timestamp when this entity record was last updated. */
-  updatedAt?: string;
-  /** Label codes associated with this entity. */
-  labelCodes?: string[];
-  /**
-   * UTC timestamp when the event starts.
-   * @pattern Z$
-   */
-  startsAt?: string;
-  /**
-   * Nonnegative ISO 8601 event duration overriding When.duration; omission inherits the schedule default.
-   * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
-   */
-  duration?: string;
-  [key: string]: unknown;
-}
-
-/**
- * Entity type discriminator. Always "Recurrence" for Recurrence entities.
- */
-export type NestedRecurrenceDtoEntityType =
-  (typeof NestedRecurrenceDtoEntityType)[keyof typeof NestedRecurrenceDtoEntityType];
-
-export const NestedRecurrenceDtoEntityType = {
-  Recurrence: 'Recurrence',
-} as const;
-
-export type NestedRecurrenceDtoDaysOfWeekItem =
-  (typeof NestedRecurrenceDtoDaysOfWeekItem)[keyof typeof NestedRecurrenceDtoDaysOfWeekItem];
-
-export const NestedRecurrenceDtoDaysOfWeekItem = {
-  monday: 'monday',
-  tuesday: 'tuesday',
-  wednesday: 'wednesday',
-  thursday: 'thursday',
-  friday: 'friday',
-  saturday: 'saturday',
-  sunday: 'sunday',
-} as const;
-
-/**
- * A repeating event schedule calculated in UTC. Named frequencies use UTC calendar units; ISO 8601 frequencies specify a repeating duration. Interval multiplies either frequency form and is treated as 1 when omitted. At least one of interval or daysOfWeek is required; daysOfWeek requires weekly frequency. Events start on or after startsAt and, when supplied, on or before endsAt; endsAt must not precede startsAt.. Partial write; the complete resulting entity is validated before commit.
- */
-export interface NestedRecurrenceDto {
-  /**
-   * Existing ID, or omit/use null or an empty string to create a new entity. ID-only objects link existing entities; supplied fields are merged or created.
-   * @nullable
-   */
-  id?: string | null;
-  /** Entity type discriminator. Always "Recurrence" for Recurrence entities. */
-  entityType?: NestedRecurrenceDtoEntityType;
-  /**
-   * Id of the object this object is derived from.
-   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-   */
-  basedOn?: string;
-  /** URL for documentation about this entity type. */
-  entityDocumentationUrl?: string;
-  /** URL for documentation about this object instance */
-  documentationUrl?: string;
-  /** Timestamp when this entity record was created. */
-  createdAt?: string;
-  /** Timestamp when this entity record was last updated. */
-  updatedAt?: string;
-  /** Label codes associated with this entity. */
-  labelCodes?: string[];
-  /**
-   * UTC timestamp anchoring the recurrence and its earliest permitted event start.
-   * @pattern Z$
-   */
-  startsAt?: string;
-  /**
-   * Inclusive UTC limit on event start times; omission leaves the recurrence unbounded.
-   * @pattern Z$
-   */
-  endsAt?: string;
-  /** Named UTC calendar frequency or a strictly positive ISO 8601 repeating duration. */
-  frequency?: string;
-  /**
-   * Positive multiplier applied to the frequency; treated as 1 when omitted.
-   * @minimum 1
-   */
-  interval?: number;
-  /**
-   * UTC weekday filter for weekly event starts; requires weekly frequency. Weeks begin on Monday.
-   * @minItems 1
-   */
-  daysOfWeek?: NestedRecurrenceDtoDaysOfWeekItem[];
-  /**
-   * Event duration overriding When.duration; omission inherits the schedule default, not frequency.
-   * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
-   */
-  duration?: string;
-  [key: string]: unknown;
-}
-
-/**
  * Entity type discriminator. Always "When" for When entities.
  */
 export type NestedWhenDtoEntityType =
@@ -3883,10 +4272,16 @@ export interface NestedWhenDto {
    * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
    */
   duration?: string;
-  /** Occurrence entities defining individual scheduled event times. */
-  occurrences?: NestedOccurrenceDto[];
-  /** Recurrence entities defining repeating event schedules. */
-  recurrences?: NestedRecurrenceDto[];
+  /**
+   * IDs of individual scheduled occurrences.
+   * @items.pattern ^Occurrence/[^/\s]+$
+   */
+  occurrenceIds?: string[];
+  /**
+   * IDs of repeating schedules.
+   * @items.pattern ^Recurrence/[^/\s]+$
+   */
+  recurrenceIds?: string[];
   [key: string]: unknown;
 }
 
@@ -3927,21 +4322,21 @@ export interface CreateFunctionDto {
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /**
-   * Human-readable name of the operation.
+   * Human-readable name of the function.
    * @minLength 1
    */
   name: string;
   /**
-   * Work to be performed.
+   * Computation performed by the function.
    * @minLength 1
    */
   description: string;
   /**
-   * Result the operation is intended to achieve.
+   * Result the function is intended to achieve.
    * @minLength 1
    */
   intendedOutcome: string;
-  /** Schedule for performing the operation. */
+  /** Schedule for running the function. */
   when?: NestedWhenDto;
   /** URL of the implementation for this version of the function. */
   implementationUrl?: string;
@@ -3956,259 +4351,6 @@ export interface CreateFunctionDto {
 }
 
 /**
- * Entity type discriminator. Always "Occurrence" for Occurrence entities.
- */
-export type OccurrenceResponseDtoEntityType =
-  (typeof OccurrenceResponseDtoEntityType)[keyof typeof OccurrenceResponseDtoEntityType];
-
-export const OccurrenceResponseDtoEntityType = {
-  Occurrence: 'Occurrence',
-} as const;
-
-/**
- * An individually scheduled event time associated with a When schedule.
- */
-export interface OccurrenceResponseDto {
-  /**
-   * Globally unique identifier for this occurrence.
-   * @pattern ^Occurrence/[^/\s]+$
-   */
-  id: string;
-  /** Entity type discriminator. Always "Occurrence" for Occurrence entities. */
-  entityType: OccurrenceResponseDtoEntityType;
-  /**
-   * Id of the object this object is derived from.
-   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-   */
-  basedOn?: string;
-  /** URL for documentation about this entity type. */
-  entityDocumentationUrl: string;
-  /** URL for documentation about this object instance */
-  documentationUrl?: string;
-  /** Timestamp when this entity record was created. */
-  createdAt: string;
-  /** Timestamp when this entity record was last updated. */
-  updatedAt?: string;
-  /** Label codes associated with this entity. */
-  labelCodes?: string[];
-  /**
-   * UTC timestamp when the event starts.
-   * @pattern Z$
-   */
-  startsAt: string;
-  /**
-   * Nonnegative ISO 8601 event duration overriding When.duration; omission inherits the schedule default.
-   * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
-   */
-  duration?: string;
-  [key: string]: unknown;
-}
-
-/**
- * Entity type discriminator. Always "Recurrence" for Recurrence entities.
- */
-export type RecurrenceResponseDtoEntityType =
-  (typeof RecurrenceResponseDtoEntityType)[keyof typeof RecurrenceResponseDtoEntityType];
-
-export const RecurrenceResponseDtoEntityType = {
-  Recurrence: 'Recurrence',
-} as const;
-
-export type RecurrenceResponseDtoDaysOfWeekItem =
-  (typeof RecurrenceResponseDtoDaysOfWeekItem)[keyof typeof RecurrenceResponseDtoDaysOfWeekItem];
-
-export const RecurrenceResponseDtoDaysOfWeekItem = {
-  monday: 'monday',
-  tuesday: 'tuesday',
-  wednesday: 'wednesday',
-  thursday: 'thursday',
-  friday: 'friday',
-  saturday: 'saturday',
-  sunday: 'sunday',
-} as const;
-
-/**
- * A repeating event schedule calculated in UTC. Named frequencies use UTC calendar units; ISO 8601 frequencies specify a repeating duration. Interval multiplies either frequency form and is treated as 1 when omitted. At least one of interval or daysOfWeek is required; daysOfWeek requires weekly frequency. Events start on or after startsAt and, when supplied, on or before endsAt; endsAt must not precede startsAt.
- */
-export type RecurrenceResponseDto = (
-  | unknown
-  | {
-      frequency?: 'weekly';
-    }
-) &
-  (unknown & {
-    /**
-     * Globally unique identifier for this recurrence.
-     * @pattern ^Recurrence/[^/\s]+$
-     */
-    id: string;
-    /** Entity type discriminator. Always "Recurrence" for Recurrence entities. */
-    entityType: RecurrenceResponseDtoEntityType;
-    /**
-     * Id of the object this object is derived from.
-     * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-     */
-    basedOn?: string;
-    /** URL for documentation about this entity type. */
-    entityDocumentationUrl: string;
-    /** URL for documentation about this object instance */
-    documentationUrl?: string;
-    /** Timestamp when this entity record was created. */
-    createdAt: string;
-    /** Timestamp when this entity record was last updated. */
-    updatedAt?: string;
-    /** Label codes associated with this entity. */
-    labelCodes?: string[];
-    /**
-     * UTC timestamp anchoring the recurrence and its earliest permitted event start.
-     * @pattern Z$
-     */
-    startsAt: string;
-    /**
-     * Inclusive UTC limit on event start times; omission leaves the recurrence unbounded.
-     * @pattern Z$
-     */
-    endsAt?: string;
-    /** Named UTC calendar frequency or a strictly positive ISO 8601 repeating duration. */
-    frequency: string;
-    /**
-     * Positive multiplier applied to the frequency; treated as 1 when omitted.
-     * @minimum 1
-     */
-    interval?: number;
-    /**
-     * UTC weekday filter for weekly event starts; requires weekly frequency. Weeks begin on Monday.
-     * @minItems 1
-     */
-    daysOfWeek?: RecurrenceResponseDtoDaysOfWeekItem[];
-    /**
-     * Event duration overriding When.duration; omission inherits the schedule default, not frequency.
-     * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
-     */
-    duration?: string;
-    [key: string]: unknown;
-  });
-
-/**
- * Entity type discriminator. Always "When" for When entities.
- */
-export type WhenResponseDtoEntityType =
-  (typeof WhenResponseDtoEntityType)[keyof typeof WhenResponseDtoEntityType];
-
-export const WhenResponseDtoEntityType = {
-  When: 'When',
-} as const;
-
-export type WhenResponseDtoOccurrencesItem =
-  | OccurrenceResponseDto
-  | {
-      /**
-       * Globally unique identifier for this occurrence.
-       * @pattern ^Occurrence/[^/\s]+$
-       */
-      id: string;
-    };
-
-export type WhenResponseDtoRecurrencesItem =
-  | RecurrenceResponseDto
-  | {
-      /**
-       * Globally unique identifier for this recurrence.
-       * @pattern ^Recurrence/[^/\s]+$
-       */
-      id: string;
-    };
-
-/**
- * An event schedule with individual occurrences and repeating recurrences. Scheduled timestamps and recurrence calculations use UTC; timezone is display metadata. Child durations override the default duration.
- */
-export type WhenResponseDto =
-  | ({
-      /** @minItems 1 */
-      occurrences?: unknown[];
-    } & {
-      /**
-       * Globally unique identifier for this schedule.
-       * @pattern ^When/[^/\s]+$
-       */
-      id: string;
-      /** Entity type discriminator. Always "When" for When entities. */
-      entityType: WhenResponseDtoEntityType;
-      /**
-       * Id of the object this object is derived from.
-       * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-       */
-      basedOn?: string;
-      /** URL for documentation about this entity type. */
-      entityDocumentationUrl: string;
-      /** URL for documentation about this object instance */
-      documentationUrl?: string;
-      /** Timestamp when this entity record was created. */
-      createdAt: string;
-      /** Timestamp when this entity record was last updated. */
-      updatedAt: string;
-      /** Label codes associated with this entity. */
-      labelCodes?: string[];
-      /**
-       * IANA timezone name for displaying UTC schedule timestamps; does not change recurrence timing.
-       * @minLength 1
-       */
-      timezone: string;
-      /**
-       * Nonnegative ISO 8601 event duration used when a child entity omits its duration.
-       * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
-       */
-      duration: string;
-      /** Occurrence entities defining individual scheduled event times. */
-      occurrences: WhenResponseDtoOccurrencesItem[];
-      /** Recurrence entities defining repeating event schedules. */
-      recurrences: WhenResponseDtoRecurrencesItem[];
-      [key: string]: unknown;
-    })
-  | ({
-      /** @minItems 1 */
-      recurrences?: unknown[];
-    } & {
-      /**
-       * Globally unique identifier for this schedule.
-       * @pattern ^When/[^/\s]+$
-       */
-      id: string;
-      /** Entity type discriminator. Always "When" for When entities. */
-      entityType: WhenResponseDtoEntityType;
-      /**
-       * Id of the object this object is derived from.
-       * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-       */
-      basedOn?: string;
-      /** URL for documentation about this entity type. */
-      entityDocumentationUrl: string;
-      /** URL for documentation about this object instance */
-      documentationUrl?: string;
-      /** Timestamp when this entity record was created. */
-      createdAt: string;
-      /** Timestamp when this entity record was last updated. */
-      updatedAt: string;
-      /** Label codes associated with this entity. */
-      labelCodes?: string[];
-      /**
-       * IANA timezone name for displaying UTC schedule timestamps; does not change recurrence timing.
-       * @minLength 1
-       */
-      timezone: string;
-      /**
-       * Nonnegative ISO 8601 event duration used when a child entity omits its duration.
-       * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
-       */
-      duration: string;
-      /** Occurrence entities defining individual scheduled event times. */
-      occurrences: WhenResponseDtoOccurrencesItem[];
-      /** Recurrence entities defining repeating event schedules. */
-      recurrences: WhenResponseDtoRecurrencesItem[];
-      [key: string]: unknown;
-    });
-
-/**
  * Entity type discriminator. Always "Function" for Function entities.
  */
 export type FunctionResponseDtoEntityType =
@@ -4219,7 +4361,7 @@ export const FunctionResponseDtoEntityType = {
 } as const;
 
 /**
- * Schedule for performing the operation.
+ * Schedule for running the function.
  */
 export type FunctionResponseDtoWhen =
   | WhenResponseDto
@@ -4258,21 +4400,21 @@ export interface FunctionResponseDto {
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /**
-   * Human-readable name of the operation.
+   * Human-readable name of the function.
    * @minLength 1
    */
   name: string;
   /**
-   * Work to be performed.
+   * Computation performed by the function.
    * @minLength 1
    */
   description: string;
   /**
-   * Result the operation is intended to achieve.
+   * Result the function is intended to achieve.
    * @minLength 1
    */
   intendedOutcome: string;
-  /** Schedule for performing the operation. */
+  /** Schedule for running the function. */
   when?: FunctionResponseDtoWhen;
   /** URL of the implementation for this version of the function. */
   implementationUrl?: string;
@@ -4323,21 +4465,21 @@ export interface UpdateFunctionDto {
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /**
-   * Human-readable name of the operation.
+   * Human-readable name of the function.
    * @minLength 1
    */
   name?: string;
   /**
-   * Work to be performed.
+   * Computation performed by the function.
    * @minLength 1
    */
   description?: string;
   /**
-   * Result the operation is intended to achieve.
+   * Result the function is intended to achieve.
    * @minLength 1
    */
   intendedOutcome?: string;
-  /** Schedule for performing the operation. */
+  /** Schedule for running the function. */
   when?: NestedWhenDto;
   /** URL of the implementation for this version of the function. */
   implementationUrl?: string;
@@ -4348,6 +4490,339 @@ export interface UpdateFunctionDto {
   version?: string;
   /** Whether this version always produces the same results when it reads the same system data. */
   deterministic?: boolean;
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "Change" for Change entities.
+ */
+export type NestedChangeDtoEntityType =
+  (typeof NestedChangeDtoEntityType)[keyof typeof NestedChangeDtoEntityType];
+
+export const NestedChangeDtoEntityType = {
+  Change: 'Change',
+} as const;
+
+/**
+ * Lifecycle status of the change.
+ */
+export type NestedChangeDtoStatus =
+  (typeof NestedChangeDtoStatus)[keyof typeof NestedChangeDtoStatus];
+
+export const NestedChangeDtoStatus = {
+  drafted: 'drafted',
+  closed: 'closed',
+  open: 'open',
+  rejected: 'rejected',
+  approved: 'approved',
+  merged: 'merged',
+} as const;
+
+/**
+ * Change. Partial write; the complete resulting entity is validated before commit.
+ */
+export interface NestedChangeDto {
+  /**
+   * Existing ID, or omit/use null or an empty string to create a new entity. ID-only objects link existing entities; supplied fields are merged or created.
+   * @nullable
+   */
+  id?: string | null;
+  /** Entity type discriminator. Always "Change" for Change entities. */
+  entityType?: NestedChangeDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl?: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /** Human-readable title summarizing the proposed change. */
+  title?: string;
+  /** Detailed explanation of what this change proposes and why it is needed. */
+  description?: string;
+  /** Short explanation of what this change proposes and why it is needed. */
+  summary?: string;
+  /** explanation of why this change is being proposed. */
+  reason?: string;
+  /**
+   * IDs of the change items describing the proposed operations.
+   * @items.pattern ^ChangeItem/[^/\s]+$
+   */
+  changeItemIds?: string[];
+  /** Current decision about this change */
+  decision?: NestedDecisionDto;
+  /**
+   * IDs of comments on this change.
+   * @items.pattern ^Comment/[^/\s]+$
+   */
+  commentIds?: string[];
+  /** URL where the full comment thread for this change can be fetched or viewed. */
+  commentsUrl?: string;
+  /**
+   * IDs of review comments on this change.
+   * @items.pattern ^ReviewComment/[^/\s]+$
+   */
+  reviewCommentIds?: string[];
+  /**
+   * IDs of the members who authored this change.
+   * @items.pattern ^Member/[^/\s]+$
+   */
+  authorIds?: string[];
+  /**
+   * Identifier of the primary member responsible for this change.
+   * @pattern ^Member/[^/\s]+$
+   */
+  mainAuthorId?: string;
+  /** Primary member responsible for this change. */
+  mainAuthor?: NestedMemberDto;
+  /**
+   * IDs of the members requested or assigned to review this change.
+   * @items.pattern ^Member/[^/\s]+$
+   */
+  reviewerIds?: string[];
+  /** Lifecycle status of the change. */
+  status?: NestedChangeDtoStatus;
+  /** URL showing a diff for all changed objects, similar to a GitHub pull request diff. */
+  diffUrl?: string;
+  /**
+   * Human-friendly sequence number for this change inside the relevant system or scope.
+   * @minimum 1
+   */
+  number?: number;
+  /** Label assigned to this change. */
+  labels?: string[];
+  /** Whether this change has been merged into the target system state. */
+  merged?: boolean;
+  /** Whether this change currently conflicts with another change or with the target system state. */
+  hasConflict?: boolean;
+  /** Any links related to this change. */
+  links?: string[];
+  /** Optional timestamp when this change was merged. */
+  mergedAt?: string;
+  /** Optional timestamp when this change was closed without being merged. */
+  closedAt?: string;
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "FunctionExecution" for FunctionExecution entities.
+ */
+export type CreateFunctionExecutionDtoEntityType =
+  (typeof CreateFunctionExecutionDtoEntityType)[keyof typeof CreateFunctionExecutionDtoEntityType];
+
+export const CreateFunctionExecutionDtoEntityType = {
+  FunctionExecution: 'FunctionExecution',
+} as const;
+
+/**
+ * Current status of this execution.
+ */
+export type CreateFunctionExecutionDtoStatus =
+  (typeof CreateFunctionExecutionDtoStatus)[keyof typeof CreateFunctionExecutionDtoStatus];
+
+export const CreateFunctionExecutionDtoStatus = {
+  pending: 'pending',
+  'in-progress': 'in-progress',
+  completed: 'completed',
+  failed: 'failed',
+} as const;
+
+/**
+ * Records a single execution of a function.
+ */
+export interface CreateFunctionExecutionDto {
+  /**
+   * Globally unique identifier for this function execution.
+   * @pattern ^FunctionExecution/[^/\s]+$
+   */
+  id: string;
+  /** Entity type discriminator. Always "FunctionExecution" for FunctionExecution entities. */
+  entityType: CreateFunctionExecutionDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /**
+   * ID of the function being executed.
+   * @pattern ^Function/[^/\s]+$
+   */
+  functionId: string;
+  /** Current status of this execution. */
+  status: CreateFunctionExecutionDtoStatus;
+  /** Human-readable account of what happened during this execution. */
+  report?: string;
+  /** Change proposed by this execution. */
+  change?: NestedChangeDto;
+  /** When the function began running. */
+  startedAt?: string;
+  /** When the function completed or failed. */
+  endedAt?: string;
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "FunctionExecution" for FunctionExecution entities.
+ */
+export type FunctionExecutionResponseDtoEntityType =
+  (typeof FunctionExecutionResponseDtoEntityType)[keyof typeof FunctionExecutionResponseDtoEntityType];
+
+export const FunctionExecutionResponseDtoEntityType = {
+  FunctionExecution: 'FunctionExecution',
+} as const;
+
+/**
+ * Current status of this execution.
+ */
+export type FunctionExecutionResponseDtoStatus =
+  (typeof FunctionExecutionResponseDtoStatus)[keyof typeof FunctionExecutionResponseDtoStatus];
+
+export const FunctionExecutionResponseDtoStatus = {
+  pending: 'pending',
+  'in-progress': 'in-progress',
+  completed: 'completed',
+  failed: 'failed',
+} as const;
+
+/**
+ * Change proposed by this execution.
+ */
+export type FunctionExecutionResponseDtoChange =
+  | ChangeResponseDto
+  | {
+      /**
+       * Globally unique identifier for this change.
+       * @pattern ^Change/[^/\s]+$
+       */
+      id: string;
+    };
+
+/**
+ * Records a single execution of a function.
+ */
+export interface FunctionExecutionResponseDto {
+  /**
+   * Globally unique identifier for this function execution.
+   * @pattern ^FunctionExecution/[^/\s]+$
+   */
+  id: string;
+  /** Entity type discriminator. Always "FunctionExecution" for FunctionExecution entities. */
+  entityType: FunctionExecutionResponseDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /**
+   * ID of the function being executed.
+   * @pattern ^Function/[^/\s]+$
+   */
+  functionId: string;
+  /** Current status of this execution. */
+  status: FunctionExecutionResponseDtoStatus;
+  /** Human-readable account of what happened during this execution. */
+  report?: string;
+  /** Change proposed by this execution. */
+  change?: FunctionExecutionResponseDtoChange;
+  /** When the function began running. */
+  startedAt?: string;
+  /** When the function completed or failed. */
+  endedAt?: string;
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "FunctionExecution" for FunctionExecution entities.
+ */
+export type UpdateFunctionExecutionDtoEntityType =
+  (typeof UpdateFunctionExecutionDtoEntityType)[keyof typeof UpdateFunctionExecutionDtoEntityType];
+
+export const UpdateFunctionExecutionDtoEntityType = {
+  FunctionExecution: 'FunctionExecution',
+} as const;
+
+/**
+ * Current status of this execution.
+ */
+export type UpdateFunctionExecutionDtoStatus =
+  (typeof UpdateFunctionExecutionDtoStatus)[keyof typeof UpdateFunctionExecutionDtoStatus];
+
+export const UpdateFunctionExecutionDtoStatus = {
+  pending: 'pending',
+  'in-progress': 'in-progress',
+  completed: 'completed',
+  failed: 'failed',
+} as const;
+
+/**
+ * Records a single execution of a function.. Partial write; the complete resulting entity is validated before commit.
+ */
+export interface UpdateFunctionExecutionDto {
+  /**
+   * Globally unique identifier for this function execution.
+   * @pattern ^FunctionExecution/[^/\s]+$
+   */
+  id?: string;
+  /** Entity type discriminator. Always "FunctionExecution" for FunctionExecution entities. */
+  entityType?: UpdateFunctionExecutionDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl?: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /**
+   * ID of the function being executed.
+   * @pattern ^Function/[^/\s]+$
+   */
+  functionId?: string;
+  /** Current status of this execution. */
+  status?: UpdateFunctionExecutionDtoStatus;
+  /** Human-readable account of what happened during this execution. */
+  report?: string;
+  /** Change proposed by this execution. */
+  change?: NestedChangeDto;
+  /** When the function began running. */
+  startedAt?: string;
+  /** When the function completed or failed. */
+  endedAt?: string;
   [key: string]: unknown;
 }
 
@@ -5111,100 +5586,6 @@ export interface CreateMeasurementDto {
 /**
  * Entity type discriminator. Always "Measurement" for Measurement entities.
  */
-export type MeasurementResponseDtoEntityType =
-  (typeof MeasurementResponseDtoEntityType)[keyof typeof MeasurementResponseDtoEntityType];
-
-export const MeasurementResponseDtoEntityType = {
-  Measurement: 'Measurement',
-} as const;
-
-/**
- * Verification status of the measured value.
- */
-export type MeasurementResponseDtoStatus =
-  (typeof MeasurementResponseDtoStatus)[keyof typeof MeasurementResponseDtoStatus];
-
-export const MeasurementResponseDtoStatus = {
-  provisional: 'provisional',
-  verified: 'verified',
-  rejected: 'rejected',
-} as const;
-
-/**
- * Records a metric's measured value for a subject and period, together with its provenance.
- */
-export interface MeasurementResponseDto {
-  /**
-   * Globally unique identifier for this measurement.
-   * @pattern ^Measurement/[^/\s]+$
-   */
-  id: string;
-  /** Entity type discriminator. Always "Measurement" for Measurement entities. */
-  entityType: MeasurementResponseDtoEntityType;
-  /**
-   * Id of the object this object is derived from.
-   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-   */
-  basedOn?: string;
-  /** URL for documentation about this entity type. */
-  entityDocumentationUrl: string;
-  /** URL for documentation about this object instance */
-  documentationUrl?: string;
-  /** Timestamp when this entity record was created. */
-  createdAt: string;
-  /** Timestamp when this entity record was last updated. */
-  updatedAt?: string;
-  /** Label codes associated with this entity. */
-  labelCodes?: string[];
-  /**
-   * ID of the metric measured.
-   * @pattern ^Metric/[^/\s]+$
-   */
-  metricId: string;
-  /** Version of the measurement procedure used. */
-  methodologyVersion: string;
-  /**
-   * ID of the entity measured.
-   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-   */
-  subjectId: string;
-  /** Start of the measured period. */
-  periodStart: string;
-  /** End of the measured period. */
-  periodEnd: string;
-  /** Observed or calculated value of the metric. */
-  value: number;
-  /** Confidence in the measured value. */
-  confidence?: number;
-  /** Extent of the intended population or scope covered. */
-  coverage?: number;
-  /**
-   * Number of observations sampled.
-   * @minimum 0
-   */
-  sampleSize?: number;
-  /** Whether the value is an estimate. */
-  estimated?: boolean;
-  /**
-   * IDs of observations or other entities supporting this measurement.
-   * @items.pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-   */
-  sourceIds?: string[];
-  /**
-   * ID of the entity that performed the measurement.
-   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-   */
-  measuredById?: string;
-  /** When the measurement was performed. */
-  measuredAt: string;
-  /** Verification status of the measured value. */
-  status: MeasurementResponseDtoStatus;
-  [key: string]: unknown;
-}
-
-/**
- * Entity type discriminator. Always "Measurement" for Measurement entities.
- */
 export type UpdateMeasurementDtoEntityType =
   (typeof UpdateMeasurementDtoEntityType)[keyof typeof UpdateMeasurementDtoEntityType];
 
@@ -5368,88 +5749,6 @@ export interface CreateMeasurementCalculationDto {
 /**
  * Entity type discriminator. Always "MeasurementCalculation" for MeasurementCalculation entities.
  */
-export type MeasurementCalculationResponseDtoEntityType =
-  (typeof MeasurementCalculationResponseDtoEntityType)[keyof typeof MeasurementCalculationResponseDtoEntityType];
-
-export const MeasurementCalculationResponseDtoEntityType = {
-  MeasurementCalculation: 'MeasurementCalculation',
-} as const;
-
-/**
- * How the calculation is performed.
- */
-export type MeasurementCalculationResponseDtoWay =
-  (typeof MeasurementCalculationResponseDtoWay)[keyof typeof MeasurementCalculationResponseDtoWay];
-
-export const MeasurementCalculationResponseDtoWay = {
-  manual: 'manual',
-  function: 'function',
-  intelligence: 'intelligence',
-} as const;
-
-/**
- * Schedule for calculating the measured value, independent of input collection.
- */
-export type MeasurementCalculationResponseDtoWhen =
-  | WhenResponseDto
-  | {
-      /**
-       * Globally unique identifier for this schedule.
-       * @pattern ^When/[^/\s]+$
-       */
-      id: string;
-    };
-
-/**
- * Defines how and when collected inputs become a measured value.
- */
-export interface MeasurementCalculationResponseDto {
-  /**
-   * Globally unique identifier for this measurement calculation.
-   * @pattern ^MeasurementCalculation/[^/\s]+$
-   */
-  id: string;
-  /** Entity type discriminator. Always "MeasurementCalculation" for MeasurementCalculation entities. */
-  entityType: MeasurementCalculationResponseDtoEntityType;
-  /**
-   * Id of the object this object is derived from.
-   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-   */
-  basedOn?: string;
-  /** URL for documentation about this entity type. */
-  entityDocumentationUrl: string;
-  /** URL for documentation about this object instance */
-  documentationUrl?: string;
-  /** Timestamp when this entity record was created. */
-  createdAt: string;
-  /** Timestamp when this entity record was last updated. */
-  updatedAt?: string;
-  /** Label codes associated with this entity. */
-  labelCodes?: string[];
-  /** How the calculation is performed. */
-  way: MeasurementCalculationResponseDtoWay;
-  /** Instructions for performing the calculation. */
-  instructions?: string;
-  /** Formula applied to the collected inputs. */
-  formula?: string;
-  /**
-   * ID of the function used for the calculation.
-   * @pattern ^Function/[^/\s]+$
-   */
-  functionId?: string;
-  /**
-   * ID of the intelligence used for the calculation.
-   * @pattern ^Intelligence/[^/\s]+$
-   */
-  intelligenceId?: string;
-  /** Schedule for calculating the measured value, independent of input collection. */
-  when?: MeasurementCalculationResponseDtoWhen;
-  [key: string]: unknown;
-}
-
-/**
- * Entity type discriminator. Always "MeasurementCalculation" for MeasurementCalculation entities.
- */
 export type UpdateMeasurementCalculationDtoEntityType =
   (typeof UpdateMeasurementCalculationDtoEntityType)[keyof typeof UpdateMeasurementCalculationDtoEntityType];
 
@@ -5556,62 +5855,6 @@ export interface CreateMeasurementCollectionDto {
   method: string;
   /** Schedule for collecting the input. */
   when?: NestedWhenDto;
-  [key: string]: unknown;
-}
-
-/**
- * Entity type discriminator. Always "MeasurementCollection" for MeasurementCollection entities.
- */
-export type MeasurementCollectionResponseDtoEntityType =
-  (typeof MeasurementCollectionResponseDtoEntityType)[keyof typeof MeasurementCollectionResponseDtoEntityType];
-
-export const MeasurementCollectionResponseDtoEntityType = {
-  MeasurementCollection: 'MeasurementCollection',
-} as const;
-
-/**
- * Schedule for collecting the input.
- */
-export type MeasurementCollectionResponseDtoWhen =
-  | WhenResponseDto
-  | {
-      /**
-       * Globally unique identifier for this schedule.
-       * @pattern ^When/[^/\s]+$
-       */
-      id: string;
-    };
-
-/**
- * Defines how and when to collect a measurement input.
- */
-export interface MeasurementCollectionResponseDto {
-  /**
-   * Globally unique identifier for this measurement collection procedure.
-   * @pattern ^MeasurementCollection/[^/\s]+$
-   */
-  id: string;
-  /** Entity type discriminator. Always "MeasurementCollection" for MeasurementCollection entities. */
-  entityType: MeasurementCollectionResponseDtoEntityType;
-  /**
-   * Id of the object this object is derived from.
-   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-   */
-  basedOn?: string;
-  /** URL for documentation about this entity type. */
-  entityDocumentationUrl: string;
-  /** URL for documentation about this object instance */
-  documentationUrl?: string;
-  /** Timestamp when this entity record was created. */
-  createdAt: string;
-  /** Timestamp when this entity record was last updated. */
-  updatedAt?: string;
-  /** Label codes associated with this entity. */
-  labelCodes?: string[];
-  /** Instructions for obtaining the input. */
-  method: string;
-  /** Schedule for collecting the input. */
-  when?: MeasurementCollectionResponseDtoWhen;
   [key: string]: unknown;
 }
 
@@ -5754,69 +5997,6 @@ export interface CreateMeasurementInputDto {
 /**
  * Entity type discriminator. Always "MeasurementInput" for MeasurementInput entities.
  */
-export type MeasurementInputResponseDtoEntityType =
-  (typeof MeasurementInputResponseDtoEntityType)[keyof typeof MeasurementInputResponseDtoEntityType];
-
-export const MeasurementInputResponseDtoEntityType = {
-  MeasurementInput: 'MeasurementInput',
-} as const;
-
-/**
- * Procedure for collecting this input.
- */
-export type MeasurementInputResponseDtoCollection =
-  | MeasurementCollectionResponseDto
-  | {
-      /**
-       * Globally unique identifier for this measurement collection procedure.
-       * @pattern ^MeasurementCollection/[^/\s]+$
-       */
-      id: string;
-    };
-
-/**
- * Defines information needed for a measurement and how to collect it.
- */
-export interface MeasurementInputResponseDto {
-  /**
-   * Globally unique identifier for this measurement input.
-   * @pattern ^MeasurementInput/[^/\s]+$
-   */
-  id: string;
-  /** Entity type discriminator. Always "MeasurementInput" for MeasurementInput entities. */
-  entityType: MeasurementInputResponseDtoEntityType;
-  /**
-   * Id of the object this object is derived from.
-   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-   */
-  basedOn?: string;
-  /** URL for documentation about this entity type. */
-  entityDocumentationUrl: string;
-  /** URL for documentation about this object instance */
-  documentationUrl?: string;
-  /** Timestamp when this entity record was created. */
-  createdAt: string;
-  /** Timestamp when this entity record was last updated. */
-  updatedAt?: string;
-  /** Label codes associated with this entity. */
-  labelCodes?: string[];
-  /** Name of the measurement input. */
-  name: string;
-  /** Information this input provides. */
-  description?: string;
-  /**
-   * ID of the entity supplying this input, in EntityType/ID form.
-   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-   */
-  sourceId?: string;
-  /** Procedure for collecting this input. */
-  collection: MeasurementInputResponseDtoCollection;
-  [key: string]: unknown;
-}
-
-/**
- * Entity type discriminator. Always "MeasurementInput" for MeasurementInput entities.
- */
 export type UpdateMeasurementInputDtoEntityType =
   (typeof UpdateMeasurementInputDtoEntityType)[keyof typeof UpdateMeasurementInputDtoEntityType];
 
@@ -5835,56 +6015,6 @@ export interface UpdateMeasurementInputDto {
   id?: string;
   /** Entity type discriminator. Always "MeasurementInput" for MeasurementInput entities. */
   entityType?: UpdateMeasurementInputDtoEntityType;
-  /**
-   * Id of the object this object is derived from.
-   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-   */
-  basedOn?: string;
-  /** URL for documentation about this entity type. */
-  entityDocumentationUrl?: string;
-  /** URL for documentation about this object instance */
-  documentationUrl?: string;
-  /** Timestamp when this entity record was created. */
-  createdAt?: string;
-  /** Timestamp when this entity record was last updated. */
-  updatedAt?: string;
-  /** Label codes associated with this entity. */
-  labelCodes?: string[];
-  /** Name of the measurement input. */
-  name?: string;
-  /** Information this input provides. */
-  description?: string;
-  /**
-   * ID of the entity supplying this input, in EntityType/ID form.
-   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-   */
-  sourceId?: string;
-  /** Procedure for collecting this input. */
-  collection?: NestedMeasurementCollectionDto;
-  [key: string]: unknown;
-}
-
-/**
- * Entity type discriminator. Always "MeasurementInput" for MeasurementInput entities.
- */
-export type NestedMeasurementInputDtoEntityType =
-  (typeof NestedMeasurementInputDtoEntityType)[keyof typeof NestedMeasurementInputDtoEntityType];
-
-export const NestedMeasurementInputDtoEntityType = {
-  MeasurementInput: 'MeasurementInput',
-} as const;
-
-/**
- * Defines information needed for a measurement and how to collect it.. Partial write; the complete resulting entity is validated before commit.
- */
-export interface NestedMeasurementInputDto {
-  /**
-   * Existing ID, or omit/use null or an empty string to create a new entity. ID-only objects link existing entities; supplied fields are merged or created.
-   * @nullable
-   */
-  id?: string | null;
-  /** Entity type discriminator. Always "MeasurementInput" for MeasurementInput entities. */
-  entityType?: NestedMeasurementInputDtoEntityType;
   /**
    * Id of the object this object is derived from.
    * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
@@ -6024,85 +6154,13 @@ export interface CreateMeasurementMethodDto {
   /** Purpose and scope of the measurement method. */
   description?: string;
   /**
-   * Inputs needed to calculate the measured value.
+   * IDs of the inputs needed to calculate the measured value.
    * @minItems 1
+   * @items.pattern ^MeasurementInput/[^/\s]+$
    */
-  inputs: NestedMeasurementInputDto[];
+  inputIds: string[];
   /** Procedure for converting collected inputs into a measured value. */
   calculation: NestedMeasurementCalculationDto;
-  [key: string]: unknown;
-}
-
-/**
- * Entity type discriminator. Always "MeasurementMethod" for MeasurementMethod entities.
- */
-export type MeasurementMethodResponseDtoEntityType =
-  (typeof MeasurementMethodResponseDtoEntityType)[keyof typeof MeasurementMethodResponseDtoEntityType];
-
-export const MeasurementMethodResponseDtoEntityType = {
-  MeasurementMethod: 'MeasurementMethod',
-} as const;
-
-export type MeasurementMethodResponseDtoInputsItem =
-  | MeasurementInputResponseDto
-  | {
-      /**
-       * Globally unique identifier for this measurement input.
-       * @pattern ^MeasurementInput/[^/\s]+$
-       */
-      id: string;
-    };
-
-/**
- * Procedure for converting collected inputs into a measured value.
- */
-export type MeasurementMethodResponseDtoCalculation =
-  | MeasurementCalculationResponseDto
-  | {
-      /**
-       * Globally unique identifier for this measurement calculation.
-       * @pattern ^MeasurementCalculation/[^/\s]+$
-       */
-      id: string;
-    };
-
-/**
- * Defines a method used to measure a metric.
- */
-export interface MeasurementMethodResponseDto {
-  /**
-   * Globally unique identifier for this measurement method.
-   * @pattern ^MeasurementMethod/[^/\s]+$
-   */
-  id: string;
-  /** Entity type discriminator. Always "MeasurementMethod" for MeasurementMethod entities. */
-  entityType: MeasurementMethodResponseDtoEntityType;
-  /**
-   * Id of the object this object is derived from.
-   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-   */
-  basedOn?: string;
-  /** URL for documentation about this entity type. */
-  entityDocumentationUrl: string;
-  /** URL for documentation about this object instance */
-  documentationUrl?: string;
-  /** Timestamp when this entity record was created. */
-  createdAt: string;
-  /** Timestamp when this entity record was last updated. */
-  updatedAt?: string;
-  /** Label codes associated with this entity. */
-  labelCodes?: string[];
-  /** Name of the measurement method. */
-  name: string;
-  /** Purpose and scope of the measurement method. */
-  description?: string;
-  /**
-   * Inputs needed to calculate the measured value.
-   * @minItems 1
-   */
-  inputs: MeasurementMethodResponseDtoInputsItem[];
-  /** Procedure for converting collected inputs into a measured value. */
-  calculation: MeasurementMethodResponseDtoCalculation;
   [key: string]: unknown;
 }
 
@@ -6147,10 +6205,11 @@ export interface UpdateMeasurementMethodDto {
   /** Purpose and scope of the measurement method. */
   description?: string;
   /**
-   * Inputs needed to calculate the measured value.
+   * IDs of the inputs needed to calculate the measured value.
    * @minItems 1
+   * @items.pattern ^MeasurementInput/[^/\s]+$
    */
-  inputs?: NestedMeasurementInputDto[];
+  inputIds?: string[];
   /** Procedure for converting collected inputs into a measured value. */
   calculation?: NestedMeasurementCalculationDto;
   [key: string]: unknown;
@@ -6191,7 +6250,16 @@ export interface CreateMemberDto {
   labelCodes?: string[];
   /** Human-readable name of the member. */
   name: string;
-  permissions: NestedPermissionDto[];
+  /**
+   * IDs of roles held by this member.
+   * @items.pattern ^Role/[^/\s]+$
+   */
+  roleIds: string[];
+  /**
+   * IDs of permissions granted to this member.
+   * @items.pattern ^Permission/[^/\s]+$
+   */
+  permissionIds: string[];
   /** Whether this member is considered an owner of the system. */
   isOwner: boolean;
   [key: string]: unknown;
@@ -6235,7 +6303,16 @@ export interface UpdateMemberDto {
   labelCodes?: string[];
   /** Human-readable name of the member. */
   name?: string;
-  permissions?: NestedPermissionDto[];
+  /**
+   * IDs of roles held by this member.
+   * @items.pattern ^Role/[^/\s]+$
+   */
+  roleIds?: string[];
+  /**
+   * IDs of permissions granted to this member.
+   * @items.pattern ^Permission/[^/\s]+$
+   */
+  permissionIds?: string[];
   /** Whether this member is considered an owner of the system. */
   isOwner?: boolean;
   [key: string]: unknown;
@@ -6282,84 +6359,13 @@ export interface NestedMeasurementMethodDto {
   /** Purpose and scope of the measurement method. */
   description?: string;
   /**
-   * Inputs needed to calculate the measured value.
+   * IDs of the inputs needed to calculate the measured value.
    * @minItems 1
+   * @items.pattern ^MeasurementInput/[^/\s]+$
    */
-  inputs?: NestedMeasurementInputDto[];
+  inputIds?: string[];
   /** Procedure for converting collected inputs into a measured value. */
   calculation?: NestedMeasurementCalculationDto;
-  [key: string]: unknown;
-}
-
-/**
- * Entity type discriminator. Always "Metric" for Metric entities.
- */
-export type NestedMetricDtoEntityType =
-  (typeof NestedMetricDtoEntityType)[keyof typeof NestedMetricDtoEntityType];
-
-export const NestedMetricDtoEntityType = {
-  Metric: 'Metric',
-} as const;
-
-/**
- * Type of measurement defined by this metric.
- */
-export type NestedMetricDtoMeasurementType =
-  (typeof NestedMetricDtoMeasurementType)[keyof typeof NestedMetricDtoMeasurementType];
-
-export const NestedMetricDtoMeasurementType = {
-  count: 'count',
-  ratio: 'ratio',
-  rate: 'rate',
-  duration: 'duration',
-  score: 'score',
-  composite: 'composite',
-} as const;
-
-/**
- * Defines what is measured and how measurement is performed within the system.. Partial write; the complete resulting entity is validated before commit.
- */
-export interface NestedMetricDto {
-  /**
-   * Existing ID, or omit/use null or an empty string to create a new entity. ID-only objects link existing entities; supplied fields are merged or created.
-   * @nullable
-   */
-  id?: string | null;
-  /** Entity type discriminator. Always "Metric" for Metric entities. */
-  entityType?: NestedMetricDtoEntityType;
-  /**
-   * Id of the object this object is derived from.
-   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-   */
-  basedOn?: string;
-  /** URL for documentation about this entity type. */
-  entityDocumentationUrl?: string;
-  /** URL for documentation about this object instance */
-  documentationUrl?: string;
-  /** Timestamp when this entity record was created. */
-  createdAt?: string;
-  /** Timestamp when this entity record was last updated. */
-  updatedAt?: string;
-  /** Label codes associated with this entity. */
-  labelCodes?: string[];
-  /** Name of the metric. */
-  name?: string;
-  /** Description of the metric. */
-  description?: string;
-  /** Type of measurement defined by this metric. */
-  measurementType?: NestedMetricDtoMeasurementType;
-  /**
-   * Component metrics. Required for composite measurements; nonempty when supplied.
-   * @minItems 1
-   */
-  compositionItems?: NestedMetricDto[];
-  /** Method used to measure this metric. */
-  measurementMethod?: NestedMeasurementMethodDto;
-  /**
-   * IDs of entities to which this metric applies, in EntityType/ID form.
-   * @items.pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-   */
-  applicableEntityIds?: string[];
   [key: string]: unknown;
 }
 
@@ -6421,114 +6427,15 @@ export type CreateMetricDto = unknown & {
   /** Type of measurement defined by this metric. */
   measurementType: CreateMetricDtoMeasurementType;
   /**
-   * Component metrics. Required for composite measurements; nonempty when supplied.
+   * IDs of component metrics. Required for composite measurements.
    * @minItems 1
+   * @items.pattern ^Metric/[^/\s]+$
    */
-  compositionItems?: NestedMetricDto[];
+  compositionItemIds?: string[];
   /** Method used to measure this metric. */
   measurementMethod: NestedMeasurementMethodDto;
-  /**
-   * IDs of entities to which this metric applies, in EntityType/ID form.
-   * @items.pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-   */
-  applicableEntityIds?: string[];
   [key: string]: unknown;
 };
-
-/**
- * Entity type discriminator. Always "Metric" for Metric entities.
- */
-export type MetricResponseDtoEntityType =
-  (typeof MetricResponseDtoEntityType)[keyof typeof MetricResponseDtoEntityType];
-
-export const MetricResponseDtoEntityType = {
-  Metric: 'Metric',
-} as const;
-
-/**
- * Type of measurement defined by this metric.
- */
-export type MetricResponseDtoMeasurementType =
-  (typeof MetricResponseDtoMeasurementType)[keyof typeof MetricResponseDtoMeasurementType];
-
-export const MetricResponseDtoMeasurementType = {
-  count: 'count',
-  ratio: 'ratio',
-  rate: 'rate',
-  duration: 'duration',
-  score: 'score',
-  composite: 'composite',
-} as const;
-
-/**
- * Method used to measure this metric.
- */
-export type MetricResponseDtoMeasurementMethod =
-  | MeasurementMethodResponseDto
-  | {
-      /**
-       * Globally unique identifier for this measurement method.
-       * @pattern ^MeasurementMethod/[^/\s]+$
-       */
-      id: string;
-    };
-
-/**
- * Defines what is measured and how measurement is performed within the system.
- */
-export type MetricResponseDto = unknown & {
-  /**
-   * Globally unique identifier for this metric.
-   * @pattern ^Metric/[^/\s]+$
-   */
-  id: string;
-  /** Entity type discriminator. Always "Metric" for Metric entities. */
-  entityType: MetricResponseDtoEntityType;
-  /**
-   * Id of the object this object is derived from.
-   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-   */
-  basedOn?: string;
-  /** URL for documentation about this entity type. */
-  entityDocumentationUrl: string;
-  /** URL for documentation about this object instance */
-  documentationUrl?: string;
-  /** Timestamp when this entity record was created. */
-  createdAt: string;
-  /** Timestamp when this entity record was last updated. */
-  updatedAt?: string;
-  /** Label codes associated with this entity. */
-  labelCodes?: string[];
-  /** Name of the metric. */
-  name: string;
-  /** Description of the metric. */
-  description: string;
-  /** Type of measurement defined by this metric. */
-  measurementType: MetricResponseDtoMeasurementType;
-  /**
-   * Component metrics. Required for composite measurements; nonempty when supplied.
-   * @minItems 1
-   */
-  compositionItems?: MetricResponseDtoCompositionItemsItem[];
-  /** Method used to measure this metric. */
-  measurementMethod: MetricResponseDtoMeasurementMethod;
-  /**
-   * IDs of entities to which this metric applies, in EntityType/ID form.
-   * @items.pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-   */
-  applicableEntityIds?: string[];
-  [key: string]: unknown;
-};
-
-export type MetricResponseDtoCompositionItemsItem =
-  | MetricResponseDto
-  | {
-      /**
-       * Globally unique identifier for this metric.
-       * @pattern ^Metric/[^/\s]+$
-       */
-      id: string;
-    };
 
 /**
  * Entity type discriminator. Always "Metric" for Metric entities.
@@ -6588,17 +6495,13 @@ export interface UpdateMetricDto {
   /** Type of measurement defined by this metric. */
   measurementType?: UpdateMetricDtoMeasurementType;
   /**
-   * Component metrics. Required for composite measurements; nonempty when supplied.
+   * IDs of component metrics. Required for composite measurements.
    * @minItems 1
+   * @items.pattern ^Metric/[^/\s]+$
    */
-  compositionItems?: NestedMetricDto[];
+  compositionItemIds?: string[];
   /** Method used to measure this metric. */
   measurementMethod?: NestedMeasurementMethodDto;
-  /**
-   * IDs of entities to which this metric applies, in EntityType/ID form.
-   * @items.pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-   */
-  applicableEntityIds?: string[];
   [key: string]: unknown;
 }
 
@@ -7021,8 +6924,6 @@ export interface CreatePermissionDto {
    * @items.pattern ^Action/[^/\s]+$
    */
   actionIds: string[];
-  /** List of actions that this permission allows */
-  actions?: NestedActionDto[];
   /**
    * Identifier of the member receiving this permission.
    * @pattern ^Member/[^/\s]+$
@@ -7106,8 +7007,6 @@ export interface UpdatePermissionDto {
    * @items.pattern ^Action/[^/\s]+$
    */
   actionIds?: string[];
-  /** List of actions that this permission allows */
-  actions?: NestedActionDto[];
   /**
    * Identifier of the member receiving this permission.
    * @pattern ^Member/[^/\s]+$
@@ -7179,150 +7078,6 @@ export interface NestedGeographicAreaDto {
 }
 
 /**
- * Entity type discriminator. Always "Scope" for Scope entities.
- */
-export type NestedScopeDtoEntityType =
-  (typeof NestedScopeDtoEntityType)[keyof typeof NestedScopeDtoEntityType];
-
-export const NestedScopeDtoEntityType = {
-  Scope: 'Scope',
-} as const;
-
-/**
- * Embedded scope-local rules for inclusion, exclusion, inheritance, or conflict resolution. This is not a referenced entity because boundary logic may be implementation-specific.
- */
-export type NestedScopeDtoBoundaryRules = { [key: string]: unknown };
-
-/**
- * Scope. Partial write; the complete resulting entity is validated before commit.
- */
-export interface NestedScopeDto {
-  /**
-   * Existing ID, or omit/use null or an empty string to create a new entity. ID-only objects link existing entities; supplied fields are merged or created.
-   * @nullable
-   */
-  id?: string | null;
-  /** Entity type discriminator. Always "Scope" for Scope entities. */
-  entityType?: NestedScopeDtoEntityType;
-  /**
-   * Id of the object this object is derived from.
-   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-   */
-  basedOn?: string;
-  /** URL for documentation about this entity type. */
-  entityDocumentationUrl?: string;
-  /** URL for documentation about this object instance */
-  documentationUrl?: string;
-  /** Timestamp when this entity record was created. */
-  createdAt?: string;
-  /** Timestamp when this entity record was last updated. */
-  updatedAt?: string;
-  /** Label codes associated with this entity. */
-  labelCodes?: string[];
-  /** Human-readable name of the scope. */
-  name?: string;
-  /** Optional human-readable explanation of what this scope includes and excludes. */
-  description?: string;
-  /** Location identifiers or names included in this scope. Kept as strings for now. */
-  locations?: string[];
-  /** Group identifiers or names included in this scope. Kept as strings for now. */
-  groups?: string[];
-  /** Object identifiers or names included in this scope. Kept as strings for now. */
-  objects?: string[];
-  /** Entity identifiers or names included in this scope. Kept as strings for now. */
-  entities?: string[];
-  /**
-   * Identifier of a broader parent scope, when this scope is nested inside another scope.
-   * @pattern ^Scope/[^/\s]+$
-   */
-  parentScopeId?: string;
-  /**
-   * Identifiers of narrower child scopes contained by this scope.
-   * @items.pattern ^Scope/[^/\s]+$
-   */
-  childScopeIds?: string[];
-  /** Embedded scope-local rules for inclusion, exclusion, inheritance, or conflict resolution. This is not a referenced entity because boundary logic may be implementation-specific. */
-  boundaryRules?: NestedScopeDtoBoundaryRules;
-  [key: string]: unknown;
-}
-
-/**
- * Entity type discriminator. Always "Role" for Role entities.
- */
-export type NestedRoleDtoEntityType =
-  (typeof NestedRoleDtoEntityType)[keyof typeof NestedRoleDtoEntityType];
-
-export const NestedRoleDtoEntityType = {
-  Role: 'Role',
-} as const;
-
-/**
- * Lifecycle state of the role.
- */
-export type NestedRoleDtoState =
-  (typeof NestedRoleDtoState)[keyof typeof NestedRoleDtoState];
-
-export const NestedRoleDtoState = {
-  drafted: 'drafted',
-  'under-review': 'under-review',
-  active: 'active',
-  suspended: 'suspended',
-  revoked: 'revoked',
-  expired: 'expired',
-} as const;
-
-/**
- * Role. Partial write; the complete resulting entity is validated before commit.
- */
-export interface NestedRoleDto {
-  /**
-   * Existing ID, or omit/use null or an empty string to create a new entity. ID-only objects link existing entities; supplied fields are merged or created.
-   * @nullable
-   */
-  id?: string | null;
-  /** Entity type discriminator. Always "Role" for Role entities. */
-  entityType?: NestedRoleDtoEntityType;
-  /**
-   * Id of the object this object is derived from.
-   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-   */
-  basedOn?: string;
-  /** URL for documentation about this entity type. */
-  entityDocumentationUrl?: string;
-  /** URL for documentation about this object instance */
-  documentationUrl?: string;
-  /** Timestamp when this entity record was created. */
-  createdAt?: string;
-  /** Timestamp when this entity record was last updated. */
-  updatedAt?: string;
-  /** Label codes associated with this entity. */
-  labelCodes?: string[];
-  /** Human-readable name of the role. */
-  name?: string;
-  /** Optional human-readable explanation of what this role is for. */
-  description?: string;
-  /**
-   * Identifier of the member acting through this role.
-   * @pattern ^Member/[^/\s]+$
-   */
-  memberId?: string;
-  /**
-   * Identifier of the scope where this role has authority.
-   * @pattern ^Scope/[^/\s]+$
-   */
-  scopeId?: string;
-  /** Scope entity describing where this role applies. */
-  scope?: NestedScopeDto;
-  /** Permission entities bundled into this role. */
-  permissions?: NestedPermissionDto[];
-  /** Lifecycle state of the role. */
-  state?: NestedRoleDtoState;
-  /** Optional timestamp after which this role no longer applies. */
-  expiresAt?: string;
-  [key: string]: unknown;
-}
-
-/**
  * Entity type discriminator. Always "Place" for Place entities.
  */
 export type CreatePlaceDtoEntityType =
@@ -7364,8 +7119,11 @@ export interface CreatePlaceDto {
   coordinate: string;
   /** Geographic area occupied by this place, including disconnected areas when applicable. */
   geographicArea?: NestedGeographicAreaDto;
-  /** Role entities held by parties with responsibilities or authority regarding this place, such as stewardship, protection, management, improvement, construction, promotion, etc. */
-  roles?: NestedRoleDto[];
+  /**
+   * IDs of roles with responsibilities or authority regarding this place.
+   * @items.pattern ^Role/[^/\s]+$
+   */
+  roleIds?: string[];
   [key: string]: unknown;
 }
 
@@ -7434,8 +7192,13 @@ export interface PlaceResponseDto {
   coordinate: string;
   /** Geographic area occupied by this place, including disconnected areas when applicable. */
   geographicArea?: PlaceResponseDtoGeographicArea;
+  /**
+   * IDs of roles with responsibilities or authority regarding this place.
+   * @items.pattern ^Role/[^/\s]+$
+   */
+  roleIds?: string[];
   /** Role entities held by parties with responsibilities or authority regarding this place, such as stewardship, protection, management, improvement, construction, promotion, etc. */
-  roles?: PlaceResponseDtoRolesItem[];
+  readonly roles?: readonly PlaceResponseDtoRolesItem[];
   [key: string]: unknown;
 }
 
@@ -7481,8 +7244,11 @@ export interface UpdatePlaceDto {
   coordinate?: string;
   /** Geographic area occupied by this place, including disconnected areas when applicable. */
   geographicArea?: NestedGeographicAreaDto;
-  /** Role entities held by parties with responsibilities or authority regarding this place, such as stewardship, protection, management, improvement, construction, promotion, etc. */
-  roles?: NestedRoleDto[];
+  /**
+   * IDs of roles with responsibilities or authority regarding this place.
+   * @items.pattern ^Role/[^/\s]+$
+   */
+  roleIds?: string[];
   [key: string]: unknown;
 }
 
@@ -8158,6 +7924,74 @@ export interface UpdateReviewCommentDto {
 }
 
 /**
+ * Entity type discriminator. Always "Scope" for Scope entities.
+ */
+export type NestedScopeDtoEntityType =
+  (typeof NestedScopeDtoEntityType)[keyof typeof NestedScopeDtoEntityType];
+
+export const NestedScopeDtoEntityType = {
+  Scope: 'Scope',
+} as const;
+
+/**
+ * Embedded scope-local rules for inclusion, exclusion, inheritance, or conflict resolution. This is not a referenced entity because boundary logic may be implementation-specific.
+ */
+export type NestedScopeDtoBoundaryRules = { [key: string]: unknown };
+
+/**
+ * Scope. Partial write; the complete resulting entity is validated before commit.
+ */
+export interface NestedScopeDto {
+  /**
+   * Existing ID, or omit/use null or an empty string to create a new entity. ID-only objects link existing entities; supplied fields are merged or created.
+   * @nullable
+   */
+  id?: string | null;
+  /** Entity type discriminator. Always "Scope" for Scope entities. */
+  entityType?: NestedScopeDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl?: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /** Human-readable name of the scope. */
+  name?: string;
+  /** Optional human-readable explanation of what this scope includes and excludes. */
+  description?: string;
+  /** Location identifiers or names included in this scope. Kept as strings for now. */
+  locations?: string[];
+  /** Group identifiers or names included in this scope. Kept as strings for now. */
+  groups?: string[];
+  /** Object identifiers or names included in this scope. Kept as strings for now. */
+  objects?: string[];
+  /** Entity identifiers or names included in this scope. Kept as strings for now. */
+  entities?: string[];
+  /**
+   * Identifier of a broader parent scope, when this scope is nested inside another scope.
+   * @pattern ^Scope/[^/\s]+$
+   */
+  parentScopeId?: string;
+  /**
+   * Identifiers of narrower child scopes contained by this scope.
+   * @items.pattern ^Scope/[^/\s]+$
+   */
+  childScopeIds?: string[];
+  /** Embedded scope-local rules for inclusion, exclusion, inheritance, or conflict resolution. This is not a referenced entity because boundary logic may be implementation-specific. */
+  boundaryRules?: NestedScopeDtoBoundaryRules;
+  [key: string]: unknown;
+}
+
+/**
  * Entity type discriminator. Always "Role" for Role entities.
  */
 export type CreateRoleDtoEntityType =
@@ -8221,8 +8055,11 @@ export interface CreateRoleDto {
   scopeId: string;
   /** Scope entity describing where this role applies. */
   scope: NestedScopeDto;
-  /** Permission entities bundled into this role. */
-  permissions: NestedPermissionDto[];
+  /**
+   * IDs of permissions bundled into this role.
+   * @items.pattern ^Permission/[^/\s]+$
+   */
+  permissionIds: string[];
   /** Lifecycle state of the role. */
   state: CreateRoleDtoState;
   /** Optional timestamp after which this role no longer applies. */
@@ -8297,8 +8134,11 @@ export interface UpdateRoleDto {
   scopeId?: string;
   /** Scope entity describing where this role applies. */
   scope?: NestedScopeDto;
-  /** Permission entities bundled into this role. */
-  permissions?: NestedPermissionDto[];
+  /**
+   * IDs of permissions bundled into this role.
+   * @items.pattern ^Permission/[^/\s]+$
+   */
+  permissionIds?: string[];
   /** Lifecycle state of the role. */
   state?: UpdateRoleDtoState;
   /** Optional timestamp after which this role no longer applies. */
@@ -8515,6 +8355,628 @@ export interface UpdateScopeDto {
 }
 
 /**
+ * Entity type discriminator. Always "Where" for Where entities.
+ */
+export type NestedWhereDtoEntityType =
+  (typeof NestedWhereDtoEntityType)[keyof typeof NestedWhereDtoEntityType];
+
+export const NestedWhereDtoEntityType = {
+  Where: 'Where',
+} as const;
+
+/**
+ * Identifies where an activity is planned or takes place.. Partial write; the complete resulting entity is validated before commit.
+ */
+export interface NestedWhereDto {
+  /**
+   * Existing ID, or omit/use null or an empty string to create a new entity. ID-only objects link existing entities; supplied fields are merged or created.
+   * @nullable
+   */
+  id?: string | null;
+  /** Entity type discriminator. Always "Where" for Where entities. */
+  entityType?: NestedWhereDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl?: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "Task" for Task entities.
+ */
+export type CreateTaskDtoEntityType =
+  (typeof CreateTaskDtoEntityType)[keyof typeof CreateTaskDtoEntityType];
+
+export const CreateTaskDtoEntityType = {
+  Task: 'Task',
+} as const;
+
+/**
+ * Defines reusable physical, intellectual, or computational work performed by people or other intelligences outside the IFS execution engine.
+ */
+export interface CreateTaskDto {
+  /**
+   * Globally unique identifier for this task.
+   * @pattern ^Task/[^/\s]+$
+   */
+  id: string;
+  /** Entity type discriminator. Always "Task" for Task entities. */
+  entityType: CreateTaskDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /**
+   * Human-readable name of the task.
+   * @minLength 1
+   */
+  name: string;
+  /**
+   * Work the task requires.
+   * @minLength 1
+   */
+  description: string;
+  /**
+   * Result the task is intended to achieve.
+   * @minLength 1
+   */
+  intendedOutcome: string;
+  /**
+   * How to perform the task.
+   * @minLength 1
+   */
+  instructions?: string;
+  /**
+   * Conditions for considering the task complete.
+   * @minLength 1
+   */
+  acceptedCriteria?: string;
+  /** One-time or recurring schedule for performing the task. */
+  when?: NestedWhenDto;
+  /** Where the task should be performed. */
+  where?: NestedWhereDto;
+  /**
+   * Version of this task definition.
+   * @minLength 1
+   */
+  version?: string;
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "Where" for Where entities.
+ */
+export type WhereResponseDtoEntityType =
+  (typeof WhereResponseDtoEntityType)[keyof typeof WhereResponseDtoEntityType];
+
+export const WhereResponseDtoEntityType = {
+  Where: 'Where',
+} as const;
+
+/**
+ * Identifies where an activity is planned or takes place.
+ */
+export interface WhereResponseDto {
+  /**
+   * Globally unique identifier for this location specification.
+   * @pattern ^Where/[^/\s]+$
+   */
+  id: string;
+  /** Entity type discriminator. Always "Where" for Where entities. */
+  entityType: WhereResponseDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "Task" for Task entities.
+ */
+export type TaskResponseDtoEntityType =
+  (typeof TaskResponseDtoEntityType)[keyof typeof TaskResponseDtoEntityType];
+
+export const TaskResponseDtoEntityType = {
+  Task: 'Task',
+} as const;
+
+/**
+ * One-time or recurring schedule for performing the task.
+ */
+export type TaskResponseDtoWhen =
+  | WhenResponseDto
+  | {
+      /**
+       * Globally unique identifier for this schedule.
+       * @pattern ^When/[^/\s]+$
+       */
+      id: string;
+    };
+
+/**
+ * Where the task should be performed.
+ */
+export type TaskResponseDtoWhere =
+  | WhereResponseDto
+  | {
+      /**
+       * Globally unique identifier for this location specification.
+       * @pattern ^Where/[^/\s]+$
+       */
+      id: string;
+    };
+
+/**
+ * Defines reusable physical, intellectual, or computational work performed by people or other intelligences outside the IFS execution engine.
+ */
+export interface TaskResponseDto {
+  /**
+   * Globally unique identifier for this task.
+   * @pattern ^Task/[^/\s]+$
+   */
+  id: string;
+  /** Entity type discriminator. Always "Task" for Task entities. */
+  entityType: TaskResponseDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /**
+   * Human-readable name of the task.
+   * @minLength 1
+   */
+  name: string;
+  /**
+   * Work the task requires.
+   * @minLength 1
+   */
+  description: string;
+  /**
+   * Result the task is intended to achieve.
+   * @minLength 1
+   */
+  intendedOutcome: string;
+  /**
+   * How to perform the task.
+   * @minLength 1
+   */
+  instructions?: string;
+  /**
+   * Conditions for considering the task complete.
+   * @minLength 1
+   */
+  acceptedCriteria?: string;
+  /** One-time or recurring schedule for performing the task. */
+  when?: TaskResponseDtoWhen;
+  /** Where the task should be performed. */
+  where?: TaskResponseDtoWhere;
+  /**
+   * Version of this task definition.
+   * @minLength 1
+   */
+  version?: string;
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "Task" for Task entities.
+ */
+export type UpdateTaskDtoEntityType =
+  (typeof UpdateTaskDtoEntityType)[keyof typeof UpdateTaskDtoEntityType];
+
+export const UpdateTaskDtoEntityType = {
+  Task: 'Task',
+} as const;
+
+/**
+ * Defines reusable physical, intellectual, or computational work performed by people or other intelligences outside the IFS execution engine.. Partial write; the complete resulting entity is validated before commit.
+ */
+export interface UpdateTaskDto {
+  /**
+   * Globally unique identifier for this task.
+   * @pattern ^Task/[^/\s]+$
+   */
+  id?: string;
+  /** Entity type discriminator. Always "Task" for Task entities. */
+  entityType?: UpdateTaskDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl?: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /**
+   * Human-readable name of the task.
+   * @minLength 1
+   */
+  name?: string;
+  /**
+   * Work the task requires.
+   * @minLength 1
+   */
+  description?: string;
+  /**
+   * Result the task is intended to achieve.
+   * @minLength 1
+   */
+  intendedOutcome?: string;
+  /**
+   * How to perform the task.
+   * @minLength 1
+   */
+  instructions?: string;
+  /**
+   * Conditions for considering the task complete.
+   * @minLength 1
+   */
+  acceptedCriteria?: string;
+  /** One-time or recurring schedule for performing the task. */
+  when?: NestedWhenDto;
+  /** Where the task should be performed. */
+  where?: NestedWhereDto;
+  /**
+   * Version of this task definition.
+   * @minLength 1
+   */
+  version?: string;
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "TaskExecution" for TaskExecution entities.
+ */
+export type CreateTaskExecutionDtoEntityType =
+  (typeof CreateTaskExecutionDtoEntityType)[keyof typeof CreateTaskExecutionDtoEntityType];
+
+export const CreateTaskExecutionDtoEntityType = {
+  TaskExecution: 'TaskExecution',
+} as const;
+
+/**
+ * Current status of this execution.
+ */
+export type CreateTaskExecutionDtoStatus =
+  (typeof CreateTaskExecutionDtoStatus)[keyof typeof CreateTaskExecutionDtoStatus];
+
+export const CreateTaskExecutionDtoStatus = {
+  pending: 'pending',
+  'in-progress': 'in-progress',
+  completed: 'completed',
+  failed: 'failed',
+} as const;
+
+/**
+ * Records a single attempt to perform a task.
+ */
+export interface CreateTaskExecutionDto {
+  /**
+   * Globally unique identifier for this task execution.
+   * @pattern ^TaskExecution/[^/\s]+$
+   */
+  id: string;
+  /** Entity type discriminator. Always "TaskExecution" for TaskExecution entities. */
+  entityType: CreateTaskExecutionDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /**
+   * ID of the task being performed.
+   * @pattern ^Task/[^/\s]+$
+   */
+  taskId: string;
+  /**
+   * IDs of the members, intelligences, groups, or organizations performing the task.
+   * @minItems 1
+   * @items.pattern ^(Member|Intelligence|Group|Organization)/[^/\s]+$
+   */
+  performerIds: string[];
+  /** Current status of this execution. */
+  status: CreateTaskExecutionDtoStatus;
+  /** Human-readable account of the work and its outcome. */
+  report?: string;
+  /** Change proposed by this execution. */
+  change?: NestedChangeDto;
+  /** URLs of evidence documenting the work or its outcome. */
+  evidenceUrls?: string[];
+  /** When work began. */
+  startedAt?: string;
+  /** When work ended. */
+  endedAt?: string;
+  /** Deadline for completing this execution. */
+  dueAt?: string;
+  /** Where this execution takes place. */
+  where?: NestedWhereDto;
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "TaskExecution" for TaskExecution entities.
+ */
+export type TaskExecutionResponseDtoEntityType =
+  (typeof TaskExecutionResponseDtoEntityType)[keyof typeof TaskExecutionResponseDtoEntityType];
+
+export const TaskExecutionResponseDtoEntityType = {
+  TaskExecution: 'TaskExecution',
+} as const;
+
+export type TaskExecutionResponseDtoPerformersItem =
+  | MemberResponseDto
+  | {
+      /**
+       * Globally unique identifier for this member.
+       * @pattern ^Member/[^/\s]+$
+       */
+      id: string;
+    }
+  | IntelligenceResponseDto
+  | {
+      /**
+       * Globally unique identifier for this intelligence.
+       * @pattern ^Intelligence/[^/\s]+$
+       */
+      id: string;
+    }
+  | GroupResponseDto
+  | {
+      /**
+       * Globally unique identifier for this group.
+       * @pattern ^Group/[^/\s]+$
+       */
+      id: string;
+    }
+  | OrganizationResponseDto
+  | {
+      /**
+       * Globally unique identifier for this organization.
+       * @pattern ^Organization/[^/\s]+$
+       */
+      id: string;
+    };
+
+/**
+ * Current status of this execution.
+ */
+export type TaskExecutionResponseDtoStatus =
+  (typeof TaskExecutionResponseDtoStatus)[keyof typeof TaskExecutionResponseDtoStatus];
+
+export const TaskExecutionResponseDtoStatus = {
+  pending: 'pending',
+  'in-progress': 'in-progress',
+  completed: 'completed',
+  failed: 'failed',
+} as const;
+
+/**
+ * Change proposed by this execution.
+ */
+export type TaskExecutionResponseDtoChange =
+  | ChangeResponseDto
+  | {
+      /**
+       * Globally unique identifier for this change.
+       * @pattern ^Change/[^/\s]+$
+       */
+      id: string;
+    };
+
+/**
+ * Where this execution takes place.
+ */
+export type TaskExecutionResponseDtoWhere =
+  | WhereResponseDto
+  | {
+      /**
+       * Globally unique identifier for this location specification.
+       * @pattern ^Where/[^/\s]+$
+       */
+      id: string;
+    };
+
+/**
+ * Records a single attempt to perform a task.
+ */
+export interface TaskExecutionResponseDto {
+  /**
+   * Globally unique identifier for this task execution.
+   * @pattern ^TaskExecution/[^/\s]+$
+   */
+  id: string;
+  /** Entity type discriminator. Always "TaskExecution" for TaskExecution entities. */
+  entityType: TaskExecutionResponseDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /**
+   * ID of the task being performed.
+   * @pattern ^Task/[^/\s]+$
+   */
+  taskId: string;
+  /**
+   * IDs of the members, intelligences, groups, or organizations performing the task.
+   * @minItems 1
+   * @items.pattern ^(Member|Intelligence|Group|Organization)/[^/\s]+$
+   */
+  performerIds: string[];
+  /** Expanded entities referenced by performerIds. */
+  readonly performers?: readonly TaskExecutionResponseDtoPerformersItem[];
+  /** Current status of this execution. */
+  status: TaskExecutionResponseDtoStatus;
+  /** Human-readable account of the work and its outcome. */
+  report?: string;
+  /** Change proposed by this execution. */
+  change?: TaskExecutionResponseDtoChange;
+  /** URLs of evidence documenting the work or its outcome. */
+  evidenceUrls?: string[];
+  /** When work began. */
+  startedAt?: string;
+  /** When work ended. */
+  endedAt?: string;
+  /** Deadline for completing this execution. */
+  dueAt?: string;
+  /** Where this execution takes place. */
+  where?: TaskExecutionResponseDtoWhere;
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "TaskExecution" for TaskExecution entities.
+ */
+export type UpdateTaskExecutionDtoEntityType =
+  (typeof UpdateTaskExecutionDtoEntityType)[keyof typeof UpdateTaskExecutionDtoEntityType];
+
+export const UpdateTaskExecutionDtoEntityType = {
+  TaskExecution: 'TaskExecution',
+} as const;
+
+/**
+ * Current status of this execution.
+ */
+export type UpdateTaskExecutionDtoStatus =
+  (typeof UpdateTaskExecutionDtoStatus)[keyof typeof UpdateTaskExecutionDtoStatus];
+
+export const UpdateTaskExecutionDtoStatus = {
+  pending: 'pending',
+  'in-progress': 'in-progress',
+  completed: 'completed',
+  failed: 'failed',
+} as const;
+
+/**
+ * Records a single attempt to perform a task.. Partial write; the complete resulting entity is validated before commit.
+ */
+export interface UpdateTaskExecutionDto {
+  /**
+   * Globally unique identifier for this task execution.
+   * @pattern ^TaskExecution/[^/\s]+$
+   */
+  id?: string;
+  /** Entity type discriminator. Always "TaskExecution" for TaskExecution entities. */
+  entityType?: UpdateTaskExecutionDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl?: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /**
+   * ID of the task being performed.
+   * @pattern ^Task/[^/\s]+$
+   */
+  taskId?: string;
+  /**
+   * IDs of the members, intelligences, groups, or organizations performing the task.
+   * @minItems 1
+   * @items.pattern ^(Member|Intelligence|Group|Organization)/[^/\s]+$
+   */
+  performerIds?: string[];
+  /** Current status of this execution. */
+  status?: UpdateTaskExecutionDtoStatus;
+  /** Human-readable account of the work and its outcome. */
+  report?: string;
+  /** Change proposed by this execution. */
+  change?: NestedChangeDto;
+  /** URLs of evidence documenting the work or its outcome. */
+  evidenceUrls?: string[];
+  /** When work began. */
+  startedAt?: string;
+  /** When work ended. */
+  endedAt?: string;
+  /** Deadline for completing this execution. */
+  dueAt?: string;
+  /** Where this execution takes place. */
+  where?: NestedWhereDto;
+  [key: string]: unknown;
+}
+
+/**
  * Entity type discriminator. Always "Vote" for Vote entities.
  */
 export type CreateVoteDtoEntityType =
@@ -8639,7 +9101,7 @@ export const CreateWhenDtoEntityType = {
 export type CreateWhenDto =
   | ({
       /** @minItems 1 */
-      occurrences?: unknown[];
+      occurrenceIds?: unknown[];
     } & {
       /**
        * Globally unique identifier for this schedule.
@@ -8673,15 +9135,21 @@ export type CreateWhenDto =
        * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
        */
       duration: string;
-      /** Occurrence entities defining individual scheduled event times. */
-      occurrences: NestedOccurrenceDto[];
-      /** Recurrence entities defining repeating event schedules. */
-      recurrences: NestedRecurrenceDto[];
+      /**
+       * IDs of individual scheduled occurrences.
+       * @items.pattern ^Occurrence/[^/\s]+$
+       */
+      occurrenceIds: string[];
+      /**
+       * IDs of repeating schedules.
+       * @items.pattern ^Recurrence/[^/\s]+$
+       */
+      recurrenceIds: string[];
       [key: string]: unknown;
     })
   | ({
       /** @minItems 1 */
-      recurrences?: unknown[];
+      recurrenceIds?: unknown[];
     } & {
       /**
        * Globally unique identifier for this schedule.
@@ -8715,10 +9183,16 @@ export type CreateWhenDto =
        * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
        */
       duration: string;
-      /** Occurrence entities defining individual scheduled event times. */
-      occurrences: NestedOccurrenceDto[];
-      /** Recurrence entities defining repeating event schedules. */
-      recurrences: NestedRecurrenceDto[];
+      /**
+       * IDs of individual scheduled occurrences.
+       * @items.pattern ^Occurrence/[^/\s]+$
+       */
+      occurrenceIds: string[];
+      /**
+       * IDs of repeating schedules.
+       * @items.pattern ^Recurrence/[^/\s]+$
+       */
+      recurrenceIds: string[];
       [key: string]: unknown;
     });
 
@@ -8768,10 +9242,94 @@ export interface UpdateWhenDto {
    * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
    */
   duration?: string;
-  /** Occurrence entities defining individual scheduled event times. */
-  occurrences?: NestedOccurrenceDto[];
-  /** Recurrence entities defining repeating event schedules. */
-  recurrences?: NestedRecurrenceDto[];
+  /**
+   * IDs of individual scheduled occurrences.
+   * @items.pattern ^Occurrence/[^/\s]+$
+   */
+  occurrenceIds?: string[];
+  /**
+   * IDs of repeating schedules.
+   * @items.pattern ^Recurrence/[^/\s]+$
+   */
+  recurrenceIds?: string[];
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "Where" for Where entities.
+ */
+export type CreateWhereDtoEntityType =
+  (typeof CreateWhereDtoEntityType)[keyof typeof CreateWhereDtoEntityType];
+
+export const CreateWhereDtoEntityType = {
+  Where: 'Where',
+} as const;
+
+/**
+ * Identifies where an activity is planned or takes place.
+ */
+export interface CreateWhereDto {
+  /**
+   * Globally unique identifier for this location specification.
+   * @pattern ^Where/[^/\s]+$
+   */
+  id: string;
+  /** Entity type discriminator. Always "Where" for Where entities. */
+  entityType: CreateWhereDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  [key: string]: unknown;
+}
+
+/**
+ * Entity type discriminator. Always "Where" for Where entities.
+ */
+export type UpdateWhereDtoEntityType =
+  (typeof UpdateWhereDtoEntityType)[keyof typeof UpdateWhereDtoEntityType];
+
+export const UpdateWhereDtoEntityType = {
+  Where: 'Where',
+} as const;
+
+/**
+ * Identifies where an activity is planned or takes place.. Partial write; the complete resulting entity is validated before commit.
+ */
+export interface UpdateWhereDto {
+  /**
+   * Globally unique identifier for this location specification.
+   * @pattern ^Where/[^/\s]+$
+   */
+  id?: string;
+  /** Entity type discriminator. Always "Where" for Where entities. */
+  entityType?: UpdateWhereDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl?: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
   [key: string]: unknown;
 }
 
@@ -9010,6 +9568,26 @@ export type ListFunctionRelationsDirection =
   (typeof ListFunctionRelationsDirection)[keyof typeof ListFunctionRelationsDirection];
 
 export const ListFunctionRelationsDirection = {
+  both: 'both',
+  incoming: 'incoming',
+  outgoing: 'outgoing',
+} as const;
+
+export type ListFunctionExecutionRelationsParams = {
+  /**
+   * Which endpoint must match the requested object.
+   */
+  direction?: ListFunctionExecutionRelationsDirection;
+  /**
+   * JSON object of equality filters, ANDed together. Keys are relation fields or dotted endpoint fields (in.name, out.entityType). in/out, in.id/out.id and sourceId/targetId accept canonical EntityType/id strings. id accepts a canonical Relationship/id. Values are JSON values; null matches null, not missing fields.
+   */
+  filter?: string;
+};
+
+export type ListFunctionExecutionRelationsDirection =
+  (typeof ListFunctionExecutionRelationsDirection)[keyof typeof ListFunctionExecutionRelationsDirection];
+
+export const ListFunctionExecutionRelationsDirection = {
   both: 'both',
   incoming: 'incoming',
   outgoing: 'outgoing',
@@ -9515,6 +10093,46 @@ export const ListScopeRelationsDirection = {
   outgoing: 'outgoing',
 } as const;
 
+export type ListTaskRelationsParams = {
+  /**
+   * Which endpoint must match the requested object.
+   */
+  direction?: ListTaskRelationsDirection;
+  /**
+   * JSON object of equality filters, ANDed together. Keys are relation fields or dotted endpoint fields (in.name, out.entityType). in/out, in.id/out.id and sourceId/targetId accept canonical EntityType/id strings. id accepts a canonical Relationship/id. Values are JSON values; null matches null, not missing fields.
+   */
+  filter?: string;
+};
+
+export type ListTaskRelationsDirection =
+  (typeof ListTaskRelationsDirection)[keyof typeof ListTaskRelationsDirection];
+
+export const ListTaskRelationsDirection = {
+  both: 'both',
+  incoming: 'incoming',
+  outgoing: 'outgoing',
+} as const;
+
+export type ListTaskExecutionRelationsParams = {
+  /**
+   * Which endpoint must match the requested object.
+   */
+  direction?: ListTaskExecutionRelationsDirection;
+  /**
+   * JSON object of equality filters, ANDed together. Keys are relation fields or dotted endpoint fields (in.name, out.entityType). in/out, in.id/out.id and sourceId/targetId accept canonical EntityType/id strings. id accepts a canonical Relationship/id. Values are JSON values; null matches null, not missing fields.
+   */
+  filter?: string;
+};
+
+export type ListTaskExecutionRelationsDirection =
+  (typeof ListTaskExecutionRelationsDirection)[keyof typeof ListTaskExecutionRelationsDirection];
+
+export const ListTaskExecutionRelationsDirection = {
+  both: 'both',
+  incoming: 'incoming',
+  outgoing: 'outgoing',
+} as const;
+
 export type ListVoteRelationsParams = {
   /**
    * Which endpoint must match the requested object.
@@ -9550,6 +10168,26 @@ export type ListWhenRelationsDirection =
   (typeof ListWhenRelationsDirection)[keyof typeof ListWhenRelationsDirection];
 
 export const ListWhenRelationsDirection = {
+  both: 'both',
+  incoming: 'incoming',
+  outgoing: 'outgoing',
+} as const;
+
+export type ListWhereRelationsParams = {
+  /**
+   * Which endpoint must match the requested object.
+   */
+  direction?: ListWhereRelationsDirection;
+  /**
+   * JSON object of equality filters, ANDed together. Keys are relation fields or dotted endpoint fields (in.name, out.entityType). in/out, in.id/out.id and sourceId/targetId accept canonical EntityType/id strings. id accepts a canonical Relationship/id. Values are JSON values; null matches null, not missing fields.
+   */
+  filter?: string;
+};
+
+export type ListWhereRelationsDirection =
+  (typeof ListWhereRelationsDirection)[keyof typeof ListWhereRelationsDirection];
+
+export const ListWhereRelationsDirection = {
   both: 'both',
   incoming: 'incoming',
   outgoing: 'outgoing',
@@ -13863,6 +14501,378 @@ export const listFunctionRelations = async (
     status: res.status,
     headers: res.headers,
   } as listFunctionRelationsResponse;
+};
+
+export type createFunctionExecutionResponse201 = {
+  data: FunctionExecutionResponseDto;
+  status: 201;
+};
+
+export type createFunctionExecutionResponse400 = {
+  data: void;
+  status: 400;
+};
+
+export type createFunctionExecutionResponseSuccess =
+  createFunctionExecutionResponse201 & {
+    headers: Headers;
+  };
+export type createFunctionExecutionResponseError =
+  createFunctionExecutionResponse400 & {
+    headers: Headers;
+  };
+
+export type createFunctionExecutionResponse =
+  createFunctionExecutionResponseSuccess | createFunctionExecutionResponseError;
+
+export const getCreateFunctionExecutionUrl = () => {
+  return `${getApiBaseUrl()}/function-executions`;
+};
+
+/**
+ * @summary Create a FunctionExecution.
+ */
+export const createFunctionExecution = async (
+  createFunctionExecutionDto: CreateFunctionExecutionDto,
+  options?: RequestInit,
+): Promise<createFunctionExecutionResponse> => {
+  const getHeaders = (
+    h?: NonNullable<RequestInit['headers']>,
+  ): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(
+          h as Iterable<Iterable<string>>,
+          (entry) => Array.from(entry) as [string, string],
+        ),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<
+      string | readonly string[] | undefined
+    >(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+  const res = await fetch(getCreateFunctionExecutionUrl(), {
+    ...options,
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      ...getHeaders(options?.headers),
+    },
+    body: JSON.stringify(createFunctionExecutionDto),
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: createFunctionExecutionResponse['data'] = body
+    ? JSON.parse(body)
+    : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as createFunctionExecutionResponse;
+};
+
+export type listFunctionExecutionsResponse200 = {
+  data: FunctionExecutionResponseDto[];
+  status: 200;
+};
+
+export type listFunctionExecutionsResponseSuccess =
+  listFunctionExecutionsResponse200 & {
+    headers: Headers;
+  };
+export type listFunctionExecutionsResponse =
+  listFunctionExecutionsResponseSuccess;
+
+export const getListFunctionExecutionsUrl = () => {
+  return `${getApiBaseUrl()}/function-executions`;
+};
+
+/**
+ * @summary List FunctionExecution records.
+ */
+export const listFunctionExecutions = async (
+  options?: RequestInit,
+): Promise<listFunctionExecutionsResponse> => {
+  const res = await fetch(getListFunctionExecutionsUrl(), {
+    ...options,
+    method: 'GET',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: listFunctionExecutionsResponse['data'] = body
+    ? JSON.parse(body)
+    : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as listFunctionExecutionsResponse;
+};
+
+export type getFunctionExecutionResponse200 = {
+  data: FunctionExecutionResponseDto;
+  status: 200;
+};
+
+export type getFunctionExecutionResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type getFunctionExecutionResponseSuccess =
+  getFunctionExecutionResponse200 & {
+    headers: Headers;
+  };
+export type getFunctionExecutionResponseError =
+  getFunctionExecutionResponse404 & {
+    headers: Headers;
+  };
+
+export type getFunctionExecutionResponse =
+  getFunctionExecutionResponseSuccess | getFunctionExecutionResponseError;
+
+export const getGetFunctionExecutionUrl = (id: string) => {
+  return `${getApiBaseUrl()}/function-executions/${encodeURIComponent(String(id))}`;
+};
+
+/**
+ * @summary Get a FunctionExecution by ID.
+ */
+export const getFunctionExecution = async (
+  id: string,
+  options?: RequestInit,
+): Promise<getFunctionExecutionResponse> => {
+  const res = await fetch(getGetFunctionExecutionUrl(id), {
+    ...options,
+    method: 'GET',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: getFunctionExecutionResponse['data'] = body
+    ? JSON.parse(body)
+    : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as getFunctionExecutionResponse;
+};
+
+export type updateFunctionExecutionResponse200 = {
+  data: FunctionExecutionResponseDto;
+  status: 200;
+};
+
+export type updateFunctionExecutionResponse400 = {
+  data: void;
+  status: 400;
+};
+
+export type updateFunctionExecutionResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type updateFunctionExecutionResponseSuccess =
+  updateFunctionExecutionResponse200 & {
+    headers: Headers;
+  };
+export type updateFunctionExecutionResponseError = (
+  updateFunctionExecutionResponse400 | updateFunctionExecutionResponse404
+) & {
+  headers: Headers;
+};
+
+export type updateFunctionExecutionResponse =
+  updateFunctionExecutionResponseSuccess | updateFunctionExecutionResponseError;
+
+export const getUpdateFunctionExecutionUrl = (id: string) => {
+  return `${getApiBaseUrl()}/function-executions/${encodeURIComponent(String(id))}`;
+};
+
+/**
+ * @summary Update a FunctionExecution.
+ */
+export const updateFunctionExecution = async (
+  id: string,
+  updateFunctionExecutionDto: UpdateFunctionExecutionDto,
+  options?: RequestInit,
+): Promise<updateFunctionExecutionResponse> => {
+  const getHeaders = (
+    h?: NonNullable<RequestInit['headers']>,
+  ): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(
+          h as Iterable<Iterable<string>>,
+          (entry) => Array.from(entry) as [string, string],
+        ),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<
+      string | readonly string[] | undefined
+    >(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+  const res = await fetch(getUpdateFunctionExecutionUrl(id), {
+    ...options,
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/json',
+      ...getHeaders(options?.headers),
+    },
+    body: JSON.stringify(updateFunctionExecutionDto),
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: updateFunctionExecutionResponse['data'] = body
+    ? JSON.parse(body)
+    : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as updateFunctionExecutionResponse;
+};
+
+export type deleteFunctionExecutionResponse204 = {
+  data: void;
+  status: 204;
+};
+
+export type deleteFunctionExecutionResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type deleteFunctionExecutionResponseSuccess =
+  deleteFunctionExecutionResponse204 & {
+    headers: Headers;
+  };
+export type deleteFunctionExecutionResponseError =
+  deleteFunctionExecutionResponse404 & {
+    headers: Headers;
+  };
+
+export type deleteFunctionExecutionResponse =
+  deleteFunctionExecutionResponseSuccess | deleteFunctionExecutionResponseError;
+
+export const getDeleteFunctionExecutionUrl = (id: string) => {
+  return `${getApiBaseUrl()}/function-executions/${encodeURIComponent(String(id))}`;
+};
+
+/**
+ * @summary Delete a FunctionExecution.
+ */
+export const deleteFunctionExecution = async (
+  id: string,
+  options?: RequestInit,
+): Promise<deleteFunctionExecutionResponse> => {
+  const res = await fetch(getDeleteFunctionExecutionUrl(id), {
+    ...options,
+    method: 'DELETE',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: deleteFunctionExecutionResponse['data'] = body
+    ? JSON.parse(body)
+    : undefined;
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as deleteFunctionExecutionResponse;
+};
+
+export type listFunctionExecutionRelationsResponse200 = {
+  data: RelationshipResponseDto[];
+  status: 200;
+};
+
+export type listFunctionExecutionRelationsResponse400 = {
+  data: void;
+  status: 400;
+};
+
+export type listFunctionExecutionRelationsResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type listFunctionExecutionRelationsResponseSuccess =
+  listFunctionExecutionRelationsResponse200 & {
+    headers: Headers;
+  };
+export type listFunctionExecutionRelationsResponseError = (
+  | listFunctionExecutionRelationsResponse400
+  | listFunctionExecutionRelationsResponse404
+) & {
+  headers: Headers;
+};
+
+export type listFunctionExecutionRelationsResponse =
+  | listFunctionExecutionRelationsResponseSuccess
+  | listFunctionExecutionRelationsResponseError;
+
+export const getListFunctionExecutionRelationsUrl = (
+  id: string,
+  params?: ListFunctionExecutionRelationsParams,
+) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `${getApiBaseUrl()}/function-executions/${encodeURIComponent(String(id))}/relations?${stringifiedParams}`
+    : `${getApiBaseUrl()}/function-executions/${encodeURIComponent(String(id))}/relations`;
+};
+
+/**
+ * @summary Query relationships associated with a FunctionExecution.
+ */
+export const listFunctionExecutionRelations = async (
+  id: string,
+  params?: ListFunctionExecutionRelationsParams,
+  options?: RequestInit,
+): Promise<listFunctionExecutionRelationsResponse> => {
+  const res = await fetch(getListFunctionExecutionRelationsUrl(id, params), {
+    ...options,
+    method: 'GET',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: listFunctionExecutionRelationsResponse['data'] = body
+    ? JSON.parse(body)
+    : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as listFunctionExecutionRelationsResponse;
 };
 
 export type createGeographicAreaResponse201 = {
@@ -22784,6 +23794,713 @@ export const listScopeRelations = async (
   } as listScopeRelationsResponse;
 };
 
+export type createTaskResponse201 = {
+  data: TaskResponseDto;
+  status: 201;
+};
+
+export type createTaskResponse400 = {
+  data: void;
+  status: 400;
+};
+
+export type createTaskResponseSuccess = createTaskResponse201 & {
+  headers: Headers;
+};
+export type createTaskResponseError = createTaskResponse400 & {
+  headers: Headers;
+};
+
+export type createTaskResponse =
+  createTaskResponseSuccess | createTaskResponseError;
+
+export const getCreateTaskUrl = () => {
+  return `${getApiBaseUrl()}/tasks`;
+};
+
+/**
+ * @summary Create a Task.
+ */
+export const createTask = async (
+  createTaskDto: CreateTaskDto,
+  options?: RequestInit,
+): Promise<createTaskResponse> => {
+  const getHeaders = (
+    h?: NonNullable<RequestInit['headers']>,
+  ): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(
+          h as Iterable<Iterable<string>>,
+          (entry) => Array.from(entry) as [string, string],
+        ),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<
+      string | readonly string[] | undefined
+    >(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+  const res = await fetch(getCreateTaskUrl(), {
+    ...options,
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      ...getHeaders(options?.headers),
+    },
+    body: JSON.stringify(createTaskDto),
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: createTaskResponse['data'] = body ? JSON.parse(body) : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as createTaskResponse;
+};
+
+export type listTasksResponse200 = {
+  data: TaskResponseDto[];
+  status: 200;
+};
+
+export type listTasksResponseSuccess = listTasksResponse200 & {
+  headers: Headers;
+};
+export type listTasksResponse = listTasksResponseSuccess;
+
+export const getListTasksUrl = () => {
+  return `${getApiBaseUrl()}/tasks`;
+};
+
+/**
+ * @summary List Task records.
+ */
+export const listTasks = async (
+  options?: RequestInit,
+): Promise<listTasksResponse> => {
+  const res = await fetch(getListTasksUrl(), {
+    ...options,
+    method: 'GET',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: listTasksResponse['data'] = body ? JSON.parse(body) : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as listTasksResponse;
+};
+
+export type getTaskResponse200 = {
+  data: TaskResponseDto;
+  status: 200;
+};
+
+export type getTaskResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type getTaskResponseSuccess = getTaskResponse200 & {
+  headers: Headers;
+};
+export type getTaskResponseError = getTaskResponse404 & {
+  headers: Headers;
+};
+
+export type getTaskResponse = getTaskResponseSuccess | getTaskResponseError;
+
+export const getGetTaskUrl = (id: string) => {
+  return `${getApiBaseUrl()}/tasks/${encodeURIComponent(String(id))}`;
+};
+
+/**
+ * @summary Get a Task by ID.
+ */
+export const getTask = async (
+  id: string,
+  options?: RequestInit,
+): Promise<getTaskResponse> => {
+  const res = await fetch(getGetTaskUrl(id), {
+    ...options,
+    method: 'GET',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: getTaskResponse['data'] = body ? JSON.parse(body) : {};
+  return { data, status: res.status, headers: res.headers } as getTaskResponse;
+};
+
+export type updateTaskResponse200 = {
+  data: TaskResponseDto;
+  status: 200;
+};
+
+export type updateTaskResponse400 = {
+  data: void;
+  status: 400;
+};
+
+export type updateTaskResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type updateTaskResponseSuccess = updateTaskResponse200 & {
+  headers: Headers;
+};
+export type updateTaskResponseError = (
+  updateTaskResponse400 | updateTaskResponse404
+) & {
+  headers: Headers;
+};
+
+export type updateTaskResponse =
+  updateTaskResponseSuccess | updateTaskResponseError;
+
+export const getUpdateTaskUrl = (id: string) => {
+  return `${getApiBaseUrl()}/tasks/${encodeURIComponent(String(id))}`;
+};
+
+/**
+ * @summary Update a Task.
+ */
+export const updateTask = async (
+  id: string,
+  updateTaskDto: UpdateTaskDto,
+  options?: RequestInit,
+): Promise<updateTaskResponse> => {
+  const getHeaders = (
+    h?: NonNullable<RequestInit['headers']>,
+  ): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(
+          h as Iterable<Iterable<string>>,
+          (entry) => Array.from(entry) as [string, string],
+        ),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<
+      string | readonly string[] | undefined
+    >(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+  const res = await fetch(getUpdateTaskUrl(id), {
+    ...options,
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/json',
+      ...getHeaders(options?.headers),
+    },
+    body: JSON.stringify(updateTaskDto),
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: updateTaskResponse['data'] = body ? JSON.parse(body) : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as updateTaskResponse;
+};
+
+export type deleteTaskResponse204 = {
+  data: void;
+  status: 204;
+};
+
+export type deleteTaskResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type deleteTaskResponseSuccess = deleteTaskResponse204 & {
+  headers: Headers;
+};
+export type deleteTaskResponseError = deleteTaskResponse404 & {
+  headers: Headers;
+};
+
+export type deleteTaskResponse =
+  deleteTaskResponseSuccess | deleteTaskResponseError;
+
+export const getDeleteTaskUrl = (id: string) => {
+  return `${getApiBaseUrl()}/tasks/${encodeURIComponent(String(id))}`;
+};
+
+/**
+ * @summary Delete a Task.
+ */
+export const deleteTask = async (
+  id: string,
+  options?: RequestInit,
+): Promise<deleteTaskResponse> => {
+  const res = await fetch(getDeleteTaskUrl(id), {
+    ...options,
+    method: 'DELETE',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: deleteTaskResponse['data'] = body ? JSON.parse(body) : undefined;
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as deleteTaskResponse;
+};
+
+export type listTaskRelationsResponse200 = {
+  data: RelationshipResponseDto[];
+  status: 200;
+};
+
+export type listTaskRelationsResponse400 = {
+  data: void;
+  status: 400;
+};
+
+export type listTaskRelationsResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type listTaskRelationsResponseSuccess = listTaskRelationsResponse200 & {
+  headers: Headers;
+};
+export type listTaskRelationsResponseError = (
+  listTaskRelationsResponse400 | listTaskRelationsResponse404
+) & {
+  headers: Headers;
+};
+
+export type listTaskRelationsResponse =
+  listTaskRelationsResponseSuccess | listTaskRelationsResponseError;
+
+export const getListTaskRelationsUrl = (
+  id: string,
+  params?: ListTaskRelationsParams,
+) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `${getApiBaseUrl()}/tasks/${encodeURIComponent(String(id))}/relations?${stringifiedParams}`
+    : `${getApiBaseUrl()}/tasks/${encodeURIComponent(String(id))}/relations`;
+};
+
+/**
+ * @summary Query relationships associated with a Task.
+ */
+export const listTaskRelations = async (
+  id: string,
+  params?: ListTaskRelationsParams,
+  options?: RequestInit,
+): Promise<listTaskRelationsResponse> => {
+  const res = await fetch(getListTaskRelationsUrl(id, params), {
+    ...options,
+    method: 'GET',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: listTaskRelationsResponse['data'] = body ? JSON.parse(body) : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as listTaskRelationsResponse;
+};
+
+export type createTaskExecutionResponse201 = {
+  data: TaskExecutionResponseDto;
+  status: 201;
+};
+
+export type createTaskExecutionResponse400 = {
+  data: void;
+  status: 400;
+};
+
+export type createTaskExecutionResponseSuccess =
+  createTaskExecutionResponse201 & {
+    headers: Headers;
+  };
+export type createTaskExecutionResponseError =
+  createTaskExecutionResponse400 & {
+    headers: Headers;
+  };
+
+export type createTaskExecutionResponse =
+  createTaskExecutionResponseSuccess | createTaskExecutionResponseError;
+
+export const getCreateTaskExecutionUrl = () => {
+  return `${getApiBaseUrl()}/task-executions`;
+};
+
+/**
+ * @summary Create a TaskExecution.
+ */
+export const createTaskExecution = async (
+  createTaskExecutionDto: CreateTaskExecutionDto,
+  options?: RequestInit,
+): Promise<createTaskExecutionResponse> => {
+  const getHeaders = (
+    h?: NonNullable<RequestInit['headers']>,
+  ): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(
+          h as Iterable<Iterable<string>>,
+          (entry) => Array.from(entry) as [string, string],
+        ),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<
+      string | readonly string[] | undefined
+    >(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+  const res = await fetch(getCreateTaskExecutionUrl(), {
+    ...options,
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      ...getHeaders(options?.headers),
+    },
+    body: JSON.stringify(createTaskExecutionDto),
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: createTaskExecutionResponse['data'] = body
+    ? JSON.parse(body)
+    : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as createTaskExecutionResponse;
+};
+
+export type listTaskExecutionsResponse200 = {
+  data: TaskExecutionResponseDto[];
+  status: 200;
+};
+
+export type listTaskExecutionsResponseSuccess =
+  listTaskExecutionsResponse200 & {
+    headers: Headers;
+  };
+export type listTaskExecutionsResponse = listTaskExecutionsResponseSuccess;
+
+export const getListTaskExecutionsUrl = () => {
+  return `${getApiBaseUrl()}/task-executions`;
+};
+
+/**
+ * @summary List TaskExecution records.
+ */
+export const listTaskExecutions = async (
+  options?: RequestInit,
+): Promise<listTaskExecutionsResponse> => {
+  const res = await fetch(getListTaskExecutionsUrl(), {
+    ...options,
+    method: 'GET',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: listTaskExecutionsResponse['data'] = body ? JSON.parse(body) : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as listTaskExecutionsResponse;
+};
+
+export type getTaskExecutionResponse200 = {
+  data: TaskExecutionResponseDto;
+  status: 200;
+};
+
+export type getTaskExecutionResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type getTaskExecutionResponseSuccess = getTaskExecutionResponse200 & {
+  headers: Headers;
+};
+export type getTaskExecutionResponseError = getTaskExecutionResponse404 & {
+  headers: Headers;
+};
+
+export type getTaskExecutionResponse =
+  getTaskExecutionResponseSuccess | getTaskExecutionResponseError;
+
+export const getGetTaskExecutionUrl = (id: string) => {
+  return `${getApiBaseUrl()}/task-executions/${encodeURIComponent(String(id))}`;
+};
+
+/**
+ * @summary Get a TaskExecution by ID.
+ */
+export const getTaskExecution = async (
+  id: string,
+  options?: RequestInit,
+): Promise<getTaskExecutionResponse> => {
+  const res = await fetch(getGetTaskExecutionUrl(id), {
+    ...options,
+    method: 'GET',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: getTaskExecutionResponse['data'] = body ? JSON.parse(body) : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as getTaskExecutionResponse;
+};
+
+export type updateTaskExecutionResponse200 = {
+  data: TaskExecutionResponseDto;
+  status: 200;
+};
+
+export type updateTaskExecutionResponse400 = {
+  data: void;
+  status: 400;
+};
+
+export type updateTaskExecutionResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type updateTaskExecutionResponseSuccess =
+  updateTaskExecutionResponse200 & {
+    headers: Headers;
+  };
+export type updateTaskExecutionResponseError = (
+  updateTaskExecutionResponse400 | updateTaskExecutionResponse404
+) & {
+  headers: Headers;
+};
+
+export type updateTaskExecutionResponse =
+  updateTaskExecutionResponseSuccess | updateTaskExecutionResponseError;
+
+export const getUpdateTaskExecutionUrl = (id: string) => {
+  return `${getApiBaseUrl()}/task-executions/${encodeURIComponent(String(id))}`;
+};
+
+/**
+ * @summary Update a TaskExecution.
+ */
+export const updateTaskExecution = async (
+  id: string,
+  updateTaskExecutionDto: UpdateTaskExecutionDto,
+  options?: RequestInit,
+): Promise<updateTaskExecutionResponse> => {
+  const getHeaders = (
+    h?: NonNullable<RequestInit['headers']>,
+  ): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(
+          h as Iterable<Iterable<string>>,
+          (entry) => Array.from(entry) as [string, string],
+        ),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<
+      string | readonly string[] | undefined
+    >(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+  const res = await fetch(getUpdateTaskExecutionUrl(id), {
+    ...options,
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/json',
+      ...getHeaders(options?.headers),
+    },
+    body: JSON.stringify(updateTaskExecutionDto),
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: updateTaskExecutionResponse['data'] = body
+    ? JSON.parse(body)
+    : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as updateTaskExecutionResponse;
+};
+
+export type deleteTaskExecutionResponse204 = {
+  data: void;
+  status: 204;
+};
+
+export type deleteTaskExecutionResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type deleteTaskExecutionResponseSuccess =
+  deleteTaskExecutionResponse204 & {
+    headers: Headers;
+  };
+export type deleteTaskExecutionResponseError =
+  deleteTaskExecutionResponse404 & {
+    headers: Headers;
+  };
+
+export type deleteTaskExecutionResponse =
+  deleteTaskExecutionResponseSuccess | deleteTaskExecutionResponseError;
+
+export const getDeleteTaskExecutionUrl = (id: string) => {
+  return `${getApiBaseUrl()}/task-executions/${encodeURIComponent(String(id))}`;
+};
+
+/**
+ * @summary Delete a TaskExecution.
+ */
+export const deleteTaskExecution = async (
+  id: string,
+  options?: RequestInit,
+): Promise<deleteTaskExecutionResponse> => {
+  const res = await fetch(getDeleteTaskExecutionUrl(id), {
+    ...options,
+    method: 'DELETE',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: deleteTaskExecutionResponse['data'] = body
+    ? JSON.parse(body)
+    : undefined;
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as deleteTaskExecutionResponse;
+};
+
+export type listTaskExecutionRelationsResponse200 = {
+  data: RelationshipResponseDto[];
+  status: 200;
+};
+
+export type listTaskExecutionRelationsResponse400 = {
+  data: void;
+  status: 400;
+};
+
+export type listTaskExecutionRelationsResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type listTaskExecutionRelationsResponseSuccess =
+  listTaskExecutionRelationsResponse200 & {
+    headers: Headers;
+  };
+export type listTaskExecutionRelationsResponseError = (
+  listTaskExecutionRelationsResponse400 | listTaskExecutionRelationsResponse404
+) & {
+  headers: Headers;
+};
+
+export type listTaskExecutionRelationsResponse =
+  | listTaskExecutionRelationsResponseSuccess
+  | listTaskExecutionRelationsResponseError;
+
+export const getListTaskExecutionRelationsUrl = (
+  id: string,
+  params?: ListTaskExecutionRelationsParams,
+) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `${getApiBaseUrl()}/task-executions/${encodeURIComponent(String(id))}/relations?${stringifiedParams}`
+    : `${getApiBaseUrl()}/task-executions/${encodeURIComponent(String(id))}/relations`;
+};
+
+/**
+ * @summary Query relationships associated with a TaskExecution.
+ */
+export const listTaskExecutionRelations = async (
+  id: string,
+  params?: ListTaskExecutionRelationsParams,
+  options?: RequestInit,
+): Promise<listTaskExecutionRelationsResponse> => {
+  const res = await fetch(getListTaskExecutionRelationsUrl(id, params), {
+    ...options,
+    method: 'GET',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: listTaskExecutionRelationsResponse['data'] = body
+    ? JSON.parse(body)
+    : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as listTaskExecutionRelationsResponse;
+};
+
 export type createVoteResponse201 = {
   data: VoteResponseDto;
   status: 201;
@@ -23468,4 +25185,348 @@ export const listWhenRelations = async (
     status: res.status,
     headers: res.headers,
   } as listWhenRelationsResponse;
+};
+
+export type createWhereResponse201 = {
+  data: WhereResponseDto;
+  status: 201;
+};
+
+export type createWhereResponse400 = {
+  data: void;
+  status: 400;
+};
+
+export type createWhereResponseSuccess = createWhereResponse201 & {
+  headers: Headers;
+};
+export type createWhereResponseError = createWhereResponse400 & {
+  headers: Headers;
+};
+
+export type createWhereResponse =
+  createWhereResponseSuccess | createWhereResponseError;
+
+export const getCreateWhereUrl = () => {
+  return `${getApiBaseUrl()}/wheres`;
+};
+
+/**
+ * @summary Create a Where.
+ */
+export const createWhere = async (
+  createWhereDto: CreateWhereDto,
+  options?: RequestInit,
+): Promise<createWhereResponse> => {
+  const getHeaders = (
+    h?: NonNullable<RequestInit['headers']>,
+  ): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(
+          h as Iterable<Iterable<string>>,
+          (entry) => Array.from(entry) as [string, string],
+        ),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<
+      string | readonly string[] | undefined
+    >(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+  const res = await fetch(getCreateWhereUrl(), {
+    ...options,
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      ...getHeaders(options?.headers),
+    },
+    body: JSON.stringify(createWhereDto),
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: createWhereResponse['data'] = body ? JSON.parse(body) : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as createWhereResponse;
+};
+
+export type listWheresResponse200 = {
+  data: WhereResponseDto[];
+  status: 200;
+};
+
+export type listWheresResponseSuccess = listWheresResponse200 & {
+  headers: Headers;
+};
+export type listWheresResponse = listWheresResponseSuccess;
+
+export const getListWheresUrl = () => {
+  return `${getApiBaseUrl()}/wheres`;
+};
+
+/**
+ * @summary List Where records.
+ */
+export const listWheres = async (
+  options?: RequestInit,
+): Promise<listWheresResponse> => {
+  const res = await fetch(getListWheresUrl(), {
+    ...options,
+    method: 'GET',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: listWheresResponse['data'] = body ? JSON.parse(body) : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as listWheresResponse;
+};
+
+export type getWhereResponse200 = {
+  data: WhereResponseDto;
+  status: 200;
+};
+
+export type getWhereResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type getWhereResponseSuccess = getWhereResponse200 & {
+  headers: Headers;
+};
+export type getWhereResponseError = getWhereResponse404 & {
+  headers: Headers;
+};
+
+export type getWhereResponse = getWhereResponseSuccess | getWhereResponseError;
+
+export const getGetWhereUrl = (id: string) => {
+  return `${getApiBaseUrl()}/wheres/${encodeURIComponent(String(id))}`;
+};
+
+/**
+ * @summary Get a Where by ID.
+ */
+export const getWhere = async (
+  id: string,
+  options?: RequestInit,
+): Promise<getWhereResponse> => {
+  const res = await fetch(getGetWhereUrl(id), {
+    ...options,
+    method: 'GET',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: getWhereResponse['data'] = body ? JSON.parse(body) : {};
+  return { data, status: res.status, headers: res.headers } as getWhereResponse;
+};
+
+export type updateWhereResponse200 = {
+  data: WhereResponseDto;
+  status: 200;
+};
+
+export type updateWhereResponse400 = {
+  data: void;
+  status: 400;
+};
+
+export type updateWhereResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type updateWhereResponseSuccess = updateWhereResponse200 & {
+  headers: Headers;
+};
+export type updateWhereResponseError = (
+  updateWhereResponse400 | updateWhereResponse404
+) & {
+  headers: Headers;
+};
+
+export type updateWhereResponse =
+  updateWhereResponseSuccess | updateWhereResponseError;
+
+export const getUpdateWhereUrl = (id: string) => {
+  return `${getApiBaseUrl()}/wheres/${encodeURIComponent(String(id))}`;
+};
+
+/**
+ * @summary Update a Where.
+ */
+export const updateWhere = async (
+  id: string,
+  updateWhereDto: UpdateWhereDto,
+  options?: RequestInit,
+): Promise<updateWhereResponse> => {
+  const getHeaders = (
+    h?: NonNullable<RequestInit['headers']>,
+  ): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(
+          h as Iterable<Iterable<string>>,
+          (entry) => Array.from(entry) as [string, string],
+        ),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<
+      string | readonly string[] | undefined
+    >(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+  const res = await fetch(getUpdateWhereUrl(id), {
+    ...options,
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/json',
+      ...getHeaders(options?.headers),
+    },
+    body: JSON.stringify(updateWhereDto),
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: updateWhereResponse['data'] = body ? JSON.parse(body) : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as updateWhereResponse;
+};
+
+export type deleteWhereResponse204 = {
+  data: void;
+  status: 204;
+};
+
+export type deleteWhereResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type deleteWhereResponseSuccess = deleteWhereResponse204 & {
+  headers: Headers;
+};
+export type deleteWhereResponseError = deleteWhereResponse404 & {
+  headers: Headers;
+};
+
+export type deleteWhereResponse =
+  deleteWhereResponseSuccess | deleteWhereResponseError;
+
+export const getDeleteWhereUrl = (id: string) => {
+  return `${getApiBaseUrl()}/wheres/${encodeURIComponent(String(id))}`;
+};
+
+/**
+ * @summary Delete a Where.
+ */
+export const deleteWhere = async (
+  id: string,
+  options?: RequestInit,
+): Promise<deleteWhereResponse> => {
+  const res = await fetch(getDeleteWhereUrl(id), {
+    ...options,
+    method: 'DELETE',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: deleteWhereResponse['data'] = body ? JSON.parse(body) : undefined;
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as deleteWhereResponse;
+};
+
+export type listWhereRelationsResponse200 = {
+  data: RelationshipResponseDto[];
+  status: 200;
+};
+
+export type listWhereRelationsResponse400 = {
+  data: void;
+  status: 400;
+};
+
+export type listWhereRelationsResponse404 = {
+  data: void;
+  status: 404;
+};
+
+export type listWhereRelationsResponseSuccess =
+  listWhereRelationsResponse200 & {
+    headers: Headers;
+  };
+export type listWhereRelationsResponseError = (
+  listWhereRelationsResponse400 | listWhereRelationsResponse404
+) & {
+  headers: Headers;
+};
+
+export type listWhereRelationsResponse =
+  listWhereRelationsResponseSuccess | listWhereRelationsResponseError;
+
+export const getListWhereRelationsUrl = (
+  id: string,
+  params?: ListWhereRelationsParams,
+) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value));
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0
+    ? `${getApiBaseUrl()}/wheres/${encodeURIComponent(String(id))}/relations?${stringifiedParams}`
+    : `${getApiBaseUrl()}/wheres/${encodeURIComponent(String(id))}/relations`;
+};
+
+/**
+ * @summary Query relationships associated with a Where.
+ */
+export const listWhereRelations = async (
+  id: string,
+  params?: ListWhereRelationsParams,
+  options?: RequestInit,
+): Promise<listWhereRelationsResponse> => {
+  const res = await fetch(getListWhereRelationsUrl(id, params), {
+    ...options,
+    method: 'GET',
+  });
+
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: listWhereRelationsResponse['data'] = body ? JSON.parse(body) : {};
+  return {
+    data,
+    status: res.status,
+    headers: res.headers,
+  } as listWhereRelationsResponse;
 };

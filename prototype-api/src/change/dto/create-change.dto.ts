@@ -1,9 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { NestedChangeItemDto } from '../../change-item/dto/nested-change-item.dto.js';
-import { NestedCommentDto } from '../../comment/dto/nested-comment.dto.js';
 import { NestedDecisionDto } from '../../decision/dto/nested-decision.dto.js';
 import { NestedMemberDto } from '../../member/dto/nested-member.dto.js';
-import { NestedReviewCommentDto } from '../../review-comment/dto/nested-review-comment.dto.js';
 
 export class CreateChangeDto {
   @ApiProperty({
@@ -90,11 +87,11 @@ export class CreateChangeDto {
   reason: string;
 
   @ApiProperty({
-    description:
-      'ChangeItem entities describing each proposed object-level operation in this change.',
-    type: () => [NestedChangeItemDto],
+    description: 'IDs of the change items describing the proposed operations.',
+    uniqueItems: true,
+    type: [String],
   })
-  changes: Array<NestedChangeItemDto>;
+  changeItemIds: Array<string>;
 
   @ApiPropertyOptional({
     description: 'Current decision about this change',
@@ -103,11 +100,11 @@ export class CreateChangeDto {
   decision?: NestedDecisionDto;
 
   @ApiPropertyOptional({
-    description:
-      'Recent Comment entities for this change, such as the first page of comments.',
-    type: () => [NestedCommentDto],
+    description: 'IDs of comments on this change.',
+    uniqueItems: true,
+    type: [String],
   })
-  comments?: Array<NestedCommentDto>;
+  commentIds?: Array<string>;
 
   @ApiPropertyOptional({
     description:
@@ -117,17 +114,18 @@ export class CreateChangeDto {
   commentsUrl?: string;
 
   @ApiPropertyOptional({
-    description:
-      'ReviewComment entities tied to changed objects, fields, records, or diff entries.',
-    type: () => [NestedReviewCommentDto],
+    description: 'IDs of review comments on this change.',
+    uniqueItems: true,
+    type: [String],
   })
-  reviewComments?: Array<NestedReviewCommentDto>;
+  reviewCommentIds?: Array<string>;
 
   @ApiProperty({
-    description: 'Member entities that authored or co-authored this change.',
-    type: () => [NestedMemberDto],
+    description: 'IDs of the members who authored this change.',
+    uniqueItems: true,
+    type: [String],
   })
-  authors: Array<NestedMemberDto>;
+  authorIds: Array<string>;
 
   @ApiProperty({
     description:
@@ -143,10 +141,12 @@ export class CreateChangeDto {
   mainAuthor: NestedMemberDto;
 
   @ApiPropertyOptional({
-    description: 'Member entities requested or assigned to review this change.',
-    type: () => [NestedMemberDto],
+    description:
+      'IDs of the members requested or assigned to review this change.',
+    uniqueItems: true,
+    type: [String],
   })
-  reviewers?: Array<NestedMemberDto>;
+  reviewerIds?: Array<string>;
 
   @ApiProperty({
     description: 'Lifecycle status of the change.',

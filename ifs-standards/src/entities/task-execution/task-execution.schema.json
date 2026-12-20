@@ -31,6 +31,20 @@
       "items": { "type": "string", "x-ifs-id": true, "pattern": "^(Member|Intelligence|Group|Organization)/[^/\\s]+$" },
       "description": "IDs of the members, intelligences, groups, or organizations performing the task."
     },
+    "performers": {
+      "type": "array",
+      "readOnly": true,
+      "x-ifs-expands": "performerIds",
+      "description": "Expanded entities referenced by performerIds.",
+      "items": {
+        "oneOf": [
+          { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/member.schema.json" },
+          { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/intelligence.schema.json" },
+          { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/group.schema.json" },
+          { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/organization.schema.json" }
+        ]
+      }
+    },
     "status": {
       "type": "string",
       "enum": ["pending", "in-progress", "completed", "failed"],

@@ -38,25 +38,57 @@
       "$ref": "https://ifs-standards.org/v0.1/schemas/entities/decision.schema.json",
       "description": "Current outcome of the decision, if the decision has produced an outcome at least once."
     },
+    "eligibleMemberIds": {
+      "type": "array",
+      "items": { "type": "string", "x-ifs-id": true, "pattern": "^Member/[^/\\s]+$" },
+      "description": "IDs of members eligible to participate in this decision.",
+      "uniqueItems": true
+    },
     "eligibleMembers": {
       "type": "array",
-      "items": { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/member.schema.json" },
-      "description": "Member entities eligible to participate in this decision."
+      "readOnly": true,
+      "x-ifs-expands": "eligibleMemberIds",
+      "description": "Member entities eligible to participate in this decision.",
+      "items": { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/member.schema.json" }
+    },
+    "affectedMemberIds": {
+      "type": "array",
+      "items": { "type": "string", "x-ifs-id": true, "pattern": "^Member/[^/\\s]+$" },
+      "description": "IDs of members affected under the IFS scope rule.",
+      "uniqueItems": true
     },
     "affectedMembers": {
       "type": "array",
-      "items": { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/member.schema.json" },
-      "description": "Member entities affected by this decision under the IFS scope rule."
+      "readOnly": true,
+      "x-ifs-expands": "affectedMemberIds",
+      "description": "Member entities affected by this decision under the IFS scope rule.",
+      "items": { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/member.schema.json" }
+    },
+    "voteIds": {
+      "type": "array",
+      "items": { "type": "string", "x-ifs-id": true, "pattern": "^Vote/[^/\\s]+$" },
+      "description": "IDs of votes cast directly or by delegates.",
+      "uniqueItems": true
     },
     "votes": {
       "type": "array",
-      "items": { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/vote.schema.json" },
-      "description": "Vote entities cast directly by members or by delegates acting on their behalf."
+      "readOnly": true,
+      "x-ifs-expands": "voteIds",
+      "description": "Vote entities cast directly by members or by delegates acting on their behalf.",
+      "items": { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/vote.schema.json" }
+    },
+    "ruleIds": {
+      "type": "array",
+      "items": { "type": "string", "x-ifs-id": true, "pattern": "^Rule/[^/\\s]+$" },
+      "description": "IDs of the rules governing this decision.",
+      "uniqueItems": true
     },
     "rules": {
       "type": "array",
-      "items": { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/rule.schema.json" },
-      "description": "Rule entities that govern eligibility, delegation, quorum, thresholds, timing, or outcome calculation for this decision."
+      "readOnly": true,
+      "x-ifs-expands": "ruleIds",
+      "description": "Expanded entities referenced by ruleIds.",
+      "items": { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/rule.schema.json" }
     },
     "eligibleMemberCount": {
       "type": "integer",
@@ -117,9 +149,9 @@
   "required": [
     "subject",
     "state",
-    "eligibleMembers",
-    "affectedMembers",
-    "votes",
+    "eligibleMemberIds",
+    "affectedMemberIds",
+    "voteIds",
     "eligibleMemberCount",
     "affectedMemberCount",
     "voteCount",

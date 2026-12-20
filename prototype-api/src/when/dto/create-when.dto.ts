@@ -1,6 +1,4 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { NestedOccurrenceDto } from '../../occurrence/dto/nested-occurrence.dto.js';
-import { NestedRecurrenceDto } from '../../recurrence/dto/nested-recurrence.dto.js';
 
 export class CreateWhenDto {
   @ApiProperty({
@@ -79,17 +77,18 @@ export class CreateWhenDto {
   duration: string;
 
   @ApiProperty({
-    description:
-      'Occurrence entities defining individual scheduled event times.',
-    type: () => [NestedOccurrenceDto],
+    description: 'IDs of individual scheduled occurrences.',
+    uniqueItems: true,
+    type: [String],
   })
-  occurrences: Array<NestedOccurrenceDto>;
+  occurrenceIds: Array<string>;
 
   @ApiProperty({
-    description: 'Recurrence entities defining repeating event schedules.',
-    type: () => [NestedRecurrenceDto],
+    description: 'IDs of repeating schedules.',
+    uniqueItems: true,
+    type: [String],
   })
-  recurrences: Array<NestedRecurrenceDto>;
+  recurrenceIds: Array<string>;
 
   [key: string]: unknown;
 }

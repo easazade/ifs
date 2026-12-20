@@ -65,12 +65,14 @@ export class PermissionResponseDto {
 
   @ApiProperty({
     description: 'ID list of actions that this permission allows',
+    uniqueItems: true,
     type: [String],
   })
   actionIds: Array<string>;
 
   @ApiPropertyOptional({
-    description: 'List of actions that this permission allows',
+    description: 'Expanded entities referenced by actionIds.',
+    readOnly: true,
     type: () => [ActionResponseDto],
   })
   actions?: Array<ActionResponseDto | { id: string }>;

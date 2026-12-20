@@ -193,32 +193,39 @@ function readEntityRelations(modelName, schema) {
     throw new Error(`Entity relations metadata for ${modelName} is invalid.`);
   }
 
+  // A polymorphic expansion has no single nested storage table.
   const seen = new Set();
-  return relations.map(({ property }) => {
-    if (seen.has(property)) {
-      throw new Error(
-        `Entity relations metadata for ${modelName} contains duplicate property ${property}.`,
-      );
-    }
-    seen.add(property);
+  return relations
+    .filter(({ property }) => {
+      const field = schema.properties?.[property];
+      return !(field?.['x-ifs-expands'] && field.items?.oneOf);
+    })
+    .map(({ property }) => {
+      if (seen.has(property)) {
+        throw new Error(
+          `Entity relations metadata for ${modelName} contains duplicate property ${property}.`,
+        );
+      }
+      seen.add(property);
 
-    const propertySchema = schema.properties?.[property];
-    if (!propertySchema) {
-      throw new Error(
-        `Entity relations metadata for ${modelName} references missing property ${property}.`,
-      );
-    }
+      const propertySchema = schema.properties?.[property];
+      if (!propertySchema) {
+        throw new Error(
+          `Entity relations metadata for ${modelName} references missing property ${property}.`,
+        );
+      }
 
-    const ref = propertySchema.$ref ?? propertySchema.items?.$ref;
-    if (!ref) throw new Error(`Relation ${property} has no entity reference.`);
-    const target = ref.split('/').pop().replace('.schema.json', '');
-    return {
-      property,
-      table: target.replaceAll('-', '_'),
-      isArray: propertySchema.type === 'array',
-      readOnly: propertySchema.readOnly === true,
-    };
-  });
+      const ref = propertySchema.$ref ?? propertySchema.items?.$ref;
+      if (!ref)
+        throw new Error(`Relation ${property} has no entity reference.`);
+      const target = ref.split('/').pop().replace('.schema.json', '');
+      return {
+        property,
+        table: target.replaceAll('-', '_'),
+        isArray: propertySchema.type === 'array',
+        readOnly: propertySchema.readOnly === true,
+      };
+    });
 }
 
 function renderService(entityName, modelName, relations, entityType) {
@@ -491,7 +498,12 @@ export function generateService(entityInput, options = {}) {
       nestedRelations[table] = Object.entries(schema.properties ?? {}).flatMap(
         ([property, definition]) => {
           const ref = definition.$ref ?? definition.items?.$ref;
-          if (!ref || ref.startsWith('#')) return [];
+          if (
+            !ref ||
+            ref.startsWith('#') ||
+            isAbstractEntity(canonicalSchemas.get(ref) ?? {})
+          )
+            return [];
           const target = ref.split('/').pop().replace('.schema.json', '');
           return [
             {

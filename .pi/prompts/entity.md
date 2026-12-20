@@ -41,14 +41,25 @@ Use only existing `*.schema.json` files in `ifs-standards/src/entities/` as styl
 
 - Do not introduce inline object subschemas for property values or array items. This includes anonymous objects, configuration bags, and maps keyed by dynamic names. Do not hide these shapes behind local `$defs`, composition, or JSON-encoded strings. Inline objects lose field-level DTO typing, and some map constraints such as `propertyNames` break OpenAPI generation.
 - Flatten simple groups into top-level scalar fields or arrays of scalars. For example, use `periodStart` and `periodEnd` instead of `period.start` and `period.end`.
-- For repeated structured records or independently identifiable concepts, reuse or propose a separate concrete entity. Use a direct entity `$ref`, `items.$ref`, or typed `Id`/`Ids` fields as appropriate. For example, use `AssessmentWeight` records with `metricId` and `weight` instead of a metric-keyed map.
+- For repeated structured records or independently identifiable concepts, reuse or propose a separate concrete entity. Use a direct entity `$ref` or typed `Id` for a single relation and paired fields for an entity collection (see below). For example, use `AssessmentWeight` records with `metricId` and `weight` instead of a metric-keyed map.
 - This restriction concerns the shape of field values, not the root entity object, inherited `allOf`, or conditional validation of flat fields. Preserve unrelated existing fields on updates.
+
+## Paired fields for entity collections
+
+Every named list of related entities must have two fields representing **one relation**, even if the user names only one field or declines inference. This applies to both references and composed child entities, not single relations or primitive lists such as URLs, labels, or coordinates.
+
+- **`<singular>Ids`** (e.g. `performerIds`): the authoritative, writable array of unique ID strings. Set `uniqueItems: true` on the array and `type: "string"`, `x-ifs-id: true`, and the appropriate ID `pattern` on `items`. Apply the relation's requiredness (including conditional requirements) and cardinality constraints to this field. An optional relation does not require an ID array.
+- **`<plural>`** (e.g. `performers`): the optional expanded array of corresponding entities. Set `readOnly: true` on the array and never require it. Derive it from the IDs, not from a second writable or independently persisted list. JSON Schema alone cannot enforce synchronization or prevent writes.
+- On each expanded array set `"x-ifs-expands"` to the sibling ID field name (e.g. `"x-ifs-expands": "performerIds"`). The ID item pattern is the source of truth for allowed types. `pnpm --filter ifs-standards entities` derives expanded `items` from it; do not maintain the reference list manually.
+- **Keep entity collections open unless the relation requires specific types.** Use the standard any-entity ID pattern for open collections such as `Measurement.sourceIds`. The generator uses a single `items.$ref` to the shared `Entity` schema to validate common fields, not as a concrete relationship endpoint. Never enumerate all known types for an open collection.
+- Restrict the ID pattern only when the user or domain requires it. One specific type generates `items.$ref` (e.g. `voteIds` targets `Vote`). A necessary allowlist generates `items.oneOf`, allowing mixed lists (e.g. `TaskExecution.performerIds` accepts `Member`, `Intelligence`, `Group`, and `Organization`). Do not infer an exhaustive list from examples or relax existing constraints without approval.
+- On updates, check the target schema for incomplete pairs. Include required migrations in the questionnaire and get approval before changing existing writable fields, requiredness, or validation constraints. Do not migrate unrelated schemas.
 
 ## Connection modeling and Relationship approval
 
 Classify each connection by its meaning, not by the number of possible relationships between the two entity types:
 
-- **Fixed-purpose connection:** the meaning is defined by a named schema field. Use composition, an entity `$ref`, or an `Id`/`Ids` field as appropriate; do not introduce a generic `Relationship` object. Examples: `Change.changes` connects change items, `Comment.subjectId` identifies what a comment is about, and `Comment.authorId` identifies its author. These are modeling examples, not instructions to add fields automatically.
+- **Fixed-purpose connection:** the meaning is defined by a named schema field. Use a named single reference or paired collection fields as appropriate; do not introduce a generic `Relationship` object. Examples: `Change.changeItemIds` / `Change.changeItems` connects change items, `Comment.subjectId` identifies what a comment is about, and `Comment.authorId` identifies its author. These are modeling examples, not instructions to add fields automatically.
 - **Variable-purpose connection:** the meaning is selected for each association through a `RelationshipType`. Consider a `Relationship` object when, for example, a member may reside in, work in, or represent a place. Having many possible connections between the same entity types does not make every connection generic: `Organization.createdById` is still a fixed-purpose reference.
 - **Specialized connection:** when the connection carries specific domain data or rules, prefer a dedicated entity such as `Delegation` or `Vote`, with named references, rather than reducing it to a generic `Relationship`.
 
@@ -78,7 +89,7 @@ Important interaction rules:
 
 ### Step 1: First response questionnaire
 
-First check whether `ifs-standards/src/entities/<kebab-case-entity-name>/<kebab-case-entity-name>.schema.json` exists.
+First search recursively under `ifs-standards/src/entities/` for `<kebab-case-entity-name>.schema.json`. Generation may nest entity folders under their sole owner. Update an existing schema in place rather than creating a duplicate.
 
 If it does not exist, briefly restate what you understand about the entity from the name and specification, then ask this numbered creation questionnaire, append any specific `Relationship` recommendations and approval questions, and wait:
 
@@ -119,7 +130,7 @@ After the user answers:
 6. Treat each concrete entity schema as one database object type; abstract `Entity` is not a database object type. If a property represents a relation to another database object/entity type, reference that entity type with `$ref`; do not embed the related object's shape inside the current entity schema.
 7. If the referenced entity exists, use a JSON Schema `$ref` to that entity schema `$id`. If the referenced entity does not exist, create a basic schema for it under `ifs-standards/src/entities/<kebab-case-related-entity>/<kebab-case-related-entity>.schema.json` and then `$ref` it. The basic related-entity schema must compose `Entity` and add concrete refinements; add other fields only when supplied or approved.
 8. Apply the flat entity fields rule to requested and inferred properties, including configuration data. If the intended flat fields or related entity are unclear, propose alternatives in the numbered questionnaire before writing.
-9. If entity-object relation vs ID-string intent is ambiguous, ask a concise follow-up before writing files.
+9. For entity collections, plan both fields together. For a single relation, ask a concise follow-up if entity-object vs ID-string intent is ambiguous.
 10. If the user answered `yes` to inference:
 
 - Think through the entity in the IFS context.
@@ -132,7 +143,7 @@ After the user answers:
 
 11. If the user answered `no` to inference:
 
-- Use only inherited base fields and explicitly selected properties. Refine `id` and `entityType` only for concrete entities.
+- Use only inherited base fields and explicitly selected properties, including both fields for each selected entity collection. Refine `id` and `entityType` only for concrete entities.
 
 12. If the user approved immediate creation/update and explicitly approved every proposed `Relationship` modeling choice, create or update the schema file(s). If a proposed `Relationship` choice is still pending, ask for that approval and wait before writing files.
 13. If the user did not approve immediate creation/update, show the final property plan and ask for approval.
@@ -169,7 +180,7 @@ Build entity schema `$id` values from `entitySchemaRoute` plus `<kebab-case-enti
 - `Entity` is abstract (`x-ifs-abstract: true`), with a generic ID pattern and no fixed discriminator; never generate a resource/table for it or edit it unless requested.
 - Convert collected properties into valid JSON Schema `properties`.
 - For entity-object references, prefer absolute `$ref` values matching schema `$id`, not relative file paths. Example: `"$ref": "https://ifs-standards.org/v0.1/schemas/entities/permission.schema.json"`.
-- For `array<EntityName>` or plural entity-object properties, put the `$ref` inside `items`. Example: `"permissions": { "type": "array", "items": { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/permission.schema.json" } }`.
+- For entity collections, follow the paired fields rule above. Before generation, verify both fields, their requiredness, read-only status, and `x-ifs-expands` pairing. After generation, check that expanded item references match the ID target types.
 - For single entity-object properties, use direct `$ref`. Example: `"owner": { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/member.schema.json" }`.
 - Mark locally defined ID string schemas with `"x-ifs-id": true`; inherited `basedOn` already carries this metadata. For ID arrays, put the marker on the string schema in `items`, not on the array.
 - Define every ID's standard JSON Schema `pattern` using the JSON-escaped examples below:

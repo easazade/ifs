@@ -53,10 +53,20 @@ function readSchema(path) {
     properties: Object.fromEntries(
       Object.entries(schema.properties).map(([name, property]) => [
         name,
-        resolveLocalRefs(property, schema),
+        resolveExpansion(resolveLocalRefs(property, schema)),
       ]),
     ),
   };
+}
+
+// An open expansion describes shared fields, not a dependency on an abstract DTO.
+function resolveExpansion(property) {
+  if (!property['x-ifs-expands'] || !property.items?.$ref) return property;
+  const target = readEntitySchema(
+    schemaFor(basename(property.items.$ref, '.schema.json')),
+    entitiesRoot,
+  );
+  return isAbstractEntity(target) ? { ...property, items: target } : property;
 }
 
 function relation(property) {
@@ -75,6 +85,16 @@ function relation(property) {
 }
 
 function propertyType(property, write = false) {
+  if (isAbstractEntity(property)) {
+    const fields = Object.entries(property.properties).map(
+      ([name, field]) =>
+        `${name}${property.required?.includes(name) ? '' : '?'}: ${propertyType(field)}`,
+    );
+    return `{ ${fields.join('; ')}; [key: string]: unknown }`;
+  }
+  if (property['x-ifs-expands'] && property.items?.oneOf) {
+    return `Array<${property.items.oneOf.map((branch) => propertyType(branch, write)).join(' | ')}>`;
+  }
   const related = relation(property);
   const relatedClass =
     related &&
@@ -95,6 +115,9 @@ function propertyType(property, write = false) {
 }
 
 function itemSchema(property) {
+  if (property.$ref) {
+    return { $ref: `#/components/schemas/${relation(property).className}` };
+  }
   const [type] = types(property);
   const result = type ? { type } : {};
   for (const key of [
@@ -190,6 +213,14 @@ function decorator(property, required, write = false) {
   return `@${required ? 'ApiProperty' : 'ApiPropertyOptional'}({ ${options.join(', ')} })`;
 }
 
+function relationFields(properties) {
+  return properties.flatMap((property) =>
+    property['x-ifs-expands'] && property.items?.oneOf
+      ? property.items.oneOf
+      : [property],
+  );
+}
+
 function renderClass(
   className,
   entity,
@@ -206,7 +237,7 @@ function renderClass(
     ),
   ];
   const imports = new Map();
-  for (const [, property] of properties) {
+  for (const property of relationFields(properties.map(([, value]) => value))) {
     const related = relation(property);
     if (!related) continue;
     const relatedClass = write ? related.writeClassName : related.className;
@@ -252,7 +283,7 @@ export function generateDto(input, options = {}) {
   const modelName = pascalCase(schema.title);
   const dtoDir = join(apiRoot, 'src', entity, 'dto');
   // Verify dependencies before writing; generation order supplies related DTOs.
-  const missing = Object.values(schema.properties)
+  const missing = relationFields(Object.values(schema.properties))
     .map(relation)
     .filter(
       (related) =>

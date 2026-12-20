@@ -82,7 +82,16 @@ export class PlaceResponseDto {
 
   @ApiPropertyOptional({
     description:
+      'IDs of roles with responsibilities or authority regarding this place.',
+    uniqueItems: true,
+    type: [String],
+  })
+  roleIds?: Array<string>;
+
+  @ApiPropertyOptional({
+    description:
       'Role entities held by parties with responsibilities or authority regarding this place, such as stewardship, protection, management, improvement, construction, promotion, etc.',
+    readOnly: true,
     type: () => [RoleResponseDto],
   })
   roles?: Array<RoleResponseDto | { id: string }>;

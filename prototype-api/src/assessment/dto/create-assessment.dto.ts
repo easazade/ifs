@@ -1,6 +1,4 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { NestedAssessmentRuleDto } from '../../assessment-rule/dto/nested-assessment-rule.dto.js';
-import { NestedAssessmentWeightDto } from '../../assessment-weight/dto/nested-assessment-weight.dto.js';
 
 export class CreateAssessmentDto {
   @ApiProperty({
@@ -73,6 +71,7 @@ export class CreateAssessmentDto {
   @ApiProperty({
     description: 'IDs of the metrics required for evaluation.',
     minItems: 1,
+    uniqueItems: true,
     type: [String],
   })
   metricIds: Array<string>;
@@ -84,18 +83,20 @@ export class CreateAssessmentDto {
   methodType: 'threshold' | 'range' | 'weighted' | 'formula';
 
   @ApiPropertyOptional({
-    description: 'Comparisons required for threshold and range assessments.',
+    description: 'IDs of comparisons for threshold and range assessments.',
     minItems: 1,
-    type: () => [NestedAssessmentRuleDto],
+    uniqueItems: true,
+    type: [String],
   })
-  rules?: Array<NestedAssessmentRuleDto>;
+  ruleIds?: Array<string>;
 
   @ApiPropertyOptional({
-    description: 'Metric weights required for weighted assessments.',
+    description: 'IDs of metric weights for a weighted assessment.',
     minItems: 1,
-    type: () => [NestedAssessmentWeightDto],
+    uniqueItems: true,
+    type: [String],
   })
-  weights?: Array<NestedAssessmentWeightDto>;
+  weightIds?: Array<string>;
 
   @ApiPropertyOptional({
     description: 'Expression required for formula assessments.',

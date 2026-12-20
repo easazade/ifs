@@ -13,19 +13,19 @@ const relations = [
     property: 'authors',
     table: 'member',
     isArray: true,
-    readOnly: false,
+    readOnly: true,
   },
   {
-    property: 'changes',
+    property: 'changeItems',
     table: 'change_item',
     isArray: true,
-    readOnly: false,
+    readOnly: true,
   },
   {
     property: 'comments',
     table: 'comment',
     isArray: true,
-    readOnly: false,
+    readOnly: true,
   },
   {
     property: 'decision',
@@ -43,13 +43,13 @@ const relations = [
     property: 'reviewComments',
     table: 'review_comment',
     isArray: true,
-    readOnly: false,
+    readOnly: true,
   },
   {
     property: 'reviewers',
     table: 'member',
     isArray: true,
-    readOnly: false,
+    readOnly: true,
   },
 ] as const;
 

@@ -97,6 +97,14 @@ import {
   type CreateFunctionDto,
   type UpdateFunctionDto,
   type FunctionResponseDto,
+  createFunctionExecution,
+  deleteFunctionExecution,
+  getFunctionExecution,
+  listFunctionExecutions,
+  updateFunctionExecution,
+  type CreateFunctionExecutionDto,
+  type UpdateFunctionExecutionDto,
+  type FunctionExecutionResponseDto,
   createGeographicArea,
   deleteGeographicArea,
   getGeographicArea,
@@ -297,6 +305,22 @@ import {
   type CreateScopeDto,
   type UpdateScopeDto,
   type ScopeResponseDto,
+  createTask,
+  deleteTask,
+  getTask,
+  listTasks,
+  updateTask,
+  type CreateTaskDto,
+  type UpdateTaskDto,
+  type TaskResponseDto,
+  createTaskExecution,
+  deleteTaskExecution,
+  getTaskExecution,
+  listTaskExecutions,
+  updateTaskExecution,
+  type CreateTaskExecutionDto,
+  type UpdateTaskExecutionDto,
+  type TaskExecutionResponseDto,
   createVote,
   deleteVote,
   getVote,
@@ -313,6 +337,14 @@ import {
   type CreateWhenDto,
   type UpdateWhenDto,
   type WhenResponseDto,
+  createWhere,
+  deleteWhere,
+  getWhere,
+  listWheres,
+  updateWhere,
+  type CreateWhereDto,
+  type UpdateWhereDto,
+  type WhereResponseDto,
 } from "prototype-client";
 
 export class Api {
@@ -615,6 +647,30 @@ export class Api {
 
   async deleteFunction(id: string): Promise<void> {
     await deleteFunction(id);
+  }
+
+  async createFunctionExecution(input: CreateFunctionExecutionDto): Promise<FunctionExecutionResponseDto | void> {
+    const response = await createFunctionExecution(input);
+    return response.data;
+  }
+
+  async listFunctionExecutions(): Promise<FunctionExecutionResponseDto[]> {
+    const response = await listFunctionExecutions();
+    return response.data;
+  }
+
+  async getFunctionExecution(id: string): Promise<FunctionExecutionResponseDto | void> {
+    const response = await getFunctionExecution(id);
+    return response.data;
+  }
+
+  async updateFunctionExecution(id: string, input: UpdateFunctionExecutionDto): Promise<FunctionExecutionResponseDto | void> {
+    const response = await updateFunctionExecution(id, input);
+    return response.data;
+  }
+
+  async deleteFunctionExecution(id: string): Promise<void> {
+    await deleteFunctionExecution(id);
   }
 
   async createGeographicArea(input: CreateGeographicAreaDto): Promise<GeographicAreaResponseDto | void> {
@@ -1217,6 +1273,54 @@ export class Api {
     await deleteScope(id);
   }
 
+  async createTask(input: CreateTaskDto): Promise<TaskResponseDto | void> {
+    const response = await createTask(input);
+    return response.data;
+  }
+
+  async listTasks(): Promise<TaskResponseDto[]> {
+    const response = await listTasks();
+    return response.data;
+  }
+
+  async getTask(id: string): Promise<TaskResponseDto | void> {
+    const response = await getTask(id);
+    return response.data;
+  }
+
+  async updateTask(id: string, input: UpdateTaskDto): Promise<TaskResponseDto | void> {
+    const response = await updateTask(id, input);
+    return response.data;
+  }
+
+  async deleteTask(id: string): Promise<void> {
+    await deleteTask(id);
+  }
+
+  async createTaskExecution(input: CreateTaskExecutionDto): Promise<TaskExecutionResponseDto | void> {
+    const response = await createTaskExecution(input);
+    return response.data;
+  }
+
+  async listTaskExecutions(): Promise<TaskExecutionResponseDto[]> {
+    const response = await listTaskExecutions();
+    return response.data;
+  }
+
+  async getTaskExecution(id: string): Promise<TaskExecutionResponseDto | void> {
+    const response = await getTaskExecution(id);
+    return response.data;
+  }
+
+  async updateTaskExecution(id: string, input: UpdateTaskExecutionDto): Promise<TaskExecutionResponseDto | void> {
+    const response = await updateTaskExecution(id, input);
+    return response.data;
+  }
+
+  async deleteTaskExecution(id: string): Promise<void> {
+    await deleteTaskExecution(id);
+  }
+
   async createVote(input: CreateVoteDto): Promise<VoteResponseDto | void> {
     const response = await createVote(input);
     return response.data;
@@ -1263,5 +1367,29 @@ export class Api {
 
   async deleteWhen(id: string): Promise<void> {
     await deleteWhen(id);
+  }
+
+  async createWhere(input: CreateWhereDto): Promise<WhereResponseDto | void> {
+    const response = await createWhere(input);
+    return response.data;
+  }
+
+  async listWheres(): Promise<WhereResponseDto[]> {
+    const response = await listWheres();
+    return response.data;
+  }
+
+  async getWhere(id: string): Promise<WhereResponseDto | void> {
+    const response = await getWhere(id);
+    return response.data;
+  }
+
+  async updateWhere(id: string, input: UpdateWhereDto): Promise<WhereResponseDto | void> {
+    const response = await updateWhere(id, input);
+    return response.data;
+  }
+
+  async deleteWhere(id: string): Promise<void> {
+    await deleteWhere(id);
   }
 }

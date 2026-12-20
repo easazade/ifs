@@ -13,13 +13,13 @@ const relations = [
     property: 'occurrences',
     table: 'occurrence',
     isArray: true,
-    readOnly: false,
+    readOnly: true,
   },
   {
     property: 'recurrences',
     table: 'recurrence',
     isArray: true,
-    readOnly: false,
+    readOnly: true,
   },
 ] as const;
 

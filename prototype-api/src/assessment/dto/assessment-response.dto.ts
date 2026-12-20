@@ -1,6 +1,7 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { AssessmentRuleResponseDto } from '../../assessment-rule/dto/assessment-rule-response.dto.js';
 import { AssessmentWeightResponseDto } from '../../assessment-weight/dto/assessment-weight-response.dto.js';
+import { MetricResponseDto } from '../../metric/dto/metric-response.dto.js';
 
 export class AssessmentResponseDto {
   @ApiProperty({
@@ -73,9 +74,17 @@ export class AssessmentResponseDto {
   @ApiProperty({
     description: 'IDs of the metrics required for evaluation.',
     minItems: 1,
+    uniqueItems: true,
     type: [String],
   })
   metricIds: Array<string>;
+
+  @ApiPropertyOptional({
+    description: 'Expanded entities referenced by metricIds.',
+    readOnly: true,
+    type: () => [MetricResponseDto],
+  })
+  metrics?: Array<MetricResponseDto | { id: string }>;
 
   @ApiProperty({
     description: 'How the measurement values are evaluated.',
@@ -84,15 +93,31 @@ export class AssessmentResponseDto {
   methodType: 'threshold' | 'range' | 'weighted' | 'formula';
 
   @ApiPropertyOptional({
-    description: 'Comparisons required for threshold and range assessments.',
+    description: 'IDs of comparisons for threshold and range assessments.',
     minItems: 1,
+    uniqueItems: true,
+    type: [String],
+  })
+  ruleIds?: Array<string>;
+
+  @ApiPropertyOptional({
+    description: 'Expanded entities referenced by ruleIds.',
+    readOnly: true,
     type: () => [AssessmentRuleResponseDto],
   })
   rules?: Array<AssessmentRuleResponseDto | { id: string }>;
 
   @ApiPropertyOptional({
-    description: 'Metric weights required for weighted assessments.',
+    description: 'IDs of metric weights for a weighted assessment.',
     minItems: 1,
+    uniqueItems: true,
+    type: [String],
+  })
+  weightIds?: Array<string>;
+
+  @ApiPropertyOptional({
+    description: 'Expanded entities referenced by weightIds.',
+    readOnly: true,
     type: () => [AssessmentWeightResponseDto],
   })
   weights?: Array<AssessmentWeightResponseDto | { id: string }>;

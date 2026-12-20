@@ -67,24 +67,18 @@ export class NestedMetricDto {
 
   @ApiPropertyOptional({
     description:
-      'Component metrics. Required for composite measurements; nonempty when supplied.',
+      'IDs of component metrics. Required for composite measurements.',
     minItems: 1,
-    type: () => [NestedMetricDto],
+    uniqueItems: true,
+    type: [String],
   })
-  compositionItems?: Array<NestedMetricDto>;
+  compositionItemIds?: Array<string>;
 
   @ApiPropertyOptional({
     description: 'Method used to measure this metric.',
     type: () => NestedMeasurementMethodDto,
   })
   measurementMethod?: NestedMeasurementMethodDto;
-
-  @ApiPropertyOptional({
-    description:
-      'IDs of entities to which this metric applies, in EntityType/ID form.',
-    type: [String],
-  })
-  applicableEntityIds?: Array<string>;
 
   [key: string]: unknown;
 }

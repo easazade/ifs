@@ -105,6 +105,7 @@ export class NestedMeasurementDto {
   @ApiPropertyOptional({
     description:
       'IDs of observations or other entities supporting this measurement.',
+    uniqueItems: true,
     type: [String],
   })
   sourceIds?: Array<string>;

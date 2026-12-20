@@ -53,22 +53,25 @@ export class NestedFunctionDto {
   labelCodes?: Array<string>;
 
   @ApiPropertyOptional({
-    description: 'Human-readable name of the operation.',
+    description: 'Human-readable name of the function.',
     minLength: 1,
   })
   name?: string;
 
-  @ApiPropertyOptional({ description: 'Work to be performed.', minLength: 1 })
+  @ApiPropertyOptional({
+    description: 'Computation performed by the function.',
+    minLength: 1,
+  })
   description?: string;
 
   @ApiPropertyOptional({
-    description: 'Result the operation is intended to achieve.',
+    description: 'Result the function is intended to achieve.',
     minLength: 1,
   })
   intendedOutcome?: string;
 
   @ApiPropertyOptional({
-    description: 'Schedule for performing the operation.',
+    description: 'Schedule for running the function.',
     type: () => NestedWhenDto,
   })
   when?: NestedWhenDto;

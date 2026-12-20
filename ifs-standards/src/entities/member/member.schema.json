@@ -18,18 +18,35 @@
       "description": "Entity type discriminator. Always \"Member\" for Member entities."
     },
     "name": { "type": "string", "description": "Human-readable name of the member." },
+    "roleIds": {
+      "type": "array",
+      "items": { "type": "string", "x-ifs-id": true, "pattern": "^Role/[^/\\s]+$" },
+      "description": "IDs of roles held by this member.",
+      "uniqueItems": true
+    },
     "roles": {
       "type": "array",
-      "items": { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/role.schema.json" },
-      "readOnly": true
+      "readOnly": true,
+      "x-ifs-expands": "roleIds",
+      "description": "Expanded entities referenced by roleIds.",
+      "items": { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/role.schema.json" }
+    },
+    "permissionIds": {
+      "type": "array",
+      "items": { "type": "string", "x-ifs-id": true, "pattern": "^Permission/[^/\\s]+$" },
+      "description": "IDs of permissions granted to this member.",
+      "uniqueItems": true
     },
     "permissions": {
       "type": "array",
+      "readOnly": true,
+      "x-ifs-expands": "permissionIds",
+      "description": "Expanded entities referenced by permissionIds.",
       "items": { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/permission.schema.json" }
     },
     "isOwner": { "type": "boolean", "description": "Whether this member is considered an owner of the system." }
   },
-  "required": ["name", "roles", "permissions", "isOwner", "updatedAt"],
+  "required": ["name", "roleIds", "permissionIds", "isOwner", "updatedAt"],
   "x-ifs-relationships": [
     { "relationshipTypeId": "RelationshipType/ifs.employed-by", "endpoint": "source" },
     { "relationshipTypeId": "RelationshipType/ifs.employed-by", "endpoint": "target" },
