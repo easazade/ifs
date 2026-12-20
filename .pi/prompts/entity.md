@@ -16,7 +16,7 @@ ${@:2}
 This prompt manages IFS Standards entities only, not entities in other workspace packages.
 
 - Locate the monorepo root containing `pnpm-workspace.yaml` and `ifs-standards/package.json`. All repository paths below are relative to that root, not the prompt directory or the current working directory.
-- Read and follow root `AGENTS.md` and any applicable package-local instructions before inspecting schemas or asking the questionnaire.
+- Read and follow root `AGENTS.md` and any applicable package-local instructions before inspecting schemas.
 - Keep all schema creation, updates, and style-reference lookups inside `ifs-standards/src/entities/`.
 - Run the generation command from the monorepo root. If the current working directory differs, explicitly set the command's working directory or change to the monorepo root first.
 
@@ -46,27 +46,31 @@ Use only existing `*.schema.json` files in `ifs-standards/src/entities/` as styl
 
 ## Paired fields for entity collections
 
-Every named list of related entities must have two fields representing **one relation**, even if the user names only one field or declines inference. This applies to both references and composed child entities, not single relations or primitive lists such as URLs, labels, or coordinates.
+First apply the connection modeling rules below. Only collections modeled directly on the entity need paired fields. For those collections, define two fields representing **one relation**, even if the user names only one field or declines inference. Do not add a parallel pair for an association modeled through `Relationship`. This applies to both references and composed child entities, not single relations or primitive lists such as URLs, labels, or coordinates.
 
 - **`<singular>Ids`** (e.g. `performerIds`): the authoritative, writable array of unique ID strings. Set `uniqueItems: true` on the array and `type: "string"`, `x-ifs-id: true`, and the appropriate ID `pattern` on `items`. Apply the relation's requiredness (including conditional requirements) and cardinality constraints to this field. An optional relation does not require an ID array.
 - **`<plural>`** (e.g. `performers`): the optional expanded array of corresponding entities. Set `readOnly: true` on the array and never require it. Derive it from the IDs, not from a second writable or independently persisted list. JSON Schema alone cannot enforce synchronization or prevent writes.
 - On each expanded array set `"x-ifs-expands"` to the sibling ID field name (e.g. `"x-ifs-expands": "performerIds"`). The ID item pattern is the source of truth for allowed types. `pnpm --filter ifs-standards entities` derives expanded `items` from it; do not maintain the reference list manually.
 - **Keep entity collections open unless the relation requires specific types.** Use the standard any-entity ID pattern for open collections such as `Measurement.sourceIds`. The generator uses a single `items.$ref` to the shared `Entity` schema to validate common fields, not as a concrete relationship endpoint. Never enumerate all known types for an open collection.
 - Restrict the ID pattern only when the user or domain requires it. One specific type generates `items.$ref` (e.g. `voteIds` targets `Vote`). A necessary allowlist generates `items.oneOf`, allowing mixed lists (e.g. `TaskExecution.performerIds` accepts `Member`, `Intelligence`, `Group`, and `Organization`). Do not infer an exhaustive list from examples or relax existing constraints without approval.
-- On updates, check the target schema for incomplete pairs. Include required migrations in the questionnaire and get approval before changing existing writable fields, requiredness, or validation constraints. Do not migrate unrelated schemas.
+- On updates, check the target schema for incomplete pairs. Get approval for migrations that change existing writable fields, requiredness, or validation constraints unless the user already requested those exact changes. Do not migrate unrelated schemas.
 
 ## Connection modeling and Relationship approval
 
-Classify each connection by its meaning, not by the number of possible relationships between the two entity types:
+Review every proposed connection **including fields explicitly requested by the user**, even when inference is disabled. Do this for the initial specification and again for fields supplied in follow-up answers. A proposed name, `Id`/`Ids` suffix, object type, or array does not settle the modeling choice.
 
-- **Fixed-purpose connection:** the meaning is defined by a named schema field. Use a named single reference or paired collection fields as appropriate; do not introduce a generic `Relationship` object. Examples: `Change.changeItemIds` / `Change.changeItems` connects change items, `Comment.subjectId` identifies what a comment is about, and `Comment.authorId` identifies its author. These are modeling examples, not instructions to add fields automatically.
-- **Variable-purpose connection:** the meaning is selected for each association through a `RelationshipType`. Consider a `Relationship` object when, for example, a member may reside in, work in, or represent a place. Having many possible connections between the same entity types does not make every connection generic: `Organization.createdById` is still a fixed-purpose reference.
+Ask yourself: **Does the association define the entity or record an independently meaningful fact about the world?** Classify by meaning, not cardinality or database technology. Each association has one authoritative representation.
+
+- **Structural reference:** A field defines the entity's composition, configuration, execution, or what its record describes. Use a named reference or paired collection fields. Removing a component changes a composite metric's definition (`Metric.compositionItemIds` / `compositionItems`). `Measurement.metricId` identifies what was measured. Do not ask for `Relationship` approval for clear structural references.
+- **Domain association:** The association can begin, end, or change independently of either entity's definition. For example, a member leaving a group changes membership, not the group's definition. Membership, ownership, and residency can merit `Relationship` objects governed by `RelationshipType`, even when a proposed field names one specific meaning. If this is the better model, recommend it and ask for approval **instead of implementing the requested field**.
 - **Specialized connection:** when the connection carries specific domain data or rules, prefer a dedicated entity such as `Delegation` or `Vote`, with named references, rather than reducing it to a generic `Relationship`.
+
+If the distinction is unclear, ask a numbered question about the intended meaning rather than assuming a `Relationship` is needed. For example: “Does `applicableEntityIds` define the metric's scope, or record assignments that can change independently?” Only recommend `Relationship` when you can explain why it fits better than a field or dedicated entity.
 
 Whenever you recommend representing a connection with a `Relationship` object:
 
-1. Explain the proposed source and target types, relationship meaning/type, and why this is preferable to a named field or a dedicated entity.
-2. Ask explicitly whether the user approves that specific connection being modeled with `Relationship`. Include the recommendation and approval question in the initial numbered questionnaire when known; if discovered later, ask a numbered follow-up and wait before applying it.
+1. Name the proposed field, explain the source and target types, relationship meaning/type, and why this is preferable to a named field or a dedicated entity. For example: “Membership can start and end without redefining the group. Should we model `Member` → `Group` membership through `Relationship` and a membership `RelationshipType` instead of adding `Group.memberIds` / `members`?”
+2. If the user hasn't already explicitly approved that specific connection being modeled with `Relationship`, ask for approval and wait before applying it.
 3. General permission to infer fields or create/update schemas is not approval to use `Relationship`. Proceed only when the user explicitly approves the specific recommendation; a new or materially changed recommendation needs its own approval.
 4. Do not silently replace existing named fields with generic relationships, add a generic relationship alongside the same authoritative field, or introduce associated `RelationshipType` definitions without approval. If the user declines, agree on a named-field or specialized-entity alternative before applying it.
 
@@ -74,38 +78,13 @@ This prompt edits entity schemas, not instance data. Approval of a modeling reco
 
 ## Interaction flow
 
-Do not create or update files immediately. First interview the user in one batch so `pi-questions-helper` can extract every question and help the user answer them at once.
-
-Important interaction rules:
-
-- In the first assistant response, ask all needed questions together as a numbered list.
-- After the numbered questions, stop and wait for the user's next message.
-- Do not create or update files in the first response.
-- The next user message may be a `pi-questions-helper` draft such as "Here are my answers to your questions:". Parse those answers.
-- If answers are sufficient and the user granted final approval, proceed to schema creation or update only after any proposed `Relationship` modeling has also received specific approval.
-- If required answers are missing or ambiguous, ask only the missing follow-up questions and wait.
-- If the user did not grant final approval, present the final property plan and ask for approval before writing files.
-- If project rules require a trace footer, include it after the numbered questions.
-
-### Step 1: First response questionnaire
+### Step 1: Check context before asking
 
 First search recursively under `ifs-standards/src/entities/` for `<kebab-case-entity-name>.schema.json`. Generation may nest entity folders under their sole owner. Update an existing schema in place rather than creating a duplicate.
 
-If it does not exist, briefly restate what you understand about the entity from the name and specification, then ask this numbered creation questionnaire, append any specific `Relationship` recommendations and approval questions, and wait:
+Use what the user already said and infer obvious details from context and existing schemas. Never restate the request for confirmation or ask permission to do what the user requested.
 
-1. Is this meaning correct? If not, what should change?
-2. What user-defined properties should this entity include? Reply with one property per line using `name: type - description`, or say `none`.
-3. Which of the user-defined properties are required? List names, or say `infer` / `none`.
-4. Should I intelligently infer recommended IFS fields, required properties, and possible relations from the entity purpose? Reply `yes` or `no`.
-5. Do you approve me to create the schema file(s) immediately after applying your answers and any requested inference? Reply `yes` or `no`.
-
-If it exists, read the existing schema first, briefly summarize current fields, then ask this update questionnaire, append any specific `Relationship` recommendations and approval questions, and wait:
-
-1. What should change? List fields to add/change/remove using `name: type - description`, or describe the desired behavior.
-2. Should existing compatible fields stay unchanged? Reply `yes` unless you want removals/renames.
-3. Which new or changed fields should be required? List names, or say `infer` / `none` / `unchanged`.
-4. Should I infer small related updates from the requested change? Reply `yes` or `no`.
-5. Do you approve me to update the schema immediately after applying your answers? Reply `yes` or `no`.
+Ask only if an unresolved choice materially affects the schema or a specific approval above is still missing. Group those questions in one numbered list for `pi-questions-helper` and wait. Otherwise proceed directly.
 
 Accepted property examples:
 
@@ -118,20 +97,18 @@ Accepted property examples:
 - `owner: Member - member entity that owns this entity`
 - `status: enum(draft, active, revoked) - lifecycle state`
 
-### Step 2: Parse the answer batch
+### Step 2: Interpret the request and any answers
 
-After the user answers:
-
-1. Parse each user-defined property name, type, format/enum/items if present, and description.
+1. Parse each user-defined property name, type, format/enum/items if present, and description. Apply the connection modeling rules before planning direct references or collection pairs. If a new `Relationship` recommendation arises, ask for specific approval and wait before writing any files.
 2. For concrete entities, compose the shared `Entity` schema and refine `id`/`entityType`. Do not ask about `updatedAt`. Inherit it by default and preserve existing local requirements unless a change is requested. Base required fields remain inherited.
 3. For any `object`, `array<object>`, PascalCase type, or description suggesting another entity object, check `ifs-standards/src/entities/` for a matching `*.schema.json` file before writing files. Match both singular and plural names, e.g. `permissions` -> `permission`, `roles` -> `role`. Ignore `.mdx` files completely.
 4. IDs and references are the same string value: `EntityType/ID`. The local `ID` may be a number, a meaningful name, or another stable unique identifier; it is not limited to numbers. Prefer a meaningful name when appropriate, e.g. `Organization/Everly` for the organization Everly; otherwise use a numeric identifier such as `Organization/2` or `Member/1`. The full ID is always a string, and the entity-type prefix must match the schema's casing (currently PascalCase). Apply this to `id`, related IDs, `basedOn`, and heterogeneous pointers; arrays contain these strings.
 5. Name identifier fields with `Id` (singular) or `Ids` (plural), not `Ref`, `Reference`, or `Refs`. Do not add `ifsId`.
-6. Treat each concrete entity schema as one database object type; abstract `Entity` is not a database object type. If a property represents a relation to another database object/entity type, reference that entity type with `$ref`; do not embed the related object's shape inside the current entity schema.
+6. Treat each concrete entity schema as one database object type; abstract `Entity` is not a database object type. For a direct entity-object field, reference the entity type with `$ref`; do not embed the related object's shape inside the current entity schema.
 7. If the referenced entity exists, use a JSON Schema `$ref` to that entity schema `$id`. If the referenced entity does not exist, create a basic schema for it under `ifs-standards/src/entities/<kebab-case-related-entity>/<kebab-case-related-entity>.schema.json` and then `$ref` it. The basic related-entity schema must compose `Entity` and add concrete refinements; add other fields only when supplied or approved.
-8. Apply the flat entity fields rule to requested and inferred properties, including configuration data. If the intended flat fields or related entity are unclear, propose alternatives in the numbered questionnaire before writing.
+8. Apply the flat entity fields rule to requested and inferred properties, including configuration data. If the intended flat fields or related entity are unclear, offer alternatives in a numbered question before writing.
 9. For entity collections, plan both fields together. For a single relation, ask a concise follow-up if entity-object vs ID-string intent is ambiguous.
-10. If the user answered `yes` to inference:
+10. If the user asks you to infer and add extra fields or relations:
 
 - Think through the entity in the IFS context.
 - Add likely required fields unless contradicted by the user.
@@ -141,16 +118,11 @@ After the user answers:
 - Keep ID fields as strings in `EntityType/ID` form, not expanded entity objects.
 - Explain inferred fields and relations in the final report.
 
-11. If the user answered `no` to inference:
+11. Otherwise, stay within the requested scope:
 
 - Use only inherited base fields and explicitly selected properties, including both fields for each selected entity collection. Refine `id` and `entityType` only for concrete entities.
 
-12. If the user approved immediate creation/update and explicitly approved every proposed `Relationship` modeling choice, create or update the schema file(s). If a proposed `Relationship` choice is still pending, ask for that approval and wait before writing files.
-13. If the user did not approve immediate creation/update, show the final property plan and ask for approval.
-
 ### Step 3: Create or update schema files
-
-Only after approval:
 
 1. Create the entity directory using kebab-case if missing.
 2. Create the JSON Schema file, or update the existing schema file in place if it already exists.
