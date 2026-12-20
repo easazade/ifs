@@ -1964,20 +1964,29 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
         },
       ],
       properties: {
-        results: {
-          type: 'object',
-          additionalProperties: true,
+        status: {
+          type: 'string',
+          enum: ['pending', 'in-progress', 'completed', 'failed'],
+          description: 'Current status of this execution.',
+        },
+        report: {
+          type: 'string',
           description:
-            'Named values produced by this execution. Omit when no results are available.',
+            'Human-readable account of what happened during this execution.',
+        },
+        change: {
+          $ref: 'https://ifs-standards.org/v0.1/schemas/entities/change.schema.json',
+          description: 'Change proposed by this execution.',
         },
       },
+      required: ['status'],
     },
   'https://ifs-standards.org/v0.1/schemas/entities/operation.schema.json': {
     $schema: 'https://json-schema.org/draft/2020-12/schema',
     $id: 'https://ifs-standards.org/v0.1/schemas/entities/operation.schema.json',
     title: 'Operation',
     description:
-      'Abstract base for Function and Task. Defines a unit of work and its intended outcome independently of how or by whom it is performed. Each OperationExecution records the progress, actual outcome, report, and results of one execution.',
+      'Abstract base for Function and Task. Defines a unit of work and its intended outcome independently of how or by whom it is performed. Each OperationExecution records the status of one execution and may include a report and a proposed change.',
     type: 'object',
     additionalProperties: true,
     'x-ifs-abstract': true,
