@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ifs-standards.org/v0.1/schemas/entities/operation.schema.json",
+  "title": "Operation",
+  "description": "Abstract base for Function and Task. Defines a unit of work and its intended outcome independently of how or by whom it is performed. Each OperationExecution records the progress, actual outcome, report, and outputs of one execution.",
+  "type": "object",
+  "additionalProperties": true,
+  "x-ifs-abstract": true,
+  "allOf": [{ "$ref": "https://ifs-standards.org/v0.1/schemas/entities/entity.schema.json" }],
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human-readable name of the operation."
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Work to be performed."
+    },
+    "intendedOutcome": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Result the operation is intended to achieve."
+    },
+    "when": {
+      "$ref": "https://ifs-standards.org/v0.1/schemas/entities/when.schema.json",
+      "description": "Schedule for performing the operation."
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the operation definition was last updated."
+    }
+  },
+  "required": ["name", "description", "intendedOutcome"]
+}

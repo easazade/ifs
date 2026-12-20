@@ -27,7 +27,7 @@
   ],
   "Delegation": [{ "property": "permission", "type": "Permission" }],
   "Forum": [],
-  "Function": [],
+  "Function": [{ "property": "when", "type": "When" }],
   "Geographic Area": [],
   "Group": [],
   "Intelligence": [],

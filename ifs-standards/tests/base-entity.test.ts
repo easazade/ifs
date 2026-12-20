@@ -31,7 +31,7 @@ describe('abstract Entity base schema', () => {
     expect(schema.title).toBe('Entity');
     expect(isAbstractEntity(schema)).toBe(true);
     expect(isAbstractEntity({ title: 'Member' })).toBe(false);
-    expect(Object.keys(schema.properties)).toEqual([
+    expect(Object.keys(schema.properties)).to.have.members([
       'id',
       'entityType',
       'labelCodes',

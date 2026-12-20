@@ -207,6 +207,11 @@ erDiagram
     documentationUrl string "uri"
     createdAt string "required, date-time"
     labelCodes array "optional"
+    name string "required"
+    description string "required"
+    intendedOutcome string "optional"
+    when object FK "When"
+    updatedAt string "date-time"
   }
   GEOGRAPHICAREA {
     id string PK "required"
@@ -598,6 +603,7 @@ erDiagram
   DECISION ||--o{ RULE : rules
   DECISION ||--o{ VOTE : votes_fk_decisionId
   DELEGATION ||--|| PERMISSION : permission_fk_permissionId
+  FUNCTION ||--|| WHEN : when
   MEASUREMENT ||--|| METRIC : metricId
   MEASUREMENTCALCULATION ||--|| FUNCTION : functionId
   MEASUREMENTCALCULATION ||--|| INTELLIGENCE : intelligenceId
@@ -650,6 +656,7 @@ erDiagram
 - `Vote.decisionId` → `Decision` (id, one)
 - `Delegation.permission` → `Permission` ($ref, one)
 - `Delegation.permissionId` → `Permission` (id, one)
+- `Function.when` → `When` ($ref, one)
 - `Measurement.metricId` → `Metric` (id, one)
 - `MeasurementCalculation.functionId` → `Function` (id, one)
 - `MeasurementCalculation.intelligenceId` → `Intelligence` (id, one)

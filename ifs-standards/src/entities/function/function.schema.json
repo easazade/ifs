@@ -5,7 +5,10 @@
   "description": "Identifies a reusable function that computes a result from inputs.",
   "type": "object",
   "additionalProperties": true,
-  "allOf": [{ "$ref": "https://ifs-standards.org/v0.1/schemas/entities/entity.schema.json" }],
+  "allOf": [
+    { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/entity.schema.json" },
+    { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/operation.schema.json" }
+  ],
   "properties": {
     "id": {
       "type": "string",
