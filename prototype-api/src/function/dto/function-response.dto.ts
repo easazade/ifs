@@ -84,5 +84,23 @@ export class FunctionResponseDto {
   })
   when?: WhenResponseDto | { id: string };
 
+  @ApiPropertyOptional({
+    description: 'URL of the implementation for this version of the function.',
+    format: 'uri',
+  })
+  implementationUrl?: string;
+
+  @ApiProperty({
+    description: 'Version of this function definition.',
+    minLength: 1,
+  })
+  version: string;
+
+  @ApiProperty({
+    description:
+      'Whether this version always produces the same results when it reads the same system data.',
+  })
+  deterministic: boolean;
+
   [key: string]: unknown;
 }

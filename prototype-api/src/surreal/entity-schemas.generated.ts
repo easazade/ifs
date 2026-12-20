@@ -1063,7 +1063,7 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
     $id: 'https://ifs-standards.org/v0.1/schemas/entities/function.schema.json',
     title: 'Function',
     description:
-      'Identifies a reusable function that computes a result from inputs.',
+      'Defines a reusable computation. The implementation reads the data it needs from the system.',
     type: 'object',
     additionalProperties: true,
     allOf: [
@@ -1087,8 +1087,24 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
         description:
           'Entity type discriminator. Always "Function" for Function entities.',
       },
+      implementationUrl: {
+        type: 'string',
+        format: 'uri',
+        description:
+          'URL of the implementation for this version of the function.',
+      },
+      version: {
+        type: 'string',
+        minLength: 1,
+        description: 'Version of this function definition.',
+      },
+      deterministic: {
+        type: 'boolean',
+        description:
+          'Whether this version always produces the same results when it reads the same system data.',
+      },
     },
-    required: [],
+    required: ['version', 'deterministic'],
     'x-ifs-relationships': [],
   },
   'https://ifs-standards.org/v0.1/schemas/entities/geographic-area.schema.json':
@@ -1932,12 +1948,36 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
     required: ['startsAt'],
     'x-ifs-relationships': [],
   },
+  'https://ifs-standards.org/v0.1/schemas/entities/operation-execution.schema.json':
+    {
+      $schema: 'https://json-schema.org/draft/2020-12/schema',
+      $id: 'https://ifs-standards.org/v0.1/schemas/entities/operation-execution.schema.json',
+      title: 'OperationExecution',
+      description:
+        'Abstract base for FunctionExecution and TaskExecution. Records a single execution of an operation.',
+      type: 'object',
+      additionalProperties: true,
+      'x-ifs-abstract': true,
+      allOf: [
+        {
+          $ref: 'https://ifs-standards.org/v0.1/schemas/entities/entity.schema.json',
+        },
+      ],
+      properties: {
+        results: {
+          type: 'object',
+          additionalProperties: true,
+          description:
+            'Named values produced by this execution. Omit when no results are available.',
+        },
+      },
+    },
   'https://ifs-standards.org/v0.1/schemas/entities/operation.schema.json': {
     $schema: 'https://json-schema.org/draft/2020-12/schema',
     $id: 'https://ifs-standards.org/v0.1/schemas/entities/operation.schema.json',
     title: 'Operation',
     description:
-      'Abstract base for Function and Task. Defines a unit of work and its intended outcome independently of how or by whom it is performed. Each OperationExecution records the progress, actual outcome, report, and outputs of one execution.',
+      'Abstract base for Function and Task. Defines a unit of work and its intended outcome independently of how or by whom it is performed. Each OperationExecution records the progress, actual outcome, report, and results of one execution.',
     type: 'object',
     additionalProperties: true,
     'x-ifs-abstract': true,
@@ -4445,7 +4485,7 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
     $id: 'https://ifs-standards.org/v0.1/schemas/entities/function.schema.json',
     title: 'Function',
     description:
-      'Identifies a reusable function that computes a result from inputs.',
+      'Defines a reusable computation. The implementation reads the data it needs from the system.',
     type: 'object',
     additionalProperties: true,
     properties: {
@@ -4528,6 +4568,22 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         $ref: 'https://ifs-standards.org/v0.1/schemas/entities/when.schema.json',
         description: 'Schedule for performing the operation.',
       },
+      implementationUrl: {
+        type: 'string',
+        format: 'uri',
+        description:
+          'URL of the implementation for this version of the function.',
+      },
+      version: {
+        type: 'string',
+        minLength: 1,
+        description: 'Version of this function definition.',
+      },
+      deterministic: {
+        type: 'boolean',
+        description:
+          'Whether this version always produces the same results when it reads the same system data.',
+      },
     },
     required: [
       'id',
@@ -4537,6 +4593,8 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
       'name',
       'description',
       'intendedOutcome',
+      'version',
+      'deterministic',
     ],
     'x-ifs-relationships': [],
   },

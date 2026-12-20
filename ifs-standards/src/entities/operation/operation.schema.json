@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://ifs-standards.org/v0.1/schemas/entities/operation.schema.json",
   "title": "Operation",
-  "description": "Abstract base for Function and Task. Defines a unit of work and its intended outcome independently of how or by whom it is performed. Each OperationExecution records the progress, actual outcome, report, and outputs of one execution.",
+  "description": "Abstract base for Function and Task. Defines a unit of work and its intended outcome independently of how or by whom it is performed. Each OperationExecution records the progress, actual outcome, report, and results of one execution.",
   "type": "object",
   "additionalProperties": true,
   "x-ifs-abstract": true,

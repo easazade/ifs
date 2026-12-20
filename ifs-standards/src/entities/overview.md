@@ -217,6 +217,9 @@ erDiagram
     description string "required"
     intendedOutcome string "required"
     when object FK "When"
+    implementationUrl string "uri"
+    version string "required"
+    deterministic boolean "required"
   }
   GEOGRAPHICAREA {
     id string PK "required"

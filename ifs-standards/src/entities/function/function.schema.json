@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://ifs-standards.org/v0.1/schemas/entities/function.schema.json",
   "title": "Function",
-  "description": "Identifies a reusable function that computes a result from inputs.",
+  "description": "Defines a reusable computation. The implementation reads the data it needs from the system.",
   "type": "object",
   "additionalProperties": true,
   "allOf": [
@@ -20,8 +20,18 @@
       "type": "string",
       "const": "Function",
       "description": "Entity type discriminator. Always \"Function\" for Function entities."
+    },
+    "implementationUrl": {
+      "type": "string",
+      "format": "uri",
+      "description": "URL of the implementation for this version of the function."
+    },
+    "version": { "type": "string", "minLength": 1, "description": "Version of this function definition." },
+    "deterministic": {
+      "type": "boolean",
+      "description": "Whether this version always produces the same results when it reads the same system data."
     }
   },
-  "required": [],
+  "required": ["version", "deterministic"],
   "x-ifs-relationships": []
 }

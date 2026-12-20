@@ -15933,7 +15933,7 @@
       },
       "CreateFunctionDto": {
         "title": "Function",
-        "description": "Identifies a reusable function that computes a result from inputs.",
+        "description": "Defines a reusable computation. The implementation reads the data it needs from the system.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -16015,6 +16015,20 @@
                 "$ref": "#/components/schemas/NestedWhenDto"
               }
             ]
+          },
+          "implementationUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL of the implementation for this version of the function."
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Version of this function definition."
+          },
+          "deterministic": {
+            "type": "boolean",
+            "description": "Whether this version always produces the same results when it reads the same system data."
           }
         },
         "required": [
@@ -16024,7 +16038,9 @@
           "createdAt",
           "name",
           "description",
-          "intendedOutcome"
+          "intendedOutcome",
+          "version",
+          "deterministic"
         ]
       },
       "OccurrenceResponseDto": {
@@ -16464,7 +16480,7 @@
       },
       "FunctionResponseDto": {
         "title": "Function",
-        "description": "Identifies a reusable function that computes a result from inputs.",
+        "description": "Defines a reusable computation. The implementation reads the data it needs from the system.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -16576,6 +16592,20 @@
                 ]
               }
             ]
+          },
+          "implementationUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL of the implementation for this version of the function."
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Version of this function definition."
+          },
+          "deterministic": {
+            "type": "boolean",
+            "description": "Whether this version always produces the same results when it reads the same system data."
           }
         },
         "required": [
@@ -16585,12 +16615,14 @@
           "createdAt",
           "name",
           "description",
-          "intendedOutcome"
+          "intendedOutcome",
+          "version",
+          "deterministic"
         ]
       },
       "UpdateFunctionDto": {
         "title": "Function",
-        "description": "Identifies a reusable function that computes a result from inputs.. Partial write; the complete resulting entity is validated before commit.",
+        "description": "Defines a reusable computation. The implementation reads the data it needs from the system.. Partial write; the complete resulting entity is validated before commit.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -16672,6 +16704,20 @@
                 "$ref": "#/components/schemas/NestedWhenDto"
               }
             ]
+          },
+          "implementationUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL of the implementation for this version of the function."
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Version of this function definition."
+          },
+          "deterministic": {
+            "type": "boolean",
+            "description": "Whether this version always produces the same results when it reads the same system data."
           }
         }
       },

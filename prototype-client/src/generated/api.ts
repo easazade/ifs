@@ -3901,7 +3901,7 @@ export const CreateFunctionDtoEntityType = {
 } as const;
 
 /**
- * Identifies a reusable function that computes a result from inputs.
+ * Defines a reusable computation. The implementation reads the data it needs from the system.
  */
 export interface CreateFunctionDto {
   /**
@@ -3943,6 +3943,15 @@ export interface CreateFunctionDto {
   intendedOutcome: string;
   /** Schedule for performing the operation. */
   when?: NestedWhenDto;
+  /** URL of the implementation for this version of the function. */
+  implementationUrl?: string;
+  /**
+   * Version of this function definition.
+   * @minLength 1
+   */
+  version: string;
+  /** Whether this version always produces the same results when it reads the same system data. */
+  deterministic: boolean;
   [key: string]: unknown;
 }
 
@@ -4223,7 +4232,7 @@ export type FunctionResponseDtoWhen =
     };
 
 /**
- * Identifies a reusable function that computes a result from inputs.
+ * Defines a reusable computation. The implementation reads the data it needs from the system.
  */
 export interface FunctionResponseDto {
   /**
@@ -4265,6 +4274,15 @@ export interface FunctionResponseDto {
   intendedOutcome: string;
   /** Schedule for performing the operation. */
   when?: FunctionResponseDtoWhen;
+  /** URL of the implementation for this version of the function. */
+  implementationUrl?: string;
+  /**
+   * Version of this function definition.
+   * @minLength 1
+   */
+  version: string;
+  /** Whether this version always produces the same results when it reads the same system data. */
+  deterministic: boolean;
   [key: string]: unknown;
 }
 
@@ -4279,7 +4297,7 @@ export const UpdateFunctionDtoEntityType = {
 } as const;
 
 /**
- * Identifies a reusable function that computes a result from inputs.. Partial write; the complete resulting entity is validated before commit.
+ * Defines a reusable computation. The implementation reads the data it needs from the system.. Partial write; the complete resulting entity is validated before commit.
  */
 export interface UpdateFunctionDto {
   /**
@@ -4321,6 +4339,15 @@ export interface UpdateFunctionDto {
   intendedOutcome?: string;
   /** Schedule for performing the operation. */
   when?: NestedWhenDto;
+  /** URL of the implementation for this version of the function. */
+  implementationUrl?: string;
+  /**
+   * Version of this function definition.
+   * @minLength 1
+   */
+  version?: string;
+  /** Whether this version always produces the same results when it reads the same system data. */
+  deterministic?: boolean;
   [key: string]: unknown;
 }
 
