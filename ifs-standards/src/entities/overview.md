@@ -221,6 +221,22 @@ erDiagram
     version string "required"
     deterministic boolean "required"
   }
+  FUNCTIONEXECUTION {
+    id string PK "required"
+    entityType string "required"
+    basedOn string "optional"
+    entityDocumentationUrl string "required, uri"
+    documentationUrl string "uri"
+    createdAt string "required, date-time"
+    updatedAt string "date-time"
+    labelCodes array "optional"
+    functionId string FK "required"
+    status string "required"
+    report string "optional"
+    change object FK "Change"
+    startedAt string "date-time"
+    endedAt string "date-time"
+  }
   GEOGRAPHICAREA {
     id string PK "required"
     entityType string "required"
@@ -576,6 +592,44 @@ erDiagram
     childScopeIds array FK "optional"
     boundaryRules object "optional"
   }
+  TASK {
+    id string PK "required"
+    entityType string "required"
+    basedOn string "optional"
+    entityDocumentationUrl string "required, uri"
+    documentationUrl string "uri"
+    createdAt string "required, date-time"
+    updatedAt string "date-time"
+    labelCodes array "optional"
+    name string "required"
+    description string "required"
+    intendedOutcome string "required"
+    instructions string "optional"
+    acceptedCriteria string "optional"
+    when object FK "When"
+    where object FK "Where"
+    version string "optional"
+  }
+  TASKEXECUTION {
+    id string PK "required"
+    entityType string "required"
+    basedOn string "optional"
+    entityDocumentationUrl string "required, uri"
+    documentationUrl string "uri"
+    createdAt string "required, date-time"
+    updatedAt string "date-time"
+    labelCodes array "optional"
+    taskId string FK "required"
+    performerIds array "required"
+    status string "required"
+    report string "optional"
+    change object FK "Change"
+    evidenceUrls array "optional"
+    startedAt string "date-time"
+    endedAt string "date-time"
+    dueAt string "date-time"
+    where object FK "Where"
+  }
   VOTE {
     id string PK "required"
     entityType string "required"
@@ -604,6 +658,16 @@ erDiagram
     occurrences array FK "required, Occurrence[]"
     recurrences array FK "required, Recurrence[]"
   }
+  WHERE {
+    id string PK "required"
+    entityType string "required"
+    basedOn string "optional"
+    entityDocumentationUrl string "required, uri"
+    documentationUrl string "uri"
+    createdAt string "required, date-time"
+    updatedAt string "date-time"
+    labelCodes array "optional"
+  }
   ASSESSMENT ||--o{ ASSESSMENTRULE : rules
   ASSESSMENT ||--o{ ASSESSMENTWEIGHT : weights
   ASSESSMENT ||--o{ METRIC : metricIds
@@ -622,6 +686,8 @@ erDiagram
   DECISION ||--o{ VOTE : votes_fk_decisionId
   DELEGATION ||--|| PERMISSION : permission_fk_permissionId
   FUNCTION ||--|| WHEN : when
+  FUNCTIONEXECUTION ||--|| CHANGE : change
+  FUNCTIONEXECUTION ||--|| FUNCTION : functionId
   MEASUREMENT ||--|| METRIC : metricId
   MEASUREMENTCALCULATION ||--|| FUNCTION : functionId
   MEASUREMENTCALCULATION ||--|| INTELLIGENCE : intelligenceId
@@ -643,6 +709,11 @@ erDiagram
   ROLE ||--o{ PERMISSION : permissions_fk_roleId
   ROLE ||--|| SCOPE : scope_fk_scopeId
   SCOPE ||--o{ SCOPE : childScopeIds_fk_parentScopeId
+  TASK ||--|| WHEN : when
+  TASK ||--|| WHERE : where
+  TASKEXECUTION ||--|| CHANGE : change
+  TASKEXECUTION ||--|| TASK : taskId
+  TASKEXECUTION ||--|| WHERE : where
   VOTE ||--|| MEMBER : memberId
   WHEN ||--o{ OCCURRENCE : occurrences
   WHEN ||--o{ RECURRENCE : recurrences
@@ -675,6 +746,8 @@ erDiagram
 - `Delegation.permission` → `Permission` ($ref, one)
 - `Delegation.permissionId` → `Permission` (id, one)
 - `Function.when` → `When` ($ref, one)
+- `FunctionExecution.change` → `Change` ($ref, one)
+- `FunctionExecution.functionId` → `Function` (id, one)
 - `Measurement.metricId` → `Metric` (id, one)
 - `MeasurementCalculation.functionId` → `Function` (id, one)
 - `MeasurementCalculation.intelligenceId` → `Intelligence` (id, one)
@@ -702,6 +775,11 @@ erDiagram
 - `Role.scopeId` → `Scope` (id, one)
 - `Scope.parentScopeId` → `Scope` (id, one)
 - `Scope.childScopeIds` → `Scope` (id, many)
+- `Task.when` → `When` ($ref, one)
+- `Task.where` → `Where` ($ref, one)
+- `TaskExecution.change` → `Change` ($ref, one)
+- `TaskExecution.taskId` → `Task` (id, one)
+- `TaskExecution.where` → `Where` ($ref, one)
 - `Vote.memberId` → `Member` (id, one)
 - `When.occurrences` → `Occurrence` ($ref, many)
 - `When.recurrences` → `Recurrence` ($ref, many)

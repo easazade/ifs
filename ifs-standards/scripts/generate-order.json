@@ -22,14 +22,16 @@
   "rule",
   "scope",
   "vote",
+  "where",
   "assessment",
   "permission",
   "when",
   "delegation",
+  "function",
   "measurement-calculation",
   "measurement-collection",
   "role",
-  "function",
+  "task",
   "measurement-input",
   "member",
   "place",
@@ -37,5 +39,7 @@
   "measurement-method",
   "observation",
   "change",
-  "metric"
+  "metric",
+  "function-execution",
+  "task-execution"
 ]

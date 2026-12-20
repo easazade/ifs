@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ifs-standards.org/v0.1/schemas/entities/function-execution.schema.json",
+  "title": "FunctionExecution",
+  "description": "Records a single execution of a function.",
+  "type": "object",
+  "additionalProperties": true,
+  "allOf": [{ "$ref": "https://ifs-standards.org/v0.1/schemas/entities/entity.schema.json" }],
+  "properties": {
+    "id": {
+      "type": "string",
+      "x-ifs-id": true,
+      "pattern": "^FunctionExecution/[^/\\s]+$",
+      "description": "Globally unique identifier for this function execution."
+    },
+    "entityType": {
+      "type": "string",
+      "const": "FunctionExecution",
+      "description": "Entity type discriminator. Always \"FunctionExecution\" for FunctionExecution entities."
+    },
+    "functionId": {
+      "type": "string",
+      "x-ifs-id": true,
+      "pattern": "^Function/[^/\\s]+$",
+      "description": "ID of the function being executed."
+    },
+    "status": {
+      "type": "string",
+      "enum": ["pending", "in-progress", "completed", "failed"],
+      "description": "Current status of this execution."
+    },
+    "report": { "type": "string", "description": "Human-readable account of what happened during this execution." },
+    "change": {
+      "$ref": "https://ifs-standards.org/v0.1/schemas/entities/change.schema.json",
+      "description": "Change proposed by this execution."
+    },
+    "startedAt": { "type": "string", "format": "date-time", "description": "When the function began running." },
+    "endedAt": { "type": "string", "format": "date-time", "description": "When the function completed or failed." }
+  },
+  "required": ["functionId", "status"],
+  "x-ifs-relationships": []
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ifs-standards.org/v0.1/schemas/entities/where.schema.json",
+  "title": "Where",
+  "description": "Identifies where an activity is planned or takes place.",
+  "type": "object",
+  "additionalProperties": true,
+  "allOf": [{ "$ref": "https://ifs-standards.org/v0.1/schemas/entities/entity.schema.json" }],
+  "properties": {
+    "id": {
+      "type": "string",
+      "x-ifs-id": true,
+      "pattern": "^Where/[^/\\s]+$",
+      "description": "Globally unique identifier for this location specification."
+    },
+    "entityType": {
+      "type": "string",
+      "const": "Where",
+      "description": "Entity type discriminator. Always \"Where\" for Where entities."
+    }
+  },
+  "required": [],
+  "x-ifs-relationships": []
+}

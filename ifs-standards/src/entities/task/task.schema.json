@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ifs-standards.org/v0.1/schemas/entities/task.schema.json",
+  "title": "Task",
+  "description": "Defines reusable physical, intellectual, or computational work performed by people or other intelligences outside the IFS execution engine.",
+  "type": "object",
+  "additionalProperties": true,
+  "allOf": [{ "$ref": "https://ifs-standards.org/v0.1/schemas/entities/entity.schema.json" }],
+  "properties": {
+    "id": {
+      "type": "string",
+      "x-ifs-id": true,
+      "pattern": "^Task/[^/\\s]+$",
+      "description": "Globally unique identifier for this task."
+    },
+    "entityType": {
+      "type": "string",
+      "const": "Task",
+      "description": "Entity type discriminator. Always \"Task\" for Task entities."
+    },
+    "name": { "type": "string", "minLength": 1, "description": "Human-readable name of the task." },
+    "description": { "type": "string", "minLength": 1, "description": "Work the task requires." },
+    "intendedOutcome": { "type": "string", "minLength": 1, "description": "Result the task is intended to achieve." },
+    "instructions": { "type": "string", "minLength": 1, "description": "How to perform the task." },
+    "acceptedCriteria": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Conditions for considering the task complete."
+    },
+    "when": {
+      "$ref": "https://ifs-standards.org/v0.1/schemas/entities/when.schema.json",
+      "description": "One-time or recurring schedule for performing the task."
+    },
+    "where": {
+      "$ref": "https://ifs-standards.org/v0.1/schemas/entities/where.schema.json",
+      "description": "Where the task should be performed."
+    },
+    "version": { "type": "string", "minLength": 1, "description": "Version of this task definition." }
+  },
+  "required": ["name", "description", "intendedOutcome"],
+  "x-ifs-relationships": []
+}

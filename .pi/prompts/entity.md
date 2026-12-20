@@ -84,10 +84,9 @@ If it does not exist, briefly restate what you understand about the entity from 
 
 1. Is this meaning correct? If not, what should change?
 2. What user-defined properties should this entity include? Reply with one property per line using `name: type - description`, or say `none`.
-3. Should this entity include `updatedAt`? Reply `required`, `optional`, or `omit`. Shared `Entity` fields are inherited automatically.
-4. Which of the user-defined properties are required? List names, or say `infer` / `none`.
-5. Should I intelligently infer recommended IFS fields, required properties, and possible relations from the entity purpose? Reply `yes` or `no`.
-6. Do you approve me to create the schema file(s) immediately after applying your answers and any requested inference? Reply `yes` or `no`.
+3. Which of the user-defined properties are required? List names, or say `infer` / `none`.
+4. Should I intelligently infer recommended IFS fields, required properties, and possible relations from the entity purpose? Reply `yes` or `no`.
+5. Do you approve me to create the schema file(s) immediately after applying your answers and any requested inference? Reply `yes` or `no`.
 
 If it exists, read the existing schema first, briefly summarize current fields, then ask this update questionnaire, append any specific `Relationship` recommendations and approval questions, and wait:
 
@@ -113,7 +112,7 @@ Accepted property examples:
 After the user answers:
 
 1. Parse each user-defined property name, type, format/enum/items if present, and description.
-2. For concrete entities, compose the shared `Entity` schema and refine `id`/`entityType`. Apply the creation `updatedAt` answer locally; on updates, preserve it unless a change is requested. Base required fields remain inherited.
+2. For concrete entities, compose the shared `Entity` schema and refine `id`/`entityType`. Do not ask about `updatedAt`. Inherit it by default and preserve existing local requirements unless a change is requested. Base required fields remain inherited.
 3. For any `object`, `array<object>`, PascalCase type, or description suggesting another entity object, check `ifs-standards/src/entities/` for a matching `*.schema.json` file before writing files. Match both singular and plural names, e.g. `permissions` -> `permission`, `roles` -> `role`. Ignore `.mdx` files completely.
 4. IDs and references are the same string value: `EntityType/ID`. The local `ID` may be a number, a meaningful name, or another stable unique identifier; it is not limited to numbers. Prefer a meaningful name when appropriate, e.g. `Organization/Everly` for the organization Everly; otherwise use a numeric identifier such as `Organization/2` or `Member/1`. The full ID is always a string, and the entity-type prefix must match the schema's casing (currently PascalCase). Apply this to `id`, related IDs, `basedOn`, and heterogeneous pointers; arrays contain these strings.
 5. Name identifier fields with `Id` (singular) or `Ids` (plural), not `Ref`, `Reference`, or `Refs`. Do not add `ifsId`.
@@ -180,7 +179,7 @@ Build entity schema `$id` values from `entitySchemaRoute` plus `<kebab-case-enti
   - Anchor with `^` and `$`; require a nonempty local ID without slashes or whitespace. JSON requires `\\` to represent a regex backslash.
   - For ID arrays, put both `pattern` and `"x-ifs-id": true` on `items`. Preserve allowed nulls with `"type": ["string", "null"]`; the pattern constrains only strings.
 - Do not use `format: "ifs-ref"` or bare `format: "uuid"` for IDs.
-- Inherit `id`, `entityType`, `basedOn`, `entityDocumentationUrl`, and `createdAt` from `Entity`; only `basedOn` is optional. Do not duplicate `basedOn`, `entityDocumentationUrl`, or `createdAt` definitions, or repeat base fields in local `required`. `updatedAt` is not inherited.
+- Inherit `id`, `entityType`, `basedOn`, `entityDocumentationUrl`, and `createdAt` from `Entity`; only `basedOn` is optional. Do not duplicate `basedOn`, `entityDocumentationUrl`, or `createdAt` definitions, or repeat base fields in local `required`. `updatedAt` is optional on `Entity`; do not redeclare it locally.
 - Use `ifs-standards/scripts/entity-schema.ts` to inspect effective fields and requiredness; inherited fields are not missing fields.
 - For concrete entities, `id` uses the entity's PascalCase type prefix. Do not add a separate `ifsId` or default ID values.
 - Concrete schemas locally refine `id` with their typed prefix pattern and `entityType` with `type: "string"` and `const` equal to the exact title. Requiredness comes from `Entity`. `allOf` intersects constraints; refinements never replace or weaken the base.

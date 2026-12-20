@@ -28,6 +28,7 @@
   "Delegation": [{ "property": "permission", "type": "Permission" }],
   "Forum": [],
   "Function": [{ "property": "when", "type": "When" }],
+  "FunctionExecution": [{ "property": "change", "type": "Change" }],
   "Geographic Area": [],
   "Group": [],
   "Intelligence": [],
@@ -70,9 +71,18 @@
   ],
   "Rule": [],
   "Scope": [],
+  "Task": [
+    { "property": "when", "type": "When" },
+    { "property": "where", "type": "Where" }
+  ],
+  "TaskExecution": [
+    { "property": "change", "type": "Change" },
+    { "property": "where", "type": "Where" }
+  ],
   "Vote": [],
   "When": [
     { "property": "occurrences", "type": "Occurrence" },
     { "property": "recurrences", "type": "Recurrence" }
-  ]
+  ],
+  "Where": []
 }

@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ifs-standards.org/v0.1/schemas/entities/task-execution.schema.json",
+  "title": "TaskExecution",
+  "description": "Records a single attempt to perform a task.",
+  "type": "object",
+  "additionalProperties": true,
+  "allOf": [{ "$ref": "https://ifs-standards.org/v0.1/schemas/entities/entity.schema.json" }],
+  "properties": {
+    "id": {
+      "type": "string",
+      "x-ifs-id": true,
+      "pattern": "^TaskExecution/[^/\\s]+$",
+      "description": "Globally unique identifier for this task execution."
+    },
+    "entityType": {
+      "type": "string",
+      "const": "TaskExecution",
+      "description": "Entity type discriminator. Always \"TaskExecution\" for TaskExecution entities."
+    },
+    "taskId": {
+      "type": "string",
+      "x-ifs-id": true,
+      "pattern": "^Task/[^/\\s]+$",
+      "description": "ID of the task being performed."
+    },
+    "performerIds": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "x-ifs-id": true, "pattern": "^(Member|Intelligence|Group|Organization)/[^/\\s]+$" },
+      "description": "IDs of the members, intelligences, groups, or organizations performing the task."
+    },
+    "status": {
+      "type": "string",
+      "enum": ["pending", "in-progress", "completed", "failed"],
+      "description": "Current status of this execution."
+    },
+    "report": { "type": "string", "description": "Human-readable account of the work and its outcome." },
+    "change": {
+      "$ref": "https://ifs-standards.org/v0.1/schemas/entities/change.schema.json",
+      "description": "Change proposed by this execution."
+    },
+    "evidenceUrls": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "format": "uri" },
+      "description": "URLs of evidence documenting the work or its outcome."
+    },
+    "startedAt": { "type": "string", "format": "date-time", "description": "When work began." },
+    "endedAt": { "type": "string", "format": "date-time", "description": "When work ended." },
+    "dueAt": { "type": "string", "format": "date-time", "description": "Deadline for completing this execution." },
+    "where": {
+      "$ref": "https://ifs-standards.org/v0.1/schemas/entities/where.schema.json",
+      "description": "Where this execution takes place."
+    }
+  },
+  "required": ["taskId", "performerIds", "status"],
+  "x-ifs-relationships": []
+}
