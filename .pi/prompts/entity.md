@@ -133,7 +133,7 @@ After the user answers:
 
 11. If the user answered `no` to inference:
 
-- Use only inherited base fields, concrete `id`/`entityType` refinements, and explicitly selected properties.
+- Use only inherited base fields and explicitly selected properties. Refine `id` and `entityType` only for concrete entities.
 
 12. If the user approved immediate creation/update and explicitly approved every proposed `Relationship` modeling choice, create or update the schema file(s). If a proposed `Relationship` choice is still pending, ask for that approval and wait before writing files.
 13. If the user did not approve immediate creation/update, show the final property plan and ask for approval.
@@ -166,6 +166,7 @@ Build entity schema `$id` values from `entitySchemaRoute` plus `<kebab-case-enti
 - Set `type` to `object`.
 - All IFS entity schemas must use `additionalProperties: true`; never close them with `additionalProperties: false` or `unevaluatedProperties: false`.
 - Every concrete schema, including basic related entities, must include `{"$ref":"https://ifs-standards.org/v0.1/schemas/entities/entity.schema.json"}` in `allOf`. Preserve existing conditional branches; keep payloads flat.
+- When the user explicitly requests an abstract entity, set `"x-ifs-abstract": true` at the schema root. Do not enforce a concrete `id` prefix or a fixed `entityType` discriminator. Abstract entities are for inheritance, not direct instantiation.
 - `Entity` is abstract (`x-ifs-abstract: true`), with a generic ID pattern and no fixed discriminator; never generate a resource/table for it or edit it unless requested.
 - Convert collected properties into valid JSON Schema `properties`.
 - For entity-object references, prefer absolute `$ref` values matching schema `$id`, not relative file paths. Example: `"$ref": "https://ifs-standards.org/v0.1/schemas/entities/permission.schema.json"`.
@@ -181,7 +182,7 @@ Build entity schema `$id` values from `entitySchemaRoute` plus `<kebab-case-enti
 - Do not use `format: "ifs-ref"` or bare `format: "uuid"` for IDs.
 - Inherit `id`, `entityType`, `basedOn`, `entityDocumentationUrl`, and `createdAt` from `Entity`; only `basedOn` is optional. Do not duplicate `basedOn`, `entityDocumentationUrl`, or `createdAt` definitions, or repeat base fields in local `required`. `updatedAt` is not inherited.
 - Use `ifs-standards/scripts/entity-schema.ts` to inspect effective fields and requiredness; inherited fields are not missing fields.
-- `id` uses the entity's PascalCase type prefix. Do not add a separate `ifsId` or default ID values.
+- For concrete entities, `id` uses the entity's PascalCase type prefix. Do not add a separate `ifsId` or default ID values.
 - Concrete schemas locally refine `id` with their typed prefix pattern and `entityType` with `type: "string"` and `const` equal to the exact title. Requiredness comes from `Entity`. `allOf` intersects constraints; refinements never replace or weaken the base.
 - If a referenced concrete entity is missing, create its basic schema before generation using the same base composition and concrete refinements.
 - Before generation, check all new or changed fields, including array items and fields on new related entities, for inline object subschemas. Replace them with flat fields or named entity references.
