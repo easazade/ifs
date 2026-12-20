@@ -1,9 +1,10 @@
 import type { CreatePlaceDto } from 'prototype-client';
+import { schemaRoute } from '../../utils.js';
 
 export const hospital: CreatePlaceDto = {
   id: 'Place/razi-hospital-rasht',
   entityType: 'Place',
-  entityDocumentationUrl: 'https://ifs-standards.org/v0.1/schemas/entities/place',
+  entityDocumentationUrl: `${schemaRoute}place.schema.json`,
   createdAt: '2025-01-15T09:00:00.000Z',
   updatedAt: '2025-01-15T09:00:00.000Z',
   name: 'Razi Hospital, Rasht',

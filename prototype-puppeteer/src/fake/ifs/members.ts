@@ -1,5 +1,6 @@
 import type { CreateMemberDto } from 'prototype-client';
 import { fixedMemberNames } from '../fixed-personalities.js';
+import { schemaRoute } from '../utils.js';
 
 // 110 members
 const fakeMemberNames = [
@@ -114,7 +115,7 @@ export const fakeMembers: CreateMemberDto[] = fakeMemberNames.map((name, index) 
   return {
     id: `Member/${id}`,
     entityType: 'Member',
-    entityDocumentationUrl: 'https://individualfreedom.systems/entities/member',
+    entityDocumentationUrl: `${schemaRoute}member.schema.json`,
     name,
     permissions: [],
     isOwner: index === 0,
