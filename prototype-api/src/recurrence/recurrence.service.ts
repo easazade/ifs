@@ -8,7 +8,15 @@ import { CreateRecurrenceDto } from './dto/create-recurrence.dto.js';
 import { RecurrenceResponseDto } from './dto/recurrence-response.dto.js';
 import { UpdateRecurrenceDto } from './dto/update-recurrence.dto.js';
 
-const relations = [] as const;
+const relations = [
+  {
+    property: 'occurrences',
+    table: 'occurrence',
+    isArray: true,
+    readOnly: true,
+    inverseKey: 'recurrenceId',
+  },
+] as const;
 
 @Injectable()
 export class RecurrenceService {

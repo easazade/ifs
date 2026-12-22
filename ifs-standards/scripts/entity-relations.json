@@ -54,7 +54,7 @@
     { "property": "measurementMethod", "type": "MeasurementMethod" }
   ],
   "Observation": [{ "property": "observer", "type": "Member" }],
-  "Occurrence": [{ "property": "recurrence", "type": "Recurrence" }],
+  "Occurrence": [],
   "Organization": [],
   "Permission": [{ "property": "actions", "type": "Action" }],
   "Place": [
@@ -62,7 +62,7 @@
     { "property": "roles", "type": "Role" }
   ],
   "Protocol": [],
-  "Recurrence": [],
+  "Recurrence": [{ "property": "occurrences", "type": "Occurrence" }],
   "Relationship": [],
   "RelationshipType": [],
   "ReviewComment": [],

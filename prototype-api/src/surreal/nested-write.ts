@@ -22,6 +22,8 @@ export function planNestedWrite(
   relations: readonly Relation[],
   update: boolean,
 ) {
+  if (table === 'occurrence' && Object.hasOwn(data, 'recurrence'))
+    throw new BadRequestException('Use recurrenceId instead of recurrence.');
   const nodes = new Map<string, Node>();
   const references = new Map<string, RecordId>();
   const root = new RecordId(table, id);

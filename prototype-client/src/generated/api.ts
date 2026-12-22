@@ -351,96 +351,6 @@ export type CreateAssessmentDto = unknown & {
 };
 
 /**
- * Entity type discriminator. Always "Recurrence" for Recurrence entities.
- */
-export type RecurrenceResponseDtoEntityType =
-  (typeof RecurrenceResponseDtoEntityType)[keyof typeof RecurrenceResponseDtoEntityType];
-
-export const RecurrenceResponseDtoEntityType = {
-  Recurrence: 'Recurrence',
-} as const;
-
-export type RecurrenceResponseDtoDaysOfWeekItem =
-  (typeof RecurrenceResponseDtoDaysOfWeekItem)[keyof typeof RecurrenceResponseDtoDaysOfWeekItem];
-
-export const RecurrenceResponseDtoDaysOfWeekItem = {
-  monday: 'monday',
-  tuesday: 'tuesday',
-  wednesday: 'wednesday',
-  thursday: 'thursday',
-  friday: 'friday',
-  saturday: 'saturday',
-  sunday: 'sunday',
-} as const;
-
-/**
- * A repeating event schedule calculated in UTC. Named frequencies use UTC calendar units; ISO 8601 frequencies specify a repeating duration. Interval multiplies either frequency form and is treated as 1 when omitted. At least one of interval or daysOfWeek is required; daysOfWeek requires weekly frequency. Events start on or after startsAt and, when supplied, on or before endsAt; endsAt must not precede startsAt.
- */
-export type RecurrenceResponseDto = (
-  | unknown
-  | {
-      frequency?: 'weekly';
-    }
-) &
-  (unknown & {
-    /**
-     * Globally unique identifier for this recurrence.
-     * @pattern ^Recurrence/[^/\s]+$
-     */
-    id: string;
-    /** Entity type discriminator. Always "Recurrence" for Recurrence entities. */
-    entityType: RecurrenceResponseDtoEntityType;
-    /**
-     * Id of the object this object is derived from.
-     * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-     */
-    basedOn?: string;
-    /** URL for documentation about this entity type. */
-    entityDocumentationUrl: string;
-    /** URL for documentation about this object instance */
-    documentationUrl?: string;
-    /** Timestamp when this entity record was created. */
-    createdAt: string;
-    /** Timestamp when this entity record was last updated. */
-    updatedAt?: string;
-    /** Label codes associated with this entity. */
-    labelCodes?: string[];
-    /**
-     * Identifier of the parent When.
-     * @pattern ^When/[^/\s]+$
-     */
-    whenId: string;
-    /**
-     * UTC timestamp anchoring the recurrence and its earliest permitted event start.
-     * @pattern Z$
-     */
-    startsAt: string;
-    /**
-     * Inclusive UTC limit on event start times; omission leaves the recurrence unbounded.
-     * @pattern Z$
-     */
-    endsAt?: string;
-    /** Named UTC calendar frequency or a strictly positive ISO 8601 repeating duration. */
-    frequency: string;
-    /**
-     * Positive multiplier applied to the frequency; treated as 1 when omitted.
-     * @minimum 1
-     */
-    interval?: number;
-    /**
-     * UTC weekday filter for weekly event starts; requires weekly frequency. Weeks begin on Monday.
-     * @minItems 1
-     */
-    daysOfWeek?: RecurrenceResponseDtoDaysOfWeekItem[];
-    /**
-     * Event duration overriding When.duration; omission inherits the schedule default, not frequency.
-     * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
-     */
-    duration?: string;
-    [key: string]: unknown;
-  });
-
-/**
  * Entity type discriminator. Always "Occurrence" for Occurrence entities.
  */
 export type OccurrenceResponseDtoEntityType =
@@ -449,19 +359,6 @@ export type OccurrenceResponseDtoEntityType =
 export const OccurrenceResponseDtoEntityType = {
   Occurrence: 'Occurrence',
 } as const;
-
-/**
- * Repeating schedule that generated this occurrence, if any.
- */
-export type OccurrenceResponseDtoRecurrence =
-  | RecurrenceResponseDto
-  | {
-      /**
-       * Globally unique identifier for this recurrence.
-       * @pattern ^Recurrence/[^/\s]+$
-       */
-      id: string;
-    };
 
 /**
  * An individually scheduled event time associated with a When schedule.
@@ -509,8 +406,11 @@ export interface OccurrenceResponseDto {
    * @pattern Z$
    */
   finishedAt?: string;
-  /** Repeating schedule that generated this occurrence, if any. */
-  recurrence?: OccurrenceResponseDtoRecurrence;
+  /**
+   * ID of the recurrence that generated this occurrence, if any.
+   * @pattern ^Recurrence/[^/\s]+$
+   */
+  recurrenceId?: string;
   /**
    * Nonnegative ISO 8601 event duration. If omitted, the occurrence inherits Recurrence.duration when defined, otherwise When.duration.
    * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
@@ -518,6 +418,169 @@ export interface OccurrenceResponseDto {
   duration?: string;
   [key: string]: unknown;
 }
+
+/**
+ * Entity type discriminator. Always "Recurrence" for Recurrence entities.
+ */
+export type RecurrenceResponseDtoEntityType =
+  (typeof RecurrenceResponseDtoEntityType)[keyof typeof RecurrenceResponseDtoEntityType];
+
+export const RecurrenceResponseDtoEntityType = {
+  Recurrence: 'Recurrence',
+} as const;
+
+export type RecurrenceResponseDtoDaysOfWeekItem =
+  (typeof RecurrenceResponseDtoDaysOfWeekItem)[keyof typeof RecurrenceResponseDtoDaysOfWeekItem];
+
+export const RecurrenceResponseDtoDaysOfWeekItem = {
+  monday: 'monday',
+  tuesday: 'tuesday',
+  wednesday: 'wednesday',
+  thursday: 'thursday',
+  friday: 'friday',
+  saturday: 'saturday',
+  sunday: 'sunday',
+} as const;
+
+export type RecurrenceResponseDtoOccurrencesItem =
+  | OccurrenceResponseDto
+  | {
+      /**
+       * Globally unique identifier for this occurrence.
+       * @pattern ^Occurrence/[^/\s]+$
+       */
+      id: string;
+    };
+
+/**
+ * A repeating event schedule calculated in UTC. Named frequencies use UTC calendar units; ISO 8601 frequencies specify a repeating duration. Interval multiplies either frequency form and is treated as 1 when omitted. At least one of interval or daysOfWeek is required; daysOfWeek requires weekly frequency. Events start on or after startsAt and, when supplied, on or before endsAt; endsAt must not precede startsAt.
+ */
+export type RecurrenceResponseDto = (
+  | unknown
+  | {
+      frequency?: 'weekly';
+    }
+) &
+  (
+    | (unknown & {
+        /**
+         * Globally unique identifier for this recurrence.
+         * @pattern ^Recurrence/[^/\s]+$
+         */
+        id: string;
+        /** Entity type discriminator. Always "Recurrence" for Recurrence entities. */
+        entityType: RecurrenceResponseDtoEntityType;
+        /**
+         * Id of the object this object is derived from.
+         * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+         */
+        basedOn?: string;
+        /** URL for documentation about this entity type. */
+        entityDocumentationUrl: string;
+        /** URL for documentation about this object instance */
+        documentationUrl?: string;
+        /** Timestamp when this entity record was created. */
+        createdAt: string;
+        /** Timestamp when this entity record was last updated. */
+        updatedAt?: string;
+        /** Label codes associated with this entity. */
+        labelCodes?: string[];
+        /**
+         * Identifier of the parent When.
+         * @pattern ^When/[^/\s]+$
+         */
+        whenId: string;
+        /**
+         * UTC timestamp anchoring the recurrence and its earliest permitted event start.
+         * @pattern Z$
+         */
+        startsAt: string;
+        /**
+         * Inclusive UTC limit on event start times; omission leaves the recurrence unbounded.
+         * @pattern Z$
+         */
+        endsAt?: string;
+        /** Named UTC calendar frequency or a strictly positive ISO 8601 repeating duration. */
+        frequency: string;
+        /**
+         * Positive multiplier applied to the frequency; treated as 1 when omitted.
+         * @minimum 1
+         */
+        interval?: number;
+        /**
+         * UTC weekday filter for weekly event starts; requires weekly frequency. Weeks begin on Monday.
+         * @minItems 1
+         */
+        daysOfWeek?: RecurrenceResponseDtoDaysOfWeekItem[];
+        /**
+         * Event duration overriding When.duration; omission inherits the schedule default, not frequency.
+         * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
+         */
+        duration?: string;
+        /** Occurrences whose recurrenceId matches this recurrence's ID. */
+        readonly occurrences?: readonly RecurrenceResponseDtoOccurrencesItem[];
+        [key: string]: unknown;
+      })
+    | (unknown & {
+        /**
+         * Globally unique identifier for this recurrence.
+         * @pattern ^Recurrence/[^/\s]+$
+         */
+        id: string;
+        /** Entity type discriminator. Always "Recurrence" for Recurrence entities. */
+        entityType: RecurrenceResponseDtoEntityType;
+        /**
+         * Id of the object this object is derived from.
+         * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+         */
+        basedOn?: string;
+        /** URL for documentation about this entity type. */
+        entityDocumentationUrl: string;
+        /** URL for documentation about this object instance */
+        documentationUrl?: string;
+        /** Timestamp when this entity record was created. */
+        createdAt: string;
+        /** Timestamp when this entity record was last updated. */
+        updatedAt?: string;
+        /** Label codes associated with this entity. */
+        labelCodes?: string[];
+        /**
+         * Identifier of the parent When.
+         * @pattern ^When/[^/\s]+$
+         */
+        whenId: string;
+        /**
+         * UTC timestamp anchoring the recurrence and its earliest permitted event start.
+         * @pattern Z$
+         */
+        startsAt: string;
+        /**
+         * Inclusive UTC limit on event start times; omission leaves the recurrence unbounded.
+         * @pattern Z$
+         */
+        endsAt?: string;
+        /** Named UTC calendar frequency or a strictly positive ISO 8601 repeating duration. */
+        frequency: string;
+        /**
+         * Positive multiplier applied to the frequency; treated as 1 when omitted.
+         * @minimum 1
+         */
+        interval?: number;
+        /**
+         * UTC weekday filter for weekly event starts; requires weekly frequency. Weeks begin on Monday.
+         * @minItems 1
+         */
+        daysOfWeek?: RecurrenceResponseDtoDaysOfWeekItem[];
+        /**
+         * Event duration overriding When.duration; omission inherits the schedule default, not frequency.
+         * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
+         */
+        duration?: string;
+        /** Occurrences whose recurrenceId matches this recurrence's ID. */
+        readonly occurrences?: readonly RecurrenceResponseDtoOccurrencesItem[];
+        [key: string]: unknown;
+      })
+  );
 
 /**
  * Entity type discriminator. Always "When" for When entities.
@@ -6544,90 +6607,6 @@ export interface UpdateObservationDto {
 }
 
 /**
- * Entity type discriminator. Always "Recurrence" for Recurrence entities.
- */
-export type NestedRecurrenceDtoEntityType =
-  (typeof NestedRecurrenceDtoEntityType)[keyof typeof NestedRecurrenceDtoEntityType];
-
-export const NestedRecurrenceDtoEntityType = {
-  Recurrence: 'Recurrence',
-} as const;
-
-export type NestedRecurrenceDtoDaysOfWeekItem =
-  (typeof NestedRecurrenceDtoDaysOfWeekItem)[keyof typeof NestedRecurrenceDtoDaysOfWeekItem];
-
-export const NestedRecurrenceDtoDaysOfWeekItem = {
-  monday: 'monday',
-  tuesday: 'tuesday',
-  wednesday: 'wednesday',
-  thursday: 'thursday',
-  friday: 'friday',
-  saturday: 'saturday',
-  sunday: 'sunday',
-} as const;
-
-/**
- * A repeating event schedule calculated in UTC. Named frequencies use UTC calendar units; ISO 8601 frequencies specify a repeating duration. Interval multiplies either frequency form and is treated as 1 when omitted. At least one of interval or daysOfWeek is required; daysOfWeek requires weekly frequency. Events start on or after startsAt and, when supplied, on or before endsAt; endsAt must not precede startsAt.. Partial write; the complete resulting entity is validated before commit.
- */
-export interface NestedRecurrenceDto {
-  /**
-   * Existing ID, or omit/use null or an empty string to create a new entity. ID-only objects link existing entities; supplied fields are merged or created.
-   * @nullable
-   */
-  id?: string | null;
-  /** Entity type discriminator. Always "Recurrence" for Recurrence entities. */
-  entityType?: NestedRecurrenceDtoEntityType;
-  /**
-   * Id of the object this object is derived from.
-   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-   */
-  basedOn?: string;
-  /** URL for documentation about this entity type. */
-  entityDocumentationUrl?: string;
-  /** URL for documentation about this object instance */
-  documentationUrl?: string;
-  /** Timestamp when this entity record was created. */
-  createdAt?: string;
-  /** Timestamp when this entity record was last updated. */
-  updatedAt?: string;
-  /** Label codes associated with this entity. */
-  labelCodes?: string[];
-  /**
-   * Identifier of the parent When.
-   * @pattern ^When/[^/\s]+$
-   */
-  whenId?: string;
-  /**
-   * UTC timestamp anchoring the recurrence and its earliest permitted event start.
-   * @pattern Z$
-   */
-  startsAt?: string;
-  /**
-   * Inclusive UTC limit on event start times; omission leaves the recurrence unbounded.
-   * @pattern Z$
-   */
-  endsAt?: string;
-  /** Named UTC calendar frequency or a strictly positive ISO 8601 repeating duration. */
-  frequency?: string;
-  /**
-   * Positive multiplier applied to the frequency; treated as 1 when omitted.
-   * @minimum 1
-   */
-  interval?: number;
-  /**
-   * UTC weekday filter for weekly event starts; requires weekly frequency. Weeks begin on Monday.
-   * @minItems 1
-   */
-  daysOfWeek?: NestedRecurrenceDtoDaysOfWeekItem[];
-  /**
-   * Event duration overriding When.duration; omission inherits the schedule default, not frequency.
-   * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
-   */
-  duration?: string;
-  [key: string]: unknown;
-}
-
-/**
  * Entity type discriminator. Always "Occurrence" for Occurrence entities.
  */
 export type CreateOccurrenceDtoEntityType =
@@ -6683,8 +6662,11 @@ export interface CreateOccurrenceDto {
    * @pattern Z$
    */
   finishedAt?: string;
-  /** Repeating schedule that generated this occurrence, if any. */
-  recurrence?: NestedRecurrenceDto;
+  /**
+   * ID of the recurrence that generated this occurrence, if any.
+   * @pattern ^Recurrence/[^/\s]+$
+   */
+  recurrenceId?: string;
   /**
    * Nonnegative ISO 8601 event duration. If omitted, the occurrence inherits Recurrence.duration when defined, otherwise When.duration.
    * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
@@ -6749,8 +6731,11 @@ export interface UpdateOccurrenceDto {
    * @pattern Z$
    */
   finishedAt?: string;
-  /** Repeating schedule that generated this occurrence, if any. */
-  recurrence?: NestedRecurrenceDto;
+  /**
+   * ID of the recurrence that generated this occurrence, if any.
+   * @pattern ^Recurrence/[^/\s]+$
+   */
+  recurrenceId?: string;
   /**
    * Nonnegative ISO 8601 event duration. If omitted, the occurrence inherits Recurrence.duration when defined, otherwise When.duration.
    * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$

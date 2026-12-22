@@ -133,7 +133,7 @@ describe('validated transactions (real database)', () => {
     ).rejects.toBeInstanceOf(BadRequestException);
     expect(
       await service.updateEntity('recurrence', valid.id, { duration: 'PT2H' }),
-    ).toEqual({ ...valid, duration: 'PT2H' });
+    ).toEqual({ ...valid, duration: 'PT2H', occurrences: [] });
   });
   it('rejects legacy lists rather than storing a second source of truth', async () => {
     await expect(
@@ -177,19 +177,51 @@ describe('validated transactions (real database)', () => {
       await service.findOne('when', 'When/second', entityRelations.when),
     ).toMatchObject({ occurrences: [] });
   });
+  it('includes only occurrences belonging to the selected recurrence', async () => {
+    const parent = schedule('series');
+    await service.createEntity('when', parent);
+    const series = { ...recurrence('series'), whenId: parent.id };
+    await service.createEntity('recurrence', series);
+    const once = { ...occurrence('once'), whenId: parent.id };
+    await expect(
+      service.createEntity('occurrence', { ...once, recurrence: series }),
+    ).rejects.toThrow('recurrenceId');
+    await service.createEntity('occurrence', once);
+    await expect(
+      service.updateEntity('occurrence', once.id, { recurrenceId: parent.id }),
+    ).rejects.toThrow(BadRequestException);
+    const children = ['first-date', 'second-date'].map((key) => ({
+      ...occurrence(key),
+      whenId: parent.id,
+      recurrenceId: series.id,
+    }));
+    for (const child of children)
+      await service.createEntity('occurrence', child);
+    const result = await service.findOne<{ occurrences: unknown[] }>(
+      'recurrence',
+      series.id,
+      entityRelations.recurrence,
+    );
+    expect(result?.occurrences).toHaveLength(2);
+    expect(result?.occurrences).toEqual(expect.arrayContaining(children));
+  });
   it('validates actual stored ID-only references, not fabricated submitted fields', async () => {
-    await service.create('recurrence', {
-      id: 'Recurrence/legacy-invalid',
-      startsAt: 'invalid',
+    await service.create('measurement_calculation', {
+      id: 'MeasurementCalculation/legacy-invalid',
+      way: 'invalid',
     });
     await expect(
-      service.createEntity('occurrence', {
-        ...occurrence('invalid-link'),
-        recurrence: { id: 'Recurrence/legacy-invalid' },
+      service.createEntity('measurement_method', {
+        ...baseEntity('MeasurementMethod', 'invalid-link'),
+        name: 'Invalid link',
+        calculation: { id: 'MeasurementCalculation/legacy-invalid' },
       }),
     ).rejects.toBeInstanceOf(BadRequestException);
     expect(
-      await service.findOne('occurrence', 'Occurrence/invalid-link'),
+      await service.findOne(
+        'measurement_method',
+        'MeasurementMethod/invalid-link',
+      ),
     ).toBeNull();
   });
   it('permits server-derived read-only collections without accepting read-only writes', async () => {

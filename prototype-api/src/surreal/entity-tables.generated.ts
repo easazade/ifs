@@ -276,14 +276,7 @@ export const entityRelations: Record<
       readOnly: false,
     },
   ],
-  occurrence: [
-    {
-      property: 'recurrence',
-      table: 'recurrence',
-      isArray: false,
-      readOnly: false,
-    },
-  ],
+  occurrence: [],
   organization: [],
   permission: [
     {
@@ -308,7 +301,15 @@ export const entityRelations: Record<
     },
   ],
   protocol: [],
-  recurrence: [],
+  recurrence: [
+    {
+      property: 'occurrences',
+      table: 'occurrence',
+      isArray: true,
+      readOnly: true,
+      inverseKey: 'recurrenceId',
+    },
+  ],
   relationship: [],
   relationship_type: [],
   review_comment: [],

@@ -64,7 +64,6 @@ Public URL routes are not repository paths. Keep schema lookups under `ifs-stand
 - Check root `AGENTS.md`, `README.md`, and `DESIGN.md` for stale descriptions, paths, commands, architecture, sources of truth, generation ownership, and conventions. Review relevant maintained workspace documentation for the same missed updates.
 - Verify factual claims against current source/configuration and scripts, not generated files or other potentially stale prose.
 - Fix clear factual drift. Do not rewrite unrelated prose or turn speculative design choices into requirements.
-- Treat `draft-docs/` as noncanonical proposals. Do not create or update discussion drafts without explicit approval, and do not use drafts to override implemented contracts.
 
 ## Fixing and verification
 

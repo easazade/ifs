@@ -1,5 +1,4 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
-import { NestedRecurrenceDto } from '../../recurrence/dto/nested-recurrence.dto.js';
 
 export class NestedOccurrenceDto {
   @ApiPropertyOptional({
@@ -80,10 +79,10 @@ export class NestedOccurrenceDto {
   finishedAt?: string;
 
   @ApiPropertyOptional({
-    description: 'Repeating schedule that generated this occurrence, if any.',
-    type: () => NestedRecurrenceDto,
+    description: 'ID of the recurrence that generated this occurrence, if any.',
+    pattern: '^Recurrence/[^/\\s]+$',
   })
-  recurrence?: NestedRecurrenceDto;
+  recurrenceId?: string;
 
   @ApiPropertyOptional({
     description:

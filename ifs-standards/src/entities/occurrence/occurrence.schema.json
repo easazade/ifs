@@ -42,9 +42,11 @@
       "pattern": "Z$",
       "description": "UTC timestamp when the occurrence actually finished."
     },
-    "recurrence": {
-      "$ref": "https://ifs-standards.org/v0.1/schemas/entities/recurrence.schema.json",
-      "description": "Repeating schedule that generated this occurrence, if any."
+    "recurrenceId": {
+      "type": "string",
+      "x-ifs-id": true,
+      "pattern": "^Recurrence/[^/\\s]+$",
+      "description": "ID of the recurrence that generated this occurrence, if any."
     },
     "duration": {
       "type": "string",

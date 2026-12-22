@@ -2162,10 +2162,12 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
         pattern: 'Z$',
         description: 'UTC timestamp when the occurrence actually finished.',
       },
-      recurrence: {
-        $ref: 'https://ifs-standards.org/v0.1/schemas/entities/recurrence.schema.json',
+      recurrenceId: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^Recurrence/[^/\\s]+$',
         description:
-          'Repeating schedule that generated this occurrence, if any.',
+          'ID of the recurrence that generated this occurrence, if any.',
       },
       duration: {
         type: 'string',
@@ -2528,6 +2530,15 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
         $ref: '#/$defs/duration',
         description:
           'Event duration overriding When.duration; omission inherits the schedule default, not frequency.',
+      },
+      occurrences: {
+        type: 'array',
+        readOnly: true,
+        description:
+          "Occurrences whose recurrenceId matches this recurrence's ID.",
+        items: {
+          $ref: 'https://ifs-standards.org/v0.1/schemas/entities/occurrence.schema.json',
+        },
       },
     },
     required: ['whenId', 'startsAt', 'frequency'],
@@ -6754,10 +6765,12 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         pattern: 'Z$',
         description: 'UTC timestamp when the occurrence actually finished.',
       },
-      recurrence: {
-        $ref: 'https://ifs-standards.org/v0.1/schemas/entities/recurrence.schema.json',
+      recurrenceId: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^Recurrence/[^/\\s]+$',
         description:
-          'Repeating schedule that generated this occurrence, if any.',
+          'ID of the recurrence that generated this occurrence, if any.',
       },
       duration: {
         type: 'string',
@@ -7411,6 +7424,15 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
           '^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$',
         description:
           'Event duration overriding When.duration; omission inherits the schedule default, not frequency.',
+      },
+      occurrences: {
+        type: 'array',
+        readOnly: true,
+        description:
+          "Occurrences whose recurrenceId matches this recurrence's ID.",
+        items: {
+          $ref: 'https://ifs-standards.org/v0.1/schemas/entities/occurrence.schema.json',
+        },
       },
     },
     required: [

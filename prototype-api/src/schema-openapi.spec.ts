@@ -45,7 +45,14 @@ describe('canonical OpenAPI conversion', () => {
     expect(recurrence.properties.duration.type).toBe('string');
     expect(recurrence.properties.duration.pattern).toBeTruthy();
     expect(recurrence.properties.frequency.anyOf[1].allOf).toHaveLength(2);
-    expect(schemas.RecurrenceResponseDto).toEqual(recurrence);
+    expect(recurrence.properties).not.toHaveProperty('occurrences');
+    expect(schemas.RecurrenceResponseDto).toMatchObject({
+      ...recurrence,
+      properties: {
+        ...recurrence.properties,
+        occurrences: { readOnly: true, type: 'array' },
+      },
+    });
   });
   it('does not demand complete entities in PATCH/nested write bodies', () => {
     const schemas = document().components!.schemas!;
@@ -76,7 +83,7 @@ describe('canonical OpenAPI conversion', () => {
     ).toBe('#/components/schemas/OccurrenceResponseDto');
   });
   it('exports restrictions that reject invalid recurrence data, not just matching metadata', () => {
-    const converted = toOpenApiSchema(entityContracts.recurrence);
+    const converted = document().components!.schemas!.CreateRecurrenceDto!;
     const validate = new Ajv({ strict: false, validateFormats: false }).compile(
       converted,
     );

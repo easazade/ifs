@@ -10,6 +10,7 @@ describe('entity collection contracts', () => {
   it.each([
     ['When', 'occurrences', 'Occurrence', 'whenId', true],
     ['When', 'recurrences', 'Recurrence', 'whenId', true],
+    ['Recurrence', 'occurrences', 'Occurrence', 'recurrenceId', false],
     ['Decision', 'votes', 'Vote', 'decisionId', true],
     ['Scope', 'childScopes', 'Scope', 'parentScopeId', false],
     ['Change', 'changeItems', 'ChangeItem', 'changeId', true],

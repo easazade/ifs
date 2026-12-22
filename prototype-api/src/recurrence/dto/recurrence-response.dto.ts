@@ -1,4 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { OccurrenceResponseDto } from '../../occurrence/dto/occurrence-response.dto.js';
 
 export class RecurrenceResponseDto {
   @ApiProperty({
@@ -152,6 +153,13 @@ export class RecurrenceResponseDto {
       '^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$',
   })
   duration?: string;
+
+  @ApiPropertyOptional({
+    description: "Occurrences whose recurrenceId matches this recurrence's ID.",
+    readOnly: true,
+    type: () => [OccurrenceResponseDto],
+  })
+  occurrences?: Array<OccurrenceResponseDto | { id: string }>;
 
   [key: string]: unknown;
 }

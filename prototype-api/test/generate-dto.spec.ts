@@ -103,8 +103,8 @@ describe('DTO generator', () => {
   });
   it('generates separate nested write contracts with optional nullable IDs', () => {
     const api = fixture();
-    run(api, 'recurrence');
     run(api, 'occurrence');
+    run(api, 'recurrence');
     run(api, 'when');
     const create = source(api, 'when', 'create-when.dto.ts');
     const response = source(api, 'when', 'when-response.dto.ts');
@@ -118,6 +118,8 @@ describe('DTO generator', () => {
     expect(nested).toContain('id?: string | null;');
     expect(nested).toContain('scheduledAt?: string;');
     expect(nested).toContain('whenId?: string;');
+    expect(nested).toContain('recurrenceId?: string;');
+    expect(nested).not.toContain('recurrence?:');
     expect(nested).toContain('entityType?: "Occurrence";');
     expect(nested).toContain('nullable: true');
     expect(nested).not.toContain('PartialType');
@@ -128,8 +130,8 @@ describe('DTO generator', () => {
   it('supports recursive nested DTOs without eager inheritance cycles', () => {
     const api = fixture();
     for (const entity of [
-      'recurrence',
       'occurrence',
+      'recurrence',
       'when',
       'measurement-collection',
       'measurement-input',
@@ -197,6 +199,7 @@ describe('DTO generator', () => {
   });
   it('resolves recurrence duration references and retains frequency constraints', () => {
     const api = fixture();
+    run(api, 'occurrence');
     run(api, 'recurrence');
     const schema = JSON.parse(
       readFileSync(fixtureSchema(api, 'recurrence'), 'utf8'),
@@ -238,6 +241,7 @@ describe('DTO generator', () => {
       },
     };
     writeFileSync(path, JSON.stringify(schema));
+    run(api, 'occurrence');
     run(api, 'recurrence');
     const dto = source(api, 'recurrence', 'create-recurrence.dto.ts');
     expect(dto).toContain('durations?: Array<string>;');

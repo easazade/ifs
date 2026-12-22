@@ -65,6 +65,12 @@
     "duration": {
       "$ref": "#/$defs/duration",
       "description": "Event duration overriding When.duration; omission inherits the schedule default, not frequency."
+    },
+    "occurrences": {
+      "type": "array",
+      "readOnly": true,
+      "description": "Occurrences whose recurrenceId matches this recurrence's ID.",
+      "items": { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/occurrence.schema.json" }
     }
   },
   "required": ["whenId", "startsAt", "frequency"],

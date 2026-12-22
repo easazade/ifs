@@ -450,7 +450,7 @@ erDiagram
     scheduledAt string "required, date-time"
     startedAt string "date-time"
     finishedAt string "date-time"
-    recurrence object FK "Recurrence"
+    recurrenceId string FK "optional"
     duration string "optional"
   }
   ORGANIZATION {
@@ -522,6 +522,7 @@ erDiagram
     interval int "optional"
     daysOfWeek array "optional"
     duration string "optional"
+    occurrences array FK "Occurrence[]"
   }
   RELATIONSHIP {
     id string PK "required"
@@ -725,11 +726,11 @@ erDiagram
   METRIC ||--|| MEASUREMENTMETHOD : measurementMethod
   METRIC ||--o{ METRIC : compositionItems
   OBSERVATION ||--|| MEMBER : observer
-  OCCURRENCE ||--|| RECURRENCE : recurrence
   PERMISSION ||--o{ ACTION : actions_fk_actionIds
   PERMISSION ||--|| SCOPE : scopeId
   PLACE ||--|| GEOGRAPHICAREA : geographicArea
   PLACE ||--o{ ROLE : roles_fk_roleIds
+  RECURRENCE |o--o{ OCCURRENCE : occurrences_fk_recurrenceId
   RELATIONSHIP ||--|| RELATIONSHIPTYPE : relationshipTypeId
   ROLE ||--o{ PERMISSION : permissions_fk_roleId_and_permissionIds
   ROLE ||--|| SCOPE : scope_fk_scopeId
@@ -805,13 +806,14 @@ erDiagram
 - `Metric.measurementMethod` → `MeasurementMethod` ($ref, one)
 - `Metric.compositionItems` → `Metric` ($ref, many)
 - `Observation.observer` → `Member` ($ref, one)
-- `Occurrence.recurrence` → `Recurrence` ($ref, one)
 - `Permission.actions` → `Action` ($ref, many)
 - `Permission.actionIds` → `Action` (id, many)
 - `Permission.scopeId` → `Scope` (id, one)
 - `Place.geographicArea` → `Geographic Area` ($ref, one)
 - `Place.roles` → `Role` ($ref, many)
 - `Place.roleIds` → `Role` (id, many)
+- `Occurrence.recurrenceId` → `Recurrence` (id, one)
+- `Recurrence.occurrences` → `Occurrence` ($ref, many)
 - `Relationship.relationshipTypeId` → `RelationshipType` (id, one)
 - `Permission.roleId` → `Role` (id, one)
 - `Role.permissions` → `Permission` ($ref, many)
