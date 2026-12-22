@@ -125,10 +125,8 @@ test('compiled OpenAPI export is deterministic and does not connect to SurrealDB
         !schemas[`Update${modelName}Dto`].required?.includes('entityType'),
       );
     }
-    assert.equal(
-      schemas.CreateWhenDto.properties.occurrenceIds.items.type,
-      'string',
-    );
+    assert.ok(!schemas.CreateWhenDto.properties.occurrenceIds);
+    assert.ok(schemas.CreateOccurrenceDto.required.includes('whenId'));
     assert.equal(
       schemas.WhenResponseDto.properties.occurrences.items.anyOf[0].$ref,
       '#/components/schemas/OccurrenceResponseDto',

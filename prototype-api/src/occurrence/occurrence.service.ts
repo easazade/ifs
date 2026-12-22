@@ -8,7 +8,14 @@ import { CreateOccurrenceDto } from './dto/create-occurrence.dto.js';
 import { OccurrenceResponseDto } from './dto/occurrence-response.dto.js';
 import { UpdateOccurrenceDto } from './dto/update-occurrence.dto.js';
 
-const relations = [] as const;
+const relations = [
+  {
+    property: 'recurrence',
+    table: 'recurrence',
+    isArray: false,
+    readOnly: false,
+  },
+] as const;
 
 @Injectable()
 export class OccurrenceService {

@@ -152,7 +152,7 @@ export const RelationshipResponseDtoEntityType = {
 } as const;
 
 /**
- * Records a directed relationship between two IFS entity objects.
+ * Represents an association between two IFS entities as a first-class entity with its own identity, attributes, and lifecycle. It allows information specific to the association itself to be recorded, referenced, and managed independently of the entities it connects. Each relationship references a RelationshipType that defines its meaning, directionality, and permitted endpoint types.
  */
 export interface RelationshipResponseDto {
   /**
@@ -305,86 +305,14 @@ export const CreateAssessmentDtoMethodType = {
 /**
  * Defines how to evaluate measurements of one or more metrics.
  */
-export type CreateAssessmentDto = unknown &
-  unknown &
-  unknown & {
-    /**
-     * Globally unique identifier for this assessment.
-     * @pattern ^Assessment/[^/\s]+$
-     */
-    id: string;
-    /** Entity type discriminator. Always "Assessment" for Assessment entities. */
-    entityType: CreateAssessmentDtoEntityType;
-    /**
-     * Id of the object this object is derived from.
-     * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-     */
-    basedOn?: string;
-    /** URL for documentation about this entity type. */
-    entityDocumentationUrl: string;
-    /** URL for documentation about this object instance */
-    documentationUrl?: string;
-    /** Timestamp when this entity record was created. */
-    createdAt: string;
-    /** Timestamp when this entity record was last updated. */
-    updatedAt?: string;
-    /** Label codes associated with this entity. */
-    labelCodes?: string[];
-    /** Name of the assessment. */
-    name: string;
-    /** Purpose and scope of the assessment. */
-    description?: string;
-    /**
-     * IDs of the metrics required for evaluation.
-     * @minItems 1
-     * @items.pattern ^Metric/[^/\s]+$
-     */
-    metricIds: string[];
-    /** How the measurement values are evaluated. */
-    methodType: CreateAssessmentDtoMethodType;
-    /**
-     * IDs of comparisons for threshold and range assessments.
-     * @minItems 1
-     * @items.pattern ^AssessmentRule/[^/\s]+$
-     */
-    ruleIds?: string[];
-    /**
-     * IDs of metric weights for a weighted assessment.
-     * @minItems 1
-     * @items.pattern ^AssessmentWeight/[^/\s]+$
-     */
-    weightIds?: string[];
-    /**
-     * Expression required for formula assessments.
-     * @minLength 1
-     */
-    formula?: string;
-    /** Version of this assessment definition. */
-    version: string;
-    [key: string]: unknown;
-  };
-
-/**
- * Entity type discriminator. Always "Occurrence" for Occurrence entities.
- */
-export type OccurrenceResponseDtoEntityType =
-  (typeof OccurrenceResponseDtoEntityType)[keyof typeof OccurrenceResponseDtoEntityType];
-
-export const OccurrenceResponseDtoEntityType = {
-  Occurrence: 'Occurrence',
-} as const;
-
-/**
- * An individually scheduled event time associated with a When schedule.
- */
-export interface OccurrenceResponseDto {
+export type CreateAssessmentDto = unknown & {
   /**
-   * Globally unique identifier for this occurrence.
-   * @pattern ^Occurrence/[^/\s]+$
+   * Globally unique identifier for this assessment.
+   * @pattern ^Assessment/[^/\s]+$
    */
   id: string;
-  /** Entity type discriminator. Always "Occurrence" for Occurrence entities. */
-  entityType: OccurrenceResponseDtoEntityType;
+  /** Entity type discriminator. Always "Assessment" for Assessment entities. */
+  entityType: CreateAssessmentDtoEntityType;
   /**
    * Id of the object this object is derived from.
    * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
@@ -400,18 +328,27 @@ export interface OccurrenceResponseDto {
   updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
+  /** Name of the assessment. */
+  name: string;
+  /** Purpose and scope of the assessment. */
+  description?: string;
   /**
-   * UTC timestamp when the event starts.
-   * @pattern Z$
+   * IDs of the metrics required for evaluation.
+   * @minItems 1
+   * @items.pattern ^Metric/[^/\s]+$
    */
-  startsAt: string;
+  metricIds: string[];
+  /** How the measurement values are evaluated. */
+  methodType: CreateAssessmentDtoMethodType;
   /**
-   * Nonnegative ISO 8601 event duration overriding When.duration; omission inherits the schedule default.
-   * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
+   * Expression required for formula assessments.
+   * @minLength 1
    */
-  duration?: string;
+  formula?: string;
+  /** Version of this assessment definition. */
+  version: string;
   [key: string]: unknown;
-}
+};
 
 /**
  * Entity type discriminator. Always "Recurrence" for Recurrence entities.
@@ -469,6 +406,11 @@ export type RecurrenceResponseDto = (
     /** Label codes associated with this entity. */
     labelCodes?: string[];
     /**
+     * Identifier of the parent When.
+     * @pattern ^When/[^/\s]+$
+     */
+    whenId: string;
+    /**
      * UTC timestamp anchoring the recurrence and its earliest permitted event start.
      * @pattern Z$
      */
@@ -497,6 +439,85 @@ export type RecurrenceResponseDto = (
     duration?: string;
     [key: string]: unknown;
   });
+
+/**
+ * Entity type discriminator. Always "Occurrence" for Occurrence entities.
+ */
+export type OccurrenceResponseDtoEntityType =
+  (typeof OccurrenceResponseDtoEntityType)[keyof typeof OccurrenceResponseDtoEntityType];
+
+export const OccurrenceResponseDtoEntityType = {
+  Occurrence: 'Occurrence',
+} as const;
+
+/**
+ * Repeating schedule that generated this occurrence, if any.
+ */
+export type OccurrenceResponseDtoRecurrence =
+  | RecurrenceResponseDto
+  | {
+      /**
+       * Globally unique identifier for this recurrence.
+       * @pattern ^Recurrence/[^/\s]+$
+       */
+      id: string;
+    };
+
+/**
+ * An individually scheduled event time associated with a When schedule.
+ */
+export interface OccurrenceResponseDto {
+  /**
+   * Globally unique identifier for this occurrence.
+   * @pattern ^Occurrence/[^/\s]+$
+   */
+  id: string;
+  /** Entity type discriminator. Always "Occurrence" for Occurrence entities. */
+  entityType: OccurrenceResponseDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /**
+   * Identifier of the parent When.
+   * @pattern ^When/[^/\s]+$
+   */
+  whenId: string;
+  /**
+   * UTC timestamp when the occurrence is scheduled to start.
+   * @pattern Z$
+   */
+  scheduledAt: string;
+  /**
+   * UTC timestamp when the occurrence actually started.
+   * @pattern Z$
+   */
+  startedAt?: string;
+  /**
+   * UTC timestamp when the occurrence actually finished.
+   * @pattern Z$
+   */
+  finishedAt?: string;
+  /** Repeating schedule that generated this occurrence, if any. */
+  recurrence?: OccurrenceResponseDtoRecurrence;
+  /**
+   * Nonnegative ISO 8601 event duration. If omitted, the occurrence inherits Recurrence.duration when defined, otherwise When.duration.
+   * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
+   */
+  duration?: string;
+  [key: string]: unknown;
+}
 
 /**
  * Entity type discriminator. Always "When" for When entities.
@@ -531,111 +552,45 @@ export type WhenResponseDtoRecurrencesItem =
 /**
  * An event schedule with individual occurrences and repeating recurrences. Scheduled timestamps and recurrence calculations use UTC; timezone is display metadata. Child durations override the default duration.
  */
-export type WhenResponseDto =
-  | ({
-      /** @minItems 1 */
-      occurrenceIds?: unknown[];
-    } & {
-      /**
-       * Globally unique identifier for this schedule.
-       * @pattern ^When/[^/\s]+$
-       */
-      id: string;
-      /** Entity type discriminator. Always "When" for When entities. */
-      entityType: WhenResponseDtoEntityType;
-      /**
-       * Id of the object this object is derived from.
-       * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-       */
-      basedOn?: string;
-      /** URL for documentation about this entity type. */
-      entityDocumentationUrl: string;
-      /** URL for documentation about this object instance */
-      documentationUrl?: string;
-      /** Timestamp when this entity record was created. */
-      createdAt: string;
-      /** Timestamp when this entity record was last updated. */
-      updatedAt: string;
-      /** Label codes associated with this entity. */
-      labelCodes?: string[];
-      /**
-       * IANA timezone name for displaying UTC schedule timestamps; does not change recurrence timing.
-       * @minLength 1
-       */
-      timezone: string;
-      /**
-       * Nonnegative ISO 8601 event duration used when a child entity omits its duration.
-       * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
-       */
-      duration: string;
-      /**
-       * IDs of individual scheduled occurrences.
-       * @items.pattern ^Occurrence/[^/\s]+$
-       */
-      occurrenceIds: string[];
-      /** Occurrence entities defining individual scheduled event times. */
-      readonly occurrences?: readonly WhenResponseDtoOccurrencesItem[];
-      /**
-       * IDs of repeating schedules.
-       * @items.pattern ^Recurrence/[^/\s]+$
-       */
-      recurrenceIds: string[];
-      /** Recurrence entities defining repeating event schedules. */
-      readonly recurrences?: readonly WhenResponseDtoRecurrencesItem[];
-      [key: string]: unknown;
-    })
-  | ({
-      /** @minItems 1 */
-      recurrenceIds?: unknown[];
-    } & {
-      /**
-       * Globally unique identifier for this schedule.
-       * @pattern ^When/[^/\s]+$
-       */
-      id: string;
-      /** Entity type discriminator. Always "When" for When entities. */
-      entityType: WhenResponseDtoEntityType;
-      /**
-       * Id of the object this object is derived from.
-       * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-       */
-      basedOn?: string;
-      /** URL for documentation about this entity type. */
-      entityDocumentationUrl: string;
-      /** URL for documentation about this object instance */
-      documentationUrl?: string;
-      /** Timestamp when this entity record was created. */
-      createdAt: string;
-      /** Timestamp when this entity record was last updated. */
-      updatedAt: string;
-      /** Label codes associated with this entity. */
-      labelCodes?: string[];
-      /**
-       * IANA timezone name for displaying UTC schedule timestamps; does not change recurrence timing.
-       * @minLength 1
-       */
-      timezone: string;
-      /**
-       * Nonnegative ISO 8601 event duration used when a child entity omits its duration.
-       * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
-       */
-      duration: string;
-      /**
-       * IDs of individual scheduled occurrences.
-       * @items.pattern ^Occurrence/[^/\s]+$
-       */
-      occurrenceIds: string[];
-      /** Occurrence entities defining individual scheduled event times. */
-      readonly occurrences?: readonly WhenResponseDtoOccurrencesItem[];
-      /**
-       * IDs of repeating schedules.
-       * @items.pattern ^Recurrence/[^/\s]+$
-       */
-      recurrenceIds: string[];
-      /** Recurrence entities defining repeating event schedules. */
-      readonly recurrences?: readonly WhenResponseDtoRecurrencesItem[];
-      [key: string]: unknown;
-    });
+export interface WhenResponseDto {
+  /**
+   * Globally unique identifier for this schedule.
+   * @pattern ^When/[^/\s]+$
+   */
+  id: string;
+  /** Entity type discriminator. Always "When" for When entities. */
+  entityType: WhenResponseDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /**
+   * IANA timezone name for displaying UTC schedule timestamps; does not change recurrence timing.
+   * @minLength 1
+   */
+  timezone: string;
+  /**
+   * Nonnegative ISO 8601 event duration used when a child entity omits its duration.
+   * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
+   */
+  duration: string;
+  /** Occurrence records whose whenId matches this When ID. */
+  readonly occurrences?: readonly WhenResponseDtoOccurrencesItem[];
+  /** Recurrence records whose whenId matches this When ID. */
+  readonly recurrences?: readonly WhenResponseDtoRecurrencesItem[];
+  [key: string]: unknown;
+}
 
 /**
  * Entity type discriminator. Always "MeasurementCollection" for MeasurementCollection entities.
@@ -742,6 +697,11 @@ export interface MeasurementInputResponseDto {
   updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
+  /**
+   * Identifier of the parent MeasurementMethod.
+   * @pattern ^MeasurementMethod/[^/\s]+$
+   */
+  measurementMethodId: string;
   /** Name of the measurement input. */
   name: string;
   /** Information this input provides. */
@@ -901,13 +861,7 @@ export interface MeasurementMethodResponseDto {
   name: string;
   /** Purpose and scope of the measurement method. */
   description?: string;
-  /**
-   * IDs of the inputs needed to calculate the measured value.
-   * @minItems 1
-   * @items.pattern ^MeasurementInput/[^/\s]+$
-   */
-  inputIds: string[];
-  /** Inputs needed to calculate the measured value. */
+  /** MeasurementInput records whose measurementMethodId matches this MeasurementMethod ID. */
   readonly inputs?: readonly MeasurementMethodResponseDtoInputsItem[];
   /** Procedure for converting collected inputs into a measured value. */
   calculation: MeasurementMethodResponseDtoCalculation;
@@ -1059,6 +1013,11 @@ export type AssessmentRuleResponseDto = unknown & {
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /**
+   * Identifier of the parent Assessment.
+   * @pattern ^Assessment/[^/\s]+$
+   */
+  assessmentId: string;
+  /**
    * ID of the metric to compare.
    * @pattern ^Metric/[^/\s]+$
    */
@@ -1110,6 +1069,11 @@ export interface AssessmentWeightResponseDto {
   updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
+  /**
+   * Identifier of the parent Assessment.
+   * @pattern ^Assessment/[^/\s]+$
+   */
+  assessmentId: string;
   /**
    * ID of the metric being weighted.
    * @pattern ^Metric/[^/\s]+$
@@ -1176,70 +1140,56 @@ export type AssessmentResponseDtoWeightsItem =
 /**
  * Defines how to evaluate measurements of one or more metrics.
  */
-export type AssessmentResponseDto = unknown &
-  unknown &
-  unknown & {
-    /**
-     * Globally unique identifier for this assessment.
-     * @pattern ^Assessment/[^/\s]+$
-     */
-    id: string;
-    /** Entity type discriminator. Always "Assessment" for Assessment entities. */
-    entityType: AssessmentResponseDtoEntityType;
-    /**
-     * Id of the object this object is derived from.
-     * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-     */
-    basedOn?: string;
-    /** URL for documentation about this entity type. */
-    entityDocumentationUrl: string;
-    /** URL for documentation about this object instance */
-    documentationUrl?: string;
-    /** Timestamp when this entity record was created. */
-    createdAt: string;
-    /** Timestamp when this entity record was last updated. */
-    updatedAt?: string;
-    /** Label codes associated with this entity. */
-    labelCodes?: string[];
-    /** Name of the assessment. */
-    name: string;
-    /** Purpose and scope of the assessment. */
-    description?: string;
-    /**
-     * IDs of the metrics required for evaluation.
-     * @minItems 1
-     * @items.pattern ^Metric/[^/\s]+$
-     */
-    metricIds: string[];
-    /** Expanded entities referenced by metricIds. */
-    readonly metrics?: readonly AssessmentResponseDtoMetricsItem[];
-    /** How the measurement values are evaluated. */
-    methodType: AssessmentResponseDtoMethodType;
-    /**
-     * IDs of comparisons for threshold and range assessments.
-     * @minItems 1
-     * @items.pattern ^AssessmentRule/[^/\s]+$
-     */
-    ruleIds?: string[];
-    /** Expanded entities referenced by ruleIds. */
-    readonly rules?: readonly AssessmentResponseDtoRulesItem[];
-    /**
-     * IDs of metric weights for a weighted assessment.
-     * @minItems 1
-     * @items.pattern ^AssessmentWeight/[^/\s]+$
-     */
-    weightIds?: string[];
-    /** Expanded entities referenced by weightIds. */
-    readonly weights?: readonly AssessmentResponseDtoWeightsItem[];
-    /**
-     * Expression required for formula assessments.
-     * @minLength 1
-     */
-    formula?: string;
-    /** Version of this assessment definition. */
-    version: string;
-    [key: string]: unknown;
-  };
+export type AssessmentResponseDto = unknown & {
+  /**
+   * Globally unique identifier for this assessment.
+   * @pattern ^Assessment/[^/\s]+$
+   */
+  id: string;
+  /** Entity type discriminator. Always "Assessment" for Assessment entities. */
+  entityType: AssessmentResponseDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /** Name of the assessment. */
+  name: string;
+  /** Purpose and scope of the assessment. */
+  description?: string;
+  /**
+   * IDs of the metrics required for evaluation.
+   * @minItems 1
+   * @items.pattern ^Metric/[^/\s]+$
+   */
+  metricIds: string[];
+  /** Expanded entities referenced by metricIds. */
+  readonly metrics?: readonly AssessmentResponseDtoMetricsItem[];
+  /** How the measurement values are evaluated. */
+  methodType: AssessmentResponseDtoMethodType;
+  /** AssessmentRule records whose assessmentId matches this Assessment ID. */
+  readonly rules?: readonly AssessmentResponseDtoRulesItem[];
+  /** AssessmentWeight records whose assessmentId matches this Assessment ID. */
+  readonly weights?: readonly AssessmentResponseDtoWeightsItem[];
+  /**
+   * Expression required for formula assessments.
+   * @minLength 1
+   */
+  formula?: string;
+  /** Version of this assessment definition. */
+  version: string;
+  [key: string]: unknown;
+};
 
 /**
  * Entity type discriminator. Always "Assessment" for Assessment entities.
@@ -1302,18 +1252,6 @@ export interface UpdateAssessmentDto {
   metricIds?: string[];
   /** How the measurement values are evaluated. */
   methodType?: UpdateAssessmentDtoMethodType;
-  /**
-   * IDs of comparisons for threshold and range assessments.
-   * @minItems 1
-   * @items.pattern ^AssessmentRule/[^/\s]+$
-   */
-  ruleIds?: string[];
-  /**
-   * IDs of metric weights for a weighted assessment.
-   * @minItems 1
-   * @items.pattern ^AssessmentWeight/[^/\s]+$
-   */
-  weightIds?: string[];
   /**
    * Expression required for formula assessments.
    * @minLength 1
@@ -1723,6 +1661,11 @@ export type CreateAssessmentRuleDto = unknown & {
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /**
+   * Identifier of the parent Assessment.
+   * @pattern ^Assessment/[^/\s]+$
+   */
+  assessmentId: string;
+  /**
    * ID of the metric to compare.
    * @pattern ^Metric/[^/\s]+$
    */
@@ -1790,6 +1733,11 @@ export interface UpdateAssessmentRuleDto {
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /**
+   * Identifier of the parent Assessment.
+   * @pattern ^Assessment/[^/\s]+$
+   */
+  assessmentId?: string;
+  /**
    * ID of the metric to compare.
    * @pattern ^Metric/[^/\s]+$
    */
@@ -1842,6 +1790,11 @@ export interface CreateAssessmentWeightDto {
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /**
+   * Identifier of the parent Assessment.
+   * @pattern ^Assessment/[^/\s]+$
+   */
+  assessmentId: string;
+  /**
    * ID of the metric being weighted.
    * @pattern ^Metric/[^/\s]+$
    */
@@ -1887,6 +1840,11 @@ export interface UpdateAssessmentWeightDto {
   updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
+  /**
+   * Identifier of the parent Assessment.
+   * @pattern ^Assessment/[^/\s]+$
+   */
+  assessmentId?: string;
   /**
    * ID of the metric being weighted.
    * @pattern ^Metric/[^/\s]+$
@@ -1970,11 +1928,6 @@ export interface NestedDecisionDto {
    * @items.pattern ^Member/[^/\s]+$
    */
   affectedMemberIds?: string[];
-  /**
-   * IDs of votes cast directly or by delegates.
-   * @items.pattern ^Vote/[^/\s]+$
-   */
-  voteIds?: string[];
   /**
    * IDs of the rules governing this decision.
    * @items.pattern ^Rule/[^/\s]+$
@@ -2126,25 +2079,10 @@ export interface CreateChangeDto {
   summary?: string;
   /** explanation of why this change is being proposed. */
   reason: string;
-  /**
-   * IDs of the change items describing the proposed operations.
-   * @items.pattern ^ChangeItem/[^/\s]+$
-   */
-  changeItemIds: string[];
   /** Current decision about this change */
   decision?: NestedDecisionDto;
-  /**
-   * IDs of comments on this change.
-   * @items.pattern ^Comment/[^/\s]+$
-   */
-  commentIds?: string[];
   /** URL where the full comment thread for this change can be fetched or viewed. */
   commentsUrl?: string;
-  /**
-   * IDs of review comments on this change.
-   * @items.pattern ^ReviewComment/[^/\s]+$
-   */
-  reviewCommentIds?: string[];
   /**
    * IDs of the members who authored this change.
    * @items.pattern ^Member/[^/\s]+$
@@ -2258,6 +2196,11 @@ export type ChangeItemResponseDto = (
     updatedAt: string;
     /** Label codes associated with this entity. */
     labelCodes?: string[];
+    /**
+     * Identifier of the parent Change.
+     * @pattern ^Change/[^/\s]+$
+     */
+    changeId: string;
     /** Resource category for this change item, such as rule, scope, protocol, record, or resource. */
     resourceType: string;
     /** Type of operation this item proposes for the target object. */
@@ -2340,12 +2283,7 @@ export type ScopeResponseDto = unknown & {
    * @pattern ^Scope/[^/\s]+$
    */
   parentScopeId?: string;
-  /**
-   * Identifiers of narrower child scopes contained by this scope.
-   * @items.pattern ^Scope/[^/\s]+$
-   */
-  childScopeIds?: string[];
-  /** Expanded entities referenced by childScopeIds. */
+  /** Scope records whose parentScopeId matches this Scope ID. */
   readonly childScopes?: readonly ScopeResponseDtoChildScopesItem[];
   /** Embedded scope-local rules for inclusion, exclusion, inheritance, or conflict resolution. This is not a referenced entity because boundary logic may be implementation-specific. */
   boundaryRules?: ScopeResponseDtoBoundaryRules;
@@ -2832,12 +2770,7 @@ export interface DecisionResponseDto {
   affectedMemberIds: string[];
   /** Member entities affected by this decision under the IFS scope rule. */
   readonly affectedMembers?: readonly DecisionResponseDtoAffectedMembersItem[];
-  /**
-   * IDs of votes cast directly or by delegates.
-   * @items.pattern ^Vote/[^/\s]+$
-   */
-  voteIds: string[];
-  /** Vote entities cast directly by members or by delegates acting on their behalf. */
+  /** Vote records whose decisionId matches this Decision ID. */
   readonly votes?: readonly DecisionResponseDtoVotesItem[];
   /**
    * IDs of the rules governing this decision.
@@ -2929,6 +2862,11 @@ export interface CommentResponseDto {
   updatedAt: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
+  /**
+   * Identifier of the parent Change, if any.
+   * @pattern ^Change/[^/\s]+$
+   */
+  changeId?: string;
   [key: string]: unknown;
 }
 
@@ -2965,6 +2903,11 @@ export interface ReviewCommentResponseDto {
   updatedAt: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
+  /**
+   * Identifier of the parent Change.
+   * @pattern ^Change/[^/\s]+$
+   */
+  changeId: string;
   [key: string]: unknown;
 }
 
@@ -3100,30 +3043,15 @@ export interface ChangeResponseDto {
   summary?: string;
   /** explanation of why this change is being proposed. */
   reason: string;
-  /**
-   * IDs of the change items describing the proposed operations.
-   * @items.pattern ^ChangeItem/[^/\s]+$
-   */
-  changeItemIds: string[];
-  /** ChangeItem entities describing each proposed object-level operation in this change. */
+  /** ChangeItem records whose changeId matches this Change ID. */
   readonly changeItems?: readonly ChangeResponseDtoChangeItemsItem[];
   /** Current decision about this change */
   decision?: ChangeResponseDtoDecision;
-  /**
-   * IDs of comments on this change.
-   * @items.pattern ^Comment/[^/\s]+$
-   */
-  commentIds?: string[];
-  /** Expanded entities referenced by commentIds. */
+  /** Comment records whose changeId matches this Change ID. */
   readonly comments?: readonly ChangeResponseDtoCommentsItem[];
   /** URL where the full comment thread for this change can be fetched or viewed. */
   commentsUrl?: string;
-  /**
-   * IDs of review comments on this change.
-   * @items.pattern ^ReviewComment/[^/\s]+$
-   */
-  reviewCommentIds?: string[];
-  /** ReviewComment entities tied to changed objects, fields, records, or diff entries. */
+  /** ReviewComment records whose changeId matches this Change ID. */
   readonly reviewComments?: readonly ChangeResponseDtoReviewCommentsItem[];
   /**
    * IDs of the members who authored this change.
@@ -3229,25 +3157,10 @@ export interface UpdateChangeDto {
   summary?: string;
   /** explanation of why this change is being proposed. */
   reason?: string;
-  /**
-   * IDs of the change items describing the proposed operations.
-   * @items.pattern ^ChangeItem/[^/\s]+$
-   */
-  changeItemIds?: string[];
   /** Current decision about this change */
   decision?: NestedDecisionDto;
-  /**
-   * IDs of comments on this change.
-   * @items.pattern ^Comment/[^/\s]+$
-   */
-  commentIds?: string[];
   /** URL where the full comment thread for this change can be fetched or viewed. */
   commentsUrl?: string;
-  /**
-   * IDs of review comments on this change.
-   * @items.pattern ^ReviewComment/[^/\s]+$
-   */
-  reviewCommentIds?: string[];
   /**
    * IDs of the members who authored this change.
    * @items.pattern ^Member/[^/\s]+$
@@ -3361,6 +3274,11 @@ export type CreateChangeItemDto = (
     updatedAt: string;
     /** Label codes associated with this entity. */
     labelCodes?: string[];
+    /**
+     * Identifier of the parent Change.
+     * @pattern ^Change/[^/\s]+$
+     */
+    changeId: string;
     /** Resource category for this change item, such as rule, scope, protocol, record, or resource. */
     resourceType: string;
     /** Type of operation this item proposes for the target object. */
@@ -3437,6 +3355,11 @@ export interface UpdateChangeItemDto {
   updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
+  /**
+   * Identifier of the parent Change.
+   * @pattern ^Change/[^/\s]+$
+   */
+  changeId?: string;
   /** Resource category for this change item, such as rule, scope, protocol, record, or resource. */
   resourceType?: string;
   /** Type of operation this item proposes for the target object. */
@@ -3497,6 +3420,11 @@ export interface CreateCommentDto {
   updatedAt: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
+  /**
+   * Identifier of the parent Change, if any.
+   * @pattern ^Change/[^/\s]+$
+   */
+  changeId?: string;
   [key: string]: unknown;
 }
 
@@ -3536,6 +3464,11 @@ export interface UpdateCommentDto {
   updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
+  /**
+   * Identifier of the parent Change, if any.
+   * @pattern ^Change/[^/\s]+$
+   */
+  changeId?: string;
   [key: string]: unknown;
 }
 
@@ -3609,11 +3542,6 @@ export interface CreateDecisionDto {
    * @items.pattern ^Member/[^/\s]+$
    */
   affectedMemberIds: string[];
-  /**
-   * IDs of votes cast directly or by delegates.
-   * @items.pattern ^Vote/[^/\s]+$
-   */
-  voteIds: string[];
   /**
    * IDs of the rules governing this decision.
    * @items.pattern ^Rule/[^/\s]+$
@@ -3729,11 +3657,6 @@ export interface UpdateDecisionDto {
    * @items.pattern ^Member/[^/\s]+$
    */
   affectedMemberIds?: string[];
-  /**
-   * IDs of votes cast directly or by delegates.
-   * @items.pattern ^Vote/[^/\s]+$
-   */
-  voteIds?: string[];
   /**
    * IDs of the rules governing this decision.
    * @items.pattern ^Rule/[^/\s]+$
@@ -4272,16 +4195,6 @@ export interface NestedWhenDto {
    * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
    */
   duration?: string;
-  /**
-   * IDs of individual scheduled occurrences.
-   * @items.pattern ^Occurrence/[^/\s]+$
-   */
-  occurrenceIds?: string[];
-  /**
-   * IDs of repeating schedules.
-   * @items.pattern ^Recurrence/[^/\s]+$
-   */
-  recurrenceIds?: string[];
   [key: string]: unknown;
 }
 
@@ -4552,25 +4465,10 @@ export interface NestedChangeDto {
   summary?: string;
   /** explanation of why this change is being proposed. */
   reason?: string;
-  /**
-   * IDs of the change items describing the proposed operations.
-   * @items.pattern ^ChangeItem/[^/\s]+$
-   */
-  changeItemIds?: string[];
   /** Current decision about this change */
   decision?: NestedDecisionDto;
-  /**
-   * IDs of comments on this change.
-   * @items.pattern ^Comment/[^/\s]+$
-   */
-  commentIds?: string[];
   /** URL where the full comment thread for this change can be fetched or viewed. */
   commentsUrl?: string;
-  /**
-   * IDs of review comments on this change.
-   * @items.pattern ^ReviewComment/[^/\s]+$
-   */
-  reviewCommentIds?: string[];
   /**
    * IDs of the members who authored this change.
    * @items.pattern ^Member/[^/\s]+$
@@ -5980,6 +5878,11 @@ export interface CreateMeasurementInputDto {
   updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
+  /**
+   * Identifier of the parent MeasurementMethod.
+   * @pattern ^MeasurementMethod/[^/\s]+$
+   */
+  measurementMethodId: string;
   /** Name of the measurement input. */
   name: string;
   /** Information this input provides. */
@@ -6030,6 +5933,11 @@ export interface UpdateMeasurementInputDto {
   updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
+  /**
+   * Identifier of the parent MeasurementMethod.
+   * @pattern ^MeasurementMethod/[^/\s]+$
+   */
+  measurementMethodId?: string;
   /** Name of the measurement input. */
   name?: string;
   /** Information this input provides. */
@@ -6153,12 +6061,6 @@ export interface CreateMeasurementMethodDto {
   name: string;
   /** Purpose and scope of the measurement method. */
   description?: string;
-  /**
-   * IDs of the inputs needed to calculate the measured value.
-   * @minItems 1
-   * @items.pattern ^MeasurementInput/[^/\s]+$
-   */
-  inputIds: string[];
   /** Procedure for converting collected inputs into a measured value. */
   calculation: NestedMeasurementCalculationDto;
   [key: string]: unknown;
@@ -6204,12 +6106,6 @@ export interface UpdateMeasurementMethodDto {
   name?: string;
   /** Purpose and scope of the measurement method. */
   description?: string;
-  /**
-   * IDs of the inputs needed to calculate the measured value.
-   * @minItems 1
-   * @items.pattern ^MeasurementInput/[^/\s]+$
-   */
-  inputIds?: string[];
   /** Procedure for converting collected inputs into a measured value. */
   calculation?: NestedMeasurementCalculationDto;
   [key: string]: unknown;
@@ -6358,12 +6254,6 @@ export interface NestedMeasurementMethodDto {
   name?: string;
   /** Purpose and scope of the measurement method. */
   description?: string;
-  /**
-   * IDs of the inputs needed to calculate the measured value.
-   * @minItems 1
-   * @items.pattern ^MeasurementInput/[^/\s]+$
-   */
-  inputIds?: string[];
   /** Procedure for converting collected inputs into a measured value. */
   calculation?: NestedMeasurementCalculationDto;
   [key: string]: unknown;
@@ -6654,6 +6544,90 @@ export interface UpdateObservationDto {
 }
 
 /**
+ * Entity type discriminator. Always "Recurrence" for Recurrence entities.
+ */
+export type NestedRecurrenceDtoEntityType =
+  (typeof NestedRecurrenceDtoEntityType)[keyof typeof NestedRecurrenceDtoEntityType];
+
+export const NestedRecurrenceDtoEntityType = {
+  Recurrence: 'Recurrence',
+} as const;
+
+export type NestedRecurrenceDtoDaysOfWeekItem =
+  (typeof NestedRecurrenceDtoDaysOfWeekItem)[keyof typeof NestedRecurrenceDtoDaysOfWeekItem];
+
+export const NestedRecurrenceDtoDaysOfWeekItem = {
+  monday: 'monday',
+  tuesday: 'tuesday',
+  wednesday: 'wednesday',
+  thursday: 'thursday',
+  friday: 'friday',
+  saturday: 'saturday',
+  sunday: 'sunday',
+} as const;
+
+/**
+ * A repeating event schedule calculated in UTC. Named frequencies use UTC calendar units; ISO 8601 frequencies specify a repeating duration. Interval multiplies either frequency form and is treated as 1 when omitted. At least one of interval or daysOfWeek is required; daysOfWeek requires weekly frequency. Events start on or after startsAt and, when supplied, on or before endsAt; endsAt must not precede startsAt.. Partial write; the complete resulting entity is validated before commit.
+ */
+export interface NestedRecurrenceDto {
+  /**
+   * Existing ID, or omit/use null or an empty string to create a new entity. ID-only objects link existing entities; supplied fields are merged or created.
+   * @nullable
+   */
+  id?: string | null;
+  /** Entity type discriminator. Always "Recurrence" for Recurrence entities. */
+  entityType?: NestedRecurrenceDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl?: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt?: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt?: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /**
+   * Identifier of the parent When.
+   * @pattern ^When/[^/\s]+$
+   */
+  whenId?: string;
+  /**
+   * UTC timestamp anchoring the recurrence and its earliest permitted event start.
+   * @pattern Z$
+   */
+  startsAt?: string;
+  /**
+   * Inclusive UTC limit on event start times; omission leaves the recurrence unbounded.
+   * @pattern Z$
+   */
+  endsAt?: string;
+  /** Named UTC calendar frequency or a strictly positive ISO 8601 repeating duration. */
+  frequency?: string;
+  /**
+   * Positive multiplier applied to the frequency; treated as 1 when omitted.
+   * @minimum 1
+   */
+  interval?: number;
+  /**
+   * UTC weekday filter for weekly event starts; requires weekly frequency. Weeks begin on Monday.
+   * @minItems 1
+   */
+  daysOfWeek?: NestedRecurrenceDtoDaysOfWeekItem[];
+  /**
+   * Event duration overriding When.duration; omission inherits the schedule default, not frequency.
+   * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
+   */
+  duration?: string;
+  [key: string]: unknown;
+}
+
+/**
  * Entity type discriminator. Always "Occurrence" for Occurrence entities.
  */
 export type CreateOccurrenceDtoEntityType =
@@ -6690,12 +6664,29 @@ export interface CreateOccurrenceDto {
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /**
-   * UTC timestamp when the event starts.
+   * Identifier of the parent When.
+   * @pattern ^When/[^/\s]+$
+   */
+  whenId: string;
+  /**
+   * UTC timestamp when the occurrence is scheduled to start.
    * @pattern Z$
    */
-  startsAt: string;
+  scheduledAt: string;
   /**
-   * Nonnegative ISO 8601 event duration overriding When.duration; omission inherits the schedule default.
+   * UTC timestamp when the occurrence actually started.
+   * @pattern Z$
+   */
+  startedAt?: string;
+  /**
+   * UTC timestamp when the occurrence actually finished.
+   * @pattern Z$
+   */
+  finishedAt?: string;
+  /** Repeating schedule that generated this occurrence, if any. */
+  recurrence?: NestedRecurrenceDto;
+  /**
+   * Nonnegative ISO 8601 event duration. If omitted, the occurrence inherits Recurrence.duration when defined, otherwise When.duration.
    * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
    */
   duration?: string;
@@ -6739,12 +6730,29 @@ export interface UpdateOccurrenceDto {
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /**
-   * UTC timestamp when the event starts.
+   * Identifier of the parent When.
+   * @pattern ^When/[^/\s]+$
+   */
+  whenId?: string;
+  /**
+   * UTC timestamp when the occurrence is scheduled to start.
    * @pattern Z$
    */
-  startsAt?: string;
+  scheduledAt?: string;
   /**
-   * Nonnegative ISO 8601 event duration overriding When.duration; omission inherits the schedule default.
+   * UTC timestamp when the occurrence actually started.
+   * @pattern Z$
+   */
+  startedAt?: string;
+  /**
+   * UTC timestamp when the occurrence actually finished.
+   * @pattern Z$
+   */
+  finishedAt?: string;
+  /** Repeating schedule that generated this occurrence, if any. */
+  recurrence?: NestedRecurrenceDto;
+  /**
+   * Nonnegative ISO 8601 event duration. If omitted, the occurrence inherits Recurrence.duration when defined, otherwise When.duration.
    * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
    */
   duration?: string;
@@ -7419,6 +7427,11 @@ export type CreateRecurrenceDto = (
     /** Label codes associated with this entity. */
     labelCodes?: string[];
     /**
+     * Identifier of the parent When.
+     * @pattern ^When/[^/\s]+$
+     */
+    whenId: string;
+    /**
      * UTC timestamp anchoring the recurrence and its earliest permitted event start.
      * @pattern Z$
      */
@@ -7498,6 +7511,11 @@ export interface UpdateRecurrenceDto {
   /** Label codes associated with this entity. */
   labelCodes?: string[];
   /**
+   * Identifier of the parent When.
+   * @pattern ^When/[^/\s]+$
+   */
+  whenId?: string;
+  /**
    * UTC timestamp anchoring the recurrence and its earliest permitted event start.
    * @pattern Z$
    */
@@ -7538,7 +7556,7 @@ export const CreateRelationshipDtoEntityType = {
 } as const;
 
 /**
- * Records a directed relationship between two IFS entity objects.
+ * Represents an association between two IFS entities as a first-class entity with its own identity, attributes, and lifecycle. It allows information specific to the association itself to be recorded, referenced, and managed independently of the entities it connects. Each relationship references a RelationshipType that defines its meaning, directionality, and permitted endpoint types.
  */
 export interface CreateRelationshipDto {
   /**
@@ -7606,7 +7624,7 @@ export const UpdateRelationshipDtoEntityType = {
 } as const;
 
 /**
- * Records a directed relationship between two IFS entity objects.. Partial write; the complete resulting entity is validated before commit.
+ * Represents an association between two IFS entities as a first-class entity with its own identity, attributes, and lifecycle. It allows information specific to the association itself to be recorded, referenced, and managed independently of the entities it connects. Each relationship references a RelationshipType that defines its meaning, directionality, and permitted endpoint types.. Partial write; the complete resulting entity is validated before commit.
  */
 export interface UpdateRelationshipDto {
   /**
@@ -7664,7 +7682,7 @@ export const CreateRelationshipTypeDtoEntityType = {
 } as const;
 
 /**
- * Defines a type of relationship allowed between IFS entity objects.
+ * Defines the semantics and structural constraints of a relationship between IFS entities. It specifies the permitted source and target entity types, the meaning of the relationship in both directions, and whether the relationship is symmetric. It provides a reusable definition for creating and validating Relationship entities.
  */
 export interface CreateRelationshipTypeDto {
   /**
@@ -7729,7 +7747,7 @@ export const RelationshipTypeResponseDtoEntityType = {
 } as const;
 
 /**
- * Defines a type of relationship allowed between IFS entity objects.
+ * Defines the semantics and structural constraints of a relationship between IFS entities. It specifies the permitted source and target entity types, the meaning of the relationship in both directions, and whether the relationship is symmetric. It provides a reusable definition for creating and validating Relationship entities.
  */
 export interface RelationshipTypeResponseDto {
   /**
@@ -7794,7 +7812,7 @@ export const UpdateRelationshipTypeDtoEntityType = {
 } as const;
 
 /**
- * Defines a type of relationship allowed between IFS entity objects.. Partial write; the complete resulting entity is validated before commit.
+ * Defines the semantics and structural constraints of a relationship between IFS entities. It specifies the permitted source and target entity types, the meaning of the relationship in both directions, and whether the relationship is symmetric. It provides a reusable definition for creating and validating Relationship entities.. Partial write; the complete resulting entity is validated before commit.
  */
 export interface UpdateRelationshipTypeDto {
   /**
@@ -7881,6 +7899,11 @@ export interface CreateReviewCommentDto {
   updatedAt: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
+  /**
+   * Identifier of the parent Change.
+   * @pattern ^Change/[^/\s]+$
+   */
+  changeId: string;
   [key: string]: unknown;
 }
 
@@ -7920,6 +7943,11 @@ export interface UpdateReviewCommentDto {
   updatedAt?: string;
   /** Label codes associated with this entity. */
   labelCodes?: string[];
+  /**
+   * Identifier of the parent Change.
+   * @pattern ^Change/[^/\s]+$
+   */
+  changeId?: string;
   [key: string]: unknown;
 }
 
@@ -7981,11 +8009,6 @@ export interface NestedScopeDto {
    * @pattern ^Scope/[^/\s]+$
    */
   parentScopeId?: string;
-  /**
-   * Identifiers of narrower child scopes contained by this scope.
-   * @items.pattern ^Scope/[^/\s]+$
-   */
-  childScopeIds?: string[];
   /** Embedded scope-local rules for inclusion, exclusion, inheritance, or conflict resolution. This is not a referenced entity because boundary logic may be implementation-specific. */
   boundaryRules?: NestedScopeDtoBoundaryRules;
   [key: string]: unknown;
@@ -8276,11 +8299,6 @@ export type CreateScopeDto = unknown & {
    * @pattern ^Scope/[^/\s]+$
    */
   parentScopeId?: string;
-  /**
-   * Identifiers of narrower child scopes contained by this scope.
-   * @items.pattern ^Scope/[^/\s]+$
-   */
-  childScopeIds?: string[];
   /** Embedded scope-local rules for inclusion, exclusion, inheritance, or conflict resolution. This is not a referenced entity because boundary logic may be implementation-specific. */
   boundaryRules?: CreateScopeDtoBoundaryRules;
   [key: string]: unknown;
@@ -8344,11 +8362,6 @@ export interface UpdateScopeDto {
    * @pattern ^Scope/[^/\s]+$
    */
   parentScopeId?: string;
-  /**
-   * Identifiers of narrower child scopes contained by this scope.
-   * @items.pattern ^Scope/[^/\s]+$
-   */
-  childScopeIds?: string[];
   /** Embedded scope-local rules for inclusion, exclusion, inheritance, or conflict resolution. This is not a referenced entity because boundary logic may be implementation-specific. */
   boundaryRules?: UpdateScopeDtoBoundaryRules;
   [key: string]: unknown;
@@ -9098,103 +9111,41 @@ export const CreateWhenDtoEntityType = {
 /**
  * An event schedule with individual occurrences and repeating recurrences. Scheduled timestamps and recurrence calculations use UTC; timezone is display metadata. Child durations override the default duration.
  */
-export type CreateWhenDto =
-  | ({
-      /** @minItems 1 */
-      occurrenceIds?: unknown[];
-    } & {
-      /**
-       * Globally unique identifier for this schedule.
-       * @pattern ^When/[^/\s]+$
-       */
-      id: string;
-      /** Entity type discriminator. Always "When" for When entities. */
-      entityType: CreateWhenDtoEntityType;
-      /**
-       * Id of the object this object is derived from.
-       * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-       */
-      basedOn?: string;
-      /** URL for documentation about this entity type. */
-      entityDocumentationUrl: string;
-      /** URL for documentation about this object instance */
-      documentationUrl?: string;
-      /** Timestamp when this entity record was created. */
-      createdAt: string;
-      /** Timestamp when this entity record was last updated. */
-      updatedAt: string;
-      /** Label codes associated with this entity. */
-      labelCodes?: string[];
-      /**
-       * IANA timezone name for displaying UTC schedule timestamps; does not change recurrence timing.
-       * @minLength 1
-       */
-      timezone: string;
-      /**
-       * Nonnegative ISO 8601 event duration used when a child entity omits its duration.
-       * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
-       */
-      duration: string;
-      /**
-       * IDs of individual scheduled occurrences.
-       * @items.pattern ^Occurrence/[^/\s]+$
-       */
-      occurrenceIds: string[];
-      /**
-       * IDs of repeating schedules.
-       * @items.pattern ^Recurrence/[^/\s]+$
-       */
-      recurrenceIds: string[];
-      [key: string]: unknown;
-    })
-  | ({
-      /** @minItems 1 */
-      recurrenceIds?: unknown[];
-    } & {
-      /**
-       * Globally unique identifier for this schedule.
-       * @pattern ^When/[^/\s]+$
-       */
-      id: string;
-      /** Entity type discriminator. Always "When" for When entities. */
-      entityType: CreateWhenDtoEntityType;
-      /**
-       * Id of the object this object is derived from.
-       * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
-       */
-      basedOn?: string;
-      /** URL for documentation about this entity type. */
-      entityDocumentationUrl: string;
-      /** URL for documentation about this object instance */
-      documentationUrl?: string;
-      /** Timestamp when this entity record was created. */
-      createdAt: string;
-      /** Timestamp when this entity record was last updated. */
-      updatedAt: string;
-      /** Label codes associated with this entity. */
-      labelCodes?: string[];
-      /**
-       * IANA timezone name for displaying UTC schedule timestamps; does not change recurrence timing.
-       * @minLength 1
-       */
-      timezone: string;
-      /**
-       * Nonnegative ISO 8601 event duration used when a child entity omits its duration.
-       * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
-       */
-      duration: string;
-      /**
-       * IDs of individual scheduled occurrences.
-       * @items.pattern ^Occurrence/[^/\s]+$
-       */
-      occurrenceIds: string[];
-      /**
-       * IDs of repeating schedules.
-       * @items.pattern ^Recurrence/[^/\s]+$
-       */
-      recurrenceIds: string[];
-      [key: string]: unknown;
-    });
+export interface CreateWhenDto {
+  /**
+   * Globally unique identifier for this schedule.
+   * @pattern ^When/[^/\s]+$
+   */
+  id: string;
+  /** Entity type discriminator. Always "When" for When entities. */
+  entityType: CreateWhenDtoEntityType;
+  /**
+   * Id of the object this object is derived from.
+   * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
+   */
+  basedOn?: string;
+  /** URL for documentation about this entity type. */
+  entityDocumentationUrl: string;
+  /** URL for documentation about this object instance */
+  documentationUrl?: string;
+  /** Timestamp when this entity record was created. */
+  createdAt: string;
+  /** Timestamp when this entity record was last updated. */
+  updatedAt: string;
+  /** Label codes associated with this entity. */
+  labelCodes?: string[];
+  /**
+   * IANA timezone name for displaying UTC schedule timestamps; does not change recurrence timing.
+   * @minLength 1
+   */
+  timezone: string;
+  /**
+   * Nonnegative ISO 8601 event duration used when a child entity omits its duration.
+   * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
+   */
+  duration: string;
+  [key: string]: unknown;
+}
 
 /**
  * Entity type discriminator. Always "When" for When entities.
@@ -9242,16 +9193,6 @@ export interface UpdateWhenDto {
    * @pattern ^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$
    */
   duration?: string;
-  /**
-   * IDs of individual scheduled occurrences.
-   * @items.pattern ^Occurrence/[^/\s]+$
-   */
-  occurrenceIds?: string[];
-  /**
-   * IDs of repeating schedules.
-   * @items.pattern ^Recurrence/[^/\s]+$
-   */
-  recurrenceIds?: string[];
   [key: string]: unknown;
 }
 

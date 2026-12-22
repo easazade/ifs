@@ -89,16 +89,8 @@ export class ChangeResponseDto {
   })
   reason: string;
 
-  @ApiProperty({
-    description: 'IDs of the change items describing the proposed operations.',
-    uniqueItems: true,
-    type: [String],
-  })
-  changeItemIds: Array<string>;
-
   @ApiPropertyOptional({
-    description:
-      'ChangeItem entities describing each proposed object-level operation in this change.',
+    description: 'ChangeItem records whose changeId matches this Change ID.',
     readOnly: true,
     type: () => [ChangeItemResponseDto],
   })
@@ -111,14 +103,7 @@ export class ChangeResponseDto {
   decision?: DecisionResponseDto | { id: string };
 
   @ApiPropertyOptional({
-    description: 'IDs of comments on this change.',
-    uniqueItems: true,
-    type: [String],
-  })
-  commentIds?: Array<string>;
-
-  @ApiPropertyOptional({
-    description: 'Expanded entities referenced by commentIds.',
+    description: 'Comment records whose changeId matches this Change ID.',
     readOnly: true,
     type: () => [CommentResponseDto],
   })
@@ -132,15 +117,7 @@ export class ChangeResponseDto {
   commentsUrl?: string;
 
   @ApiPropertyOptional({
-    description: 'IDs of review comments on this change.',
-    uniqueItems: true,
-    type: [String],
-  })
-  reviewCommentIds?: Array<string>;
-
-  @ApiPropertyOptional({
-    description:
-      'ReviewComment entities tied to changed objects, fields, records, or diff entries.',
+    description: 'ReviewComment records whose changeId matches this Change ID.',
     readOnly: true,
     type: () => [ReviewCommentResponseDto],
   })

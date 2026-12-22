@@ -40,7 +40,21 @@ export function planNestedWrite(
       );
     const result = { ...value };
     delete result.id;
-    for (const { property, table: target, isArray, readOnly } of fields) {
+    for (const {
+      property,
+      table: target,
+      isArray,
+      readOnly,
+      inverseKey,
+    } of fields) {
+      if (inverseKey) {
+        // Open schemas would otherwise silently persist retired writable ID lists.
+        const legacyKey = `${property.replace(/s$/, '')}Ids`;
+        if (Object.hasOwn(result, legacyKey))
+          throw new BadRequestException(
+            `Set ${inverseKey} on each child instead of ${legacyKey}.`,
+          );
+      }
       if (readOnly) {
         delete result[property];
         continue;

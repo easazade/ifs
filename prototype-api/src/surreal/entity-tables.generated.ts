@@ -52,6 +52,7 @@ export const entityRelations: Record<
     table: string;
     isArray: boolean;
     readOnly: boolean;
+    inverseKey?: string;
   }[]
 > = {
   action: [],
@@ -67,12 +68,14 @@ export const entityRelations: Record<
       table: 'assessment_rule',
       isArray: true,
       readOnly: true,
+      inverseKey: 'assessmentId',
     },
     {
       property: 'weights',
       table: 'assessment_weight',
       isArray: true,
       readOnly: true,
+      inverseKey: 'assessmentId',
     },
   ],
   assessment_result: [
@@ -91,6 +94,7 @@ export const entityRelations: Record<
       table: 'change_item',
       isArray: true,
       readOnly: true,
+      inverseKey: 'changeId',
     },
     {
       property: 'decision',
@@ -103,12 +107,14 @@ export const entityRelations: Record<
       table: 'comment',
       isArray: true,
       readOnly: true,
+      inverseKey: 'changeId',
     },
     {
       property: 'reviewComments',
       table: 'review_comment',
       isArray: true,
       readOnly: true,
+      inverseKey: 'changeId',
     },
     {
       property: 'authors',
@@ -155,6 +161,7 @@ export const entityRelations: Record<
       table: 'vote',
       isArray: true,
       readOnly: true,
+      inverseKey: 'decisionId',
     },
     {
       property: 'rules',
@@ -224,6 +231,7 @@ export const entityRelations: Record<
       table: 'measurement_input',
       isArray: true,
       readOnly: true,
+      inverseKey: 'measurementMethodId',
     },
     {
       property: 'calculation',
@@ -268,7 +276,14 @@ export const entityRelations: Record<
       readOnly: false,
     },
   ],
-  occurrence: [],
+  occurrence: [
+    {
+      property: 'recurrence',
+      table: 'recurrence',
+      isArray: false,
+      readOnly: false,
+    },
+  ],
   organization: [],
   permission: [
     {
@@ -318,6 +333,7 @@ export const entityRelations: Record<
       table: 'scope',
       isArray: true,
       readOnly: true,
+      inverseKey: 'parentScopeId',
     },
   ],
   task: [
@@ -355,12 +371,14 @@ export const entityRelations: Record<
       table: 'occurrence',
       isArray: true,
       readOnly: true,
+      inverseKey: 'whenId',
     },
     {
       property: 'recurrences',
       table: 'recurrence',
       isArray: true,
       readOnly: true,
+      inverseKey: 'whenId',
     },
   ],
   where: [],

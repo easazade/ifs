@@ -1,12 +1,35 @@
 import { describe, expect, it } from 'vitest';
 import { isAbstractEntity } from '../scripts/entity-metadata';
-import { readEntitySchemas, resolveEntitySchema } from '../scripts/entity-schema';
+import { inverseKey, readEntitySchemas, resolveEntitySchema } from '../scripts/entity-schema';
 import { expansionItems } from '../scripts/generate-collection-expansions';
 
 const schemas = readEntitySchemas('src/entities');
 const concrete = [...schemas.values()].filter((schema) => !isAbstractEntity(schema));
 
 describe('entity collection contracts', () => {
+  it.each([
+    ['When', 'occurrences', 'Occurrence', 'whenId', true],
+    ['When', 'recurrences', 'Recurrence', 'whenId', true],
+    ['Decision', 'votes', 'Vote', 'decisionId', true],
+    ['Scope', 'childScopes', 'Scope', 'parentScopeId', false],
+    ['Change', 'changeItems', 'ChangeItem', 'changeId', true],
+    ['Change', 'comments', 'Comment', 'changeId', false],
+    ['Change', 'reviewComments', 'ReviewComment', 'changeId', true],
+    ['Assessment', 'rules', 'AssessmentRule', 'assessmentId', true],
+    ['Assessment', 'weights', 'AssessmentWeight', 'assessmentId', true],
+    ['MeasurementMethod', 'inputs', 'MeasurementInput', 'measurementMethodId', true],
+  ] as const)('%s.%s derives from %s.%s', (type, name, target, key, required) => {
+    const parent = concrete.find((schema) => schema.title === type)!;
+    const child = concrete.find((schema) => schema.title === target)!;
+    expect(inverseKey(parent, name, schemas)).toBe(key);
+    expect(parent.properties![name]).toMatchObject({ readOnly: true, items: { $ref: child.$id } });
+    expect(parent.properties).not.toHaveProperty(`${name.slice(0, -1)}Ids`);
+    expect(resolveEntitySchema(child, schemas).required!.includes(key)).toBe(required);
+    const missing = new Map(schemas);
+    missing.delete(child.$id!);
+    expect(() => inverseKey(parent, name, missing)).toThrow('Invalid inverse');
+  });
+
   for (const schema of concrete) {
     const { properties = {}, required = [] } = resolveEntitySchema(schema, schemas);
     for (const [name, ids] of Object.entries(properties)) {

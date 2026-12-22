@@ -65,19 +65,5 @@ export class NestedWhenDto {
   })
   duration?: string;
 
-  @ApiPropertyOptional({
-    description: 'IDs of individual scheduled occurrences.',
-    uniqueItems: true,
-    type: [String],
-  })
-  occurrenceIds?: Array<string>;
-
-  @ApiPropertyOptional({
-    description: 'IDs of repeating schedules.',
-    uniqueItems: true,
-    type: [String],
-  })
-  recurrenceIds?: Array<string>;
-
   [key: string]: unknown;
 }

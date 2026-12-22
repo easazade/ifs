@@ -62,16 +62,14 @@ describe('canonical OpenAPI conversion', () => {
       (schemas.NestedRecurrenceDto as any).properties.id,
     ).not.toHaveProperty('pattern');
   });
-  it('keeps the nonempty When alternatives and maps write/response relation references separately', () => {
+  it('exposes schedule children only on responses', () => {
     const schemas = document().components!.schemas!;
-    expect((schemas.CreateWhenDto as any).anyOf).toEqual(
-      entityContracts.when.anyOf,
-    );
+    expect(schemas.CreateWhenDto).not.toHaveProperty('anyOf');
     expect(schemas.CreateWhenDto).not.toHaveProperty('properties.occurrences');
-    expect(schemas.CreateWhenDto).toHaveProperty(
-      'properties.occurrenceIds.items.type',
-      'string',
+    expect(schemas.CreateWhenDto).not.toHaveProperty(
+      'properties.occurrenceIds',
     );
+    expect((schemas.CreateRecurrenceDto as any).required).toContain('whenId');
     expect(
       (schemas.WhenResponseDto as any).properties.occurrences.items.anyOf[0]
         .$ref,
@@ -84,6 +82,7 @@ describe('canonical OpenAPI conversion', () => {
     );
     const valid = {
       ...baseEntity('Recurrence', 'openapi'),
+      whenId: 'When/openapi',
       startsAt: '2026-07-01T00:00:00Z',
       frequency: 'weekly',
       interval: 1,

@@ -93,30 +93,16 @@ export class AssessmentResponseDto {
   methodType: 'threshold' | 'range' | 'weighted' | 'formula';
 
   @ApiPropertyOptional({
-    description: 'IDs of comparisons for threshold and range assessments.',
-    minItems: 1,
-    uniqueItems: true,
-    type: [String],
-  })
-  ruleIds?: Array<string>;
-
-  @ApiPropertyOptional({
-    description: 'Expanded entities referenced by ruleIds.',
+    description:
+      'AssessmentRule records whose assessmentId matches this Assessment ID.',
     readOnly: true,
     type: () => [AssessmentRuleResponseDto],
   })
   rules?: Array<AssessmentRuleResponseDto | { id: string }>;
 
   @ApiPropertyOptional({
-    description: 'IDs of metric weights for a weighted assessment.',
-    minItems: 1,
-    uniqueItems: true,
-    type: [String],
-  })
-  weightIds?: Array<string>;
-
-  @ApiPropertyOptional({
-    description: 'Expanded entities referenced by weightIds.',
+    description:
+      'AssessmentWeight records whose assessmentId matches this Assessment ID.',
     readOnly: true,
     type: () => [AssessmentWeightResponseDto],
   })

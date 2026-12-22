@@ -20,12 +20,14 @@ const relations = [
     table: 'change_item',
     isArray: true,
     readOnly: true,
+    inverseKey: 'changeId',
   },
   {
     property: 'comments',
     table: 'comment',
     isArray: true,
     readOnly: true,
+    inverseKey: 'changeId',
   },
   {
     property: 'decision',
@@ -44,6 +46,7 @@ const relations = [
     table: 'review_comment',
     isArray: true,
     readOnly: true,
+    inverseKey: 'changeId',
   },
   {
     property: 'reviewers',

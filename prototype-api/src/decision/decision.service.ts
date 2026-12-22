@@ -38,6 +38,7 @@ const relations = [
     table: 'vote',
     isArray: true,
     readOnly: true,
+    inverseKey: 'decisionId',
   },
 ] as const;
 

@@ -62,5 +62,11 @@ export class CreateCommentDto {
   })
   labelCodes?: Array<string>;
 
+  @ApiPropertyOptional({
+    description: 'Identifier of the parent Change, if any.',
+    pattern: '^Change/[^/\\s]+$',
+  })
+  changeId?: string;
+
   [key: string]: unknown;
 }

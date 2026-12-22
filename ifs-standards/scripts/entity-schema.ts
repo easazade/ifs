@@ -10,6 +10,32 @@ export type EntitySchema = JSONSchema7 & {
 };
 export type EntitySchemas = ReadonlyMap<string, EntitySchema>;
 
+// Inverse collections have no sibling ID array. Resolve the conventional child key
+// from the two schemas, never from the plural spelling of the collection.
+export function inverseKey(parent: EntitySchema, name: string, schemas: EntitySchemas): string | undefined {
+  const field = parent.properties?.[name];
+  if (!field || typeof field !== 'object' || field.type !== 'array' || 'x-ifs-expands' in field) return;
+  const items = field.items;
+  if (!items || typeof items !== 'object' || Array.isArray(items) || !items.$ref) return;
+  const child = schemas.get(items.$ref);
+  const type = parent.title!;
+  const key = child?.$id === parent.$id ? `parent${type}Id` : `${type[0]!.toLowerCase()}${type.slice(1)}Id`;
+  const id = child?.properties?.[key];
+  if (
+    !field.readOnly ||
+    parent.required?.includes(name) ||
+    !id ||
+    typeof id !== 'object' ||
+    id.readOnly ||
+    id.type !== 'string' ||
+    !('x-ifs-id' in id) ||
+    id['x-ifs-id'] !== true ||
+    id.pattern !== `^${type}/[^/\\s]+$`
+  )
+    throw new Error(`Invalid inverse ${type}.${name}: expected an optional read-only collection and writable ${key}`);
+  return key;
+}
+
 // Tooling may inline local definitions, but validators must keep the original document.
 // Walk schema keywords only: defaults/examples can contain arbitrary JSON, including $refs.
 export function resolveLocalRefs<T>(property: T, document: unknown, ancestors = new Set<string>()): T {

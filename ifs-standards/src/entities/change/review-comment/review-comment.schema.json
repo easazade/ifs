@@ -16,8 +16,14 @@
       "type": "string",
       "const": "ReviewComment",
       "description": "Entity type discriminator. Always \"ReviewComment\" for ReviewComment entities."
+    },
+    "changeId": {
+      "type": "string",
+      "x-ifs-id": true,
+      "pattern": "^Change/[^/\\s]+$",
+      "description": "Identifier of the parent Change."
     }
   },
-  "required": ["updatedAt"],
+  "required": ["changeId", "updatedAt"],
   "x-ifs-relationships": []
 }

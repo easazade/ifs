@@ -63,6 +63,12 @@ export class CreateRecurrenceDto {
   labelCodes?: Array<string>;
 
   @ApiProperty({
+    description: 'Identifier of the parent When.',
+    pattern: '^When/[^/\\s]+$',
+  })
+  whenId: string;
+
+  @ApiProperty({
     description:
       'UTC timestamp anchoring the recurrence and its earliest permitted event start.',
     format: 'date-time',

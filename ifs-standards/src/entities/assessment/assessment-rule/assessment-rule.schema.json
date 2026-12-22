@@ -24,6 +24,12 @@
       "const": "AssessmentRule",
       "description": "Entity type discriminator. Always \"AssessmentRule\" for AssessmentRule entities."
     },
+    "assessmentId": {
+      "type": "string",
+      "x-ifs-id": true,
+      "pattern": "^Assessment/[^/\\s]+$",
+      "description": "Identifier of the parent Assessment."
+    },
     "metricId": {
       "type": "string",
       "x-ifs-id": true,
@@ -39,6 +45,6 @@
     "upperValue": { "type": "number", "description": "Upper bound required for between." },
     "result": { "type": "string", "description": "Status assigned when the comparison succeeds." }
   },
-  "required": ["metricId", "operator", "value", "result"],
+  "required": ["assessmentId", "metricId", "operator", "value", "result"],
   "x-ifs-relationships": []
 }

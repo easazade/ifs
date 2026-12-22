@@ -104,13 +104,6 @@ export class CreateDecisionDto {
   })
   affectedMemberIds: Array<string>;
 
-  @ApiProperty({
-    description: 'IDs of votes cast directly or by delegates.',
-    uniqueItems: true,
-    type: [String],
-  })
-  voteIds: Array<string>;
-
   @ApiPropertyOptional({
     description: 'IDs of the rules governing this decision.',
     uniqueItems: true,

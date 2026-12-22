@@ -52,6 +52,12 @@ export class NestedChangeItemDto {
   labelCodes?: Array<string>;
 
   @ApiPropertyOptional({
+    description: 'Identifier of the parent Change.',
+    pattern: '^Change/[^/\\s]+$',
+  })
+  changeId?: string;
+
+  @ApiPropertyOptional({
     description:
       'Resource category for this change item, such as rule, scope, protocol, record, or resource.',
   })

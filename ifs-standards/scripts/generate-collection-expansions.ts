@@ -3,7 +3,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { format, resolveConfig } from 'prettier';
 import { isAbstractEntity } from './entity-metadata';
-import { entitySchemaPaths, type EntitySchema } from './entity-schema';
+import { entitySchemaPaths, inverseKey, type EntitySchema } from './entity-schema';
 
 const anyType = '^[A-Z][A-Za-z0-9]*/[^/\\s]+$';
 
@@ -40,6 +40,7 @@ export async function generateCollectionExpansions(root: string) {
     }
     return { path, original, schema };
   });
+  const schemas = new Map(files.map(({ schema }) => [schema.$id, schema]));
   const outputs = [];
   for (const { path, original, schema } of files) {
     const fields = schema.properties;
@@ -48,6 +49,7 @@ export async function generateCollectionExpansions(root: string) {
       const field = fields[name];
       const idName = field['x-ifs-expands'];
       if (!idName) {
+        if (inverseKey(schema, name, schemas)) continue;
         if (field.items?.$ref || field.items?.oneOf?.some((item: EntitySchema) => item.$ref)) {
           throw new Error(`Missing x-ifs-expands for ${name} in ${path}`);
         }

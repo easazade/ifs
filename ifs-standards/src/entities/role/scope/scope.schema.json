@@ -48,17 +48,10 @@
       "pattern": "^Scope/[^/\\s]+$",
       "description": "Identifier of a broader parent scope, when this scope is nested inside another scope."
     },
-    "childScopeIds": {
-      "type": "array",
-      "items": { "type": "string", "x-ifs-id": true, "pattern": "^Scope/[^/\\s]+$" },
-      "description": "Identifiers of narrower child scopes contained by this scope.",
-      "uniqueItems": true
-    },
     "childScopes": {
       "type": "array",
       "readOnly": true,
-      "x-ifs-expands": "childScopeIds",
-      "description": "Expanded entities referenced by childScopeIds.",
+      "description": "Scope records whose parentScopeId matches this Scope ID.",
       "items": { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/scope.schema.json" }
     },
     "boundaryRules": {

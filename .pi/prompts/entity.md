@@ -41,19 +41,30 @@ Use only existing `*.schema.json` files in `ifs-standards/src/entities/` as styl
 
 - Do not introduce inline object subschemas for property values or array items. This includes anonymous objects, configuration bags, and maps keyed by dynamic names. Do not hide these shapes behind local `$defs`, composition, or JSON-encoded strings. Inline objects lose field-level DTO typing, and some map constraints such as `propertyNames` break OpenAPI generation.
 - Flatten simple groups into top-level scalar fields or arrays of scalars. For example, use `periodStart` and `periodEnd` instead of `period.start` and `period.end`.
-- For repeated structured records or independently identifiable concepts, reuse or propose a separate concrete entity. Classify its connections first. For structural references only, use a direct entity `$ref` or typed `Id` for a single reference and paired fields for a collection. For example, use `AssessmentWeight` records with `metricId` and `weight` instead of a metric-keyed map.
+- For repeated structured records or independently identifiable concepts, reuse or propose a separate concrete entity. Classify its connections first. For structural references only, use a direct entity `$ref` or typed `Id` for a single reference and apply the cardinality rules below for collections. For example, use `AssessmentWeight` records with `metricId` and `weight` instead of a metric-keyed map.
 - This restriction concerns the shape of field values, not the root entity object, inherited `allOf`, or conditional validation of flat fields. Preserve unrelated existing fields on updates.
 
-## Paired fields for structural entity collections
+## Structural entity collections by cardinality
 
-First apply the connection modeling rules below. Only collections modeled directly on the entity need paired fields. For those collections, define two fields representing **one relation**, even if the user names only one field or declines inference. Do not add a parallel pair for an association modeled through `Relationship`. This applies to both references and composed child entities, not single relations or primitive lists such as URLs, labels, or coordinates.
+First classify the connection using the rules below. These conventions do not apply to influence links modeled through `Relationship` or to primitive lists. For a structural collection, determine whether the same child can belong to multiple parents in this role. A plural name, array, or single allowed target type does not answer that question. If unclear, ask before writing.
+
+### One-to-many: child holds the parent ID
+
+- On the many side, use one writable, typed `<parent>Id` as the only source of truth (e.g. `Occurrence.whenId` targeting `When`). Require it for exactly one parent; leave it optional for zero or one. Do not infer mandatory membership from exclusivity alone.
+- On the one side, expose only an optional, read-only inverse collection (e.g. `When.occurrences`), derived by finding children whose `whenId` matches the parent's `id`. Never add `When.occurrenceIds`, persist a second list, or use `x-ifs-expands` for this inverse. Parent-side minimum counts require cross-record validation, not `required` on a derived field.
+- Set `items.$ref` to the child schema’s canonical `$id`. The generator resolves the child key by convention (`whenId` for `When`, `parentScopeId` for a self-referencing `Scope` hierarchy). If the connection needs a different or ambiguous key, explain the tooling change needed before editing; do not invent annotations or bypass validation.
+- Preserve existing contracts unless migration is explicitly requested or approved. Before moving a relation, identify both schemas, existing data to backfill, and affected constraints and consumers. Do not silently convert existing pairs or migrate unrelated schemas.
+
+### Many-to-many: paired fields on one side
+
+For a directly maintained collection whose members can belong to multiple parents, define the following pair on one authoritative side only, even if the user names only one field or declines inference. Do not duplicate the writable association on the opposite side.
 
 - **`<singular>Ids`** (e.g. `performerIds`): the authoritative, writable array of unique ID strings. Set `uniqueItems: true` on the array and `type: "string"`, `x-ifs-id: true`, and the appropriate ID `pattern` on `items`. Apply the relation's requiredness (including conditional requirements) and cardinality constraints to this field. An optional relation does not require an ID array.
 - **`<plural>`** (e.g. `performers`): the optional expanded array of corresponding entities. Set `readOnly: true` on the array and never require it. Derive it from the IDs, not from a second writable or independently persisted list. JSON Schema alone cannot enforce synchronization or prevent writes.
 - On each expanded array set `"x-ifs-expands"` to the sibling ID field name (e.g. `"x-ifs-expands": "performerIds"`). The ID item pattern is the source of truth for allowed types. `pnpm --filter ifs-standards entities` derives expanded `items` from it; do not maintain the reference list manually.
 - **Keep entity collections open unless the relation requires specific types.** Use the standard any-entity ID pattern for open collections such as `Measurement.sourceIds`. The generator uses a single `items.$ref` to the shared `Entity` schema to validate common fields, not as a concrete relationship endpoint. Never enumerate all known types for an open collection.
-- Restrict the ID pattern only when the user or domain requires it. One specific type generates `items.$ref` (e.g. `voteIds` targets `Vote`). A necessary allowlist generates `items.oneOf`, allowing mixed lists (e.g. `TaskExecution.performerIds` accepts `Member`, `Intelligence`, `Group`, and `Organization`). Do not infer an exhaustive list from examples or relax existing constraints without approval.
-- On updates, check the target schema for incomplete pairs. Get approval for migrations that change existing writable fields, requiredness, or validation constraints unless the user already requested those exact changes. Do not migrate unrelated schemas.
+- Restrict the ID pattern only when the user or domain requires it. One specific type generates `items.$ref` (e.g. `metricIds` targets `Metric`). A necessary allowlist generates `items.oneOf`, allowing mixed lists (e.g. `TaskExecution.performerIds` accepts `Member`, `Intelligence`, `Group`, and `Organization`). Do not infer an exhaustive list from examples or relax existing constraints without approval.
+- On updates, check directly maintained many-to-many collections for incomplete pairs. Get approval for migrations that change existing writable fields, requiredness, or validation constraints unless the user already requested those exact changes. Do not migrate unrelated schemas.
 
 ## Connection modeling and Relationship approval
 
@@ -61,7 +72,7 @@ Review every proposed connection **including fields explicitly requested by the 
 
 Ask: **When tracing the consequences of a decision or action, should we follow this connection to find who or what might be affected, directly or indirectly?** Classify each connection by its meaning, not its cardinality, storage model, extra attributes, or independent lifecycle. Use one authoritative representation per fact.
 
-- **Structural reference:** The link only describes composition, configuration, organization, or what a record refers to. Use a named reference or paired collection fields without `Relationship` approval. For example, `Measurement.metricId` identifies what was measured, an `OperationExecution` references the operation it executes, and `Metric.compositionItemIds` / `compositionItems` define a composite metric. Do not treat every reference as a path of influence.
+- **Structural reference:** The link only describes composition, configuration, organization, or what a record refers to. Use a named reference or the appropriate collection convention above without `Relationship` approval. For example, `Measurement.metricId` identifies what was measured and an `OperationExecution` references the operation it executes. Do not treat every reference as a path of influence.
 - **Relationship of influence:** The link creates a potential path of impact through authority, responsibility, dependency, or exposure to consequences. Examples include ownership of a place, employment, management of a public resource, dependence on a water source, and delegation of authority. Recommend a first-class `Relationship` **instead of a direct field or collection**, even if the link has no additional properties. The `Relationship` identifies the association and carries its own attributes and lifecycle; its `RelationshipType` defines meaning, directionality, symmetry, and permitted source and target types.
 
 The graph of influence identifies potentially affected parties. A path alone does not establish actual impact or require anyone's approval of a decision. Those are separate assessments.
@@ -102,17 +113,17 @@ Accepted input syntax (not modeling decisions; `stewardIds` and `owner` below su
 
 ### Step 2: Interpret the request and any answers
 
-1. Parse each user-defined property name, type, format/enum/items if present, and description. Apply the connection modeling rules before planning direct references or collection pairs. If a new `Relationship` recommendation arises, ask for specific approval and wait before writing any files.
+1. Parse each user-defined property name, type, format/enum/items if present, and description. Apply the connection modeling rules before choosing structural references and cardinality. If a new `Relationship` recommendation arises, ask for specific approval and wait before writing any files.
 2. For concrete entities, compose the shared `Entity` schema and refine `id`/`entityType`. Do not ask about `updatedAt`. Inherit it by default and preserve existing local requirements unless a change is requested. Base required fields remain inherited.
 3. For any `object`, `array<object>`, PascalCase type, or description suggesting another entity object, check `ifs-standards/src/entities/` for a matching `*.schema.json` file before writing files. Match both singular and plural names, e.g. `permissions` -> `permission`, `roles` -> `role`. Ignore `.mdx` files completely.
-   Apply direct references, collection pairs, and automatic creation of missing related schemas **only to structural connections**. An influence recommendation alone never triggers these steps.
+   Apply direct references, cardinality rules, and automatic creation of missing related schemas **only to structural connections**. An influence recommendation alone never triggers these steps.
 
 4. ID values and ID-based references use the same string form: `EntityType/ID`. The local `ID` may be a number, a meaningful name, or another stable unique identifier; it is not limited to numbers. Prefer a meaningful name when appropriate, e.g. `Organization/Everly` for the organization Everly; otherwise use a numeric identifier such as `Organization/2` or `Member/1`. The full ID is always a string, and the entity-type prefix must match the schema's casing (currently PascalCase). Apply this to `id`, related IDs, `basedOn`, and heterogeneous pointers; arrays contain these strings.
 5. Name identifier fields with `Id` (singular) or `Ids` (plural), not `Ref`, `Reference`, or `Refs`. Do not add `ifsId`.
 6. Only concrete entities can be relationship endpoints; abstract `Entity` cannot. For a direct entity-object field, reference the entity type with `$ref`; do not embed the related object's shape inside the current entity schema.
 7. For a direct entity-object field, if the referenced entity exists, use a JSON Schema `$ref` to that entity schema `$id`. If the referenced entity does not exist, create a basic schema for it under `ifs-standards/src/entities/<kebab-case-related-entity>/<kebab-case-related-entity>.schema.json` and then `$ref` it. The basic related-entity schema must compose `Entity` and add concrete refinements; add other fields only when supplied or approved.
 8. Apply the flat entity fields rule to requested and inferred properties, including configuration data. If the intended flat fields or related entity are unclear, offer alternatives in a numbered question before writing.
-9. For structural entity collections, plan both fields together. For a single structural reference, ask a concise follow-up if entity-object vs ID-string intent is ambiguous.
+9. For structural collections, inspect both sides and identify the authoritative field. For a standalone single structural reference, ask a concise follow-up if entity-object vs ID-string intent is ambiguous.
 10. If the user asks you to infer and add extra fields or relations:
 
 - Think through the entity in the IFS context.
@@ -125,7 +136,7 @@ Accepted input syntax (not modeling decisions; `stewardIds` and `owner` below su
 
 11. Otherwise, stay within the requested scope:
 
-- Use only inherited base fields and explicitly selected properties, including both fields for each selected structural entity collection. Refine `id` and `entityType` only for concrete entities.
+- Use only inherited base fields and explicitly selected properties, including the fields dictated by the selected relation's cardinality. Refine `id` and `entityType` only for concrete entities.
 
 ### Step 3: Create or update schema files
 
@@ -157,7 +168,7 @@ Build entity schema `$id` values from `entitySchemaRoute` plus `<kebab-case-enti
 - `Entity` is abstract (`x-ifs-abstract: true`), with a generic ID pattern and no fixed discriminator; never generate a resource/table for it or edit it unless requested.
 - Convert collected properties into valid JSON Schema `properties`.
 - For entity-object references, prefer absolute `$ref` values matching schema `$id`, not relative file paths. Example: `"$ref": "https://ifs-standards.org/v0.1/schemas/entities/permission.schema.json"`.
-- For structural entity collections, follow the paired fields rule above. Before generation, verify both fields, their requiredness, read-only status, and `x-ifs-expands` pairing. After generation, check that expanded item references match the ID target types.
+- For one-to-many, verify the child ID pattern and requiredness, and that any supported inverse is read-only and resolves through that field. For many-to-many, verify the writable IDs, optional read-only expansion, and `x-ifs-expands` pairing. After generation, check that collection items reference the intended types.
 - For single structural entity-object properties, use direct `$ref`. Example: `"metric": { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/metric.schema.json" }`.
 - Mark locally defined ID string schemas with `"x-ifs-id": true`; inherited `basedOn` already carries this metadata. For ID arrays, put the marker on the string schema in `items`, not on the array.
 - Define every ID's standard JSON Schema `pattern` using the JSON-escaped examples below:

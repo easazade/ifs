@@ -61,14 +61,6 @@ export class NestedMeasurementMethodDto {
   description?: string;
 
   @ApiPropertyOptional({
-    description: 'IDs of the inputs needed to calculate the measured value.',
-    minItems: 1,
-    uniqueItems: true,
-    type: [String],
-  })
-  inputIds?: Array<string>;
-
-  @ApiPropertyOptional({
     description:
       'Procedure for converting collected inputs into a measured value.',
     type: () => NestedMeasurementCalculationDto,

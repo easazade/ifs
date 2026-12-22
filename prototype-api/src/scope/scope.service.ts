@@ -14,6 +14,7 @@ const relations = [
     table: 'scope',
     isArray: true,
     readOnly: true,
+    inverseKey: 'parentScopeId',
   },
 ] as const;
 

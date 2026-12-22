@@ -16,6 +16,12 @@
       "type": "string",
       "const": "Comment",
       "description": "Entity type discriminator. Always \"Comment\" for Comment entities."
+    },
+    "changeId": {
+      "type": "string",
+      "x-ifs-id": true,
+      "pattern": "^Change/[^/\\s]+$",
+      "description": "Identifier of the parent Change, if any."
     }
   },
   "required": ["updatedAt"],

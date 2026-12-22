@@ -20,12 +20,14 @@ const relations = [
     table: 'assessment_rule',
     isArray: true,
     readOnly: true,
+    inverseKey: 'assessmentId',
   },
   {
     property: 'weights',
     table: 'assessment_weight',
     isArray: true,
     readOnly: true,
+    inverseKey: 'assessmentId',
   },
 ] as const;
 

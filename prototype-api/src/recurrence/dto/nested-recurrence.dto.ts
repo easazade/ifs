@@ -52,6 +52,12 @@ export class NestedRecurrenceDto {
   labelCodes?: Array<string>;
 
   @ApiPropertyOptional({
+    description: 'Identifier of the parent When.',
+    pattern: '^When/[^/\\s]+$',
+  })
+  whenId?: string;
+
+  @ApiPropertyOptional({
     description:
       'UTC timestamp anchoring the recurrence and its earliest permitted event start.',
     format: 'date-time',

@@ -103,20 +103,21 @@ describe('DTO generator', () => {
   });
   it('generates separate nested write contracts with optional nullable IDs', () => {
     const api = fixture();
-    run(api, 'occurrence');
     run(api, 'recurrence');
+    run(api, 'occurrence');
     run(api, 'when');
     const create = source(api, 'when', 'create-when.dto.ts');
     const response = source(api, 'when', 'when-response.dto.ts');
-    expect(create).toContain('occurrenceIds: Array<string>');
-    expect(create).toContain('recurrenceIds: Array<string>');
+    expect(create).not.toContain('occurrenceIds');
+    expect(create).not.toContain('recurrenceIds');
     expect(create).not.toContain('occurrences:');
     expect(response).toContain(
       'occurrences?: Array<OccurrenceResponseDto | { id: string }>',
     );
     const nested = source(api, 'occurrence', 'nested-occurrence.dto.ts');
     expect(nested).toContain('id?: string | null;');
-    expect(nested).toContain('startsAt?: string;');
+    expect(nested).toContain('scheduledAt?: string;');
+    expect(nested).toContain('whenId?: string;');
     expect(nested).toContain('entityType?: "Occurrence";');
     expect(nested).toContain('nullable: true');
     expect(nested).not.toContain('PartialType');
@@ -127,8 +128,8 @@ describe('DTO generator', () => {
   it('supports recursive nested DTOs without eager inheritance cycles', () => {
     const api = fixture();
     for (const entity of [
-      'occurrence',
       'recurrence',
+      'occurrence',
       'when',
       'measurement-collection',
       'measurement-input',

@@ -79,7 +79,8 @@ describe('AppController (e2e)', () => {
     const data = {
       ...baseEntity('Member', 'member-e2e'),
       name: 'Alice',
-      permissions: [],
+      permissionIds: [],
+      roleIds: [],
       isOwner: false,
       updatedAt: '2026-07-01T00:00:00Z',
     };
@@ -122,7 +123,7 @@ describe('AppController (e2e)', () => {
     await request(app.getHttpServer()).delete(url).expect(404);
   });
 
-  it('creates and updates nested schedule children through one HTTP request', async () => {
+  it('derives schedule children from separate child writes', async () => {
     const rootId = 'When/nested-e2e';
     const created = await request(app.getHttpServer())
       .post('/whens')
@@ -131,57 +132,48 @@ describe('AppController (e2e)', () => {
         updatedAt: '2026-07-01T00:00:00Z',
         timezone: 'UTC',
         duration: 'PT1H',
-        occurrences: [
-          {
-            ...baseEntity('Occurrence', 'unused'),
-            id: null,
-            startsAt: '2026-07-01T10:00:00Z',
-            duration: 'PT1H',
-          },
-        ],
-        recurrences: [
-          {
-            ...baseEntity('Recurrence', 'unused'),
-            id: '',
-            startsAt: '2026-07-01T00:00:00Z',
-            frequency: 'weekly',
-            interval: 1,
-          },
-        ],
       })
       .expect(201);
-    const child = created.body.occurrences[0];
-    expect(child.id).toMatch(/^Occurrence\//);
-    expect(created.body.recurrences[0].id).toMatch(/^Recurrence\//);
-    const url = `/whens/${encodeURIComponent(rootId)}`;
-    const patched = await request(app.getHttpServer())
-      .patch(url)
-      .send({ occurrences: [{ id: child.id, duration: 'PT2H' }] })
+    expect(created.body.occurrences).toEqual([]);
+    const child = {
+      ...baseEntity('Occurrence', 'nested-e2e'),
+      scheduledAt: '2026-07-01T10:00:00Z',
+    };
+    const http = request(app.getHttpServer());
+    await http.post('/occurrences').send(child).expect(400);
+    await http
+      .post('/occurrences')
+      .send({ ...child, whenId: rootId })
+      .expect(201);
+    await http
+      .patch(`/occurrences/${encodeURIComponent(child.id)}`)
+      .send({ duration: 'PT2H' })
       .expect(200);
-    expect(patched.body.occurrences[0]).toMatchObject({
-      ...child,
-      duration: 'PT2H',
-    });
-    await request(app.getHttpServer())
-      .patch(url)
-      .send({
-        occurrences: [
-          { id: child.id, duration: 'PT99H' },
-          { id: 'Occurrence/missing-e2e' },
-        ],
-      })
-      .expect(400);
-    const unchanged = await request(app.getHttpServer()).get(url).expect(200);
-    expect(unchanged.body).toEqual(patched.body);
+    const updated = await http
+      .get(`/whens/${encodeURIComponent(rootId)}`)
+      .expect(200);
+    expect(updated.body.occurrences).toMatchObject([
+      { ...child, whenId: rootId, duration: 'PT2H' },
+    ]);
   });
 
   it('rejects canonical recurrence restrictions and validates merged HTTP patches', async () => {
     const data = {
       ...baseEntity('Recurrence', 'validation-e2e'),
+      whenId: 'When/empty-e2e',
       startsAt: '2026-07-01T00:00:00Z',
       frequency: 'weekly',
       interval: 1,
     };
+    await request(app.getHttpServer())
+      .post('/whens')
+      .send({
+        ...baseEntity('When', 'empty-e2e'),
+        updatedAt: '2026-07-01T00:00:00Z',
+        timezone: 'UTC',
+        duration: 'PT1H',
+      })
+      .expect(201);
     for (const patch of [
       { interval: undefined },
       { interval: 1.5 },
@@ -210,17 +202,10 @@ describe('AppController (e2e)', () => {
       .expect(200);
     expect(updated.body.frequency).toBe('weekly');
     expect(updated.body.duration).toBe('PT2H');
-    await request(app.getHttpServer())
-      .post('/whens')
-      .send({
-        ...baseEntity('When', 'empty-e2e'),
-        updatedAt: '2026-07-01T00:00:00Z',
-        timezone: 'UTC',
-        duration: 'PT1H',
-        occurrences: [],
-        recurrences: [],
-      })
-      .expect(400);
+    const parent = await request(app.getHttpServer())
+      .get(`/whens/${encodeURIComponent(data.whenId)}`)
+      .expect(200);
+    expect(parent.body.recurrences).toEqual([updated.body]);
   });
 
   it('exposes graph-edge CRUD without leaking SurrealDB endpoint fields', async () => {

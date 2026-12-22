@@ -14,12 +14,14 @@ const relations = [
     table: 'occurrence',
     isArray: true,
     readOnly: true,
+    inverseKey: 'whenId',
   },
   {
     property: 'recurrences',
     table: 'recurrence',
     isArray: true,
     readOnly: true,
+    inverseKey: 'whenId',
   },
 ] as const;
 

@@ -16,6 +16,12 @@
       "const": "ChangeItem",
       "description": "Entity type discriminator. Always \"ChangeItem\" for ChangeItem entities."
     },
+    "changeId": {
+      "type": "string",
+      "x-ifs-id": true,
+      "pattern": "^Change/[^/\\s]+$",
+      "description": "Identifier of the parent Change."
+    },
     "resourceType": {
       "type": "string",
       "description": "Resource category for this change item, such as rule, scope, protocol, record, or resource."
@@ -45,7 +51,7 @@
     },
     "description": { "type": "string", "description": "Optional human-readable note explaining this specific item." }
   },
-  "required": ["resourceType", "operation", "targetId", "baseId", "proposedId", "updatedAt"],
+  "required": ["changeId", "resourceType", "operation", "targetId", "baseId", "proposedId", "updatedAt"],
   "allOf": [
     { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/entity.schema.json" },
     {

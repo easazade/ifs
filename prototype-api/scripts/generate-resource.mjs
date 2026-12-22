@@ -16,6 +16,7 @@ import {
   entitySchemaPaths,
   readEntitySchema,
   readEntitySchemas,
+  inverseKey,
   entityContract,
 } from '../../ifs-standards/scripts/entity-schema.ts';
 import { isAbstractEntity } from '../../ifs-standards/scripts/entity-metadata.ts';
@@ -164,7 +165,7 @@ function ensureDtos(entityName, modelName, skipGeneration) {
   return !skipGeneration;
 }
 
-function readEntityRelations(modelName, schema) {
+function readEntityRelations(modelName, schema, canonicalSchemas) {
   let metadata;
   try {
     metadata = JSON.parse(readFileSync(entityRelationsPath, 'utf8'));
@@ -224,6 +225,7 @@ function readEntityRelations(modelName, schema) {
         table: target.replaceAll('-', '_'),
         isArray: propertySchema.type === 'array',
         readOnly: propertySchema.readOnly === true,
+        inverseKey: inverseKey(schema, property, canonicalSchemas),
       };
     });
 }
@@ -442,7 +444,8 @@ export function generateService(entityInput, options = {}) {
     modelName,
     options.skipDtoGeneration === true,
   );
-  const relations = readEntityRelations(modelName, schema);
+  const canonicalSchemas = readEntitySchemas(entitiesRoot);
+  const relations = readEntityRelations(modelName, schema, canonicalSchemas);
 
   const serviceDirectory = join(apiRoot, 'src', entityName);
   const generatedFiles = [
@@ -483,7 +486,6 @@ export function generateService(entityInput, options = {}) {
   }
 
   // Generate the canonical entity-type allowlist used to resolve polymorphic endpoints.
-  const canonicalSchemas = readEntitySchemas(entitiesRoot);
   const contracts = {};
   const nestedRelations = {};
   const tables = Object.fromEntries(
@@ -511,6 +513,7 @@ export function generateService(entityInput, options = {}) {
               table: target.replaceAll('-', '_'),
               isArray: definition.type === 'array',
               readOnly: definition.readOnly === true,
+              inverseKey: inverseKey(schema, property, canonicalSchemas),
             },
           ];
         },
@@ -522,7 +525,7 @@ export function generateService(entityInput, options = {}) {
   mkdirSync(storageDirectory, { recursive: true });
   writeFileSync(
     join(storageDirectory, 'entity-tables.generated.ts'),
-    `${generatedMarker}\nexport const entityTables: Record<string, string> = ${JSON.stringify(tables, null, 2)};\n\nexport const entityRelations: Record<string, readonly { property: string; table: string; isArray: boolean; readOnly: boolean }[]> = ${JSON.stringify(nestedRelations, null, 2)};\n`,
+    `${generatedMarker}\nexport const entityTables: Record<string, string> = ${JSON.stringify(tables, null, 2)};\n\nexport const entityRelations: Record<string, readonly { property: string; table: string; isArray: boolean; readOnly: boolean; inverseKey?: string }[]> = ${JSON.stringify(nestedRelations, null, 2)};\n`,
   );
 
   writeFileSync(

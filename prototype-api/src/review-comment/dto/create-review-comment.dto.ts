@@ -62,5 +62,11 @@ export class CreateReviewCommentDto {
   })
   labelCodes?: Array<string>;
 
+  @ApiProperty({
+    description: 'Identifier of the parent Change.',
+    pattern: '^Change/[^/\\s]+$',
+  })
+  changeId: string;
+
   [key: string]: unknown;
 }

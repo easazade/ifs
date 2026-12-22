@@ -108,14 +108,6 @@ export class CreateScopeDto {
 
   @ApiPropertyOptional({
     description:
-      'Identifiers of narrower child scopes contained by this scope.',
-    uniqueItems: true,
-    type: [String],
-  })
-  childScopeIds?: Array<string>;
-
-  @ApiPropertyOptional({
-    description:
       'Embedded scope-local rules for inclusion, exclusion, inheritance, or conflict resolution. This is not a referenced entity because boundary logic may be implementation-specific.',
     type: 'object',
     additionalProperties: true,

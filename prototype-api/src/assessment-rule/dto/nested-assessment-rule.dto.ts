@@ -52,6 +52,12 @@ export class NestedAssessmentRuleDto {
   labelCodes?: Array<string>;
 
   @ApiPropertyOptional({
+    description: 'Identifier of the parent Assessment.',
+    pattern: '^Assessment/[^/\\s]+$',
+  })
+  assessmentId?: string;
+
+  @ApiPropertyOptional({
     description: 'ID of the metric to compare.',
     pattern: '^Metric/[^/\\s]+$',
   })

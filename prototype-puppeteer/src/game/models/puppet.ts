@@ -1,5 +1,5 @@
 import type { MemberResponseDto } from 'prototype-client';
-import type { Personality } from './personality.js';
+import type { Personality } from '../personality.js';
 
 export class Puppet {
   constructor(

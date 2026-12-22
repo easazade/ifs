@@ -1,4 +1,5 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
+import { NestedRecurrenceDto } from '../../recurrence/dto/nested-recurrence.dto.js';
 
 export class NestedOccurrenceDto {
   @ApiPropertyOptional({
@@ -52,15 +53,41 @@ export class NestedOccurrenceDto {
   labelCodes?: Array<string>;
 
   @ApiPropertyOptional({
-    description: 'UTC timestamp when the event starts.',
+    description: 'Identifier of the parent When.',
+    pattern: '^When/[^/\\s]+$',
+  })
+  whenId?: string;
+
+  @ApiPropertyOptional({
+    description: 'UTC timestamp when the occurrence is scheduled to start.',
     format: 'date-time',
     pattern: 'Z$',
   })
-  startsAt?: string;
+  scheduledAt?: string;
+
+  @ApiPropertyOptional({
+    description: 'UTC timestamp when the occurrence actually started.',
+    format: 'date-time',
+    pattern: 'Z$',
+  })
+  startedAt?: string;
+
+  @ApiPropertyOptional({
+    description: 'UTC timestamp when the occurrence actually finished.',
+    format: 'date-time',
+    pattern: 'Z$',
+  })
+  finishedAt?: string;
+
+  @ApiPropertyOptional({
+    description: 'Repeating schedule that generated this occurrence, if any.',
+    type: () => NestedRecurrenceDto,
+  })
+  recurrence?: NestedRecurrenceDto;
 
   @ApiPropertyOptional({
     description:
-      'Nonnegative ISO 8601 event duration overriding When.duration; omission inherits the schedule default.',
+      'Nonnegative ISO 8601 event duration. If omitted, the occurrence inherits Recurrence.duration when defined, otherwise When.duration.',
     pattern:
       '^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$',
   })

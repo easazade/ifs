@@ -2,19 +2,22 @@ import { BadRequestException } from '@nestjs/common';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { startSurrealServer } from '../../test/support/surreal-server.js';
 import { baseEntity } from '../../test/support/entity-data.js';
+import { entityRelations } from './entity-tables.generated.js';
 import { initializeDatabase } from './database.setup.js';
 import { SurrealService } from './surreal.service.js';
 import { EntityValidator, graphSchema } from './entity-validation.js';
 
 const recurrence = (key: string) => ({
   ...baseEntity('Recurrence', key),
+  whenId: 'When/patch',
   startsAt: '2026-07-01T10:00:00Z',
   frequency: 'weekly',
   interval: 1,
 });
 const occurrence = (key: string) => ({
   ...baseEntity('Occurrence', key),
-  startsAt: '2026-07-01T10:00:00Z',
+  whenId: 'When/first',
+  scheduledAt: '2026-07-01T10:00:00Z',
   duration: 'PT1H',
 });
 const schedule = (key: string) => ({
@@ -22,8 +25,6 @@ const schedule = (key: string) => ({
   updatedAt: '2026-07-01T00:00:00Z',
   timezone: 'UTC',
   duration: 'PT1H',
-  occurrences: [],
-  recurrences: [],
 });
 
 describe('canonical entity validation', () => {
@@ -105,6 +106,9 @@ describe('validated transactions (real database)', () => {
       'member',
       'metric',
       'measurement_method',
+      'measurement_input',
+      'measurement_calculation',
+      'scope',
     ]);
   }, 20_000);
   afterAll(async () => {
@@ -117,6 +121,7 @@ describe('validated transactions (real database)', () => {
   });
 
   it('validates merged PATCH state, and rolls back invalid scalar and conditional updates', async () => {
+    await service.createEntity('when', schedule('patch'));
     const valid = { ...recurrence('patch'), daysOfWeek: ['monday'] };
     await service.createEntity('recurrence', valid);
     await expect(
@@ -130,71 +135,69 @@ describe('validated transactions (real database)', () => {
       await service.updateEntity('recurrence', valid.id, { duration: 'PT2H' }),
     ).toEqual({ ...valid, duration: 'PT2H' });
   });
-  it('rejects empty schedules and reports useful schema paths without persisting them', async () => {
-    try {
-      await service.createEntity('when', schedule('empty'));
-      throw new Error('Expected validation rejection');
-    } catch (error) {
-      expect(error).toBeInstanceOf(BadRequestException);
-      const response = (error as BadRequestException).getResponse() as {
-        errors: { instancePath: string; keyword: string }[];
-      };
-      expect(response.errors.some((item) => item.keyword === 'anyOf')).toBe(
-        true,
-      );
-      expect(
-        response.errors.some((item) => item.instancePath === '/occurrences'),
-      ).toBe(true);
-    }
-    expect(await service.findOne('when', 'When/empty')).toBeNull();
-  });
-  it('validates generated child IDs and checks complete resulting nested entities', async () => {
-    const child = { ...occurrence('unused'), id: null };
-    const result = await service.createEntity<{
-      occurrences: { id: string; duration: string }[];
-    }>('when', { ...schedule('nested'), occurrences: [child] });
-    const id = result.occurrences[0].id;
-    expect(id).toMatch(/^Occurrence\//);
-    await service.updateEntity('when', 'When/nested', {
-      occurrences: [{ id, duration: 'PT2H' }],
-    });
-    const snapshot = await service.findOne('occurrence', id);
-    await expect(
-      service.updateEntity('when', 'When/nested', {
-        occurrences: [
-          { id, duration: 'PT99H' },
-          { ...occurrence('bad'), startsAt: 'not-a-date' },
-        ],
-      }),
-    ).rejects.toBeInstanceOf(BadRequestException);
-    expect(await service.findOne('occurrence', id)).toEqual(snapshot);
-    expect(await service.findOne('occurrence', 'Occurrence/bad')).toBeNull();
+  it('rejects legacy lists rather than storing a second source of truth', async () => {
     await expect(
       service.createEntity('when', {
-        ...schedule('incomplete'),
-        occurrences: [{ id: null, startsAt: '2026-07-01T00:00:00Z' }],
+        ...schedule('legacy'),
+        occurrenceIds: [],
       }),
-    ).rejects.toBeInstanceOf(BadRequestException);
-    expect(await service.findOne('when', 'When/incomplete')).toBeNull();
+    ).rejects.toThrow('whenId');
+    expect(await service.findOne('when', 'When/legacy')).toBeNull();
+  });
+  it('derives collections after reparenting without writing the parent', async () => {
+    const child = occurrence('moved');
+    expect(
+      await service.createEntity('when', {
+        ...schedule('first'),
+        occurrences: [child],
+      }),
+    ).toMatchObject({ occurrences: [] });
+    await service.createEntity('when', schedule('second'));
+    await service.createEntity('occurrence', child);
+    await expect(
+      service.updateEntity('occurrence', child.id, { whenId: 'Member/bad' }),
+    ).rejects.toThrow(BadRequestException);
+    expect(
+      await service.updateEntity('when', child.whenId, { occurrences: [] }),
+    ).toMatchObject({ occurrences: [child] });
+    await service.updateEntity('occurrence', child.id, {
+      whenId: 'When/second',
+    });
+    expect(await service.findAll('when', entityRelations.when)).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ id: child.whenId, occurrences: [] }),
+        expect.objectContaining({
+          id: 'When/second',
+          occurrences: [expect.objectContaining({ id: child.id })],
+        }),
+      ]),
+    );
+    await service.remove('occurrence', child.id);
+    expect(
+      await service.findOne('when', 'When/second', entityRelations.when),
+    ).toMatchObject({ occurrences: [] });
   });
   it('validates actual stored ID-only references, not fabricated submitted fields', async () => {
-    await service.create('occurrence', {
-      id: 'Occurrence/legacy-invalid',
+    await service.create('recurrence', {
+      id: 'Recurrence/legacy-invalid',
       startsAt: 'invalid',
     });
     await expect(
-      service.createEntity('when', {
-        ...schedule('invalid-link'),
-        occurrences: [{ id: 'Occurrence/legacy-invalid' }],
+      service.createEntity('occurrence', {
+        ...occurrence('invalid-link'),
+        recurrence: { id: 'Recurrence/legacy-invalid' },
       }),
     ).rejects.toBeInstanceOf(BadRequestException);
-    expect(await service.findOne('when', 'When/invalid-link')).toBeNull();
+    expect(
+      await service.findOne('occurrence', 'Occurrence/invalid-link'),
+    ).toBeNull();
   });
   it('permits server-derived read-only collections without accepting read-only writes', async () => {
     const member = {
       ...baseEntity('Member', 'readonly'),
       name: 'Alice',
-      permissions: [],
+      permissionIds: [],
+      roleIds: [],
       isOwner: false,
       updatedAt: '2026-07-01T00:00:00Z',
     };
@@ -203,21 +206,29 @@ describe('validated transactions (real database)', () => {
         ...member,
         roles: [{ id: null }],
       }),
-    ).toEqual({ ...member, roles: [] });
+    ).toEqual({ ...member, roles: [], permissions: [] });
   });
-  it('validates cyclic graphs entity-by-entity without recursive JSON expansion', async () => {
-    const metric = {
-      ...baseEntity('Metric', 'cycle'),
-      name: 'Composite',
-      description: 'Test',
-      measurementWay: 'manual',
-      measurementType: 'composite',
-      method: baseEntity('MeasurementMethod', 'cycle-method'),
-      compositionItems: [{ id: 'Metric/cycle' }],
+  it('bounds recursive scope reads and supports roots without parent IDs', async () => {
+    const scope = {
+      ...baseEntity('Scope', 'root'),
+      name: 'Root',
+      type: 'group',
+      state: 'active',
+      groups: ['Group/1'],
+      updatedAt: '2026-07-01T00:00:00Z',
     };
-    const result = await service.createEntity<{
-      compositionItems: { id: string }[];
-    }>('metric', metric);
-    expect(result.compositionItems).toEqual([{ id: metric.id }]);
+    await service.createEntity('scope', scope);
+    await service.createEntity('scope', {
+      ...scope,
+      id: 'Scope/child',
+      parentScopeId: scope.id,
+    });
+    expect(
+      await service.updateEntity('scope', scope.id, {
+        parentScopeId: 'Scope/child',
+      }),
+    ).toMatchObject({
+      childScopes: [{ id: 'Scope/child', childScopes: [{ id: scope.id }] }],
+    });
   });
 });

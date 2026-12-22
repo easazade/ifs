@@ -64,6 +64,7 @@ describe('unified entity IDs', () => {
   it.each(['create', 'delete', 'update', 'replace'])('preserves ChangeItem nullability for %s', (operation) => {
     const example = {
       id: 'ChangeItem/1',
+      changeId: 'Change/1',
       entityType: 'ChangeItem',
       entityDocumentationUrl: 'https://ifs-standards.org/v0.1/schemas/entities/ChangeItem',
       createdAt: '2025-01-01T00:00:00Z',

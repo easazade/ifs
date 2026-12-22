@@ -64,17 +64,10 @@
       "description": "Member entities affected by this decision under the IFS scope rule.",
       "items": { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/member.schema.json" }
     },
-    "voteIds": {
-      "type": "array",
-      "items": { "type": "string", "x-ifs-id": true, "pattern": "^Vote/[^/\\s]+$" },
-      "description": "IDs of votes cast directly or by delegates.",
-      "uniqueItems": true
-    },
     "votes": {
       "type": "array",
       "readOnly": true,
-      "x-ifs-expands": "voteIds",
-      "description": "Vote entities cast directly by members or by delegates acting on their behalf.",
+      "description": "Vote records whose decisionId matches this Decision ID.",
       "items": { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/vote.schema.json" }
     },
     "ruleIds": {
@@ -151,7 +144,6 @@
     "state",
     "eligibleMemberIds",
     "affectedMemberIds",
-    "voteIds",
     "eligibleMemberCount",
     "affectedMemberCount",
     "voteCount",

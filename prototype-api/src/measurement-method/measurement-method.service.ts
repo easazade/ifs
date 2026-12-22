@@ -20,6 +20,7 @@ const relations = [
     table: 'measurement_input',
     isArray: true,
     readOnly: true,
+    inverseKey: 'measurementMethodId',
   },
 ] as const;
 

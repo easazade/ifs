@@ -32,6 +32,7 @@ export interface Relation {
   table: string;
   isArray: boolean;
   readOnly: boolean;
+  inverseKey?: string;
 }
 
 type Document = Record<string, unknown>;
@@ -78,8 +79,9 @@ export class SurrealService implements OnModuleInit, OnModuleDestroy {
         throw new Error(`Invalid relation property: ${property}`);
       }
     }
-    return relations.length
-      ? ` FETCH ${relations.map(({ property }) => property).join(', ')}`
+    const direct = relations.filter(({ inverseKey }) => !inverseKey);
+    return direct.length
+      ? ` FETCH ${direct.map(({ property }) => property).join(', ')}`
       : '';
   }
 
@@ -101,6 +103,31 @@ export class SurrealService implements OnModuleInit, OnModuleDestroy {
     return result as T;
   }
 
+  // Batch list reads by collection instead of querying once per parent. The
+  // lookup is request-local, so moving a child needs no parent/cache updates.
+  private async loadInverses(
+    records: Document[],
+    relations: readonly Relation[],
+  ) {
+    if (!records.length) return;
+    for (const { property, table, inverseKey } of relations) {
+      if (!inverseKey) continue;
+      if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(inverseKey))
+        throw new Error(`Invalid inverse key: ${inverseKey}`);
+      const groups = new Map<unknown, Document[]>();
+      for (const record of records) {
+        const children: Document[] = [];
+        groups.set(normalize(record.id), children);
+        record[property] = children;
+      }
+      const [children] = await this.client.query<[Document[]]>(
+        `SELECT * FROM $table WHERE ${inverseKey} IN $parentIds;`,
+        { table: new Table(table), parentIds: [...groups.keys()] },
+      );
+      for (const child of children) groups.get(child[inverseKey])?.push(child);
+    }
+  }
+
   private async expand(
     record: Document,
     relations: readonly Relation[],
@@ -114,6 +141,7 @@ export class SurrealService implements OnModuleInit, OnModuleDestroy {
     const next = new Set(ancestors);
     if (identity) next.add(identity);
     const result = { ...record };
+    if (ancestors.size) await this.loadInverses([result], relations);
     for (const { property, table, isArray } of relations) {
       const value = result[property];
       if (value === undefined || value === null) continue;
@@ -353,6 +381,7 @@ export class SurrealService implements OnModuleInit, OnModuleDestroy {
       `SELECT * FROM $table${this.fetchClause(relations)};`,
       { table: new Table(table) },
     );
+    await this.loadInverses(records, relations);
     return Promise.all(
       records.map(async (record) =>
         this.response<T>(await this.expand(record, relations), relations),
@@ -369,6 +398,7 @@ export class SurrealService implements OnModuleInit, OnModuleDestroy {
       `SELECT * FROM $record${this.fetchClause(relations)};`,
       { record: new RecordId(table, id) },
     );
+    await this.loadInverses(records, relations);
     return records[0]
       ? this.response<T>(await this.expand(records[0], relations), relations)
       : null;

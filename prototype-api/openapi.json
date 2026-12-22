@@ -10200,7 +10200,7 @@
       },
       "RelationshipResponseDto": {
         "title": "Relationship",
-        "description": "Records a directed relationship between two IFS entity objects.",
+        "description": "Represents an association between two IFS entities as a first-class entity with its own identity, attributes, and lifecycle. It allows information specific to the association itself to be recorded, referenced, and managed independently of the entities it connects. Each relationship references a RelationshipType that defines its meaning, directionality, and permitted endpoint types.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -10427,53 +10427,6 @@
                   "properties": {
                     "methodType": {
                       "enum": [
-                        "threshold",
-                        "range"
-                      ]
-                    }
-                  },
-                  "required": [
-                    "methodType"
-                  ]
-                }
-              },
-              {
-                "required": [
-                  "ruleIds"
-                ]
-              }
-            ]
-          },
-          {
-            "anyOf": [
-              {
-                "not": {
-                  "properties": {
-                    "methodType": {
-                      "enum": [
-                        "weighted"
-                      ]
-                    }
-                  },
-                  "required": [
-                    "methodType"
-                  ]
-                }
-              },
-              {
-                "required": [
-                  "weightIds"
-                ]
-              }
-            ]
-          },
-          {
-            "anyOf": [
-              {
-                "not": {
-                  "properties": {
-                    "methodType": {
-                      "enum": [
                         "formula"
                       ]
                     }
@@ -10576,26 +10529,6 @@
             ],
             "description": "How the measurement values are evaluated."
           },
-          "ruleIds": {
-            "type": "array",
-            "minItems": 1,
-            "items": {
-              "type": "string",
-              "pattern": "^AssessmentRule/[^/\\s]+$"
-            },
-            "description": "IDs of comparisons for threshold and range assessments.",
-            "uniqueItems": true
-          },
-          "weightIds": {
-            "type": "array",
-            "minItems": 1,
-            "items": {
-              "type": "string",
-              "pattern": "^AssessmentWeight/[^/\\s]+$"
-            },
-            "description": "IDs of metric weights for a weighted assessment.",
-            "uniqueItems": true
-          },
           "formula": {
             "type": "string",
             "minLength": 1,
@@ -10615,88 +10548,6 @@
           "metricIds",
           "methodType",
           "version"
-        ]
-      },
-      "OccurrenceResponseDto": {
-        "title": "Occurrence",
-        "description": "An individually scheduled event time associated with a When schedule.",
-        "type": "object",
-        "additionalProperties": true,
-        "properties": {
-          "id": {
-            "type": "string",
-            "pattern": "^Occurrence/[^/\\s]+$",
-            "description": "Globally unique identifier for this occurrence.",
-            "allOf": [
-              {
-                "type": "string",
-                "pattern": "^[A-Z][A-Za-z0-9]*/[^/\\s]+$",
-                "description": "Globally unique entity identifier in EntityType/ID form."
-              },
-              {
-                "type": "string",
-                "pattern": "^Occurrence/[^/\\s]+$",
-                "description": "Globally unique identifier for this occurrence."
-              }
-            ]
-          },
-          "entityType": {
-            "type": "string",
-            "description": "Entity type discriminator. Always \"Occurrence\" for Occurrence entities.",
-            "enum": [
-              "Occurrence"
-            ]
-          },
-          "basedOn": {
-            "type": "string",
-            "pattern": "^[A-Z][A-Za-z0-9]*/[^/\\s]+$",
-            "description": "Id of the object this object is derived from."
-          },
-          "entityDocumentationUrl": {
-            "type": "string",
-            "format": "uri",
-            "description": "URL for documentation about this entity type."
-          },
-          "documentationUrl": {
-            "type": "string",
-            "format": "uri",
-            "description": "URL for documentation about this object instance"
-          },
-          "createdAt": {
-            "type": "string",
-            "format": "date-time",
-            "description": "Timestamp when this entity record was created."
-          },
-          "updatedAt": {
-            "type": "string",
-            "format": "date-time",
-            "description": "Timestamp when this entity record was last updated."
-          },
-          "labelCodes": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "description": "Label codes associated with this entity."
-          },
-          "startsAt": {
-            "type": "string",
-            "format": "date-time",
-            "pattern": "Z$",
-            "description": "UTC timestamp when the event starts."
-          },
-          "duration": {
-            "type": "string",
-            "pattern": "^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$",
-            "description": "Nonnegative ISO 8601 event duration overriding When.duration; omission inherits the schedule default."
-          }
-        },
-        "required": [
-          "id",
-          "entityType",
-          "entityDocumentationUrl",
-          "createdAt",
-          "startsAt"
         ]
       },
       "RecurrenceResponseDto": {
@@ -10783,6 +10634,11 @@
             },
             "description": "Label codes associated with this entity."
           },
+          "whenId": {
+            "type": "string",
+            "pattern": "^When/[^/\\s]+$",
+            "description": "Identifier of the parent When."
+          },
           "startsAt": {
             "type": "string",
             "format": "date-time",
@@ -10859,6 +10715,7 @@
           "entityType",
           "entityDocumentationUrl",
           "createdAt",
+          "whenId",
           "startsAt",
           "frequency"
         ],
@@ -10873,6 +10730,144 @@
               "daysOfWeek"
             ]
           }
+        ]
+      },
+      "OccurrenceResponseDto": {
+        "title": "Occurrence",
+        "description": "An individually scheduled event time associated with a When schedule.",
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^Occurrence/[^/\\s]+$",
+            "description": "Globally unique identifier for this occurrence.",
+            "allOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Z][A-Za-z0-9]*/[^/\\s]+$",
+                "description": "Globally unique entity identifier in EntityType/ID form."
+              },
+              {
+                "type": "string",
+                "pattern": "^Occurrence/[^/\\s]+$",
+                "description": "Globally unique identifier for this occurrence."
+              }
+            ]
+          },
+          "entityType": {
+            "type": "string",
+            "description": "Entity type discriminator. Always \"Occurrence\" for Occurrence entities.",
+            "enum": [
+              "Occurrence"
+            ]
+          },
+          "basedOn": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Za-z0-9]*/[^/\\s]+$",
+            "description": "Id of the object this object is derived from."
+          },
+          "entityDocumentationUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL for documentation about this entity type."
+          },
+          "documentationUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL for documentation about this object instance"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Timestamp when this entity record was created."
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Timestamp when this entity record was last updated."
+          },
+          "labelCodes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Label codes associated with this entity."
+          },
+          "whenId": {
+            "type": "string",
+            "pattern": "^When/[^/\\s]+$",
+            "description": "Identifier of the parent When."
+          },
+          "scheduledAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "Z$",
+            "description": "UTC timestamp when the occurrence is scheduled to start."
+          },
+          "startedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "Z$",
+            "description": "UTC timestamp when the occurrence actually started."
+          },
+          "finishedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "Z$",
+            "description": "UTC timestamp when the occurrence actually finished."
+          },
+          "recurrence": {
+            "description": "Repeating schedule that generated this occurrence, if any.",
+            "allOf": [
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/RecurrenceResponseDto"
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "id"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^Recurrence/[^/\\s]+$",
+                        "description": "Globally unique identifier for this recurrence.",
+                        "allOf": [
+                          {
+                            "type": "string",
+                            "pattern": "^[A-Z][A-Za-z0-9]*/[^/\\s]+$",
+                            "description": "Globally unique entity identifier in EntityType/ID form."
+                          },
+                          {
+                            "type": "string",
+                            "pattern": "^Recurrence/[^/\\s]+$",
+                            "description": "Globally unique identifier for this recurrence."
+                          }
+                        ]
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            ]
+          },
+          "duration": {
+            "type": "string",
+            "pattern": "^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$",
+            "description": "Nonnegative ISO 8601 event duration. If omitted, the occurrence inherits Recurrence.duration when defined, otherwise When.duration."
+          }
+        },
+        "required": [
+          "id",
+          "entityType",
+          "entityDocumentationUrl",
+          "createdAt",
+          "whenId",
+          "scheduledAt"
         ]
       },
       "WhenResponseDto": {
@@ -10947,19 +10942,10 @@
             "pattern": "^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$",
             "description": "Nonnegative ISO 8601 event duration used when a child entity omits its duration."
           },
-          "occurrenceIds": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "pattern": "^Occurrence/[^/\\s]+$"
-            },
-            "description": "IDs of individual scheduled occurrences.",
-            "uniqueItems": true
-          },
           "occurrences": {
             "type": "array",
             "readOnly": true,
-            "description": "Occurrence entities defining individual scheduled event times.",
+            "description": "Occurrence records whose whenId matches this When ID.",
             "items": {
               "anyOf": [
                 {
@@ -10994,19 +10980,10 @@
               ]
             }
           },
-          "recurrenceIds": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "pattern": "^Recurrence/[^/\\s]+$"
-            },
-            "description": "IDs of repeating schedules.",
-            "uniqueItems": true
-          },
           "recurrences": {
             "type": "array",
             "readOnly": true,
-            "description": "Recurrence entities defining repeating event schedules.",
+            "description": "Recurrence records whose whenId matches this When ID.",
             "items": {
               "anyOf": [
                 {
@@ -11049,27 +11026,7 @@
           "createdAt",
           "updatedAt",
           "timezone",
-          "duration",
-          "occurrenceIds",
-          "recurrenceIds"
-        ],
-        "anyOf": [
-          {
-            "properties": {
-              "occurrenceIds": {
-                "type": "array",
-                "minItems": 1
-              }
-            }
-          },
-          {
-            "properties": {
-              "recurrenceIds": {
-                "type": "array",
-                "minItems": 1
-              }
-            }
-          }
+          "duration"
         ]
       },
       "MeasurementCollectionResponseDto": {
@@ -11247,6 +11204,11 @@
             },
             "description": "Label codes associated with this entity."
           },
+          "measurementMethodId": {
+            "type": "string",
+            "pattern": "^MeasurementMethod/[^/\\s]+$",
+            "description": "Identifier of the parent MeasurementMethod."
+          },
           "name": {
             "type": "string",
             "description": "Name of the measurement input."
@@ -11304,6 +11266,7 @@
           "entityType",
           "entityDocumentationUrl",
           "createdAt",
+          "measurementMethodId",
           "name",
           "collection"
         ]
@@ -11514,20 +11477,10 @@
             "type": "string",
             "description": "Purpose and scope of the measurement method."
           },
-          "inputIds": {
-            "type": "array",
-            "minItems": 1,
-            "items": {
-              "type": "string",
-              "pattern": "^MeasurementInput/[^/\\s]+$"
-            },
-            "description": "IDs of the inputs needed to calculate the measured value.",
-            "uniqueItems": true
-          },
           "inputs": {
             "type": "array",
             "readOnly": true,
-            "description": "Inputs needed to calculate the measured value.",
+            "description": "MeasurementInput records whose measurementMethodId matches this MeasurementMethod ID.",
             "items": {
               "anyOf": [
                 {
@@ -11607,7 +11560,6 @@
           "entityDocumentationUrl",
           "createdAt",
           "name",
-          "inputIds",
           "calculation"
         ]
       },
@@ -11903,6 +11855,11 @@
             },
             "description": "Label codes associated with this entity."
           },
+          "assessmentId": {
+            "type": "string",
+            "pattern": "^Assessment/[^/\\s]+$",
+            "description": "Identifier of the parent Assessment."
+          },
           "metricId": {
             "type": "string",
             "pattern": "^Metric/[^/\\s]+$",
@@ -11938,6 +11895,7 @@
           "entityType",
           "entityDocumentationUrl",
           "createdAt",
+          "assessmentId",
           "metricId",
           "operator",
           "value",
@@ -12006,6 +11964,11 @@
             },
             "description": "Label codes associated with this entity."
           },
+          "assessmentId": {
+            "type": "string",
+            "pattern": "^Assessment/[^/\\s]+$",
+            "description": "Identifier of the parent Assessment."
+          },
           "metricId": {
             "type": "string",
             "pattern": "^Metric/[^/\\s]+$",
@@ -12021,6 +11984,7 @@
           "entityType",
           "entityDocumentationUrl",
           "createdAt",
+          "assessmentId",
           "metricId",
           "weight"
         ]
@@ -12031,53 +11995,6 @@
         "type": "object",
         "additionalProperties": true,
         "allOf": [
-          {
-            "anyOf": [
-              {
-                "not": {
-                  "properties": {
-                    "methodType": {
-                      "enum": [
-                        "threshold",
-                        "range"
-                      ]
-                    }
-                  },
-                  "required": [
-                    "methodType"
-                  ]
-                }
-              },
-              {
-                "required": [
-                  "ruleIds"
-                ]
-              }
-            ]
-          },
-          {
-            "anyOf": [
-              {
-                "not": {
-                  "properties": {
-                    "methodType": {
-                      "enum": [
-                        "weighted"
-                      ]
-                    }
-                  },
-                  "required": [
-                    "methodType"
-                  ]
-                }
-              },
-              {
-                "required": [
-                  "weightIds"
-                ]
-              }
-            ]
-          },
           {
             "anyOf": [
               {
@@ -12225,20 +12142,10 @@
             ],
             "description": "How the measurement values are evaluated."
           },
-          "ruleIds": {
-            "type": "array",
-            "minItems": 1,
-            "items": {
-              "type": "string",
-              "pattern": "^AssessmentRule/[^/\\s]+$"
-            },
-            "description": "IDs of comparisons for threshold and range assessments.",
-            "uniqueItems": true
-          },
           "rules": {
             "type": "array",
             "readOnly": true,
-            "description": "Expanded entities referenced by ruleIds.",
+            "description": "AssessmentRule records whose assessmentId matches this Assessment ID.",
             "items": {
               "anyOf": [
                 {
@@ -12273,20 +12180,10 @@
               ]
             }
           },
-          "weightIds": {
-            "type": "array",
-            "minItems": 1,
-            "items": {
-              "type": "string",
-              "pattern": "^AssessmentWeight/[^/\\s]+$"
-            },
-            "description": "IDs of metric weights for a weighted assessment.",
-            "uniqueItems": true
-          },
           "weights": {
             "type": "array",
             "readOnly": true,
-            "description": "Expanded entities referenced by weightIds.",
+            "description": "AssessmentWeight records whose assessmentId matches this Assessment ID.",
             "items": {
               "anyOf": [
                 {
@@ -12431,26 +12328,6 @@
               "formula"
             ],
             "description": "How the measurement values are evaluated."
-          },
-          "ruleIds": {
-            "type": "array",
-            "minItems": 1,
-            "items": {
-              "type": "string",
-              "pattern": "^AssessmentRule/[^/\\s]+$"
-            },
-            "description": "IDs of comparisons for threshold and range assessments.",
-            "uniqueItems": true
-          },
-          "weightIds": {
-            "type": "array",
-            "minItems": 1,
-            "items": {
-              "type": "string",
-              "pattern": "^AssessmentWeight/[^/\\s]+$"
-            },
-            "description": "IDs of metric weights for a weighted assessment.",
-            "uniqueItems": true
           },
           "formula": {
             "type": "string",
@@ -13153,6 +13030,11 @@
             },
             "description": "Label codes associated with this entity."
           },
+          "assessmentId": {
+            "type": "string",
+            "pattern": "^Assessment/[^/\\s]+$",
+            "description": "Identifier of the parent Assessment."
+          },
           "metricId": {
             "type": "string",
             "pattern": "^Metric/[^/\\s]+$",
@@ -13188,6 +13070,7 @@
           "entityType",
           "entityDocumentationUrl",
           "createdAt",
+          "assessmentId",
           "metricId",
           "operator",
           "value",
@@ -13255,6 +13138,11 @@
               "type": "string"
             },
             "description": "Label codes associated with this entity."
+          },
+          "assessmentId": {
+            "type": "string",
+            "pattern": "^Assessment/[^/\\s]+$",
+            "description": "Identifier of the parent Assessment."
           },
           "metricId": {
             "type": "string",
@@ -13349,6 +13237,11 @@
             },
             "description": "Label codes associated with this entity."
           },
+          "assessmentId": {
+            "type": "string",
+            "pattern": "^Assessment/[^/\\s]+$",
+            "description": "Identifier of the parent Assessment."
+          },
           "metricId": {
             "type": "string",
             "pattern": "^Metric/[^/\\s]+$",
@@ -13364,6 +13257,7 @@
           "entityType",
           "entityDocumentationUrl",
           "createdAt",
+          "assessmentId",
           "metricId",
           "weight"
         ]
@@ -13429,6 +13323,11 @@
               "type": "string"
             },
             "description": "Label codes associated with this entity."
+          },
+          "assessmentId": {
+            "type": "string",
+            "pattern": "^Assessment/[^/\\s]+$",
+            "description": "Identifier of the parent Assessment."
           },
           "metricId": {
             "type": "string",
@@ -13534,15 +13433,6 @@
               "pattern": "^Member/[^/\\s]+$"
             },
             "description": "IDs of members affected under the IFS scope rule.",
-            "uniqueItems": true
-          },
-          "voteIds": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "pattern": "^Vote/[^/\\s]+$"
-            },
-            "description": "IDs of votes cast directly or by delegates.",
             "uniqueItems": true
           },
           "ruleIds": {
@@ -13767,15 +13657,6 @@
             "type": "string",
             "description": "explanation of why this change is being proposed."
           },
-          "changeItemIds": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "pattern": "^ChangeItem/[^/\\s]+$"
-            },
-            "description": "IDs of the change items describing the proposed operations.",
-            "uniqueItems": true
-          },
           "decision": {
             "description": "Current decision about this change",
             "allOf": [
@@ -13784,28 +13665,10 @@
               }
             ]
           },
-          "commentIds": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "pattern": "^Comment/[^/\\s]+$"
-            },
-            "description": "IDs of comments on this change.",
-            "uniqueItems": true
-          },
           "commentsUrl": {
             "type": "string",
             "format": "uri",
             "description": "URL where the full comment thread for this change can be fetched or viewed."
-          },
-          "reviewCommentIds": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "pattern": "^ReviewComment/[^/\\s]+$"
-            },
-            "description": "IDs of review comments on this change.",
-            "uniqueItems": true
           },
           "authorIds": {
             "type": "array",
@@ -13904,7 +13767,6 @@
           "title",
           "description",
           "reason",
-          "changeItemIds",
           "authorIds",
           "mainAuthorId",
           "mainAuthor",
@@ -13976,6 +13838,11 @@
             },
             "description": "Label codes associated with this entity."
           },
+          "changeId": {
+            "type": "string",
+            "pattern": "^Change/[^/\\s]+$",
+            "description": "Identifier of the parent Change."
+          },
           "resourceType": {
             "type": "string",
             "description": "Resource category for this change item, such as rule, scope, protocol, record, or resource."
@@ -14018,6 +13885,7 @@
           "entityType",
           "entityDocumentationUrl",
           "createdAt",
+          "changeId",
           "resourceType",
           "operation",
           "targetId",
@@ -14254,19 +14122,10 @@
             "pattern": "^Scope/[^/\\s]+$",
             "description": "Identifier of a broader parent scope, when this scope is nested inside another scope."
           },
-          "childScopeIds": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "pattern": "^Scope/[^/\\s]+$"
-            },
-            "description": "Identifiers of narrower child scopes contained by this scope.",
-            "uniqueItems": true
-          },
           "childScopes": {
             "type": "array",
             "readOnly": true,
-            "description": "Expanded entities referenced by childScopeIds.",
+            "description": "Scope records whose parentScopeId matches this Scope ID.",
             "items": {
               "anyOf": [
                 {
@@ -15240,19 +15099,10 @@
               ]
             }
           },
-          "voteIds": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "pattern": "^Vote/[^/\\s]+$"
-            },
-            "description": "IDs of votes cast directly or by delegates.",
-            "uniqueItems": true
-          },
           "votes": {
             "type": "array",
             "readOnly": true,
-            "description": "Vote entities cast directly by members or by delegates acting on their behalf.",
+            "description": "Vote records whose decisionId matches this Decision ID.",
             "items": {
               "anyOf": [
                 {
@@ -15399,7 +15249,6 @@
           "state",
           "eligibleMemberIds",
           "affectedMemberIds",
-          "voteIds",
           "eligibleMemberCount",
           "affectedMemberCount",
           "voteCount",
@@ -15467,6 +15316,11 @@
               "type": "string"
             },
             "description": "Label codes associated with this entity."
+          },
+          "changeId": {
+            "type": "string",
+            "pattern": "^Change/[^/\\s]+$",
+            "description": "Identifier of the parent Change, if any."
           }
         },
         "required": [
@@ -15537,6 +15391,11 @@
               "type": "string"
             },
             "description": "Label codes associated with this entity."
+          },
+          "changeId": {
+            "type": "string",
+            "pattern": "^Change/[^/\\s]+$",
+            "description": "Identifier of the parent Change."
           }
         },
         "required": [
@@ -15544,6 +15403,7 @@
           "entityType",
           "entityDocumentationUrl",
           "createdAt",
+          "changeId",
           "updatedAt"
         ]
       },
@@ -15624,19 +15484,10 @@
             "type": "string",
             "description": "explanation of why this change is being proposed."
           },
-          "changeItemIds": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "pattern": "^ChangeItem/[^/\\s]+$"
-            },
-            "description": "IDs of the change items describing the proposed operations.",
-            "uniqueItems": true
-          },
           "changeItems": {
             "type": "array",
             "readOnly": true,
-            "description": "ChangeItem entities describing each proposed object-level operation in this change.",
+            "description": "ChangeItem records whose changeId matches this Change ID.",
             "items": {
               "anyOf": [
                 {
@@ -15709,19 +15560,10 @@
               }
             ]
           },
-          "commentIds": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "pattern": "^Comment/[^/\\s]+$"
-            },
-            "description": "IDs of comments on this change.",
-            "uniqueItems": true
-          },
           "comments": {
             "type": "array",
             "readOnly": true,
-            "description": "Expanded entities referenced by commentIds.",
+            "description": "Comment records whose changeId matches this Change ID.",
             "items": {
               "anyOf": [
                 {
@@ -15761,19 +15603,10 @@
             "format": "uri",
             "description": "URL where the full comment thread for this change can be fetched or viewed."
           },
-          "reviewCommentIds": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "pattern": "^ReviewComment/[^/\\s]+$"
-            },
-            "description": "IDs of review comments on this change.",
-            "uniqueItems": true
-          },
           "reviewComments": {
             "type": "array",
             "readOnly": true,
-            "description": "ReviewComment entities tied to changed objects, fields, records, or diff entries.",
+            "description": "ReviewComment records whose changeId matches this Change ID.",
             "items": {
               "anyOf": [
                 {
@@ -16011,7 +15844,6 @@
           "title",
           "description",
           "reason",
-          "changeItemIds",
           "authorIds",
           "mainAuthorId",
           "mainAuthor",
@@ -16099,15 +15931,6 @@
             "type": "string",
             "description": "explanation of why this change is being proposed."
           },
-          "changeItemIds": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "pattern": "^ChangeItem/[^/\\s]+$"
-            },
-            "description": "IDs of the change items describing the proposed operations.",
-            "uniqueItems": true
-          },
           "decision": {
             "description": "Current decision about this change",
             "allOf": [
@@ -16116,28 +15939,10 @@
               }
             ]
           },
-          "commentIds": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "pattern": "^Comment/[^/\\s]+$"
-            },
-            "description": "IDs of comments on this change.",
-            "uniqueItems": true
-          },
           "commentsUrl": {
             "type": "string",
             "format": "uri",
             "description": "URL where the full comment thread for this change can be fetched or viewed."
-          },
-          "reviewCommentIds": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "pattern": "^ReviewComment/[^/\\s]+$"
-            },
-            "description": "IDs of review comments on this change.",
-            "uniqueItems": true
           },
           "authorIds": {
             "type": "array",
@@ -16291,6 +16096,11 @@
             },
             "description": "Label codes associated with this entity."
           },
+          "changeId": {
+            "type": "string",
+            "pattern": "^Change/[^/\\s]+$",
+            "description": "Identifier of the parent Change."
+          },
           "resourceType": {
             "type": "string",
             "description": "Resource category for this change item, such as rule, scope, protocol, record, or resource."
@@ -16333,6 +16143,7 @@
           "entityType",
           "entityDocumentationUrl",
           "createdAt",
+          "changeId",
           "resourceType",
           "operation",
           "targetId",
@@ -16528,6 +16339,11 @@
             },
             "description": "Label codes associated with this entity."
           },
+          "changeId": {
+            "type": "string",
+            "pattern": "^Change/[^/\\s]+$",
+            "description": "Identifier of the parent Change."
+          },
           "resourceType": {
             "type": "string",
             "description": "Resource category for this change item, such as rule, scope, protocol, record, or resource."
@@ -16627,6 +16443,11 @@
               "type": "string"
             },
             "description": "Label codes associated with this entity."
+          },
+          "changeId": {
+            "type": "string",
+            "pattern": "^Change/[^/\\s]+$",
+            "description": "Identifier of the parent Change, if any."
           }
         },
         "required": [
@@ -16697,6 +16518,11 @@
               "type": "string"
             },
             "description": "Label codes associated with this entity."
+          },
+          "changeId": {
+            "type": "string",
+            "pattern": "^Change/[^/\\s]+$",
+            "description": "Identifier of the parent Change, if any."
           }
         },
         "description": "Comment. Partial write; the complete resulting entity is validated before commit."
@@ -16808,15 +16634,6 @@
             "description": "IDs of members affected under the IFS scope rule.",
             "uniqueItems": true
           },
-          "voteIds": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "pattern": "^Vote/[^/\\s]+$"
-            },
-            "description": "IDs of votes cast directly or by delegates.",
-            "uniqueItems": true
-          },
           "ruleIds": {
             "type": "array",
             "items": {
@@ -16891,7 +16708,6 @@
           "state",
           "eligibleMemberIds",
           "affectedMemberIds",
-          "voteIds",
           "eligibleMemberCount",
           "affectedMemberCount",
           "voteCount",
@@ -17004,15 +16820,6 @@
               "pattern": "^Member/[^/\\s]+$"
             },
             "description": "IDs of members affected under the IFS scope rule.",
-            "uniqueItems": true
-          },
-          "voteIds": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "pattern": "^Vote/[^/\\s]+$"
-            },
-            "description": "IDs of votes cast directly or by delegates.",
             "uniqueItems": true
           },
           "ruleIds": {
@@ -17836,24 +17643,6 @@
             "type": "string",
             "pattern": "^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$",
             "description": "Nonnegative ISO 8601 event duration used when a child entity omits its duration."
-          },
-          "occurrenceIds": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "pattern": "^Occurrence/[^/\\s]+$"
-            },
-            "description": "IDs of individual scheduled occurrences.",
-            "uniqueItems": true
-          },
-          "recurrenceIds": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "pattern": "^Recurrence/[^/\\s]+$"
-            },
-            "description": "IDs of repeating schedules.",
-            "uniqueItems": true
           }
         }
       },
@@ -18277,15 +18066,6 @@
             "type": "string",
             "description": "explanation of why this change is being proposed."
           },
-          "changeItemIds": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "pattern": "^ChangeItem/[^/\\s]+$"
-            },
-            "description": "IDs of the change items describing the proposed operations.",
-            "uniqueItems": true
-          },
           "decision": {
             "description": "Current decision about this change",
             "allOf": [
@@ -18294,28 +18074,10 @@
               }
             ]
           },
-          "commentIds": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "pattern": "^Comment/[^/\\s]+$"
-            },
-            "description": "IDs of comments on this change.",
-            "uniqueItems": true
-          },
           "commentsUrl": {
             "type": "string",
             "format": "uri",
             "description": "URL where the full comment thread for this change can be fetched or viewed."
-          },
-          "reviewCommentIds": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "pattern": "^ReviewComment/[^/\\s]+$"
-            },
-            "description": "IDs of review comments on this change.",
-            "uniqueItems": true
           },
           "authorIds": {
             "type": "array",
@@ -20748,6 +20510,11 @@
             },
             "description": "Label codes associated with this entity."
           },
+          "measurementMethodId": {
+            "type": "string",
+            "pattern": "^MeasurementMethod/[^/\\s]+$",
+            "description": "Identifier of the parent MeasurementMethod."
+          },
           "name": {
             "type": "string",
             "description": "Name of the measurement input."
@@ -20775,6 +20542,7 @@
           "entityType",
           "entityDocumentationUrl",
           "createdAt",
+          "measurementMethodId",
           "name",
           "collection"
         ]
@@ -20840,6 +20608,11 @@
               "type": "string"
             },
             "description": "Label codes associated with this entity."
+          },
+          "measurementMethodId": {
+            "type": "string",
+            "pattern": "^MeasurementMethod/[^/\\s]+$",
+            "description": "Identifier of the parent MeasurementMethod."
           },
           "name": {
             "type": "string",
@@ -21021,16 +20794,6 @@
             "type": "string",
             "description": "Purpose and scope of the measurement method."
           },
-          "inputIds": {
-            "type": "array",
-            "minItems": 1,
-            "items": {
-              "type": "string",
-              "pattern": "^MeasurementInput/[^/\\s]+$"
-            },
-            "description": "IDs of the inputs needed to calculate the measured value.",
-            "uniqueItems": true
-          },
           "calculation": {
             "description": "Procedure for converting collected inputs into a measured value.",
             "allOf": [
@@ -21046,7 +20809,6 @@
           "entityDocumentationUrl",
           "createdAt",
           "name",
-          "inputIds",
           "calculation"
         ]
       },
@@ -21119,16 +20881,6 @@
           "description": {
             "type": "string",
             "description": "Purpose and scope of the measurement method."
-          },
-          "inputIds": {
-            "type": "array",
-            "minItems": 1,
-            "items": {
-              "type": "string",
-              "pattern": "^MeasurementInput/[^/\\s]+$"
-            },
-            "description": "IDs of the inputs needed to calculate the measured value.",
-            "uniqueItems": true
           },
           "calculation": {
             "description": "Procedure for converting collected inputs into a measured value.",
@@ -21387,16 +21139,6 @@
           "description": {
             "type": "string",
             "description": "Purpose and scope of the measurement method."
-          },
-          "inputIds": {
-            "type": "array",
-            "minItems": 1,
-            "items": {
-              "type": "string",
-              "pattern": "^MeasurementInput/[^/\\s]+$"
-            },
-            "description": "IDs of the inputs needed to calculate the measured value.",
-            "uniqueItems": true
           },
           "calculation": {
             "description": "Procedure for converting collected inputs into a measured value.",
@@ -21961,6 +21703,133 @@
         },
         "description": "Observation. Partial write; the complete resulting entity is validated before commit."
       },
+      "NestedRecurrenceDto": {
+        "title": "Recurrence",
+        "description": "A repeating event schedule calculated in UTC. Named frequencies use UTC calendar units; ISO 8601 frequencies specify a repeating duration. Interval multiplies either frequency form and is treated as 1 when omitted. At least one of interval or daysOfWeek is required; daysOfWeek requires weekly frequency. Events start on or after startsAt and, when supplied, on or before endsAt; endsAt must not precede startsAt.. Partial write; the complete resulting entity is validated before commit.",
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "id": {
+            "type": "string",
+            "nullable": true,
+            "description": "Existing ID, or omit/use null or an empty string to create a new entity. ID-only objects link existing entities; supplied fields are merged or created."
+          },
+          "entityType": {
+            "type": "string",
+            "description": "Entity type discriminator. Always \"Recurrence\" for Recurrence entities.",
+            "enum": [
+              "Recurrence"
+            ]
+          },
+          "basedOn": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Za-z0-9]*/[^/\\s]+$",
+            "description": "Id of the object this object is derived from."
+          },
+          "entityDocumentationUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL for documentation about this entity type."
+          },
+          "documentationUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL for documentation about this object instance"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Timestamp when this entity record was created."
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Timestamp when this entity record was last updated."
+          },
+          "labelCodes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Label codes associated with this entity."
+          },
+          "whenId": {
+            "type": "string",
+            "pattern": "^When/[^/\\s]+$",
+            "description": "Identifier of the parent When."
+          },
+          "startsAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "Z$",
+            "description": "UTC timestamp anchoring the recurrence and its earliest permitted event start."
+          },
+          "endsAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "Z$",
+            "description": "Inclusive UTC limit on event start times; omission leaves the recurrence unbounded."
+          },
+          "frequency": {
+            "type": "string",
+            "anyOf": [
+              {
+                "enum": [
+                  "hourly",
+                  "daily",
+                  "weekly",
+                  "monthly",
+                  "yearly"
+                ]
+              },
+              {
+                "type": "string",
+                "pattern": "^P(?=.*[1-9])",
+                "description": "Nonnegative ISO 8601 duration in component notation; fractions occur only on the smallest unit.",
+                "allOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$",
+                    "description": "Nonnegative ISO 8601 duration in component notation; fractions occur only on the smallest unit."
+                  },
+                  {
+                    "pattern": "^P(?=.*[1-9])"
+                  }
+                ]
+              }
+            ],
+            "description": "Named UTC calendar frequency or a strictly positive ISO 8601 repeating duration."
+          },
+          "interval": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Positive multiplier applied to the frequency; treated as 1 when omitted."
+          },
+          "daysOfWeek": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": [
+                "monday",
+                "tuesday",
+                "wednesday",
+                "thursday",
+                "friday",
+                "saturday",
+                "sunday"
+              ]
+            },
+            "description": "UTC weekday filter for weekly event starts; requires weekly frequency. Weeks begin on Monday."
+          },
+          "duration": {
+            "type": "string",
+            "pattern": "^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$",
+            "description": "Event duration overriding When.duration; omission inherits the schedule default, not frequency."
+          }
+        }
+      },
       "CreateOccurrenceDto": {
         "title": "Occurrence",
         "description": "An individually scheduled event time associated with a When schedule.",
@@ -22023,16 +21892,41 @@
             },
             "description": "Label codes associated with this entity."
           },
-          "startsAt": {
+          "whenId": {
+            "type": "string",
+            "pattern": "^When/[^/\\s]+$",
+            "description": "Identifier of the parent When."
+          },
+          "scheduledAt": {
             "type": "string",
             "format": "date-time",
             "pattern": "Z$",
-            "description": "UTC timestamp when the event starts."
+            "description": "UTC timestamp when the occurrence is scheduled to start."
+          },
+          "startedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "Z$",
+            "description": "UTC timestamp when the occurrence actually started."
+          },
+          "finishedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "Z$",
+            "description": "UTC timestamp when the occurrence actually finished."
+          },
+          "recurrence": {
+            "description": "Repeating schedule that generated this occurrence, if any.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/NestedRecurrenceDto"
+              }
+            ]
           },
           "duration": {
             "type": "string",
             "pattern": "^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$",
-            "description": "Nonnegative ISO 8601 event duration overriding When.duration; omission inherits the schedule default."
+            "description": "Nonnegative ISO 8601 event duration. If omitted, the occurrence inherits Recurrence.duration when defined, otherwise When.duration."
           }
         },
         "required": [
@@ -22040,7 +21934,8 @@
           "entityType",
           "entityDocumentationUrl",
           "createdAt",
-          "startsAt"
+          "whenId",
+          "scheduledAt"
         ]
       },
       "UpdateOccurrenceDto": {
@@ -22105,16 +22000,41 @@
             },
             "description": "Label codes associated with this entity."
           },
-          "startsAt": {
+          "whenId": {
+            "type": "string",
+            "pattern": "^When/[^/\\s]+$",
+            "description": "Identifier of the parent When."
+          },
+          "scheduledAt": {
             "type": "string",
             "format": "date-time",
             "pattern": "Z$",
-            "description": "UTC timestamp when the event starts."
+            "description": "UTC timestamp when the occurrence is scheduled to start."
+          },
+          "startedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "Z$",
+            "description": "UTC timestamp when the occurrence actually started."
+          },
+          "finishedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "Z$",
+            "description": "UTC timestamp when the occurrence actually finished."
+          },
+          "recurrence": {
+            "description": "Repeating schedule that generated this occurrence, if any.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/NestedRecurrenceDto"
+              }
+            ]
           },
           "duration": {
             "type": "string",
             "pattern": "^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$",
-            "description": "Nonnegative ISO 8601 event duration overriding When.duration; omission inherits the schedule default."
+            "description": "Nonnegative ISO 8601 event duration. If omitted, the occurrence inherits Recurrence.duration when defined, otherwise When.duration."
           }
         }
       },
@@ -23260,6 +23180,11 @@
             },
             "description": "Label codes associated with this entity."
           },
+          "whenId": {
+            "type": "string",
+            "pattern": "^When/[^/\\s]+$",
+            "description": "Identifier of the parent When."
+          },
           "startsAt": {
             "type": "string",
             "format": "date-time",
@@ -23336,6 +23261,7 @@
           "entityType",
           "entityDocumentationUrl",
           "createdAt",
+          "whenId",
           "startsAt",
           "frequency"
         ],
@@ -23414,6 +23340,11 @@
             },
             "description": "Label codes associated with this entity."
           },
+          "whenId": {
+            "type": "string",
+            "pattern": "^When/[^/\\s]+$",
+            "description": "Identifier of the parent When."
+          },
           "startsAt": {
             "type": "string",
             "format": "date-time",
@@ -23488,7 +23419,7 @@
       },
       "CreateRelationshipDto": {
         "title": "Relationship",
-        "description": "Records a directed relationship between two IFS entity objects.",
+        "description": "Represents an association between two IFS entities as a first-class entity with its own identity, attributes, and lifecycle. It allows information specific to the association itself to be recorded, referenced, and managed independently of the entities it connects. Each relationship references a RelationshipType that defines its meaning, directionality, and permitted endpoint types.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -23600,7 +23531,7 @@
       },
       "UpdateRelationshipDto": {
         "title": "Relationship",
-        "description": "Records a directed relationship between two IFS entity objects.. Partial write; the complete resulting entity is validated before commit.",
+        "description": "Represents an association between two IFS entities as a first-class entity with its own identity, attributes, and lifecycle. It allows information specific to the association itself to be recorded, referenced, and managed independently of the entities it connects. Each relationship references a RelationshipType that defines its meaning, directionality, and permitted endpoint types.. Partial write; the complete resulting entity is validated before commit.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -23689,7 +23620,7 @@
       },
       "CreateRelationshipTypeDto": {
         "title": "RelationshipType",
-        "description": "Defines a type of relationship allowed between IFS entity objects.",
+        "description": "Defines the semantics and structural constraints of a relationship between IFS entities. It specifies the permitted source and target entity types, the meaning of the relationship in both directions, and whether the relationship is symmetric. It provides a reusable definition for creating and validating Relationship entities.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -23804,7 +23735,7 @@
       },
       "RelationshipTypeResponseDto": {
         "title": "RelationshipType",
-        "description": "Defines a type of relationship allowed between IFS entity objects.",
+        "description": "Defines the semantics and structural constraints of a relationship between IFS entities. It specifies the permitted source and target entity types, the meaning of the relationship in both directions, and whether the relationship is symmetric. It provides a reusable definition for creating and validating Relationship entities.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -23919,7 +23850,7 @@
       },
       "UpdateRelationshipTypeDto": {
         "title": "RelationshipType",
-        "description": "Defines a type of relationship allowed between IFS entity objects.. Partial write; the complete resulting entity is validated before commit.",
+        "description": "Defines the semantics and structural constraints of a relationship between IFS entities. It specifies the permitted source and target entity types, the meaning of the relationship in both directions, and whether the relationship is symmetric. It provides a reusable definition for creating and validating Relationship entities.. Partial write; the complete resulting entity is validated before commit.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -24079,6 +24010,11 @@
               "type": "string"
             },
             "description": "Label codes associated with this entity."
+          },
+          "changeId": {
+            "type": "string",
+            "pattern": "^Change/[^/\\s]+$",
+            "description": "Identifier of the parent Change."
           }
         },
         "required": [
@@ -24086,6 +24022,7 @@
           "entityType",
           "entityDocumentationUrl",
           "createdAt",
+          "changeId",
           "updatedAt"
         ]
       },
@@ -24149,6 +24086,11 @@
               "type": "string"
             },
             "description": "Label codes associated with this entity."
+          },
+          "changeId": {
+            "type": "string",
+            "pattern": "^Change/[^/\\s]+$",
+            "description": "Identifier of the parent Change."
           }
         },
         "description": "ReviewComment. Partial write; the complete resulting entity is validated before commit."
@@ -24242,15 +24184,6 @@
             "type": "string",
             "pattern": "^Scope/[^/\\s]+$",
             "description": "Identifier of a broader parent scope, when this scope is nested inside another scope."
-          },
-          "childScopeIds": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "pattern": "^Scope/[^/\\s]+$"
-            },
-            "description": "Identifiers of narrower child scopes contained by this scope.",
-            "uniqueItems": true
           },
           "boundaryRules": {
             "type": "object",
@@ -24740,15 +24673,6 @@
             "pattern": "^Scope/[^/\\s]+$",
             "description": "Identifier of a broader parent scope, when this scope is nested inside another scope."
           },
-          "childScopeIds": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "pattern": "^Scope/[^/\\s]+$"
-            },
-            "description": "Identifiers of narrower child scopes contained by this scope.",
-            "uniqueItems": true
-          },
           "boundaryRules": {
             "type": "object",
             "additionalProperties": true,
@@ -24887,15 +24811,6 @@
             "type": "string",
             "pattern": "^Scope/[^/\\s]+$",
             "description": "Identifier of a broader parent scope, when this scope is nested inside another scope."
-          },
-          "childScopeIds": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "pattern": "^Scope/[^/\\s]+$"
-            },
-            "description": "Identifiers of narrower child scopes contained by this scope.",
-            "uniqueItems": true
           },
           "boundaryRules": {
             "type": "object",
@@ -26299,24 +26214,6 @@
             "type": "string",
             "pattern": "^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$",
             "description": "Nonnegative ISO 8601 event duration used when a child entity omits its duration."
-          },
-          "occurrenceIds": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "pattern": "^Occurrence/[^/\\s]+$"
-            },
-            "description": "IDs of individual scheduled occurrences.",
-            "uniqueItems": true
-          },
-          "recurrenceIds": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "pattern": "^Recurrence/[^/\\s]+$"
-            },
-            "description": "IDs of repeating schedules.",
-            "uniqueItems": true
           }
         },
         "required": [
@@ -26326,27 +26223,7 @@
           "createdAt",
           "updatedAt",
           "timezone",
-          "duration",
-          "occurrenceIds",
-          "recurrenceIds"
-        ],
-        "anyOf": [
-          {
-            "properties": {
-              "occurrenceIds": {
-                "type": "array",
-                "minItems": 1
-              }
-            }
-          },
-          {
-            "properties": {
-              "recurrenceIds": {
-                "type": "array",
-                "minItems": 1
-              }
-            }
-          }
+          "duration"
         ]
       },
       "UpdateWhenDto": {
@@ -26420,24 +26297,6 @@
             "type": "string",
             "pattern": "^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$",
             "description": "Nonnegative ISO 8601 event duration used when a child entity omits its duration."
-          },
-          "occurrenceIds": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "pattern": "^Occurrence/[^/\\s]+$"
-            },
-            "description": "IDs of individual scheduled occurrences.",
-            "uniqueItems": true
-          },
-          "recurrenceIds": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "pattern": "^Recurrence/[^/\\s]+$"
-            },
-            "description": "IDs of repeating schedules.",
-            "uniqueItems": true
           }
         }
       },

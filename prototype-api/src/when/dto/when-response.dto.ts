@@ -78,30 +78,15 @@ export class WhenResponseDto {
   })
   duration: string;
 
-  @ApiProperty({
-    description: 'IDs of individual scheduled occurrences.',
-    uniqueItems: true,
-    type: [String],
-  })
-  occurrenceIds: Array<string>;
-
   @ApiPropertyOptional({
-    description:
-      'Occurrence entities defining individual scheduled event times.',
+    description: 'Occurrence records whose whenId matches this When ID.',
     readOnly: true,
     type: () => [OccurrenceResponseDto],
   })
   occurrences?: Array<OccurrenceResponseDto | { id: string }>;
 
-  @ApiProperty({
-    description: 'IDs of repeating schedules.',
-    uniqueItems: true,
-    type: [String],
-  })
-  recurrenceIds: Array<string>;
-
   @ApiPropertyOptional({
-    description: 'Recurrence entities defining repeating event schedules.',
+    description: 'Recurrence records whose whenId matches this When ID.',
     readOnly: true,
     type: () => [RecurrenceResponseDto],
   })

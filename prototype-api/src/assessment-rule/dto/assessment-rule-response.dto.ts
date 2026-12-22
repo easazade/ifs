@@ -63,6 +63,12 @@ export class AssessmentRuleResponseDto {
   labelCodes?: Array<string>;
 
   @ApiProperty({
+    description: 'Identifier of the parent Assessment.',
+    pattern: '^Assessment/[^/\\s]+$',
+  })
+  assessmentId: string;
+
+  @ApiProperty({
     description: 'ID of the metric to compare.',
     pattern: '^Metric/[^/\\s]+$',
   })

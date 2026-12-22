@@ -21,6 +21,12 @@
       "const": "Recurrence",
       "description": "Entity type discriminator. Always \"Recurrence\" for Recurrence entities."
     },
+    "whenId": {
+      "type": "string",
+      "x-ifs-id": true,
+      "pattern": "^When/[^/\\s]+$",
+      "description": "Identifier of the parent When."
+    },
     "startsAt": {
       "type": "string",
       "format": "date-time",
@@ -61,7 +67,7 @@
       "description": "Event duration overriding When.duration; omission inherits the schedule default, not frequency."
     }
   },
-  "required": ["startsAt", "frequency"],
+  "required": ["whenId", "startsAt", "frequency"],
   "anyOf": [{ "required": ["interval"] }, { "required": ["daysOfWeek"] }],
   "$defs": {
     "duration": {

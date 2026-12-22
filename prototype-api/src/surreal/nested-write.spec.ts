@@ -14,8 +14,26 @@ import { SurrealService } from './surreal.service.js';
 describe('nested entity writes (real database)', () => {
   let server: Awaited<ReturnType<typeof startSurrealServer>>;
   let service: SurrealService;
-  const whenRelations = entityRelations.when;
-  const metricRelations = entityRelations.metric;
+  // Synthetic writable arrays exercise the low-level storage adapter only.
+  // The generated schedule and metric collections are read-only in HTTP CRUD.
+  const whenRelations = [
+    {
+      property: 'occurrences',
+      table: 'occurrence',
+      isArray: true,
+      readOnly: false,
+    },
+    {
+      property: 'recurrences',
+      table: 'recurrence',
+      isArray: true,
+      readOnly: false,
+    },
+  ];
+  const metricRelations = entityRelations.metric.map((relation) => ({
+    ...relation,
+    readOnly: false,
+  }));
   beforeAll(async () => {
     server = await startSurrealServer();
     vi.stubEnv('SURREALDB_URL', server.endpoint);
@@ -31,6 +49,7 @@ describe('nested entity writes (real database)', () => {
       'recurrence',
       'metric',
       'measurement_method',
+      'measurement_input',
     ]);
   }, 20_000);
   afterAll(async () => {
@@ -145,27 +164,30 @@ describe('nested entity writes (real database)', () => {
       'metric',
       {
         id: 'Metric/root',
-        method: { name: 'Root method' },
+        measurementMethod: { name: 'Root method' },
         compositionItems: [
           {
             id: 'Metric/component-a',
-            method: { id: 'MeasurementMethod/shared' },
+            measurementMethod: { id: 'MeasurementMethod/shared' },
           },
           {
             id: 'Metric/component-b',
-            method: { id: 'MeasurementMethod/shared', name: 'Shared method' },
+            measurementMethod: {
+              id: 'MeasurementMethod/shared',
+              name: 'Shared method',
+            },
           },
         ],
       },
       metricRelations,
     );
-    expect(result.method.id).toMatch(/^MeasurementMethod\//);
-    expect(result.compositionItems[0].method).toMatchObject({
+    expect(result.measurementMethod.id).toMatch(/^MeasurementMethod\//);
+    expect(result.compositionItems[0].measurementMethod).toMatchObject({
       id: 'MeasurementMethod/shared',
       name: 'Shared method',
     });
-    expect(result.compositionItems[1].method).toEqual(
-      result.compositionItems[0].method,
+    expect(result.compositionItems[1].measurementMethod).toEqual(
+      result.compositionItems[0].measurementMethod,
     );
     expect(
       await service.findOne('metric', 'Metric/root', metricRelations),

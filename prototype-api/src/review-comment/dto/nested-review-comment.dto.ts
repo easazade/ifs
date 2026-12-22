@@ -51,5 +51,11 @@ export class NestedReviewCommentDto {
   })
   labelCodes?: Array<string>;
 
+  @ApiPropertyOptional({
+    description: 'Identifier of the parent Change.',
+    pattern: '^Change/[^/\\s]+$',
+  })
+  changeId?: string;
+
   [key: string]: unknown;
 }

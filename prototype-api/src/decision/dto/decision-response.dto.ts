@@ -121,16 +121,8 @@ export class DecisionResponseDto {
   })
   affectedMembers?: Array<MemberResponseDto | { id: string }>;
 
-  @ApiProperty({
-    description: 'IDs of votes cast directly or by delegates.',
-    uniqueItems: true,
-    type: [String],
-  })
-  voteIds: Array<string>;
-
   @ApiPropertyOptional({
-    description:
-      'Vote entities cast directly by members or by delegates acting on their behalf.',
+    description: 'Vote records whose decisionId matches this Decision ID.',
     readOnly: true,
     type: () => [VoteResponseDto],
   })

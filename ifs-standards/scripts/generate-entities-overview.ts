@@ -26,7 +26,7 @@ interface DiagramRelation extends Relation {
   primary: Relation;
   parent: Entity;
   child: Entity;
-  cardinality: '}o--o{' | '||--o{' | '||--||';
+  cardinality: '}o--o{' | '||--o{' | '|o--o{' | '||--||';
   fields: Relation[];
 }
 
@@ -189,12 +189,17 @@ function mergeRelationGroup(group: Relation[]): DiagramRelation {
   );
 
   if (inverseArrayRelation) {
+    const collection = inverseArrayRelation.source.schema.properties?.[inverseArrayRelation.propertyPath];
+    const parentId =
+      typeof collection === 'object' &&
+      !('x-ifs-expands' in collection) &&
+      group.find((field) => !field.isArray && field.kind === 'id' && field.source === inverseArrayRelation.target);
     return {
       ...primary,
       primary: inverseArrayRelation,
       parent: inverseArrayRelation.source,
       child: inverseArrayRelation.target,
-      cardinality: '||--o{',
+      cardinality: parentId && !parentId.source.schema.required?.includes(parentId.propertyPath) ? '|o--o{' : '||--o{',
       fields: group,
     };
   }

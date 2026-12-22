@@ -52,6 +52,12 @@ export class NestedMeasurementInputDto {
   })
   labelCodes?: Array<string>;
 
+  @ApiPropertyOptional({
+    description: 'Identifier of the parent MeasurementMethod.',
+    pattern: '^MeasurementMethod/[^/\\s]+$',
+  })
+  measurementMethodId?: string;
+
   @ApiPropertyOptional({ description: 'Name of the measurement input.' })
   name?: string;
 

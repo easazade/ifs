@@ -72,22 +72,6 @@ export class NestedAssessmentDto {
   methodType?: 'threshold' | 'range' | 'weighted' | 'formula';
 
   @ApiPropertyOptional({
-    description: 'IDs of comparisons for threshold and range assessments.',
-    minItems: 1,
-    uniqueItems: true,
-    type: [String],
-  })
-  ruleIds?: Array<string>;
-
-  @ApiPropertyOptional({
-    description: 'IDs of metric weights for a weighted assessment.',
-    minItems: 1,
-    uniqueItems: true,
-    type: [String],
-  })
-  weightIds?: Array<string>;
-
-  @ApiPropertyOptional({
     description: 'Expression required for formula assessments.',
     minLength: 1,
   })

@@ -20,18 +20,10 @@
     },
     "name": { "type": "string", "description": "Name of the measurement method." },
     "description": { "type": "string", "description": "Purpose and scope of the measurement method." },
-    "inputIds": {
-      "type": "array",
-      "minItems": 1,
-      "items": { "type": "string", "x-ifs-id": true, "pattern": "^MeasurementInput/[^/\\s]+$" },
-      "description": "IDs of the inputs needed to calculate the measured value.",
-      "uniqueItems": true
-    },
     "inputs": {
       "type": "array",
       "readOnly": true,
-      "x-ifs-expands": "inputIds",
-      "description": "Inputs needed to calculate the measured value.",
+      "description": "MeasurementInput records whose measurementMethodId matches this MeasurementMethod ID.",
       "items": { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/measurement-input.schema.json" }
     },
     "calculation": {
@@ -39,6 +31,6 @@
       "description": "Procedure for converting collected inputs into a measured value."
     }
   },
-  "required": ["name", "inputIds", "calculation"],
+  "required": ["name", "calculation"],
   "x-ifs-relationships": []
 }

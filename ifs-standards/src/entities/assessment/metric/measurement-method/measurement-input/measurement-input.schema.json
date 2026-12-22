@@ -18,6 +18,12 @@
       "const": "MeasurementInput",
       "description": "Entity type discriminator. Always \"MeasurementInput\" for MeasurementInput entities."
     },
+    "measurementMethodId": {
+      "type": "string",
+      "x-ifs-id": true,
+      "pattern": "^MeasurementMethod/[^/\\s]+$",
+      "description": "Identifier of the parent MeasurementMethod."
+    },
     "name": { "type": "string", "description": "Name of the measurement input." },
     "description": { "type": "string", "description": "Information this input provides." },
     "sourceId": {
@@ -31,6 +37,6 @@
       "description": "Procedure for collecting this input."
     }
   },
-  "required": ["name", "collection"],
+  "required": ["measurementMethodId", "name", "collection"],
   "x-ifs-relationships": []
 }

@@ -76,24 +76,10 @@ export class NestedChangeDto {
   reason?: string;
 
   @ApiPropertyOptional({
-    description: 'IDs of the change items describing the proposed operations.',
-    uniqueItems: true,
-    type: [String],
-  })
-  changeItemIds?: Array<string>;
-
-  @ApiPropertyOptional({
     description: 'Current decision about this change',
     type: () => NestedDecisionDto,
   })
   decision?: NestedDecisionDto;
-
-  @ApiPropertyOptional({
-    description: 'IDs of comments on this change.',
-    uniqueItems: true,
-    type: [String],
-  })
-  commentIds?: Array<string>;
 
   @ApiPropertyOptional({
     description:
@@ -101,13 +87,6 @@ export class NestedChangeDto {
     format: 'uri',
   })
   commentsUrl?: string;
-
-  @ApiPropertyOptional({
-    description: 'IDs of review comments on this change.',
-    uniqueItems: true,
-    type: [String],
-  })
-  reviewCommentIds?: Array<string>;
 
   @ApiPropertyOptional({
     description: 'IDs of the members who authored this change.',

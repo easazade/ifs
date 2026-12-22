@@ -63,6 +63,12 @@ export class CreateMeasurementInputDto {
   })
   labelCodes?: Array<string>;
 
+  @ApiProperty({
+    description: 'Identifier of the parent MeasurementMethod.',
+    pattern: '^MeasurementMethod/[^/\\s]+$',
+  })
+  measurementMethodId: string;
+
   @ApiProperty({ description: 'Name of the measurement input.' })
   name: string;
 

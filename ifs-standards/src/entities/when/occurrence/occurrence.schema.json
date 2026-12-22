@@ -18,18 +18,40 @@
       "const": "Occurrence",
       "description": "Entity type discriminator. Always \"Occurrence\" for Occurrence entities."
     },
-    "startsAt": {
+    "whenId": {
+      "type": "string",
+      "x-ifs-id": true,
+      "pattern": "^When/[^/\\s]+$",
+      "description": "Identifier of the parent When."
+    },
+    "scheduledAt": {
       "type": "string",
       "format": "date-time",
       "pattern": "Z$",
-      "description": "UTC timestamp when the event starts."
+      "description": "UTC timestamp when the occurrence is scheduled to start."
+    },
+    "startedAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$",
+      "description": "UTC timestamp when the occurrence actually started."
+    },
+    "finishedAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$",
+      "description": "UTC timestamp when the occurrence actually finished."
+    },
+    "recurrence": {
+      "$ref": "https://ifs-standards.org/v0.1/schemas/entities/recurrence.schema.json",
+      "description": "Repeating schedule that generated this occurrence, if any."
     },
     "duration": {
       "type": "string",
       "pattern": "^P(?!.*[.,][0-9]+[YMWDHS].*[0-9])(?=[0-9]|T[0-9])(?:[0-9]+(?:[.,][0-9]+)?W|(?:[0-9]+(?:[.,][0-9]+)?Y)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?D)?(?:T(?=[0-9])(?:[0-9]+(?:[.,][0-9]+)?H)?(?:[0-9]+(?:[.,][0-9]+)?M)?(?:[0-9]+(?:[.,][0-9]+)?S)?)?)$",
-      "description": "Nonnegative ISO 8601 event duration overriding When.duration; omission inherits the schedule default."
+      "description": "Nonnegative ISO 8601 event duration. If omitted, the occurrence inherits Recurrence.duration when defined, otherwise When.duration."
     }
   },
-  "required": ["startsAt"],
+  "required": ["whenId", "scheduledAt"],
   "x-ifs-relationships": []
 }

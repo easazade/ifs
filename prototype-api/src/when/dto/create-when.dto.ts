@@ -76,19 +76,5 @@ export class CreateWhenDto {
   })
   duration: string;
 
-  @ApiProperty({
-    description: 'IDs of individual scheduled occurrences.',
-    uniqueItems: true,
-    type: [String],
-  })
-  occurrenceIds: Array<string>;
-
-  @ApiProperty({
-    description: 'IDs of repeating schedules.',
-    uniqueItems: true,
-    type: [String],
-  })
-  recurrenceIds: Array<string>;
-
   [key: string]: unknown;
 }

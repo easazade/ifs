@@ -93,13 +93,6 @@ export class NestedDecisionDto {
   affectedMemberIds?: Array<string>;
 
   @ApiPropertyOptional({
-    description: 'IDs of votes cast directly or by delegates.',
-    uniqueItems: true,
-    type: [String],
-  })
-  voteIds?: Array<string>;
-
-  @ApiPropertyOptional({
     description: 'IDs of the rules governing this decision.',
     uniqueItems: true,
     type: [String],
