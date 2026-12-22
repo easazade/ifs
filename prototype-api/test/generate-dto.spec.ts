@@ -127,24 +127,26 @@ describe('DTO generator', () => {
       'id: string;',
     );
   });
-  it('supports recursive nested DTOs without eager inheritance cycles', () => {
+  it('uses concrete DTOs for abstract inverse collections without generating a base DTO', () => {
     const api = fixture();
     for (const entity of [
       'occurrence',
       'recurrence',
       'when',
-      'measurement-collection',
-      'measurement-input',
-      'measurement-calculation',
-      'measurement-method',
+      'where',
+      'function',
+      'task',
+      'measurement',
+      'assessment',
       'metric',
     ])
       run(api, entity);
     const nested = source(api, 'metric', 'nested-metric.dto.ts');
-    expect(nested).toContain('compositionItemIds?: Array<string>');
-    expect(nested).not.toContain('compositionItems?:');
+    expect(nested).not.toContain('operations?:');
     const response = source(api, 'metric', 'metric-response.dto.ts');
-    expect(response).toContain('type: () => [MetricResponseDto]');
+    expect(response).toContain('FunctionResponseDto');
+    expect(response).toContain('TaskResponseDto');
+    expect(response).not.toContain('OperationResponseDto');
     expect(nested).not.toContain("from './nested-metric.dto.js'");
     expect(nested).not.toContain('extends');
   });

@@ -2,9 +2,6 @@
 import { Module } from '@nestjs/common';
 import { ActionModule } from './action/action.module.js';
 import { AssessmentModule } from './assessment/assessment.module.js';
-import { AssessmentResultModule } from './assessment-result/assessment-result.module.js';
-import { AssessmentRuleModule } from './assessment-rule/assessment-rule.module.js';
-import { AssessmentWeightModule } from './assessment-weight/assessment-weight.module.js';
 import { ChangeModule } from './change/change.module.js';
 import { ChangeItemModule } from './change-item/change-item.module.js';
 import { CommentModule } from './comment/comment.module.js';
@@ -19,10 +16,6 @@ import { IntelligenceModule } from './intelligence/intelligence.module.js';
 import { InvariantModule } from './invariant/invariant.module.js';
 import { LabelModule } from './label/label.module.js';
 import { MeasurementModule } from './measurement/measurement.module.js';
-import { MeasurementCalculationModule } from './measurement-calculation/measurement-calculation.module.js';
-import { MeasurementCollectionModule } from './measurement-collection/measurement-collection.module.js';
-import { MeasurementInputModule } from './measurement-input/measurement-input.module.js';
-import { MeasurementMethodModule } from './measurement-method/measurement-method.module.js';
 import { MemberModule } from './member/member.module.js';
 import { MetricModule } from './metric/metric.module.js';
 import { ObservationModule } from './observation/observation.module.js';
@@ -48,9 +41,6 @@ import { WhereModule } from './where/where.module.js';
   imports: [
     ActionModule,
     AssessmentModule,
-    AssessmentResultModule,
-    AssessmentRuleModule,
-    AssessmentWeightModule,
     ChangeModule,
     ChangeItemModule,
     CommentModule,
@@ -65,10 +55,6 @@ import { WhereModule } from './where/where.module.js';
     InvariantModule,
     LabelModule,
     MeasurementModule,
-    MeasurementCalculationModule,
-    MeasurementCollectionModule,
-    MeasurementInputModule,
-    MeasurementMethodModule,
     MemberModule,
     MetricModule,
     ObservationModule,

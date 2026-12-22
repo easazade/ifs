@@ -52,6 +52,16 @@ export class NestedTaskDto {
   })
   labelCodes?: Array<string>;
 
+  @ApiPropertyOptional({ description: 'Why this operation is performed.' })
+  purpose?: string;
+
+  @ApiPropertyOptional({
+    description:
+      'ID of the entity this operation belongs to. Membership does not confer authority.',
+    pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
+  })
+  ownerId?: string;
+
   @ApiPropertyOptional({
     description: 'Human-readable name of the task.',
     minLength: 1,

@@ -2,9 +2,6 @@
 export const entityTables: Record<string, string> = {
   Action: 'action',
   Assessment: 'assessment',
-  AssessmentResult: 'assessment_result',
-  AssessmentRule: 'assessment_rule',
-  AssessmentWeight: 'assessment_weight',
   Change: 'change',
   ChangeItem: 'change_item',
   Comment: 'comment',
@@ -19,10 +16,6 @@ export const entityTables: Record<string, string> = {
   Invariant: 'invariant',
   Label: 'label',
   Measurement: 'measurement',
-  MeasurementCalculation: 'measurement_calculation',
-  MeasurementCollection: 'measurement_collection',
-  MeasurementInput: 'measurement_input',
-  MeasurementMethod: 'measurement_method',
   Member: 'member',
   Metric: 'metric',
   Observation: 'observation',
@@ -56,38 +49,7 @@ export const entityRelations: Record<
   }[]
 > = {
   action: [],
-  assessment: [
-    {
-      property: 'metrics',
-      table: 'metric',
-      isArray: true,
-      readOnly: true,
-    },
-    {
-      property: 'rules',
-      table: 'assessment_rule',
-      isArray: true,
-      readOnly: true,
-      inverseKey: 'assessmentId',
-    },
-    {
-      property: 'weights',
-      table: 'assessment_weight',
-      isArray: true,
-      readOnly: true,
-      inverseKey: 'assessmentId',
-    },
-  ],
-  assessment_result: [
-    {
-      property: 'measurements',
-      table: 'measurement',
-      isArray: true,
-      readOnly: true,
-    },
-  ],
-  assessment_rule: [],
-  assessment_weight: [],
+  assessment: [],
   change: [
     {
       property: 'changeItems',
@@ -201,45 +163,6 @@ export const entityRelations: Record<
   invariant: [],
   label: [],
   measurement: [],
-  measurement_calculation: [
-    {
-      property: 'when',
-      table: 'when',
-      isArray: false,
-      readOnly: false,
-    },
-  ],
-  measurement_collection: [
-    {
-      property: 'when',
-      table: 'when',
-      isArray: false,
-      readOnly: false,
-    },
-  ],
-  measurement_input: [
-    {
-      property: 'collection',
-      table: 'measurement_collection',
-      isArray: false,
-      readOnly: false,
-    },
-  ],
-  measurement_method: [
-    {
-      property: 'inputs',
-      table: 'measurement_input',
-      isArray: true,
-      readOnly: true,
-      inverseKey: 'measurementMethodId',
-    },
-    {
-      property: 'calculation',
-      table: 'measurement_calculation',
-      isArray: false,
-      readOnly: false,
-    },
-  ],
   member: [
     {
       property: 'roles',
@@ -256,16 +179,32 @@ export const entityRelations: Record<
   ],
   metric: [
     {
-      property: 'compositionItems',
-      table: 'metric',
+      property: 'operations',
+      table: 'function',
       isArray: true,
       readOnly: true,
+      inverseKey: 'ownerId',
     },
     {
-      property: 'measurementMethod',
-      table: 'measurement_method',
-      isArray: false,
-      readOnly: false,
+      property: 'operations',
+      table: 'task',
+      isArray: true,
+      readOnly: true,
+      inverseKey: 'ownerId',
+    },
+    {
+      property: 'measurements',
+      table: 'measurement',
+      isArray: true,
+      readOnly: true,
+      inverseKey: 'subjectId',
+    },
+    {
+      property: 'assessments',
+      table: 'assessment',
+      isArray: true,
+      readOnly: true,
+      inverseKey: 'subjectId',
     },
   ],
   observation: [

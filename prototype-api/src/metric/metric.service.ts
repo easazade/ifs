@@ -10,16 +10,32 @@ import { UpdateMetricDto } from './dto/update-metric.dto.js';
 
 const relations = [
   {
-    property: 'compositionItems',
-    table: 'metric',
+    property: 'assessments',
+    table: 'assessment',
     isArray: true,
     readOnly: true,
+    inverseKey: 'subjectId',
   },
   {
-    property: 'measurementMethod',
-    table: 'measurement_method',
-    isArray: false,
-    readOnly: false,
+    property: 'measurements',
+    table: 'measurement',
+    isArray: true,
+    readOnly: true,
+    inverseKey: 'subjectId',
+  },
+  {
+    property: 'operations',
+    table: 'function',
+    isArray: true,
+    readOnly: true,
+    inverseKey: 'ownerId',
+  },
+  {
+    property: 'operations',
+    table: 'task',
+    isArray: true,
+    readOnly: true,
+    inverseKey: 'ownerId',
   },
 ] as const;
 

@@ -135,10 +135,18 @@ test('compiled OpenAPI export is deterministic and does not connect to SurrealDB
     assert.equal(schemas.NestedWhenDto.properties.id.type, 'string');
     assert.equal(schemas.NestedWhenDto.properties.id.nullable, true);
     assert.ok(!schemas.NestedWhenDto.required?.length);
-    assert.equal(
-      schemas.MetricResponseDto.properties.compositionItems.items.anyOf[0].$ref,
-      '#/components/schemas/MetricResponseDto',
+    const operations = schemas.MetricResponseDto.properties.operations;
+    assert.equal(operations.readOnly, true);
+    assert.deepEqual(
+      operations.items.oneOf.map((branch) => branch.anyOf[0].$ref),
+      [
+        '#/components/schemas/FunctionResponseDto',
+        '#/components/schemas/TaskResponseDto',
+      ],
     );
+    assert.ok(!schemas.CreateMetricDto.properties.operations);
+    assert.ok(!schemas.OperationResponseDto);
+    assert.ok(!spec.paths['/assessment-results']);
     const sources = schemas.MeasurementResponseDto.properties.sources;
     assert.equal(sources.readOnly, true);
     assert.equal(sources.items.properties.entityType.type, 'string');

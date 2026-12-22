@@ -32,6 +32,7 @@
     { "relationshipTypeId": "RelationshipType/ifs.owns", "endpoint": "target" },
     { "relationshipTypeId": "RelationshipType/ifs.partnered-with", "endpoint": "source" },
     { "relationshipTypeId": "RelationshipType/ifs.partnered-with", "endpoint": "target" },
+    { "relationshipTypeId": "RelationshipType/ifs.performs", "endpoint": "source" },
     { "relationshipTypeId": "RelationshipType/ifs.protects", "endpoint": "source" },
     { "relationshipTypeId": "RelationshipType/ifs.protects", "endpoint": "target" }
   ]

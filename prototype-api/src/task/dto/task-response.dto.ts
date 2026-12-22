@@ -63,6 +63,16 @@ export class TaskResponseDto {
   })
   labelCodes?: Array<string>;
 
+  @ApiPropertyOptional({ description: 'Why this operation is performed.' })
+  purpose?: string;
+
+  @ApiProperty({
+    description:
+      'ID of the entity this operation belongs to. Membership does not confer authority.',
+    pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
+  })
+  ownerId: string;
+
   @ApiProperty({
     description: 'Human-readable name of the task.',
     minLength: 1,

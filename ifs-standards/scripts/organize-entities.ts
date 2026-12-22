@@ -20,7 +20,7 @@ export function organizeEntities(root: string, relations: Relations): number {
     const fields = schema.properties ?? {};
     polymorphicFields.set(
       title,
-      new Set(Object.keys(fields).filter((key) => fields[key]['x-ifs-expands'] && fields[key].items?.oneOf))
+      new Set(Object.keys(fields).filter((key) => fields[key]['x-ifs-inverse-key'] || fields[key].items?.oneOf))
     );
     if (!isAbstractEntity(schema)) owners.set(title, new Set());
   }

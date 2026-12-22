@@ -10,29 +10,61 @@ export type EntitySchema = JSONSchema7 & {
 };
 export type EntitySchemas = ReadonlyMap<string, EntitySchema>;
 
-// Inverse collections have no sibling ID array. Resolve the conventional child key
-// from the two schemas, never from the plural spelling of the collection.
+// Follow inheritance only, not references to entities in properties or conditions.
+export function concreteDescendants(base: EntitySchema, schemas: EntitySchemas): EntitySchema[] {
+  const refs = new Set([base.$id]);
+  for (const ref of refs) {
+    for (const schema of schemas.values()) {
+      if (schema.allOf?.some((branch) => typeof branch === 'object' && branch.$ref === ref)) refs.add(schema.$id);
+    }
+  }
+  return [...schemas.values()].filter((schema) => refs.has(schema.$id) && !isAbstractEntity(schema));
+}
+
+// An explicit inverse key may point to a generic subject or owner rather than a typed parent.
 export function inverseKey(parent: EntitySchema, name: string, schemas: EntitySchemas): string | undefined {
   const field = parent.properties?.[name];
-  if (!field || typeof field !== 'object' || field.type !== 'array' || 'x-ifs-expands' in field) return;
+  if (!field || typeof field !== 'object') return;
+  const custom = 'x-ifs-inverse-key' in field;
   const items = field.items;
-  if (!items || typeof items !== 'object' || Array.isArray(items) || !items.$ref) return;
-  const child = schemas.get(items.$ref);
   const type = parent.title!;
-  const key = child?.$id === parent.$id ? `parent${type}Id` : `${type[0]!.toLowerCase()}${type.slice(1)}Id`;
-  const id = child?.properties?.[key];
   if (
-    !field.readOnly ||
-    parent.required?.includes(name) ||
-    !id ||
-    typeof id !== 'object' ||
-    id.readOnly ||
-    id.type !== 'string' ||
-    !('x-ifs-id' in id) ||
-    id['x-ifs-id'] !== true ||
-    id.pattern !== `^${type}/[^/\\s]+$`
-  )
-    throw new Error(`Invalid inverse ${type}.${name}: expected an optional read-only collection and writable ${key}`);
+    field.type !== 'array' ||
+    'x-ifs-expands' in field ||
+    !items ||
+    typeof items !== 'object' ||
+    Array.isArray(items) ||
+    !items.$ref
+  ) {
+    if (custom) throw new Error(`Invalid inverse ${type}.${name}: expected a referenced entity collection`);
+    return;
+  }
+  const child = schemas.get(items.$ref);
+  const key = custom
+    ? field['x-ifs-inverse-key']
+    : child?.$id === parent.$id
+      ? `parent${type}Id`
+      : `${type[0]!.toLowerCase()}${type.slice(1)}Id`;
+  if (typeof key !== 'string' || !/^[a-z][A-Za-z0-9]*Id$/.test(key))
+    throw new Error(`Invalid inverse key for ${type}.${name}`);
+  const targets = child && isAbstractEntity(child) ? concreteDescendants(child, schemas) : [];
+  if (!child || (isAbstractEntity(child) && !targets.length))
+    throw new Error(`Invalid inverse ${type}.${name}: no concrete target`);
+  for (const target of [child, ...targets]) {
+    const id = resolveEntitySchema(target, schemas).properties?.[key];
+    if (
+      !field.readOnly ||
+      parent.required?.includes(name) ||
+      !id ||
+      typeof id !== 'object' ||
+      id.readOnly ||
+      id.type !== 'string' ||
+      !('x-ifs-id' in id) ||
+      id['x-ifs-id'] !== true ||
+      (id.pattern !== `^${type}/[^/\\s]+$` && !(custom && id.pattern === '^[A-Z][A-Za-z0-9]*/[^/\\s]+$'))
+    )
+      throw new Error(`Invalid inverse ${type}.${name}: expected an optional read-only collection and writable ${key}`);
+  }
   return key;
 }
 

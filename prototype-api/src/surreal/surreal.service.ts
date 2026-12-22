@@ -110,15 +110,21 @@ export class SurrealService implements OnModuleInit, OnModuleDestroy {
     relations: readonly Relation[],
   ) {
     if (!records.length) return;
+    const collections = new Map<string, Map<unknown, Document[]>>();
     for (const { property, table, inverseKey } of relations) {
       if (!inverseKey) continue;
       if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(inverseKey))
         throw new Error(`Invalid inverse key: ${inverseKey}`);
-      const groups = new Map<unknown, Document[]>();
-      for (const record of records) {
-        const children: Document[] = [];
-        groups.set(normalize(record.id), children);
-        record[property] = children;
+      // Several concrete tables can contribute to one abstract collection.
+      let groups = collections.get(property);
+      if (!groups) {
+        groups = new Map();
+        collections.set(property, groups);
+        for (const record of records) {
+          const children: Document[] = [];
+          groups.set(normalize(record.id), children);
+          record[property] = children;
+        }
       }
       const [children] = await this.client.query<[Document[]]>(
         `SELECT * FROM $table WHERE ${inverseKey} IN $parentIds;`,
@@ -142,7 +148,10 @@ export class SurrealService implements OnModuleInit, OnModuleDestroy {
     if (identity) next.add(identity);
     const result = { ...record };
     if (ancestors.size) await this.loadInverses([result], relations);
+    const expanded = new Set<string>();
     for (const { property, table, isArray } of relations) {
+      if (expanded.has(property)) continue;
+      expanded.add(property);
       const value = result[property];
       if (value === undefined || value === null) continue;
       const expandChild = async (child: unknown): Promise<unknown> => {
@@ -153,7 +162,11 @@ export class SurrealService implements OnModuleInit, OnModuleDestroy {
         if (!document || typeof document !== 'object') return document;
         return this.expand(
           document as Document,
-          entityRelations[table] ?? [],
+          entityRelations[
+            'id' in document && document.id instanceof RecordId
+              ? document.id.table.name
+              : table
+          ] ?? [],
           next,
         );
       };

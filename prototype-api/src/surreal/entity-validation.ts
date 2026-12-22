@@ -97,6 +97,7 @@ export class EntityValidator {
       ['x-ifs-relationships', 'array'],
       ['x-ifs-id', 'boolean'],
       ['x-ifs-expands', 'string'],
+      ['x-ifs-inverse-key', 'string'],
       ['x-ifs-abstract', 'boolean'],
     ] as const)
       ajv.addKeyword({ keyword, schemaType, valid: true });

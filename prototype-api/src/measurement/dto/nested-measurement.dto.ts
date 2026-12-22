@@ -52,12 +52,6 @@ export class NestedMeasurementDto {
   labelCodes?: Array<string>;
 
   @ApiPropertyOptional({
-    description: 'ID of the metric measured.',
-    pattern: '^Metric/[^/\\s]+$',
-  })
-  metricId?: string;
-
-  @ApiPropertyOptional({
     description: 'Version of the measurement procedure used.',
   })
   methodologyVersion?: string;
@@ -80,9 +74,7 @@ export class NestedMeasurementDto {
   })
   periodEnd?: string;
 
-  @ApiPropertyOptional({
-    description: 'Observed or calculated value of the metric.',
-  })
+  @ApiPropertyOptional({ description: 'Observed or calculated value.' })
   value?: number;
 
   @ApiPropertyOptional({ description: 'Confidence in the measured value.' })

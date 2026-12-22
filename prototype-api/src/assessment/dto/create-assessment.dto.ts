@@ -62,34 +62,41 @@ export class CreateAssessmentDto {
   })
   labelCodes?: Array<string>;
 
-  @ApiProperty({ description: 'Name of the assessment.' })
-  name: string;
-
-  @ApiPropertyOptional({ description: 'Purpose and scope of the assessment.' })
-  description?: string;
-
-  @ApiProperty({
-    description: 'IDs of the metrics required for evaluation.',
-    minItems: 1,
+  @ApiPropertyOptional({
+    description: 'IDs of parameters',
     uniqueItems: true,
     type: [String],
   })
-  metricIds: Array<string>;
+  parameterIds?: Array<string>;
 
   @ApiProperty({
-    description: 'How the measurement values are evaluated.',
-    enum: ['threshold', 'range', 'weighted', 'formula'],
+    description: 'ID of the entity assessed.',
+    pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
   })
-  methodType: 'threshold' | 'range' | 'weighted' | 'formula';
+  subjectId: string;
+
+  @ApiProperty({ description: 'Outcome assigned by the assessment.' })
+  status: string;
 
   @ApiPropertyOptional({
-    description: 'Expression required for formula assessments.',
-    minLength: 1,
+    description: 'Numeric score produced by the assessment, if applicable.',
   })
-  formula?: string;
+  value?: number;
 
-  @ApiProperty({ description: 'Version of this assessment definition.' })
-  version: string;
+  @ApiPropertyOptional({ description: 'Reason for the assessment outcome.' })
+  explanation?: string;
+
+  @ApiPropertyOptional({
+    description: 'ID of the entity that performed the assessment.',
+    pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
+  })
+  assessedById?: string;
+
+  @ApiProperty({
+    description: 'When the assessment was performed.',
+    format: 'date-time',
+  })
+  assessedAt: string;
 
   [key: string]: unknown;
 }

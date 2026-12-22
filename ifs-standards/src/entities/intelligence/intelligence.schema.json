@@ -20,5 +20,5 @@
     }
   },
   "required": [],
-  "x-ifs-relationships": []
+  "x-ifs-relationships": [{ "relationshipTypeId": "RelationshipType/ifs.performs", "endpoint": "source" }]
 }

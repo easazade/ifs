@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ifs-standards.org/v0.1/schemas/entities/operation.schema.json",
+  "title": "Operation",
+  "description": "Abstract base for work performed as part of another entity. Each operation must have a performer identified through the performs relationship.",
+  "type": "object",
+  "additionalProperties": true,
+  "x-ifs-abstract": true,
+  "allOf": [{ "$ref": "https://ifs-standards.org/v0.1/schemas/entities/entity.schema.json" }],
+  "properties": {
+    "purpose": { "type": "string", "description": "Why this operation is performed." },
+    "ownerId": {
+      "type": "string",
+      "x-ifs-id": true,
+      "pattern": "^[A-Z][A-Za-z0-9]*/[^/\\s]+$",
+      "description": "ID of the entity this operation belongs to. Membership does not confer authority."
+    }
+  },
+  "required": ["ownerId"]
+}

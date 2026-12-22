@@ -165,6 +165,31 @@ function ensureDtos(entityName, modelName, skipGeneration) {
   return !skipGeneration;
 }
 
+function relationTargets(schema, property, canonicalSchemas) {
+  const field = schema.properties[property];
+  const ref = field.$ref ?? field.items?.$ref;
+  if (!ref || ref.startsWith('#')) return [];
+  const inverse = inverseKey(schema, property, canonicalSchemas);
+  const abstract = isAbstractEntity(canonicalSchemas.get(ref) ?? {});
+  if (abstract && !inverse) return [];
+  const targets = abstract ? field.items.oneOf : [{ $ref: ref }];
+  if (!targets?.length)
+    throw new Error(
+      `Regenerate concrete targets for ${schema.title}.${property}`,
+    );
+  return targets.map(({ $ref }) => ({
+    property,
+    table: $ref
+      .split('/')
+      .pop()
+      .replace('.schema.json', '')
+      .replaceAll('-', '_'),
+    isArray: field.type === 'array',
+    readOnly: field.readOnly === true,
+    inverseKey: inverse,
+  }));
+}
+
 function readEntityRelations(modelName, schema, canonicalSchemas) {
   let metadata;
   try {
@@ -201,7 +226,20 @@ function readEntityRelations(modelName, schema, canonicalSchemas) {
       const field = schema.properties?.[property];
       return !(field?.['x-ifs-expands'] && field.items?.oneOf);
     })
-    .map(({ property }) => {
+    .flatMap(({ property, type }) => {
+      const field = schema.properties?.[property];
+      if (field?.items?.oneOf && field.items.$ref) {
+        // Standards emits one relation per concrete descendant.
+        const targets = relationTargets(schema, property, canonicalSchemas);
+        const index = field.items.oneOf.findIndex(
+          ({ $ref }) => canonicalSchemas.get($ref)?.title === type,
+        );
+        if (!targets[index])
+          throw new Error(
+            `Invalid inverse target ${modelName}.${property}: ${type}`,
+          );
+        return [targets[index]];
+      }
       if (seen.has(property)) {
         throw new Error(
           `Entity relations metadata for ${modelName} contains duplicate property ${property}.`,
@@ -216,17 +254,10 @@ function readEntityRelations(modelName, schema, canonicalSchemas) {
         );
       }
 
-      const ref = propertySchema.$ref ?? propertySchema.items?.$ref;
-      if (!ref)
+      const targets = relationTargets(schema, property, canonicalSchemas);
+      if (!targets.length)
         throw new Error(`Relation ${property} has no entity reference.`);
-      const target = ref.split('/').pop().replace('.schema.json', '');
-      return {
-        property,
-        table: target.replaceAll('-', '_'),
-        isArray: propertySchema.type === 'array',
-        readOnly: propertySchema.readOnly === true,
-        inverseKey: inverseKey(schema, property, canonicalSchemas),
-      };
+      return targets;
     });
 }
 
@@ -395,12 +426,16 @@ export class ${modelName}Module {}
 `;
 }
 
-function generatedResourceModules() {
+function generatedResourceModules(contracts) {
   const sourceRoot = join(apiRoot, 'src');
   if (!existsSync(sourceRoot)) return [];
 
   return readdirSync(sourceRoot, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
+    .filter(
+      (entry) =>
+        entry.isDirectory() &&
+        Object.hasOwn(contracts, entry.name.replaceAll('-', '_')),
+    )
     .flatMap((entry) => {
       const modulePath = join(
         sourceRoot,
@@ -497,26 +532,8 @@ export function generateService(entityInput, options = {}) {
         canonicalSchemas.get(schema.$id),
         canonicalSchemas,
       );
-      nestedRelations[table] = Object.entries(schema.properties ?? {}).flatMap(
-        ([property, definition]) => {
-          const ref = definition.$ref ?? definition.items?.$ref;
-          if (
-            !ref ||
-            ref.startsWith('#') ||
-            isAbstractEntity(canonicalSchemas.get(ref) ?? {})
-          )
-            return [];
-          const target = ref.split('/').pop().replace('.schema.json', '');
-          return [
-            {
-              property,
-              table: target.replaceAll('-', '_'),
-              isArray: definition.type === 'array',
-              readOnly: definition.readOnly === true,
-              inverseKey: inverseKey(schema, property, canonicalSchemas),
-            },
-          ];
-        },
+      nestedRelations[table] = Object.keys(schema.properties ?? {}).flatMap(
+        (property) => relationTargets(schema, property, canonicalSchemas),
       );
       return [[pascalCase(schema.title), table]];
     }),
@@ -537,7 +554,7 @@ export function generateService(entityInput, options = {}) {
   for (const file of generatedFiles) writeFileSync(file.path, file.source);
   writeFileSync(
     generatedResourcesModulePath,
-    renderGeneratedResourcesModule(generatedResourceModules()),
+    renderGeneratedResourcesModule(generatedResourceModules(contracts)),
   );
 
   if (!options.skipFormat) {

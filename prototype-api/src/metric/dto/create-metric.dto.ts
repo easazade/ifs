@@ -1,5 +1,4 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { NestedMeasurementMethodDto } from '../../measurement-method/dto/nested-measurement-method.dto.js';
 
 export class CreateMetricDto {
   @ApiProperty({
@@ -68,28 +67,6 @@ export class CreateMetricDto {
 
   @ApiProperty({ description: 'Description of the metric.' })
   description: string;
-
-  @ApiProperty({
-    description: 'Type of measurement defined by this metric.',
-    enum: ['count', 'ratio', 'rate', 'duration', 'score', 'composite'],
-  })
-  measurementType:
-    'count' | 'ratio' | 'rate' | 'duration' | 'score' | 'composite';
-
-  @ApiPropertyOptional({
-    description:
-      'IDs of component metrics. Required for composite measurements.',
-    minItems: 1,
-    uniqueItems: true,
-    type: [String],
-  })
-  compositionItemIds?: Array<string>;
-
-  @ApiProperty({
-    description: 'Method used to measure this metric.',
-    type: () => NestedMeasurementMethodDto,
-  })
-  measurementMethod: NestedMeasurementMethodDto;
 
   [key: string]: unknown;
 }

@@ -33,64 +33,14 @@ erDiagram
     createdAt string "required, date-time"
     updatedAt string "date-time"
     labelCodes array "optional"
-    name string "required"
-    description string "optional"
-    metricIds array FK "required"
-    metrics array FK "Metric[]"
-    methodType string "required"
-    rules array FK "AssessmentRule[]"
-    weights array FK "AssessmentWeight[]"
-    formula string "optional"
-    version string "required"
-  }
-  ASSESSMENTRESULT {
-    id string PK "required"
-    entityType string "required"
-    basedOn string "optional"
-    entityDocumentationUrl string "required, uri"
-    documentationUrl string "uri"
-    createdAt string "required, date-time"
-    updatedAt string "date-time"
-    labelCodes array "optional"
-    assessmentId string FK "required"
-    assessmentVersion string "required"
-    measurementIds array FK "required"
-    measurements array FK "Measurement[]"
+    parameterIds array "optional"
+    parameters array "Entity[]"
     subjectId string "required"
     status string "required"
     value float "optional"
     explanation string "optional"
     assessedById string "optional"
     assessedAt string "required, date-time"
-  }
-  ASSESSMENTRULE {
-    id string PK "required"
-    entityType string "required"
-    basedOn string "optional"
-    entityDocumentationUrl string "required, uri"
-    documentationUrl string "uri"
-    createdAt string "required, date-time"
-    updatedAt string "date-time"
-    labelCodes array "optional"
-    assessmentId string FK "required"
-    metricId string FK "required"
-    operator string "required"
-    value float "required"
-    upperValue float "optional"
-    result string "required"
-  }
-  ASSESSMENTWEIGHT {
-    id string PK "required"
-    entityType string "required"
-    basedOn string "optional"
-    entityDocumentationUrl string "required, uri"
-    documentationUrl string "uri"
-    createdAt string "required, date-time"
-    updatedAt string "date-time"
-    labelCodes array "optional"
-    assessmentId string FK "required"
-    metricId string FK "required"
-    weight float "required"
   }
   CHANGE {
     id string PK "required"
@@ -224,6 +174,8 @@ erDiagram
     createdAt string "required, date-time"
     updatedAt string "date-time"
     labelCodes array "optional"
+    purpose string "optional"
+    ownerId string "required"
     name string "required"
     description string "required"
     intendedOutcome string "required"
@@ -318,7 +270,6 @@ erDiagram
     createdAt string "required, date-time"
     updatedAt string "date-time"
     labelCodes array "optional"
-    metricId string FK "required"
     methodologyVersion string "required"
     subjectId string "required"
     periodStart string "required, date-time"
@@ -333,63 +284,6 @@ erDiagram
     measuredById string "optional"
     measuredAt string "required, date-time"
     status string "required"
-  }
-  MEASUREMENTCALCULATION {
-    id string PK "required"
-    entityType string "required"
-    basedOn string "optional"
-    entityDocumentationUrl string "required, uri"
-    documentationUrl string "uri"
-    createdAt string "required, date-time"
-    updatedAt string "date-time"
-    labelCodes array "optional"
-    way string "required"
-    instructions string "optional"
-    formula string "optional"
-    functionId string FK "optional"
-    intelligenceId string FK "optional"
-    when object FK "When"
-  }
-  MEASUREMENTCOLLECTION {
-    id string PK "required"
-    entityType string "required"
-    basedOn string "optional"
-    entityDocumentationUrl string "required, uri"
-    documentationUrl string "uri"
-    createdAt string "required, date-time"
-    updatedAt string "date-time"
-    labelCodes array "optional"
-    method string "required"
-    when object FK "When"
-  }
-  MEASUREMENTINPUT {
-    id string PK "required"
-    entityType string "required"
-    basedOn string "optional"
-    entityDocumentationUrl string "required, uri"
-    documentationUrl string "uri"
-    createdAt string "required, date-time"
-    updatedAt string "date-time"
-    labelCodes array "optional"
-    measurementMethodId string FK "required"
-    name string "required"
-    description string "optional"
-    sourceId string "optional"
-    collection object FK "required, MeasurementCollection"
-  }
-  MEASUREMENTMETHOD {
-    id string PK "required"
-    entityType string "required"
-    basedOn string "optional"
-    entityDocumentationUrl string "required, uri"
-    documentationUrl string "uri"
-    createdAt string "required, date-time"
-    updatedAt string "date-time"
-    labelCodes array "optional"
-    name string "required"
-    description string "optional"
-    inputs array FK "MeasurementInput[]"
-    calculation object FK "required, MeasurementCalculation"
   }
   MEMBER {
     id string PK "required"
@@ -418,10 +312,9 @@ erDiagram
     labelCodes array "optional"
     name string "required"
     description string "required"
-    measurementType string "required"
-    compositionItemIds array "optional"
-    compositionItems array FK "Metric[]"
-    measurementMethod object FK "required, MeasurementMethod"
+    operations array FK "Operation[]"
+    measurements array FK "Measurement[]"
+    assessments array FK "Assessment[]"
   }
   OBSERVATION {
     id string PK "required"
@@ -625,6 +518,8 @@ erDiagram
     createdAt string "required, date-time"
     updatedAt string "date-time"
     labelCodes array "optional"
+    purpose string "optional"
+    ownerId string "required"
     name string "required"
     description string "required"
     intendedOutcome string "required"
@@ -693,13 +588,6 @@ erDiagram
     updatedAt string "date-time"
     labelCodes array "optional"
   }
-  ASSESSMENT ||--o{ ASSESSMENTRULE : rules_fk_assessmentId
-  ASSESSMENT ||--o{ ASSESSMENTWEIGHT : weights_fk_assessmentId
-  ASSESSMENT ||--o{ METRIC : metrics_fk_metricIds
-  ASSESSMENTRESULT ||--|| ASSESSMENT : assessmentId
-  ASSESSMENTRESULT ||--o{ MEASUREMENT : measurements_fk_measurementIds
-  ASSESSMENTRULE ||--|| METRIC : metricId
-  ASSESSMENTWEIGHT ||--|| METRIC : metricId
   CHANGE ||--o{ CHANGEITEM : changeItems_fk_changeId
   CHANGE |o--o{ COMMENT : comments_fk_changeId
   CHANGE ||--|| DECISION : decision
@@ -713,18 +601,12 @@ erDiagram
   FUNCTION ||--|| WHEN : when
   FUNCTIONEXECUTION ||--|| CHANGE : change
   FUNCTIONEXECUTION ||--|| FUNCTION : functionId
-  MEASUREMENT ||--|| METRIC : metricId
-  MEASUREMENTCALCULATION ||--|| FUNCTION : functionId
-  MEASUREMENTCALCULATION ||--|| INTELLIGENCE : intelligenceId
-  MEASUREMENTCALCULATION ||--|| WHEN : when
-  MEASUREMENTCOLLECTION ||--|| WHEN : when
-  MEASUREMENTINPUT ||--|| MEASUREMENTCOLLECTION : collection
-  MEASUREMENTMETHOD ||--|| MEASUREMENTCALCULATION : calculation
-  MEASUREMENTMETHOD ||--o{ MEASUREMENTINPUT : inputs_fk_measurementMethodId
   MEMBER ||--o{ PERMISSION : permissions_fk_permissionIds_and_memberId
   MEMBER ||--o{ ROLE : roles_fk_roleIds_and_memberId
-  METRIC ||--|| MEASUREMENTMETHOD : measurementMethod
-  METRIC ||--o{ METRIC : compositionItems
+  METRIC ||--o{ ASSESSMENT : assessments
+  METRIC ||--o{ FUNCTION : operations_oneOf_0
+  METRIC ||--o{ MEASUREMENT : measurements
+  METRIC ||--o{ TASK : operations_oneOf_1
   OBSERVATION ||--|| MEMBER : observer
   PERMISSION ||--o{ ACTION : actions_fk_actionIds
   PERMISSION ||--|| SCOPE : scopeId
@@ -751,17 +633,6 @@ erDiagram
 
 ## Relation fields
 
-- `Assessment.rules` → `AssessmentRule` ($ref, many)
-- `AssessmentRule.assessmentId` → `Assessment` (id, one)
-- `Assessment.weights` → `AssessmentWeight` ($ref, many)
-- `AssessmentWeight.assessmentId` → `Assessment` (id, one)
-- `Assessment.metrics` → `Metric` ($ref, many)
-- `Assessment.metricIds` → `Metric` (id, many)
-- `AssessmentResult.assessmentId` → `Assessment` (id, one)
-- `AssessmentResult.measurements` → `Measurement` ($ref, many)
-- `AssessmentResult.measurementIds` → `Measurement` (id, many)
-- `AssessmentRule.metricId` → `Metric` (id, one)
-- `AssessmentWeight.metricId` → `Metric` (id, one)
 - `Change.changeItems` → `ChangeItem` ($ref, many)
 - `ChangeItem.changeId` → `Change` (id, one)
 - `Change.comments` → `Comment` ($ref, many)
@@ -788,23 +659,16 @@ erDiagram
 - `Function.when` → `When` ($ref, one)
 - `FunctionExecution.change` → `Change` ($ref, one)
 - `FunctionExecution.functionId` → `Function` (id, one)
-- `Measurement.metricId` → `Metric` (id, one)
-- `MeasurementCalculation.functionId` → `Function` (id, one)
-- `MeasurementCalculation.intelligenceId` → `Intelligence` (id, one)
-- `MeasurementCalculation.when` → `When` ($ref, one)
-- `MeasurementCollection.when` → `When` ($ref, one)
-- `MeasurementInput.collection` → `MeasurementCollection` ($ref, one)
-- `MeasurementMethod.calculation` → `MeasurementCalculation` ($ref, one)
-- `MeasurementInput.measurementMethodId` → `MeasurementMethod` (id, one)
-- `MeasurementMethod.inputs` → `MeasurementInput` ($ref, many)
 - `Member.permissions` → `Permission` ($ref, many)
 - `Member.permissionIds` → `Permission` (id, many)
 - `Permission.memberId` → `Member` (id, one)
 - `Member.roles` → `Role` ($ref, many)
 - `Member.roleIds` → `Role` (id, many)
 - `Role.memberId` → `Member` (id, one)
-- `Metric.measurementMethod` → `MeasurementMethod` ($ref, one)
-- `Metric.compositionItems` → `Metric` ($ref, many)
+- `Metric.assessments` → `Assessment` ($ref, many)
+- `Metric.operations.oneOf.0` → `Function` ($ref, many)
+- `Metric.measurements` → `Measurement` ($ref, many)
+- `Metric.operations.oneOf.1` → `Task` ($ref, many)
 - `Observation.observer` → `Member` ($ref, one)
 - `Permission.actions` → `Action` ($ref, many)
 - `Permission.actionIds` → `Action` (id, many)

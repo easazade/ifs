@@ -8,28 +8,7 @@ import { CreateAssessmentDto } from './dto/create-assessment.dto.js';
 import { AssessmentResponseDto } from './dto/assessment-response.dto.js';
 import { UpdateAssessmentDto } from './dto/update-assessment.dto.js';
 
-const relations = [
-  {
-    property: 'metrics',
-    table: 'metric',
-    isArray: true,
-    readOnly: true,
-  },
-  {
-    property: 'rules',
-    table: 'assessment_rule',
-    isArray: true,
-    readOnly: true,
-    inverseKey: 'assessmentId',
-  },
-  {
-    property: 'weights',
-    table: 'assessment_weight',
-    isArray: true,
-    readOnly: true,
-    inverseKey: 'assessmentId',
-  },
-] as const;
+const relations = [] as const;
 
 @Injectable()
 export class AssessmentService {

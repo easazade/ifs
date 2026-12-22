@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ifs-standards.org/v0.1/schemas/entities/metric.schema.json",
+  "title": "Metric",
+  "description": "Defines what is measured and assessed.",
+  "type": "object",
+  "additionalProperties": true,
+  "allOf": [{ "$ref": "https://ifs-standards.org/v0.1/schemas/entities/entity.schema.json" }],
+  "properties": {
+    "id": {
+      "type": "string",
+      "x-ifs-id": true,
+      "pattern": "^Metric/[^/\\s]+$",
+      "description": "Globally unique identifier for this metric."
+    },
+    "entityType": {
+      "type": "string",
+      "const": "Metric",
+      "description": "Entity type discriminator. Always \"Metric\" for Metric entities."
+    },
+    "name": { "type": "string", "description": "Name of the metric." },
+    "description": { "type": "string", "description": "Description of the metric." },
+    "operations": {
+      "type": "array",
+      "readOnly": true,
+      "x-ifs-inverse-key": "ownerId",
+      "items": {
+        "$ref": "https://ifs-standards.org/v0.1/schemas/entities/operation.schema.json",
+        "oneOf": [
+          { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/function.schema.json" },
+          { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/task.schema.json" }
+        ]
+      },
+      "description": "Operations whose ownerId identifies this metric."
+    },
+    "measurements": {
+      "type": "array",
+      "readOnly": true,
+      "x-ifs-inverse-key": "subjectId",
+      "items": { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/measurement.schema.json" },
+      "description": "Measurements whose subjectId identifies this metric."
+    },
+    "assessments": {
+      "type": "array",
+      "readOnly": true,
+      "x-ifs-inverse-key": "subjectId",
+      "items": { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/assessment.schema.json" },
+      "description": "Assessments whose subjectId identifies this metric."
+    }
+  },
+  "required": ["name", "description"],
+  "x-ifs-relationships": []
+}

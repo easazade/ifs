@@ -57,7 +57,9 @@ export function toOpenApiSchema(
       case '$ref': {
         const base = entitySchemas[String(child)];
         if (base?.['x-ifs-abstract']) {
-          conditional.push(toOpenApiSchema(base, mode));
+          // Concrete union members already inherit the base. Requiring it again
+          // would reject the ID-only references returned at graph boundaries.
+          if (!schema.oneOf) conditional.push(toOpenApiSchema(base, mode));
           break;
         }
         const target = Object.values(entityContracts).find(

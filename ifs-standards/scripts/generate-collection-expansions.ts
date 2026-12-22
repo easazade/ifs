@@ -3,7 +3,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { format, resolveConfig } from 'prettier';
 import { isAbstractEntity } from './entity-metadata';
-import { entitySchemaPaths, inverseKey, type EntitySchema } from './entity-schema';
+import { concreteDescendants, entitySchemaPaths, inverseKey, type EntitySchema } from './entity-schema';
 
 const anyType = '^[A-Z][A-Za-z0-9]*/[^/\\s]+$';
 
@@ -43,13 +43,22 @@ export async function generateCollectionExpansions(root: string) {
   const schemas = new Map(files.map(({ schema }) => [schema.$id, schema]));
   const outputs = [];
   for (const { path, original, schema } of files) {
-    const fields = schema.properties;
+    const fields = schema.properties ?? {};
+    let generated = false;
     const pending = new Set(Object.keys(fields).filter((name) => fields[name].items?.['x-ifs-id']));
     for (const name of Object.keys(fields)) {
       const field = fields[name];
       const idName = field['x-ifs-expands'];
+      if (inverseKey(schema, name, schemas)) {
+        const child = schemas.get(field.items.$ref);
+        if (isAbstractEntity(child)) {
+          // Keep the abstract reference as the source, but allow only concrete descendants.
+          field.items.oneOf = concreteDescendants(child, schemas).map(({ $id }) => ({ $ref: $id }));
+          generated = true;
+        }
+        continue;
+      }
       if (!idName) {
-        if (inverseKey(schema, name, schemas)) continue;
         if (field.items?.$ref || field.items?.oneOf?.some((item: EntitySchema) => item.$ref)) {
           throw new Error(`Missing x-ifs-expands for ${name} in ${path}`);
         }
@@ -70,9 +79,10 @@ export async function generateCollectionExpansions(root: string) {
         throw new Error(`Invalid collection pair ${idName}/${name} in ${path}`);
       }
       field.items = expansionItems(ids.items.pattern, targets);
+      generated = true;
     }
     if (pending.size) throw new Error(`Missing expansions for ${[...pending].join(', ')} in ${path}`);
-    if (Object.keys(fields).some((name) => fields[name]['x-ifs-expands'])) {
+    if (generated) {
       const output = await format(JSON.stringify(schema), { ...(await resolveConfig(path)), filepath: path });
       if (original !== output) outputs.push({ path, output });
     }

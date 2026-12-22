@@ -1,5 +1,8 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { MeasurementMethodResponseDto } from '../../measurement-method/dto/measurement-method-response.dto.js';
+import { AssessmentResponseDto } from '../../assessment/dto/assessment-response.dto.js';
+import { FunctionResponseDto } from '../../function/dto/function-response.dto.js';
+import { MeasurementResponseDto } from '../../measurement/dto/measurement-response.dto.js';
+import { TaskResponseDto } from '../../task/dto/task-response.dto.js';
 
 export class MetricResponseDto {
   @ApiProperty({
@@ -69,34 +72,34 @@ export class MetricResponseDto {
   @ApiProperty({ description: 'Description of the metric.' })
   description: string;
 
-  @ApiProperty({
-    description: 'Type of measurement defined by this metric.',
-    enum: ['count', 'ratio', 'rate', 'duration', 'score', 'composite'],
-  })
-  measurementType:
-    'count' | 'ratio' | 'rate' | 'duration' | 'score' | 'composite';
-
   @ApiPropertyOptional({
-    description:
-      'IDs of component metrics. Required for composite measurements.',
-    minItems: 1,
-    uniqueItems: true,
-    type: [String],
-  })
-  compositionItemIds?: Array<string>;
-
-  @ApiPropertyOptional({
-    description: 'Expanded entities referenced by compositionItemIds.',
+    description: 'Operations whose ownerId identifies this metric.',
     readOnly: true,
-    type: () => [MetricResponseDto],
+    type: 'array',
+    items: {
+      oneOf: [
+        { $ref: '#/components/schemas/FunctionResponseDto' },
+        { $ref: '#/components/schemas/TaskResponseDto' },
+      ],
+    },
   })
-  compositionItems?: Array<MetricResponseDto | { id: string }>;
+  operations?: Array<
+    FunctionResponseDto | { id: string } | TaskResponseDto | { id: string }
+  >;
 
-  @ApiProperty({
-    description: 'Method used to measure this metric.',
-    type: () => MeasurementMethodResponseDto,
+  @ApiPropertyOptional({
+    description: 'Measurements whose subjectId identifies this metric.',
+    readOnly: true,
+    type: () => [MeasurementResponseDto],
   })
-  measurementMethod: MeasurementMethodResponseDto | { id: string };
+  measurements?: Array<MeasurementResponseDto | { id: string }>;
+
+  @ApiPropertyOptional({
+    description: 'Assessments whose subjectId identifies this metric.',
+    readOnly: true,
+    type: () => [AssessmentResponseDto],
+  })
+  assessments?: Array<AssessmentResponseDto | { id: string }>;
 
   [key: string]: unknown;
 }

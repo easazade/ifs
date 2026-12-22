@@ -30,10 +30,10 @@ describe('nested entity writes (real database)', () => {
       readOnly: false,
     },
   ];
-  const metricRelations = entityRelations.metric.map((relation) => ({
-    ...relation,
-    readOnly: false,
-  }));
+  const metricRelations = [
+    { property: 'tasks', table: 'task', isArray: true, readOnly: false },
+    { property: 'components', table: 'metric', isArray: true, readOnly: false },
+  ];
   beforeAll(async () => {
     server = await startSurrealServer();
     vi.stubEnv('SURREALDB_URL', server.endpoint);
@@ -48,8 +48,10 @@ describe('nested entity writes (real database)', () => {
       'occurrence',
       'recurrence',
       'metric',
-      'measurement_method',
-      'measurement_input',
+      'measurement',
+      'assessment',
+      'task',
+      'function',
     ]);
   }, 20_000);
   afterAll(async () => {
@@ -164,31 +166,21 @@ describe('nested entity writes (real database)', () => {
       'metric',
       {
         id: 'Metric/root',
-        measurementMethod: { name: 'Root method' },
-        compositionItems: [
+        tasks: [
+          { id: 'Task/a', when: { id: 'When/shared' } },
           {
-            id: 'Metric/component-a',
-            measurementMethod: { id: 'MeasurementMethod/shared' },
-          },
-          {
-            id: 'Metric/component-b',
-            measurementMethod: {
-              id: 'MeasurementMethod/shared',
-              name: 'Shared method',
-            },
+            id: 'Task/b',
+            when: { id: 'When/shared', name: 'Shared schedule' },
           },
         ],
       },
       metricRelations,
     );
-    expect(result.measurementMethod.id).toMatch(/^MeasurementMethod\//);
-    expect(result.compositionItems[0].measurementMethod).toMatchObject({
-      id: 'MeasurementMethod/shared',
-      name: 'Shared method',
+    expect(result.tasks[0].when).toMatchObject({
+      id: 'When/shared',
+      name: 'Shared schedule',
     });
-    expect(result.compositionItems[1].measurementMethod).toEqual(
-      result.compositionItems[0].measurementMethod,
-    );
+    expect(result.tasks[1].when).toEqual(result.tasks[0].when);
     expect(
       await service.findOne('metric', 'Metric/root', metricRelations),
     ).toEqual(result);
@@ -295,16 +287,42 @@ describe('nested entity writes (real database)', () => {
     ).toBeNull();
   });
 
+  it('combines concrete operation tables and uses subjectId for metric results', async () => {
+    const id = 'Metric/mixed';
+    await service.create('metric', { id });
+    await service.create('task', { id: 'Task/mixed', ownerId: id });
+    await service.create('function', { id: 'Function/mixed', ownerId: id });
+    await service.create('task', { id: 'Task/other', ownerId: 'Metric/other' });
+    await service.create('measurement', {
+      id: 'Measurement/mixed',
+      subjectId: id,
+    });
+    await service.create('assessment', {
+      id: 'Assessment/mixed',
+      subjectId: id,
+    });
+    const result = await service.findOne<any>(
+      'metric',
+      id,
+      entityRelations.metric,
+    );
+    expect(
+      result.operations.map((item: { id: string }) => item.id).sort(),
+    ).toEqual(['Function/mixed', 'Task/mixed']);
+    expect(result.measurements).toMatchObject([{ id: 'Measurement/mixed' }]);
+    expect(result.assessments).toMatchObject([{ id: 'Assessment/mixed' }]);
+  });
+
   it('supports ID-only cycles without producing cyclic JSON responses', async () => {
     const result = await service.create<any>(
       'metric',
       {
         id: 'Metric/cycle',
-        compositionItems: [{ id: 'Metric/cycle' }],
+        components: [{ id: 'Metric/cycle' }],
       },
       metricRelations,
     );
-    expect(result.compositionItems).toEqual([{ id: 'Metric/cycle' }]);
+    expect(result.components).toEqual([{ id: 'Metric/cycle' }]);
     expect(() => JSON.stringify(result)).not.toThrow();
   });
 });

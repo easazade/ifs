@@ -17,30 +17,6 @@ import {
   type CreateAssessmentDto,
   type UpdateAssessmentDto,
   type AssessmentResponseDto,
-  createAssessmentResult,
-  deleteAssessmentResult,
-  getAssessmentResult,
-  listAssessmentResults,
-  updateAssessmentResult,
-  type CreateAssessmentResultDto,
-  type UpdateAssessmentResultDto,
-  type AssessmentResultResponseDto,
-  createAssessmentRule,
-  deleteAssessmentRule,
-  getAssessmentRule,
-  listAssessmentRules,
-  updateAssessmentRule,
-  type CreateAssessmentRuleDto,
-  type UpdateAssessmentRuleDto,
-  type AssessmentRuleResponseDto,
-  createAssessmentWeight,
-  deleteAssessmentWeight,
-  getAssessmentWeight,
-  listAssessmentWeights,
-  updateAssessmentWeight,
-  type CreateAssessmentWeightDto,
-  type UpdateAssessmentWeightDto,
-  type AssessmentWeightResponseDto,
   createChange,
   deleteChange,
   getChange,
@@ -153,38 +129,6 @@ import {
   type CreateMeasurementDto,
   type UpdateMeasurementDto,
   type MeasurementResponseDto,
-  createMeasurementCalculation,
-  deleteMeasurementCalculation,
-  getMeasurementCalculation,
-  listMeasurementCalculations,
-  updateMeasurementCalculation,
-  type CreateMeasurementCalculationDto,
-  type UpdateMeasurementCalculationDto,
-  type MeasurementCalculationResponseDto,
-  createMeasurementCollection,
-  deleteMeasurementCollection,
-  getMeasurementCollection,
-  listMeasurementCollections,
-  updateMeasurementCollection,
-  type CreateMeasurementCollectionDto,
-  type UpdateMeasurementCollectionDto,
-  type MeasurementCollectionResponseDto,
-  createMeasurementInput,
-  deleteMeasurementInput,
-  getMeasurementInput,
-  listMeasurementInputs,
-  updateMeasurementInput,
-  type CreateMeasurementInputDto,
-  type UpdateMeasurementInputDto,
-  type MeasurementInputResponseDto,
-  createMeasurementMethod,
-  deleteMeasurementMethod,
-  getMeasurementMethod,
-  listMeasurementMethods,
-  updateMeasurementMethod,
-  type CreateMeasurementMethodDto,
-  type UpdateMeasurementMethodDto,
-  type MeasurementMethodResponseDto,
   createMember,
   deleteMember,
   getMember,
@@ -407,78 +351,6 @@ export class Api {
 
   async deleteAssessment(id: string): Promise<void> {
     await deleteAssessment(id);
-  }
-
-  async createAssessmentResult(input: CreateAssessmentResultDto): Promise<AssessmentResultResponseDto | void> {
-    const response = await createAssessmentResult(input);
-    return response.data;
-  }
-
-  async listAssessmentResults(): Promise<AssessmentResultResponseDto[]> {
-    const response = await listAssessmentResults();
-    return response.data;
-  }
-
-  async getAssessmentResult(id: string): Promise<AssessmentResultResponseDto | void> {
-    const response = await getAssessmentResult(id);
-    return response.data;
-  }
-
-  async updateAssessmentResult(id: string, input: UpdateAssessmentResultDto): Promise<AssessmentResultResponseDto | void> {
-    const response = await updateAssessmentResult(id, input);
-    return response.data;
-  }
-
-  async deleteAssessmentResult(id: string): Promise<void> {
-    await deleteAssessmentResult(id);
-  }
-
-  async createAssessmentRule(input: CreateAssessmentRuleDto): Promise<AssessmentRuleResponseDto | void> {
-    const response = await createAssessmentRule(input);
-    return response.data;
-  }
-
-  async listAssessmentRules(): Promise<AssessmentRuleResponseDto[]> {
-    const response = await listAssessmentRules();
-    return response.data;
-  }
-
-  async getAssessmentRule(id: string): Promise<AssessmentRuleResponseDto | void> {
-    const response = await getAssessmentRule(id);
-    return response.data;
-  }
-
-  async updateAssessmentRule(id: string, input: UpdateAssessmentRuleDto): Promise<AssessmentRuleResponseDto | void> {
-    const response = await updateAssessmentRule(id, input);
-    return response.data;
-  }
-
-  async deleteAssessmentRule(id: string): Promise<void> {
-    await deleteAssessmentRule(id);
-  }
-
-  async createAssessmentWeight(input: CreateAssessmentWeightDto): Promise<AssessmentWeightResponseDto | void> {
-    const response = await createAssessmentWeight(input);
-    return response.data;
-  }
-
-  async listAssessmentWeights(): Promise<AssessmentWeightResponseDto[]> {
-    const response = await listAssessmentWeights();
-    return response.data;
-  }
-
-  async getAssessmentWeight(id: string): Promise<AssessmentWeightResponseDto | void> {
-    const response = await getAssessmentWeight(id);
-    return response.data;
-  }
-
-  async updateAssessmentWeight(id: string, input: UpdateAssessmentWeightDto): Promise<AssessmentWeightResponseDto | void> {
-    const response = await updateAssessmentWeight(id, input);
-    return response.data;
-  }
-
-  async deleteAssessmentWeight(id: string): Promise<void> {
-    await deleteAssessmentWeight(id);
   }
 
   async createChange(input: CreateChangeDto): Promise<ChangeResponseDto | void> {
@@ -815,102 +687,6 @@ export class Api {
 
   async deleteMeasurement(id: string): Promise<void> {
     await deleteMeasurement(id);
-  }
-
-  async createMeasurementCalculation(input: CreateMeasurementCalculationDto): Promise<MeasurementCalculationResponseDto | void> {
-    const response = await createMeasurementCalculation(input);
-    return response.data;
-  }
-
-  async listMeasurementCalculations(): Promise<MeasurementCalculationResponseDto[]> {
-    const response = await listMeasurementCalculations();
-    return response.data;
-  }
-
-  async getMeasurementCalculation(id: string): Promise<MeasurementCalculationResponseDto | void> {
-    const response = await getMeasurementCalculation(id);
-    return response.data;
-  }
-
-  async updateMeasurementCalculation(id: string, input: UpdateMeasurementCalculationDto): Promise<MeasurementCalculationResponseDto | void> {
-    const response = await updateMeasurementCalculation(id, input);
-    return response.data;
-  }
-
-  async deleteMeasurementCalculation(id: string): Promise<void> {
-    await deleteMeasurementCalculation(id);
-  }
-
-  async createMeasurementCollection(input: CreateMeasurementCollectionDto): Promise<MeasurementCollectionResponseDto | void> {
-    const response = await createMeasurementCollection(input);
-    return response.data;
-  }
-
-  async listMeasurementCollections(): Promise<MeasurementCollectionResponseDto[]> {
-    const response = await listMeasurementCollections();
-    return response.data;
-  }
-
-  async getMeasurementCollection(id: string): Promise<MeasurementCollectionResponseDto | void> {
-    const response = await getMeasurementCollection(id);
-    return response.data;
-  }
-
-  async updateMeasurementCollection(id: string, input: UpdateMeasurementCollectionDto): Promise<MeasurementCollectionResponseDto | void> {
-    const response = await updateMeasurementCollection(id, input);
-    return response.data;
-  }
-
-  async deleteMeasurementCollection(id: string): Promise<void> {
-    await deleteMeasurementCollection(id);
-  }
-
-  async createMeasurementInput(input: CreateMeasurementInputDto): Promise<MeasurementInputResponseDto | void> {
-    const response = await createMeasurementInput(input);
-    return response.data;
-  }
-
-  async listMeasurementInputs(): Promise<MeasurementInputResponseDto[]> {
-    const response = await listMeasurementInputs();
-    return response.data;
-  }
-
-  async getMeasurementInput(id: string): Promise<MeasurementInputResponseDto | void> {
-    const response = await getMeasurementInput(id);
-    return response.data;
-  }
-
-  async updateMeasurementInput(id: string, input: UpdateMeasurementInputDto): Promise<MeasurementInputResponseDto | void> {
-    const response = await updateMeasurementInput(id, input);
-    return response.data;
-  }
-
-  async deleteMeasurementInput(id: string): Promise<void> {
-    await deleteMeasurementInput(id);
-  }
-
-  async createMeasurementMethod(input: CreateMeasurementMethodDto): Promise<MeasurementMethodResponseDto | void> {
-    const response = await createMeasurementMethod(input);
-    return response.data;
-  }
-
-  async listMeasurementMethods(): Promise<MeasurementMethodResponseDto[]> {
-    const response = await listMeasurementMethods();
-    return response.data;
-  }
-
-  async getMeasurementMethod(id: string): Promise<MeasurementMethodResponseDto | void> {
-    const response = await getMeasurementMethod(id);
-    return response.data;
-  }
-
-  async updateMeasurementMethod(id: string, input: UpdateMeasurementMethodDto): Promise<MeasurementMethodResponseDto | void> {
-    const response = await updateMeasurementMethod(id, input);
-    return response.data;
-  }
-
-  async deleteMeasurementMethod(id: string): Promise<void> {
-    await deleteMeasurementMethod(id);
   }
 
   async createMember(input: CreateMemberDto): Promise<MemberResponseDto | void> {

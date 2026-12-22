@@ -5,7 +5,10 @@
   "description": "Defines reusable physical, intellectual, or computational work performed by people or other intelligences outside the IFS execution engine.",
   "type": "object",
   "additionalProperties": true,
-  "allOf": [{ "$ref": "https://ifs-standards.org/v0.1/schemas/entities/entity.schema.json" }],
+  "allOf": [
+    { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/entity.schema.json" },
+    { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/operation.schema.json" }
+  ],
   "properties": {
     "id": {
       "type": "string",
@@ -38,5 +41,5 @@
     "version": { "type": "string", "minLength": 1, "description": "Version of this task definition." }
   },
   "required": ["name", "description", "intendedOutcome"],
-  "x-ifs-relationships": []
+  "x-ifs-relationships": [{ "relationshipTypeId": "RelationshipType/ifs.performs", "endpoint": "target" }]
 }

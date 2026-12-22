@@ -18,10 +18,11 @@ function document() {
           'WhenResponseDto',
           'NestedOccurrenceDto',
           'MetricResponseDto',
-          'MeasurementMethodResponseDto',
-          'MeasurementInputResponseDto',
-          'MeasurementCalculationResponseDto',
-          'MeasurementCollectionResponseDto',
+          'FunctionResponseDto',
+          'TaskResponseDto',
+          'WhereResponseDto',
+          'MeasurementResponseDto',
+          'AssessmentResponseDto',
           'OccurrenceResponseDto',
         ].map((name) => [name, {}]),
       ),
@@ -117,16 +118,13 @@ describe('canonical OpenAPI conversion', () => {
       ...baseEntity('Metric', 'cycle'),
       name: 'Composite',
       description: 'Test',
-      measurementType: 'composite',
-      measurementMethod: { id: 'MeasurementMethod/method' },
-      compositionItemIds: ['Metric/cycle'],
-      compositionItems: [{ id: 'Metric/cycle' }],
+      operations: [{ id: 'Function/cycle' }, { id: 'Task/cycle' }],
     };
     expect(validate(metric)).toBe(true);
     expect(
       validate({
         ...metric,
-        compositionItems: [{ id: 'Metric/cycle', name: 'Incomplete' }],
+        operations: [{ id: 'Task/cycle', name: 'Incomplete' }],
       }),
     ).toBe(false);
   });

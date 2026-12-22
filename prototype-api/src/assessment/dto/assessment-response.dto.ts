@@ -1,7 +1,4 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { AssessmentRuleResponseDto } from '../../assessment-rule/dto/assessment-rule-response.dto.js';
-import { AssessmentWeightResponseDto } from '../../assessment-weight/dto/assessment-weight-response.dto.js';
-import { MetricResponseDto } from '../../metric/dto/metric-response.dto.js';
 
 export class AssessmentResponseDto {
   @ApiProperty({
@@ -65,57 +62,108 @@ export class AssessmentResponseDto {
   })
   labelCodes?: Array<string>;
 
-  @ApiProperty({ description: 'Name of the assessment.' })
-  name: string;
-
-  @ApiPropertyOptional({ description: 'Purpose and scope of the assessment.' })
-  description?: string;
-
-  @ApiProperty({
-    description: 'IDs of the metrics required for evaluation.',
-    minItems: 1,
+  @ApiPropertyOptional({
+    description: 'IDs of parameters',
     uniqueItems: true,
     type: [String],
   })
-  metricIds: Array<string>;
+  parameterIds?: Array<string>;
 
   @ApiPropertyOptional({
-    description: 'Expanded entities referenced by metricIds.',
+    description: 'Expanded entities referenced by parameterIds.',
     readOnly: true,
-    type: () => [MetricResponseDto],
+    type: 'array',
+    items: {
+      type: 'object',
+      description:
+        'Abstract base schema for IFS entities. Concrete schemas define their own entityType and ID prefix.',
+      required: ['id', 'entityType', 'entityDocumentationUrl', 'createdAt'],
+      additionalProperties: true,
+      properties: {
+        id: {
+          type: 'string',
+          description:
+            'Globally unique entity identifier in EntityType/ID form.',
+          pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
+        },
+        entityType: {
+          type: 'string',
+          description:
+            'Entity type discriminator, fixed by the concrete entity schema.',
+        },
+        basedOn: {
+          type: 'string',
+          description: 'Id of the object this object is derived from.',
+          pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
+        },
+        entityDocumentationUrl: {
+          type: 'string',
+          description: 'URL for documentation about this entity type.',
+          format: 'uri',
+        },
+        documentationUrl: {
+          type: 'string',
+          description: 'URL for documentation about this object instance',
+          format: 'uri',
+        },
+        createdAt: {
+          type: 'string',
+          description: 'Timestamp when this entity record was created.',
+          format: 'date-time',
+        },
+        updatedAt: {
+          type: 'string',
+          description: 'Timestamp when this entity record was last updated.',
+          format: 'date-time',
+        },
+        labelCodes: {
+          type: 'array',
+          description: 'Label codes associated with this entity.',
+          items: { type: 'string' },
+        },
+      },
+    },
   })
-  metrics?: Array<MetricResponseDto | { id: string }>;
+  parameters?: Array<{
+    id: string;
+    entityType: string;
+    basedOn?: string;
+    entityDocumentationUrl: string;
+    documentationUrl?: string;
+    createdAt: string;
+    updatedAt?: string;
+    labelCodes?: Array<string>;
+    [key: string]: unknown;
+  }>;
 
   @ApiProperty({
-    description: 'How the measurement values are evaluated.',
-    enum: ['threshold', 'range', 'weighted', 'formula'],
+    description: 'ID of the entity assessed.',
+    pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
   })
-  methodType: 'threshold' | 'range' | 'weighted' | 'formula';
+  subjectId: string;
+
+  @ApiProperty({ description: 'Outcome assigned by the assessment.' })
+  status: string;
 
   @ApiPropertyOptional({
-    description:
-      'AssessmentRule records whose assessmentId matches this Assessment ID.',
-    readOnly: true,
-    type: () => [AssessmentRuleResponseDto],
+    description: 'Numeric score produced by the assessment, if applicable.',
   })
-  rules?: Array<AssessmentRuleResponseDto | { id: string }>;
+  value?: number;
+
+  @ApiPropertyOptional({ description: 'Reason for the assessment outcome.' })
+  explanation?: string;
 
   @ApiPropertyOptional({
-    description:
-      'AssessmentWeight records whose assessmentId matches this Assessment ID.',
-    readOnly: true,
-    type: () => [AssessmentWeightResponseDto],
+    description: 'ID of the entity that performed the assessment.',
+    pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
   })
-  weights?: Array<AssessmentWeightResponseDto | { id: string }>;
+  assessedById?: string;
 
-  @ApiPropertyOptional({
-    description: 'Expression required for formula assessments.',
-    minLength: 1,
+  @ApiProperty({
+    description: 'When the assessment was performed.',
+    format: 'date-time',
   })
-  formula?: string;
-
-  @ApiProperty({ description: 'Version of this assessment definition.' })
-  version: string;
+  assessedAt: string;
 
   [key: string]: unknown;
 }

@@ -61,7 +61,13 @@ function readSchema(path) {
 
 // An open expansion describes shared fields, not a dependency on an abstract DTO.
 function resolveExpansion(property) {
-  if (!property['x-ifs-expands'] || !property.items?.$ref) return property;
+  if (!property.items?.$ref) return property;
+  // Abstract inverses already enumerate the concrete response DTOs in oneOf.
+  if (property.readOnly && property.items.oneOf) {
+    const { $ref: _base, ...items } = property.items;
+    return { ...property, items };
+  }
+  if (!property['x-ifs-expands']) return property;
   const target = readEntitySchema(
     schemaFor(basename(property.items.$ref, '.schema.json')),
     entitiesRoot,
@@ -92,7 +98,7 @@ function propertyType(property, write = false) {
     );
     return `{ ${fields.join('; ')}; [key: string]: unknown }`;
   }
-  if (property['x-ifs-expands'] && property.items?.oneOf) {
+  if (property.readOnly && property.items?.oneOf) {
     return `Array<${property.items.oneOf.map((branch) => propertyType(branch, write)).join(' | ')}>`;
   }
   const related = relation(property);
@@ -215,7 +221,7 @@ function decorator(property, required, write = false) {
 
 function relationFields(properties) {
   return properties.flatMap((property) =>
-    property['x-ifs-expands'] && property.items?.oneOf
+    property.readOnly && property.items?.oneOf
       ? property.items.oneOf
       : [property],
   );

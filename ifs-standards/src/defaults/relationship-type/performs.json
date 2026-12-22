@@ -1,0 +1,14 @@
+{
+  "id": "RelationshipType/ifs.performs",
+  "entityType": "RelationshipType",
+  "entityDocumentationUrl": "https://ifs-standards.org/v0.1/schemas/entities/RelationshipType",
+  "documentationUrl": "https://ifs-standards.org/v0.1/defaults/entitiesRelationshipType/performs",
+  "createdAt": "2026-12-22T13:34:26Z",
+  "updatedAt": "2026-12-22T13:34:26Z",
+  "type": "performs",
+  "description": "A member, intelligence, group, or organization performs a task or runs a function. This relationship identifies the performer, not an individual execution or a grant of authority.",
+  "sourceTypes": ["Member", "Intelligence", "Group", "Organization"],
+  "targetTypes": ["Task", "Function"],
+  "symmetric": false,
+  "inverseType": "performed by"
+}

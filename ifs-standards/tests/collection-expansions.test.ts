@@ -16,9 +16,8 @@ describe('entity collection contracts', () => {
     ['Change', 'changeItems', 'ChangeItem', 'changeId', true],
     ['Change', 'comments', 'Comment', 'changeId', false],
     ['Change', 'reviewComments', 'ReviewComment', 'changeId', true],
-    ['Assessment', 'rules', 'AssessmentRule', 'assessmentId', true],
-    ['Assessment', 'weights', 'AssessmentWeight', 'assessmentId', true],
-    ['MeasurementMethod', 'inputs', 'MeasurementInput', 'measurementMethodId', true],
+    ['Metric', 'measurements', 'Measurement', 'subjectId', true],
+    ['Metric', 'assessments', 'Assessment', 'subjectId', true],
   ] as const)('%s.%s derives from %s.%s', (type, name, target, key, required) => {
     const parent = concrete.find((schema) => schema.title === type)!;
     const child = concrete.find((schema) => schema.title === target)!;
@@ -29,6 +28,37 @@ describe('entity collection contracts', () => {
     const missing = new Map(schemas);
     missing.delete(child.$id!);
     expect(() => inverseKey(parent, name, missing)).toThrow('Invalid inverse');
+  });
+
+  it('restricts metric operations to concrete descendants with inherited owner IDs', () => {
+    const metric = concrete.find((schema) => schema.title === 'Metric')!;
+    const operation = [...schemas.values()].find((schema) => schema.title === 'Operation')!;
+    expect(inverseKey(metric, 'operations', schemas)).toBe('ownerId');
+    const refs = ['Function', 'Task'].map((type) => {
+      const child = concrete.find((schema) => schema.title === type)!;
+      const effective = resolveEntitySchema(child, schemas);
+      expect(effective.required).toContain('ownerId');
+      expect(effective.properties?.purpose).toEqual(expect.objectContaining({ type: 'string' }));
+      return { $ref: child.$id };
+    });
+    expect(metric.properties?.operations).toMatchObject({
+      readOnly: true,
+      items: { $ref: operation.$id, oneOf: refs },
+    });
+  });
+
+  it('rejects missing, non-ID and conflicting inverse keys', () => {
+    const metric = concrete.find((schema) => schema.title === 'Metric')!;
+    for (const patch of [
+      { 'x-ifs-inverse-key': 'metricId' },
+      { 'x-ifs-inverse-key': 'status' },
+      { 'x-ifs-expands': 'subjectIds' },
+      { readOnly: false },
+    ]) {
+      const changed = structuredClone(metric);
+      Object.assign(changed.properties!.measurements!, patch);
+      expect(() => inverseKey(changed, 'measurements', schemas)).toThrow('Invalid inverse');
+    }
   });
 
   for (const schema of concrete) {

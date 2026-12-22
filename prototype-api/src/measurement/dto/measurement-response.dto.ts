@@ -62,12 +62,6 @@ export class MeasurementResponseDto {
   })
   labelCodes?: Array<string>;
 
-  @ApiProperty({
-    description: 'ID of the metric measured.',
-    pattern: '^Metric/[^/\\s]+$',
-  })
-  metricId: string;
-
   @ApiProperty({ description: 'Version of the measurement procedure used.' })
   methodologyVersion: string;
 
@@ -89,7 +83,7 @@ export class MeasurementResponseDto {
   })
   periodEnd: string;
 
-  @ApiProperty({ description: 'Observed or calculated value of the metric.' })
+  @ApiProperty({ description: 'Observed or calculated value.' })
   value: number;
 
   @ApiPropertyOptional({ description: 'Confidence in the measured value.' })
