@@ -1,0 +1,13 @@
+{
+  "id": "Action/ifs.entity-created",
+  "entityType": "Action",
+  "entityDocumentationUrl": "https://ifs-standards.org/v0.1/schemas/entities/Action",
+  "documentationUrl": "https://ifs-standards.org/v0.1/defaults/entitiesAction/entity-created",
+  "createdAt": "2026-12-26T10:35:55Z",
+  "updatedAt": "2026-12-26T10:35:55Z",
+  "name": "EntityCreated",
+  "uniqueName": "EntityCreated",
+  "requiresPermission": true,
+  "description": "The server creates a new entity by inserting a record with a unique ID into the database.",
+  "state": "active"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "Action/ifs.entity-deleted",
+  "entityType": "Action",
+  "entityDocumentationUrl": "https://ifs-standards.org/v0.1/schemas/entities/Action",
+  "documentationUrl": "https://ifs-standards.org/v0.1/defaults/entitiesAction/entity-deleted",
+  "createdAt": "2026-12-26T10:35:55Z",
+  "updatedAt": "2026-12-26T10:35:55Z",
+  "name": "EntityDeleted",
+  "uniqueName": "EntityDeleted",
+  "requiresPermission": true,
+  "description": "The server locates an existing entity by its ID and removes its record from the database.",
+  "state": "active"
+}

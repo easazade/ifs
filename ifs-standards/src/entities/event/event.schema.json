@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ifs-standards.org/v0.1/schemas/entities/event.schema.json",
+  "title": "Event",
+  "description": "Records a specific occurrence inside or outside IFS that may trigger evaluations, initiate operations, or change which requirements apply.",
+  "type": "object",
+  "additionalProperties": true,
+  "allOf": [{ "$ref": "https://ifs-standards.org/v0.1/schemas/entities/entity.schema.json" }],
+  "properties": {
+    "id": {
+      "type": "string",
+      "x-ifs-id": true,
+      "pattern": "^Event/[^/\\s]+$",
+      "description": "Globally unique identifier for this event."
+    },
+    "entityType": {
+      "type": "string",
+      "const": "Event",
+      "description": "Entity type discriminator. Always \"Event\" for Event entities."
+    },
+    "eventType": { "type": "string", "description": "Name of the kind of occurrence recorded." },
+    "report": { "type": "string", "description": "Account of what happened." },
+    "happenedAt": { "type": "string", "format": "date-time", "description": "When the event occurred." },
+    "reportedAt": { "type": "string", "format": "date-time", "description": "When the event was reported." },
+    "reporterId": {
+      "type": "string",
+      "x-ifs-id": true,
+      "pattern": "^Member/[^/\\s]+$",
+      "description": "ID of the member who reported the event."
+    },
+    "subjectIds": {
+      "type": "array",
+      "items": { "type": "string", "x-ifs-id": true, "pattern": "^[A-Z][A-Za-z0-9]*/[^/\\s]+$" },
+      "uniqueItems": true,
+      "description": "IDs of the entities the event is about."
+    },
+    "subjects": {
+      "type": "array",
+      "readOnly": true,
+      "x-ifs-expands": "subjectIds",
+      "description": "Expanded entities referenced by subjectIds.",
+      "items": { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/entity.schema.json" }
+    }
+  },
+  "required": ["eventType", "happenedAt", "reportedAt"],
+  "x-ifs-relationships": []
+}

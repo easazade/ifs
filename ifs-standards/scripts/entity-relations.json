@@ -20,6 +20,7 @@
     { "property": "votes", "type": "Vote" }
   ],
   "Delegation": [{ "property": "permission", "type": "Permission" }],
+  "Event": [],
   "Forum": [],
   "Function": [{ "property": "when", "type": "When" }],
   "FunctionExecution": [{ "property": "change", "type": "Change" }],

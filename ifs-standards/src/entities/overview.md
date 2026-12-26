@@ -153,6 +153,23 @@ erDiagram
     revokedAt string "date-time"
     expiresAt string "date-time"
   }
+  EVENT {
+    id string PK "required"
+    entityType string "required"
+    basedOn string "optional"
+    entityDocumentationUrl string "required, uri"
+    documentationUrl string "uri"
+    createdAt string "required, date-time"
+    updatedAt string "date-time"
+    labelCodes array "optional"
+    eventType string "required"
+    report string "optional"
+    happenedAt string "required, date-time"
+    reportedAt string "required, date-time"
+    reporterId string "optional"
+    subjectIds array "optional"
+    subjects array "Entity[]"
+  }
   FORUM {
     id string PK "required"
     entityType string "required"

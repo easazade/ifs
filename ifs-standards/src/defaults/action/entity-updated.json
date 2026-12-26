@@ -1,0 +1,13 @@
+{
+  "id": "Action/ifs.entity-updated",
+  "entityType": "Action",
+  "entityDocumentationUrl": "https://ifs-standards.org/v0.1/schemas/entities/Action",
+  "documentationUrl": "https://ifs-standards.org/v0.1/defaults/entitiesAction/entity-updated",
+  "createdAt": "2026-12-26T10:35:55Z",
+  "updatedAt": "2026-12-26T10:35:55Z",
+  "name": "EntityUpdated",
+  "uniqueName": "EntityUpdated",
+  "requiresPermission": true,
+  "description": "The server changes one or more fields of an existing entity in the database without changing its ID.",
+  "state": "active"
+}
