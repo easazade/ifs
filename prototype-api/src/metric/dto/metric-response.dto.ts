@@ -73,7 +73,7 @@ export class MetricResponseDto {
   description: string;
 
   @ApiPropertyOptional({
-    description: 'Operations whose ownerId identifies this metric.',
+    description: 'Operations whose targetId identifies this metric.',
     readOnly: true,
     type: 'array',
     items: {

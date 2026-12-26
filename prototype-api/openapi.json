@@ -8353,6 +8353,7 @@
     "schemas": {
       "CreateActionDto": {
         "title": "Action",
+        "description": "Defines an activity that can be performed and whether it requires permission.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -8468,6 +8469,7 @@
       },
       "ActionResponseDto": {
         "title": "Action",
+        "description": "Defines an activity that can be performed and whether it requires permission.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -8695,6 +8697,7 @@
       },
       "UpdateActionDto": {
         "title": "Action",
+        "description": "Defines an activity that can be performed and whether it requires permission.. Partial write; the complete resulting entity is validated before commit.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -8794,8 +8797,7 @@
             ],
             "description": "Lifecycle state of the action."
           }
-        },
-        "description": "Action. Partial write; the complete resulting entity is validated before commit."
+        }
       },
       "CreateAssessmentDto": {
         "title": "Assessment",
@@ -9177,6 +9179,7 @@
       },
       "NestedDecisionDto": {
         "title": "Decision",
+        "description": "Records how a subject is decided, including applicable rules, eligible and affected members, votes, and the outcome.. Partial write; the complete resulting entity is validated before commit.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -9334,11 +9337,11 @@
             "format": "date-time",
             "description": "Timestamp when this decision record was decided."
           }
-        },
-        "description": "Decision. Partial write; the complete resulting entity is validated before commit."
+        }
       },
       "NestedMemberDto": {
         "title": "Member",
+        "description": "A participant in the system who can hold roles and permissions.. Partial write; the complete resulting entity is validated before commit.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -9412,11 +9415,11 @@
             "type": "boolean",
             "description": "Whether this member is considered an owner of the system."
           }
-        },
-        "description": "Member. Partial write; the complete resulting entity is validated before commit."
+        }
       },
       "CreateChangeDto": {
         "title": "Change",
+        "description": "A proposal to modify one or more resources, tracking the proposed edits, review, and decision.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -9614,6 +9617,7 @@
       },
       "ChangeItemResponseDto": {
         "title": "ChangeItem",
+        "description": "One operation within a change, identifying the affected resource and its relevant revisions.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -9857,6 +9861,7 @@
       },
       "ScopeResponseDto": {
         "title": "Scope",
+        "description": "Defines the boundaries within which authority applies, such as locations, groups, or specific entities.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -10034,6 +10039,7 @@
       },
       "PermissionResponseDto": {
         "title": "Permission",
+        "description": "Authorizes a member or role to perform specified actions within a defined scope.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -10189,6 +10195,7 @@
       },
       "RoleResponseDto": {
         "title": "Role",
+        "description": "Groups permissions assigned to a member within a particular scope.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -10385,6 +10392,7 @@
       },
       "MemberResponseDto": {
         "title": "Member",
+        "description": "A participant in the system who can hold roles and permissions.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -10561,6 +10569,7 @@
       },
       "VoteResponseDto": {
         "title": "Vote",
+        "description": "Records a member’s choice on a decision and links to any previous revision of that vote.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -10653,6 +10662,7 @@
       },
       "RuleResponseDto": {
         "title": "Rule",
+        "description": "Defines a condition or requirement that governs how a decision or action is made.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -10723,6 +10733,7 @@
       },
       "DecisionResponseDto": {
         "title": "Decision",
+        "description": "Records how a subject is decided, including applicable rules, eligible and affected members, votes, and the outcome.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -11093,6 +11104,7 @@
       },
       "CommentResponseDto": {
         "title": "Comment",
+        "description": "A contribution to the discussion of a proposed change.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -11168,6 +11180,7 @@
       },
       "ReviewCommentResponseDto": {
         "title": "ReviewComment",
+        "description": "Feedback from the review of a proposed change.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -11244,6 +11257,7 @@
       },
       "ChangeResponseDto": {
         "title": "Change",
+        "description": "A proposal to modify one or more resources, tracking the proposed edits, review, and decision.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -11691,6 +11705,7 @@
       },
       "UpdateChangeDto": {
         "title": "Change",
+        "description": "A proposal to modify one or more resources, tracking the proposed edits, review, and decision.. Partial write; the complete resulting entity is validated before commit.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -11867,11 +11882,11 @@
             "format": "date-time",
             "description": "Optional timestamp when this change was closed without being merged."
           }
-        },
-        "description": "Change. Partial write; the complete resulting entity is validated before commit."
+        }
       },
       "CreateChangeItemDto": {
         "title": "ChangeItem",
+        "description": "One operation within a change, identifying the affected resource and its relevant revisions.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -12115,6 +12130,7 @@
       },
       "UpdateChangeItemDto": {
         "title": "ChangeItem",
+        "description": "One operation within a change, identifying the affected resource and its relevant revisions.. Partial write; the complete resulting entity is validated before commit.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -12215,11 +12231,11 @@
             "type": "string",
             "description": "Optional human-readable note explaining this specific item."
           }
-        },
-        "description": "ChangeItem. Partial write; the complete resulting entity is validated before commit."
+        }
       },
       "CreateCommentDto": {
         "title": "Comment",
+        "description": "A contribution to the discussion of a proposed change.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -12295,6 +12311,7 @@
       },
       "UpdateCommentDto": {
         "title": "Comment",
+        "description": "A contribution to the discussion of a proposed change.. Partial write; the complete resulting entity is validated before commit.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -12359,11 +12376,11 @@
             "pattern": "^Change/[^/\\s]+$",
             "description": "Identifier of the parent Change, if any."
           }
-        },
-        "description": "Comment. Partial write; the complete resulting entity is validated before commit."
+        }
       },
       "CreateDecisionDto": {
         "title": "Decision",
+        "description": "Records how a subject is decided, including applicable rules, eligible and affected members, votes, and the outcome.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -12552,6 +12569,7 @@
       },
       "UpdateDecisionDto": {
         "title": "Decision",
+        "description": "Records how a subject is decided, including applicable rules, eligible and affected members, votes, and the outcome.. Partial write; the complete resulting entity is validated before commit.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -12721,11 +12739,11 @@
             "format": "date-time",
             "description": "Timestamp when this decision record was decided."
           }
-        },
-        "description": "Decision. Partial write; the complete resulting entity is validated before commit."
+        }
       },
       "NestedPermissionDto": {
         "title": "Permission",
+        "description": "Authorizes a member or role to perform specified actions within a defined scope.. Partial write; the complete resulting entity is validated before commit.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -12817,11 +12835,11 @@
             "format": "date-time",
             "description": "Optional timestamp after which this permission no longer applies."
           }
-        },
-        "description": "Permission. Partial write; the complete resulting entity is validated before commit."
+        }
       },
       "CreateDelegationDto": {
         "title": "Delegation",
+        "description": "A revocable grant of authority from a delegator to a delegate for a specific permission.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -12937,6 +12955,7 @@
       },
       "DelegationResponseDto": {
         "title": "Delegation",
+        "description": "A revocable grant of authority from a delegator to a delegate for a specific permission.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -13082,6 +13101,7 @@
       },
       "UpdateDelegationDto": {
         "title": "Delegation",
+        "description": "A revocable grant of authority from a delegator to a delegate for a specific permission.. Partial write; the complete resulting entity is validated before commit.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -13183,8 +13203,7 @@
             "format": "date-time",
             "description": "Optional timestamp after which this delegation no longer applies."
           }
-        },
-        "description": "Delegation. Partial write; the complete resulting entity is validated before commit."
+        }
       },
       "CreateForumDto": {
         "title": "Forum",
@@ -13547,10 +13566,10 @@
             "type": "string",
             "description": "Why this operation is performed."
           },
-          "ownerId": {
+          "targetId": {
             "type": "string",
             "pattern": "^[A-Z][A-Za-z0-9]*/[^/\\s]+$",
-            "description": "ID of the entity this operation belongs to. Membership does not confer authority."
+            "description": "References the entity this operation is intended to act upon or address."
           },
           "name": {
             "type": "string",
@@ -13575,6 +13594,11 @@
               }
             ]
           },
+          "developerMemberId": {
+            "type": "string",
+            "pattern": "^Member/[^/\\s]+$",
+            "description": "ID of the member who most recently modified the function's code."
+          },
           "implementationUrl": {
             "type": "string",
             "format": "uri",
@@ -13595,10 +13619,11 @@
           "entityType",
           "entityDocumentationUrl",
           "createdAt",
-          "ownerId",
+          "targetId",
           "name",
           "description",
           "intendedOutcome",
+          "developerMemberId",
           "version",
           "deterministic"
         ]
@@ -14153,10 +14178,10 @@
             "type": "string",
             "description": "Why this operation is performed."
           },
-          "ownerId": {
+          "targetId": {
             "type": "string",
             "pattern": "^[A-Z][A-Za-z0-9]*/[^/\\s]+$",
-            "description": "ID of the entity this operation belongs to. Membership does not confer authority."
+            "description": "References the entity this operation is intended to act upon or address."
           },
           "name": {
             "type": "string",
@@ -14211,6 +14236,11 @@
               }
             ]
           },
+          "developerMemberId": {
+            "type": "string",
+            "pattern": "^Member/[^/\\s]+$",
+            "description": "ID of the member who most recently modified the function's code."
+          },
           "implementationUrl": {
             "type": "string",
             "format": "uri",
@@ -14231,10 +14261,11 @@
           "entityType",
           "entityDocumentationUrl",
           "createdAt",
-          "ownerId",
+          "targetId",
           "name",
           "description",
           "intendedOutcome",
+          "developerMemberId",
           "version",
           "deterministic"
         ]
@@ -14305,10 +14336,10 @@
             "type": "string",
             "description": "Why this operation is performed."
           },
-          "ownerId": {
+          "targetId": {
             "type": "string",
             "pattern": "^[A-Z][A-Za-z0-9]*/[^/\\s]+$",
-            "description": "ID of the entity this operation belongs to. Membership does not confer authority."
+            "description": "References the entity this operation is intended to act upon or address."
           },
           "name": {
             "type": "string",
@@ -14333,6 +14364,11 @@
               }
             ]
           },
+          "developerMemberId": {
+            "type": "string",
+            "pattern": "^Member/[^/\\s]+$",
+            "description": "ID of the member who most recently modified the function's code."
+          },
           "implementationUrl": {
             "type": "string",
             "format": "uri",
@@ -14351,6 +14387,7 @@
       },
       "NestedChangeDto": {
         "title": "Change",
+        "description": "A proposal to modify one or more resources, tracking the proposed edits, review, and decision.. Partial write; the complete resulting entity is validated before commit.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -14515,8 +14552,7 @@
             "format": "date-time",
             "description": "Optional timestamp when this change was closed without being merged."
           }
-        },
-        "description": "Change. Partial write; the complete resulting entity is validated before commit."
+        }
       },
       "CreateFunctionExecutionDto": {
         "title": "FunctionExecution",
@@ -14869,6 +14905,7 @@
       },
       "CreateGeographicAreaDto": {
         "title": "Geographic Area",
+        "description": "A geographic region defined by one or more polygons.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -14960,6 +14997,7 @@
       },
       "GeographicAreaResponseDto": {
         "title": "Geographic Area",
+        "description": "A geographic region defined by one or more polygons.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -15051,6 +15089,7 @@
       },
       "UpdateGeographicAreaDto": {
         "title": "Geographic Area",
+        "description": "A geographic region defined by one or more polygons.. Partial write; the complete resulting entity is validated before commit.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -15130,8 +15169,7 @@
             },
             "description": "Polygon geometries making up this area. Separate polygons can represent disconnected regions. Coordinates use [longitude, latitude, optional altitude] positions."
           }
-        },
-        "description": "Geographic Area. Partial write; the complete resulting entity is validated before commit."
+        }
       },
       "CreateGroupDto": {
         "title": "Group",
@@ -15826,6 +15864,7 @@
       },
       "CreateLabelDto": {
         "title": "Label",
+        "description": "A named, color-coded category used to classify entities.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -15914,6 +15953,7 @@
       },
       "LabelResponseDto": {
         "title": "Label",
+        "description": "A named, color-coded category used to classify entities.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -16002,6 +16042,7 @@
       },
       "UpdateLabelDto": {
         "title": "Label",
+        "description": "A named, color-coded category used to classify entities.. Partial write; the complete resulting entity is validated before commit.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -16077,8 +16118,7 @@
             "type": "string",
             "description": "Code for this label."
           }
-        },
-        "description": "Label. Partial write; the complete resulting entity is validated before commit."
+        }
       },
       "CreateMeasurementDto": {
         "title": "Measurement",
@@ -16564,6 +16604,7 @@
       },
       "CreateMemberDto": {
         "title": "Member",
+        "description": "A participant in the system who can hold roles and permissions.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -16664,6 +16705,7 @@
       },
       "UpdateMemberDto": {
         "title": "Member",
+        "description": "A participant in the system who can hold roles and permissions.. Partial write; the complete resulting entity is validated before commit.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -16749,8 +16791,7 @@
             "type": "boolean",
             "description": "Whether this member is considered an owner of the system."
           }
-        },
-        "description": "Member. Partial write; the complete resulting entity is validated before commit."
+        }
       },
       "CreateMetricDto": {
         "title": "Metric",
@@ -16975,7 +17016,7 @@
                 }
               ]
             },
-            "description": "Operations whose ownerId identifies this metric."
+            "description": "Operations whose targetId identifies this metric."
           },
           "measurements": {
             "type": "array",
@@ -17137,6 +17178,7 @@
       },
       "CreateObservationDto": {
         "title": "Observation",
+        "description": "Records what an observer noticed, when it happened, and where it occurred.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -17235,6 +17277,7 @@
       },
       "ObservationResponseDto": {
         "title": "Observation",
+        "description": "Records what an observer noticed, when it happened, and where it occurred.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -17363,6 +17406,7 @@
       },
       "UpdateObservationDto": {
         "title": "Observation",
+        "description": "Records what an observer noticed, when it happened, and where it occurred.. Partial write; the complete resulting entity is validated before commit.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -17446,8 +17490,7 @@
               }
             ]
           }
-        },
-        "description": "Observation. Partial write; the complete resulting entity is validated before commit."
+        }
       },
       "CreateOccurrenceDto": {
         "title": "Occurrence",
@@ -17859,6 +17902,7 @@
       },
       "CreatePermissionDto": {
         "title": "Permission",
+        "description": "Authorizes a member or role to perform specified actions within a defined scope.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -17976,6 +18020,7 @@
       },
       "UpdatePermissionDto": {
         "title": "Permission",
+        "description": "Authorizes a member or role to perform specified actions within a defined scope.. Partial write; the complete resulting entity is validated before commit.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -18079,11 +18124,11 @@
             "format": "date-time",
             "description": "Optional timestamp after which this permission no longer applies."
           }
-        },
-        "description": "Permission. Partial write; the complete resulting entity is validated before commit."
+        }
       },
       "NestedGeographicAreaDto": {
         "title": "Geographic Area",
+        "description": "A geographic region defined by one or more polygons.. Partial write; the complete resulting entity is validated before commit.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -18151,8 +18196,7 @@
             },
             "description": "Polygon geometries making up this area. Separate polygons can represent disconnected regions. Coordinates use [longitude, latitude, optional altitude] positions."
           }
-        },
-        "description": "Geographic Area. Partial write; the complete resulting entity is validated before commit."
+        }
       },
       "CreatePlaceDto": {
         "title": "Place",
@@ -18509,6 +18553,7 @@
       },
       "CreateProtocolDto": {
         "title": "Protocol",
+        "description": "Defines an agreed procedure for carrying out an activity.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -18578,6 +18623,7 @@
       },
       "ProtocolResponseDto": {
         "title": "Protocol",
+        "description": "Defines an agreed procedure for carrying out an activity.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -18647,6 +18693,7 @@
       },
       "UpdateProtocolDto": {
         "title": "Protocol",
+        "description": "Defines an agreed procedure for carrying out an activity.. Partial write; the complete resulting entity is validated before commit.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -18706,8 +18753,7 @@
             },
             "description": "Label codes associated with this entity."
           }
-        },
-        "description": "Protocol. Partial write; the complete resulting entity is validated before commit."
+        }
       },
       "CreateRecurrenceDto": {
         "title": "Recurrence",
@@ -19565,6 +19611,7 @@
       },
       "CreateReviewCommentDto": {
         "title": "ReviewComment",
+        "description": "Feedback from the review of a proposed change.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -19641,6 +19688,7 @@
       },
       "UpdateReviewCommentDto": {
         "title": "ReviewComment",
+        "description": "Feedback from the review of a proposed change.. Partial write; the complete resulting entity is validated before commit.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -19705,11 +19753,11 @@
             "pattern": "^Change/[^/\\s]+$",
             "description": "Identifier of the parent Change."
           }
-        },
-        "description": "ReviewComment. Partial write; the complete resulting entity is validated before commit."
+        }
       },
       "NestedScopeDto": {
         "title": "Scope",
+        "description": "Defines the boundaries within which authority applies, such as locations, groups, or specific entities.. Partial write; the complete resulting entity is validated before commit.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -19803,11 +19851,11 @@
             "additionalProperties": true,
             "description": "Embedded scope-local rules for inclusion, exclusion, inheritance, or conflict resolution. This is not a referenced entity because boundary logic may be implementation-specific."
           }
-        },
-        "description": "Scope. Partial write; the complete resulting entity is validated before commit."
+        }
       },
       "CreateRoleDto": {
         "title": "Role",
+        "description": "Groups permissions assigned to a member within a particular scope.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -19936,6 +19984,7 @@
       },
       "UpdateRoleDto": {
         "title": "Role",
+        "description": "Groups permissions assigned to a member within a particular scope.. Partial write; the complete resulting entity is validated before commit.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -20047,11 +20096,11 @@
             "format": "date-time",
             "description": "Optional timestamp after which this role no longer applies."
           }
-        },
-        "description": "Role. Partial write; the complete resulting entity is validated before commit."
+        }
       },
       "CreateRuleDto": {
         "title": "Rule",
+        "description": "Defines a condition or requirement that governs how a decision or action is made.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -20122,6 +20171,7 @@
       },
       "UpdateRuleDto": {
         "title": "Rule",
+        "description": "Defines a condition or requirement that governs how a decision or action is made.. Partial write; the complete resulting entity is validated before commit.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -20181,11 +20231,11 @@
             },
             "description": "Label codes associated with this entity."
           }
-        },
-        "description": "Rule. Partial write; the complete resulting entity is validated before commit."
+        }
       },
       "CreateScopeDto": {
         "title": "Scope",
+        "description": "Defines the boundaries within which authority applies, such as locations, groups, or specific entities.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -20325,6 +20375,7 @@
       },
       "UpdateScopeDto": {
         "title": "Scope",
+        "description": "Defines the boundaries within which authority applies, such as locations, groups, or specific entities.. Partial write; the complete resulting entity is validated before commit.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -20430,8 +20481,7 @@
             "additionalProperties": true,
             "description": "Embedded scope-local rules for inclusion, exclusion, inheritance, or conflict resolution. This is not a referenced entity because boundary logic may be implementation-specific."
           }
-        },
-        "description": "Scope. Partial write; the complete resulting entity is validated before commit."
+        }
       },
       "NestedWhereDto": {
         "title": "Where",
@@ -20551,10 +20601,10 @@
             "type": "string",
             "description": "Why this operation is performed."
           },
-          "ownerId": {
+          "targetId": {
             "type": "string",
             "pattern": "^[A-Z][A-Za-z0-9]*/[^/\\s]+$",
-            "description": "ID of the entity this operation belongs to. Membership does not confer authority."
+            "description": "References the entity this operation is intended to act upon or address."
           },
           "name": {
             "type": "string",
@@ -20608,7 +20658,7 @@
           "entityType",
           "entityDocumentationUrl",
           "createdAt",
-          "ownerId",
+          "targetId",
           "name",
           "description",
           "intendedOutcome"
@@ -20750,10 +20800,10 @@
             "type": "string",
             "description": "Why this operation is performed."
           },
-          "ownerId": {
+          "targetId": {
             "type": "string",
             "pattern": "^[A-Z][A-Za-z0-9]*/[^/\\s]+$",
-            "description": "ID of the entity this operation belongs to. Membership does not confer authority."
+            "description": "References the entity this operation is intended to act upon or address."
           },
           "name": {
             "type": "string",
@@ -20867,7 +20917,7 @@
           "entityType",
           "entityDocumentationUrl",
           "createdAt",
-          "ownerId",
+          "targetId",
           "name",
           "description",
           "intendedOutcome"
@@ -20939,10 +20989,10 @@
             "type": "string",
             "description": "Why this operation is performed."
           },
-          "ownerId": {
+          "targetId": {
             "type": "string",
             "pattern": "^[A-Z][A-Za-z0-9]*/[^/\\s]+$",
-            "description": "ID of the entity this operation belongs to. Membership does not confer authority."
+            "description": "References the entity this operation is intended to act upon or address."
           },
           "name": {
             "type": "string",
@@ -21612,6 +21662,7 @@
       },
       "CreateVoteDto": {
         "title": "Vote",
+        "description": "Records a member’s choice on a decision and links to any previous revision of that vote.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -21704,6 +21755,7 @@
       },
       "UpdateVoteDto": {
         "title": "Vote",
+        "description": "Records a member’s choice on a decision and links to any previous revision of that vote.. Partial write; the complete resulting entity is validated before commit.",
         "type": "object",
         "additionalProperties": true,
         "properties": {
@@ -21782,8 +21834,7 @@
             "pattern": "^Vote/[^/\\s]+$",
             "description": "Identifier of the previous revision of this vote, if this vote amends an earlier vote."
           }
-        },
-        "description": "Vote. Partial write; the complete resulting entity is validated before commit."
+        }
       },
       "CreateWhenDto": {
         "title": "When",

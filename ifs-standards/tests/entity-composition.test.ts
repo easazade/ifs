@@ -22,6 +22,9 @@ const action = {
 
 describe('concrete entity composition', () => {
   for (const schema of schemas.values()) {
+    it(`${schema.title} has a nonempty top-level description`, () => {
+      expect(schema.description).toMatch(/\S/);
+    });
     if (isAbstractEntity(schema)) continue;
     it(`${schema.title} composes the base without duplicating shared fields or requiredness`, () => {
       expect(schema.allOf).toContainEqual({ $ref: baseId });

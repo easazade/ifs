@@ -2,6 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://ifs-standards.org/v0.1/schemas/entities/member.schema.json",
   "title": "Member",
+  "description": "A participant in the system who can hold roles and permissions.",
   "type": "object",
   "additionalProperties": true,
   "allOf": [{ "$ref": "https://ifs-standards.org/v0.1/schemas/entities/entity.schema.json" }],

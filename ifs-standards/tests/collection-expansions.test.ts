@@ -30,14 +30,14 @@ describe('entity collection contracts', () => {
     expect(() => inverseKey(parent, name, missing)).toThrow('Invalid inverse');
   });
 
-  it('restricts metric operations to concrete descendants with inherited owner IDs', () => {
+  it('restricts metric operations to concrete descendants with inherited target IDs', () => {
     const metric = concrete.find((schema) => schema.title === 'Metric')!;
     const operation = [...schemas.values()].find((schema) => schema.title === 'Operation')!;
-    expect(inverseKey(metric, 'operations', schemas)).toBe('ownerId');
+    expect(inverseKey(metric, 'operations', schemas)).toBe('targetId');
     const refs = ['Function', 'Task'].map((type) => {
       const child = concrete.find((schema) => schema.title === type)!;
       const effective = resolveEntitySchema(child, schemas);
-      expect(effective.required).toContain('ownerId');
+      expect(effective.required).toContain('targetId');
       expect(effective.properties?.purpose).toEqual(expect.objectContaining({ type: 'string' }));
       return { $ref: child.$id };
     });

@@ -183,14 +183,14 @@ export const entityRelations: Record<
       table: 'function',
       isArray: true,
       readOnly: true,
-      inverseKey: 'ownerId',
+      inverseKey: 'targetId',
     },
     {
       property: 'operations',
       table: 'task',
       isArray: true,
       readOnly: true,
-      inverseKey: 'ownerId',
+      inverseKey: 'targetId',
     },
     {
       property: 'measurements',

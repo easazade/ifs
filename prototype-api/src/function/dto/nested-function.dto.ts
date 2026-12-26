@@ -57,10 +57,10 @@ export class NestedFunctionDto {
 
   @ApiPropertyOptional({
     description:
-      'ID of the entity this operation belongs to. Membership does not confer authority.',
+      'References the entity this operation is intended to act upon or address.',
     pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
   })
-  ownerId?: string;
+  targetId?: string;
 
   @ApiPropertyOptional({
     description: 'Human-readable name of the function.',
@@ -85,6 +85,13 @@ export class NestedFunctionDto {
     type: () => NestedWhenDto,
   })
   when?: NestedWhenDto;
+
+  @ApiPropertyOptional({
+    description:
+      "ID of the member who most recently modified the function's code.",
+    pattern: '^Member/[^/\\s]+$',
+  })
+  developerMemberId?: string;
 
   @ApiPropertyOptional({
     description: 'URL of the implementation for this version of the function.',

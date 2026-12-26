@@ -290,9 +290,9 @@ describe('nested entity writes (real database)', () => {
   it('combines concrete operation tables and uses subjectId for metric results', async () => {
     const id = 'Metric/mixed';
     await service.create('metric', { id });
-    await service.create('task', { id: 'Task/mixed', ownerId: id });
-    await service.create('function', { id: 'Function/mixed', ownerId: id });
-    await service.create('task', { id: 'Task/other', ownerId: 'Metric/other' });
+    await service.create('task', { id: 'Task/mixed', targetId: id });
+    await service.create('function', { id: 'Function/mixed', targetId: id });
+    await service.create('task', { id: 'Task/other', targetId: 'Metric/other' });
     await service.create('measurement', {
       id: 'Measurement/mixed',
       subjectId: id,

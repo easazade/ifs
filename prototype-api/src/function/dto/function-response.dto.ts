@@ -68,10 +68,10 @@ export class FunctionResponseDto {
 
   @ApiProperty({
     description:
-      'ID of the entity this operation belongs to. Membership does not confer authority.',
+      'References the entity this operation is intended to act upon or address.',
     pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
   })
-  ownerId: string;
+  targetId: string;
 
   @ApiProperty({
     description: 'Human-readable name of the function.',
@@ -96,6 +96,13 @@ export class FunctionResponseDto {
     type: () => WhenResponseDto,
   })
   when?: WhenResponseDto | { id: string };
+
+  @ApiProperty({
+    description:
+      "ID of the member who most recently modified the function's code.",
+    pattern: '^Member/[^/\\s]+$',
+  })
+  developerMemberId: string;
 
   @ApiPropertyOptional({
     description: 'URL of the implementation for this version of the function.',

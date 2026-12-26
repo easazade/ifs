@@ -57,10 +57,10 @@ export class NestedTaskDto {
 
   @ApiPropertyOptional({
     description:
-      'ID of the entity this operation belongs to. Membership does not confer authority.',
+      'References the entity this operation is intended to act upon or address.',
     pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
   })
-  ownerId?: string;
+  targetId?: string;
 
   @ApiPropertyOptional({
     description: 'Human-readable name of the task.',

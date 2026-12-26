@@ -2,6 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://ifs-standards.org/v0.1/schemas/entities/scope.schema.json",
   "title": "Scope",
+  "description": "Defines the boundaries within which authority applies, such as locations, groups, or specific entities.",
   "type": "object",
   "additionalProperties": true,
   "allOf": [{ "$ref": "https://ifs-standards.org/v0.1/schemas/entities/entity.schema.json" }],

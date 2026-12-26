@@ -28,14 +28,14 @@ const relations = [
     table: 'function',
     isArray: true,
     readOnly: true,
-    inverseKey: 'ownerId',
+    inverseKey: 'targetId',
   },
   {
     property: 'operations',
     table: 'task',
     isArray: true,
     readOnly: true,
-    inverseKey: 'ownerId',
+    inverseKey: 'targetId',
   },
 ] as const;
 

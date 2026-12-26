@@ -2,6 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://ifs-standards.org/v0.1/schemas/entities/change-item.schema.json",
   "title": "ChangeItem",
+  "description": "One operation within a change, identifying the affected resource and its relevant revisions.",
   "type": "object",
   "additionalProperties": true,
   "properties": {

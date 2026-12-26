@@ -161,6 +161,8 @@ Build entity schema `$id` values from `entitySchemaRoute` plus `<kebab-case-enti
 - Set `$schema` to `https://json-schema.org/draft/2020-12/schema`.
 - Set `$id` to `https://ifs-standards.org/v0.1/schemas/entities/<kebab-case-entity-name>.schema.json`.
 - Use a human-readable `title` in PascalCase / title case.
+- Every schema (including abstract and basic related entities) must have its own nonempty top-level `description` explaining what the entity represents. On creation or update, write one if missing. This documents the type, not an instance.
+- Do not add `properties.description` to satisfy this documentation requirement. Preserve existing instance descriptions and their requiredness. Add an instance field only when explicitly requested for that entity.
 - Set `type` to `object`.
 - All IFS entity schemas must use `additionalProperties: true`; never close them with `additionalProperties: false` or `unevaluatedProperties: false`.
 - Every concrete schema, including basic related entities, must include `{"$ref":"https://ifs-standards.org/v0.1/schemas/entities/entity.schema.json"}` in `allOf`. Preserve existing conditional branches; keep payloads flat.

@@ -5,6 +5,8 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
     $schema: 'https://json-schema.org/draft/2020-12/schema',
     $id: 'https://ifs-standards.org/v0.1/schemas/entities/action.schema.json',
     title: 'Action',
+    description:
+      'Defines an activity that can be performed and whether it requires permission.',
     type: 'object',
     additionalProperties: true,
     allOf: [
@@ -167,6 +169,8 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
     $schema: 'https://json-schema.org/draft/2020-12/schema',
     $id: 'https://ifs-standards.org/v0.1/schemas/entities/change-item.schema.json',
     title: 'ChangeItem',
+    description:
+      'One operation within a change, identifying the affected resource and its relevant revisions.',
     type: 'object',
     additionalProperties: true,
     properties: {
@@ -315,6 +319,8 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
     $schema: 'https://json-schema.org/draft/2020-12/schema',
     $id: 'https://ifs-standards.org/v0.1/schemas/entities/change.schema.json',
     title: 'Change',
+    description:
+      'A proposal to modify one or more resources, tracking the proposed edits, review, and decision.',
     type: 'object',
     additionalProperties: true,
     allOf: [
@@ -517,6 +523,7 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
     $schema: 'https://json-schema.org/draft/2020-12/schema',
     $id: 'https://ifs-standards.org/v0.1/schemas/entities/comment.schema.json',
     title: 'Comment',
+    description: 'A contribution to the discussion of a proposed change.',
     type: 'object',
     additionalProperties: true,
     allOf: [
@@ -551,6 +558,8 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
     $schema: 'https://json-schema.org/draft/2020-12/schema',
     $id: 'https://ifs-standards.org/v0.1/schemas/entities/decision.schema.json',
     title: 'Decision',
+    description:
+      'Records how a subject is decided, including applicable rules, eligible and affected members, votes, and the outcome.',
     type: 'object',
     additionalProperties: true,
     allOf: [
@@ -740,6 +749,8 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
     $schema: 'https://json-schema.org/draft/2020-12/schema',
     $id: 'https://ifs-standards.org/v0.1/schemas/entities/delegation.schema.json',
     title: 'Delegation',
+    description:
+      'A revocable grant of authority from a delegator to a delegate for a specific permission.',
     type: 'object',
     additionalProperties: true,
     allOf: [
@@ -1011,6 +1022,13 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
         $ref: 'https://ifs-standards.org/v0.1/schemas/entities/when.schema.json',
         description: 'Schedule for running the function.',
       },
+      developerMemberId: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^Member/[^/\\s]+$',
+        description:
+          "ID of the member who most recently modified the function's code.",
+      },
       implementationUrl: {
         type: 'string',
         format: 'uri',
@@ -1032,6 +1050,7 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
       'name',
       'description',
       'intendedOutcome',
+      'developerMemberId',
       'version',
       'deterministic',
     ],
@@ -1047,6 +1066,7 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
       $schema: 'https://json-schema.org/draft/2020-12/schema',
       $id: 'https://ifs-standards.org/v0.1/schemas/entities/geographic-area.schema.json',
       title: 'Geographic Area',
+      description: 'A geographic region defined by one or more polygons.',
       type: 'object',
       additionalProperties: true,
       allOf: [
@@ -1269,6 +1289,7 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
     $schema: 'https://json-schema.org/draft/2020-12/schema',
     $id: 'https://ifs-standards.org/v0.1/schemas/entities/label.schema.json',
     title: 'Label',
+    description: 'A named, color-coded category used to classify entities.',
     type: 'object',
     additionalProperties: true,
     allOf: [
@@ -1428,6 +1449,8 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
     $schema: 'https://json-schema.org/draft/2020-12/schema',
     $id: 'https://ifs-standards.org/v0.1/schemas/entities/member.schema.json',
     title: 'Member',
+    description:
+      'A participant in the system who can hold roles and permissions.',
     type: 'object',
     additionalProperties: true,
     allOf: [
@@ -1580,7 +1603,7 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
       operations: {
         type: 'array',
         readOnly: true,
-        'x-ifs-inverse-key': 'ownerId',
+        'x-ifs-inverse-key': 'targetId',
         items: {
           $ref: 'https://ifs-standards.org/v0.1/schemas/entities/operation.schema.json',
           oneOf: [
@@ -1592,7 +1615,7 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
             },
           ],
         },
-        description: 'Operations whose ownerId identifies this metric.',
+        description: 'Operations whose targetId identifies this metric.',
       },
       measurements: {
         type: 'array',
@@ -1620,6 +1643,8 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
     $schema: 'https://json-schema.org/draft/2020-12/schema',
     $id: 'https://ifs-standards.org/v0.1/schemas/entities/observation.schema.json',
     title: 'Observation',
+    description:
+      'Records what an observer noticed, when it happened, and where it occurred.',
     type: 'object',
     additionalProperties: true,
     allOf: [
@@ -1744,7 +1769,7 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
     $id: 'https://ifs-standards.org/v0.1/schemas/entities/operation.schema.json',
     title: 'Operation',
     description:
-      'Abstract base for work performed as part of another entity. Each operation must have a performer identified through the performs relationship.',
+      'Abstract base for work intended to act upon or address an entity. Each operation must have a performer identified through the performs relationship.',
     type: 'object',
     additionalProperties: true,
     'x-ifs-abstract': true,
@@ -1758,15 +1783,15 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
         type: 'string',
         description: 'Why this operation is performed.',
       },
-      ownerId: {
+      targetId: {
         type: 'string',
         'x-ifs-id': true,
         pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
         description:
-          'ID of the entity this operation belongs to. Membership does not confer authority.',
+          'References the entity this operation is intended to act upon or address.',
       },
     },
-    required: ['ownerId'],
+    required: ['targetId'],
   },
   'https://ifs-standards.org/v0.1/schemas/entities/organization.schema.json': {
     $schema: 'https://json-schema.org/draft/2020-12/schema',
@@ -1859,6 +1884,8 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
     $schema: 'https://json-schema.org/draft/2020-12/schema',
     $id: 'https://ifs-standards.org/v0.1/schemas/entities/permission.schema.json',
     title: 'Permission',
+    description:
+      'Authorizes a member or role to perform specified actions within a defined scope.',
     type: 'object',
     additionalProperties: true,
     allOf: [
@@ -2322,6 +2349,7 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
       $schema: 'https://json-schema.org/draft/2020-12/schema',
       $id: 'https://ifs-standards.org/v0.1/schemas/entities/review-comment.schema.json',
       title: 'ReviewComment',
+      description: 'Feedback from the review of a proposed change.',
       type: 'object',
       additionalProperties: true,
       allOf: [
@@ -2356,6 +2384,8 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
     $schema: 'https://json-schema.org/draft/2020-12/schema',
     $id: 'https://ifs-standards.org/v0.1/schemas/entities/role.schema.json',
     title: 'Role',
+    description:
+      'Groups permissions assigned to a member within a particular scope.',
     type: 'object',
     additionalProperties: true,
     allOf: [
@@ -2454,6 +2484,8 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
     $schema: 'https://json-schema.org/draft/2020-12/schema',
     $id: 'https://ifs-standards.org/v0.1/schemas/entities/rule.schema.json',
     title: 'Rule',
+    description:
+      'Defines a condition or requirement that governs how a decision or action is made.',
     type: 'object',
     additionalProperties: true,
     allOf: [
@@ -2482,6 +2514,8 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
     $schema: 'https://json-schema.org/draft/2020-12/schema',
     $id: 'https://ifs-standards.org/v0.1/schemas/entities/scope.schema.json',
     title: 'Scope',
+    description:
+      'Defines the boundaries within which authority applies, such as locations, groups, or specific entities.',
     type: 'object',
     additionalProperties: true,
     allOf: [
@@ -2773,6 +2807,7 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
     $schema: 'https://json-schema.org/draft/2020-12/schema',
     $id: 'https://ifs-standards.org/v0.1/schemas/entities/user.schema.json',
     title: 'Protocol',
+    description: 'Defines an agreed procedure for carrying out an activity.',
     type: 'object',
     additionalProperties: true,
     allOf: [
@@ -2801,6 +2836,8 @@ export const entitySchemas: Record<string, Record<string, unknown>> = {
     $schema: 'https://json-schema.org/draft/2020-12/schema',
     $id: 'https://ifs-standards.org/v0.1/schemas/entities/vote.schema.json',
     title: 'Vote',
+    description:
+      'Records a member’s choice on a decision and links to any previous revision of that vote.',
     type: 'object',
     additionalProperties: true,
     allOf: [
@@ -2945,6 +2982,8 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
     $schema: 'https://json-schema.org/draft/2020-12/schema',
     $id: 'https://ifs-standards.org/v0.1/schemas/entities/action.schema.json',
     title: 'Action',
+    description:
+      'Defines an activity that can be performed and whether it requires permission.',
     type: 'object',
     additionalProperties: true,
     properties: {
@@ -3201,6 +3240,8 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
     $schema: 'https://json-schema.org/draft/2020-12/schema',
     $id: 'https://ifs-standards.org/v0.1/schemas/entities/change.schema.json',
     title: 'Change',
+    description:
+      'A proposal to modify one or more resources, tracking the proposed edits, review, and decision.',
     type: 'object',
     additionalProperties: true,
     properties: {
@@ -3450,6 +3491,8 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
     $schema: 'https://json-schema.org/draft/2020-12/schema',
     $id: 'https://ifs-standards.org/v0.1/schemas/entities/change-item.schema.json',
     title: 'ChangeItem',
+    description:
+      'One operation within a change, identifying the affected resource and its relevant revisions.',
     type: 'object',
     additionalProperties: true,
     properties: {
@@ -3647,6 +3690,7 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
     $schema: 'https://json-schema.org/draft/2020-12/schema',
     $id: 'https://ifs-standards.org/v0.1/schemas/entities/comment.schema.json',
     title: 'Comment',
+    description: 'A contribution to the discussion of a proposed change.',
     type: 'object',
     additionalProperties: true,
     properties: {
@@ -3730,6 +3774,8 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
     $schema: 'https://json-schema.org/draft/2020-12/schema',
     $id: 'https://ifs-standards.org/v0.1/schemas/entities/decision.schema.json',
     title: 'Decision',
+    description:
+      'Records how a subject is decided, including applicable rules, eligible and affected members, votes, and the outcome.',
     type: 'object',
     additionalProperties: true,
     properties: {
@@ -3966,6 +4012,8 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
     $schema: 'https://json-schema.org/draft/2020-12/schema',
     $id: 'https://ifs-standards.org/v0.1/schemas/entities/delegation.schema.json',
     title: 'Delegation',
+    description:
+      'A revocable grant of authority from a delegator to a delegate for a specific permission.',
     type: 'object',
     additionalProperties: true,
     properties: {
@@ -4245,12 +4293,12 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         type: 'string',
         description: 'Why this operation is performed.',
       },
-      ownerId: {
+      targetId: {
         type: 'string',
         'x-ifs-id': true,
         pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
         description:
-          'ID of the entity this operation belongs to. Membership does not confer authority.',
+          'References the entity this operation is intended to act upon or address.',
       },
       name: {
         type: 'string',
@@ -4270,6 +4318,13 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
       when: {
         $ref: 'https://ifs-standards.org/v0.1/schemas/entities/when.schema.json',
         description: 'Schedule for running the function.',
+      },
+      developerMemberId: {
+        type: 'string',
+        'x-ifs-id': true,
+        pattern: '^Member/[^/\\s]+$',
+        description:
+          "ID of the member who most recently modified the function's code.",
       },
       implementationUrl: {
         type: 'string',
@@ -4293,10 +4348,11 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
       'entityType',
       'entityDocumentationUrl',
       'createdAt',
-      'ownerId',
+      'targetId',
       'name',
       'description',
       'intendedOutcome',
+      'developerMemberId',
       'version',
       'deterministic',
     ],
@@ -4421,6 +4477,7 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
     $schema: 'https://json-schema.org/draft/2020-12/schema',
     $id: 'https://ifs-standards.org/v0.1/schemas/entities/geographic-area.schema.json',
     title: 'Geographic Area',
+    description: 'A geographic region defined by one or more polygons.',
     type: 'object',
     additionalProperties: true,
     properties: {
@@ -4830,6 +4887,7 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
     $schema: 'https://json-schema.org/draft/2020-12/schema',
     $id: 'https://ifs-standards.org/v0.1/schemas/entities/label.schema.json',
     title: 'Label',
+    description: 'A named, color-coded category used to classify entities.',
     type: 'object',
     additionalProperties: true,
     properties: {
@@ -5087,6 +5145,8 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
     $schema: 'https://json-schema.org/draft/2020-12/schema',
     $id: 'https://ifs-standards.org/v0.1/schemas/entities/member.schema.json',
     title: 'Member',
+    description:
+      'A participant in the system who can hold roles and permissions.',
     type: 'object',
     additionalProperties: true,
     properties: {
@@ -5335,7 +5395,7 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
       operations: {
         type: 'array',
         readOnly: true,
-        'x-ifs-inverse-key': 'ownerId',
+        'x-ifs-inverse-key': 'targetId',
         items: {
           $ref: 'https://ifs-standards.org/v0.1/schemas/entities/operation.schema.json',
           oneOf: [
@@ -5347,7 +5407,7 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
             },
           ],
         },
-        description: 'Operations whose ownerId identifies this metric.',
+        description: 'Operations whose targetId identifies this metric.',
       },
       measurements: {
         type: 'array',
@@ -5382,6 +5442,8 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
     $schema: 'https://json-schema.org/draft/2020-12/schema',
     $id: 'https://ifs-standards.org/v0.1/schemas/entities/observation.schema.json',
     title: 'Observation',
+    description:
+      'Records what an observer noticed, when it happened, and where it occurred.',
     type: 'object',
     additionalProperties: true,
     properties: {
@@ -5738,6 +5800,8 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
     $schema: 'https://json-schema.org/draft/2020-12/schema',
     $id: 'https://ifs-standards.org/v0.1/schemas/entities/permission.schema.json',
     title: 'Permission',
+    description:
+      'Authorizes a member or role to perform specified actions within a defined scope.',
     type: 'object',
     additionalProperties: true,
     properties: {
@@ -6007,6 +6071,7 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
     $schema: 'https://json-schema.org/draft/2020-12/schema',
     $id: 'https://ifs-standards.org/v0.1/schemas/entities/user.schema.json',
     title: 'Protocol',
+    description: 'Defines an agreed procedure for carrying out an activity.',
     type: 'object',
     additionalProperties: true,
     properties: {
@@ -6537,6 +6602,7 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
     $schema: 'https://json-schema.org/draft/2020-12/schema',
     $id: 'https://ifs-standards.org/v0.1/schemas/entities/review-comment.schema.json',
     title: 'ReviewComment',
+    description: 'Feedback from the review of a proposed change.',
     type: 'object',
     additionalProperties: true,
     properties: {
@@ -6621,6 +6687,8 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
     $schema: 'https://json-schema.org/draft/2020-12/schema',
     $id: 'https://ifs-standards.org/v0.1/schemas/entities/role.schema.json',
     title: 'Role',
+    description:
+      'Groups permissions assigned to a member within a particular scope.',
     type: 'object',
     additionalProperties: true,
     properties: {
@@ -6766,6 +6834,8 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
     $schema: 'https://json-schema.org/draft/2020-12/schema',
     $id: 'https://ifs-standards.org/v0.1/schemas/entities/rule.schema.json',
     title: 'Rule',
+    description:
+      'Defines a condition or requirement that governs how a decision or action is made.',
     type: 'object',
     additionalProperties: true,
     properties: {
@@ -6843,6 +6913,8 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
     $schema: 'https://json-schema.org/draft/2020-12/schema',
     $id: 'https://ifs-standards.org/v0.1/schemas/entities/scope.schema.json',
     title: 'Scope',
+    description:
+      'Defines the boundaries within which authority applies, such as locations, groups, or specific entities.',
     type: 'object',
     additionalProperties: true,
     properties: {
@@ -7068,12 +7140,12 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
         type: 'string',
         description: 'Why this operation is performed.',
       },
-      ownerId: {
+      targetId: {
         type: 'string',
         'x-ifs-id': true,
         pattern: '^[A-Z][A-Za-z0-9]*/[^/\\s]+$',
         description:
-          'ID of the entity this operation belongs to. Membership does not confer authority.',
+          'References the entity this operation is intended to act upon or address.',
       },
       name: {
         type: 'string',
@@ -7119,7 +7191,7 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
       'entityType',
       'entityDocumentationUrl',
       'createdAt',
-      'ownerId',
+      'targetId',
       'name',
       'description',
       'intendedOutcome',
@@ -7296,6 +7368,8 @@ export const entityContracts: Record<string, Record<string, unknown>> = {
     $schema: 'https://json-schema.org/draft/2020-12/schema',
     $id: 'https://ifs-standards.org/v0.1/schemas/entities/vote.schema.json',
     title: 'Vote',
+    description:
+      'Records a member’s choice on a decision and links to any previous revision of that vote.',
     type: 'object',
     additionalProperties: true,
     properties: {

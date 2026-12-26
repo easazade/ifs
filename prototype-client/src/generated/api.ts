@@ -32,6 +32,9 @@ export const CreateActionDtoState = {
   deprecated: 'deprecated',
 } as const;
 
+/**
+ * Defines an activity that can be performed and whether it requires permission.
+ */
 export interface CreateActionDto {
   /**
    * Globally unique identifier for this action.
@@ -99,6 +102,9 @@ export const ActionResponseDtoState = {
   deprecated: 'deprecated',
 } as const;
 
+/**
+ * Defines an activity that can be performed and whether it requires permission.
+ */
 export interface ActionResponseDto {
   /**
    * Globally unique identifier for this action.
@@ -235,7 +241,7 @@ export const UpdateActionDtoState = {
 } as const;
 
 /**
- * Action. Partial write; the complete resulting entity is validated before commit.
+ * Defines an activity that can be performed and whether it requires permission.. Partial write; the complete resulting entity is validated before commit.
  */
 export interface UpdateActionDto {
   /**
@@ -520,7 +526,7 @@ export const NestedDecisionDtoState = {
 } as const;
 
 /**
- * Decision. Partial write; the complete resulting entity is validated before commit.
+ * Records how a subject is decided, including applicable rules, eligible and affected members, votes, and the outcome.. Partial write; the complete resulting entity is validated before commit.
  */
 export interface NestedDecisionDto {
   /**
@@ -622,7 +628,7 @@ export const NestedMemberDtoEntityType = {
 } as const;
 
 /**
- * Member. Partial write; the complete resulting entity is validated before commit.
+ * A participant in the system who can hold roles and permissions.. Partial write; the complete resulting entity is validated before commit.
  */
 export interface NestedMemberDto {
   /**
@@ -689,6 +695,9 @@ export const CreateChangeDtoStatus = {
   merged: 'merged',
 } as const;
 
+/**
+ * A proposal to modify one or more resources, tracking the proposed edits, review, and decision.
+ */
 export interface CreateChangeDto {
   /**
    * Globally unique identifier for this change.
@@ -788,6 +797,9 @@ export const ChangeItemResponseDtoOperation = {
   replace: 'replace',
 } as const;
 
+/**
+ * One operation within a change, identifying the affected resource and its relevant revisions.
+ */
 export type ChangeItemResponseDto = (
   | unknown
   | {
@@ -884,6 +896,9 @@ export const ScopeResponseDtoEntityType = {
  */
 export type ScopeResponseDtoBoundaryRules = { [key: string]: unknown };
 
+/**
+ * Defines the boundaries within which authority applies, such as locations, groups, or specific entities.
+ */
 export type ScopeResponseDto = unknown & {
   /**
    * Globally unique identifier for this scope.
@@ -979,6 +994,9 @@ export const PermissionResponseDtoState = {
   drafted: 'drafted',
 } as const;
 
+/**
+ * Authorizes a member or role to perform specified actions within a defined scope.
+ */
 export interface PermissionResponseDto {
   /**
    * Globally unique identifier for this permission.
@@ -1081,6 +1099,9 @@ export const RoleResponseDtoState = {
   expired: 'expired',
 } as const;
 
+/**
+ * Groups permissions assigned to a member within a particular scope.
+ */
 export interface RoleResponseDto {
   /**
    * Globally unique identifier for this role.
@@ -1164,6 +1185,9 @@ export type MemberResponseDtoPermissionsItem =
       id: string;
     };
 
+/**
+ * A participant in the system who can hold roles and permissions.
+ */
 export interface MemberResponseDto {
   /**
    * Globally unique identifier for this member.
@@ -1218,6 +1242,9 @@ export const VoteResponseDtoEntityType = {
   Vote: 'Vote',
 } as const;
 
+/**
+ * Records a member’s choice on a decision and links to any previous revision of that vote.
+ */
 export interface VoteResponseDto {
   /**
    * Globally unique identifier for this vote.
@@ -1271,6 +1298,9 @@ export const RuleResponseDtoEntityType = {
   Rule: 'Rule',
 } as const;
 
+/**
+ * Defines a condition or requirement that governs how a decision or action is made.
+ */
 export interface RuleResponseDto {
   /**
    * Globally unique identifier for this rule.
@@ -1360,6 +1390,9 @@ export type DecisionResponseDtoRulesItem =
       id: string;
     };
 
+/**
+ * Records how a subject is decided, including applicable rules, eligible and affected members, votes, and the outcome.
+ */
 export interface DecisionResponseDto {
   /**
    * Globally unique identifier for this decision.
@@ -1480,6 +1513,9 @@ export const CommentResponseDtoEntityType = {
   Comment: 'Comment',
 } as const;
 
+/**
+ * A contribution to the discussion of a proposed change.
+ */
 export interface CommentResponseDto {
   /**
    * Globally unique identifier for this comment.
@@ -1521,6 +1557,9 @@ export const ReviewCommentResponseDtoEntityType = {
   ReviewComment: 'ReviewComment',
 } as const;
 
+/**
+ * Feedback from the review of a proposed change.
+ */
 export interface ReviewCommentResponseDto {
   /**
    * Globally unique identifier for this review comment.
@@ -1653,6 +1692,9 @@ export const ChangeResponseDtoStatus = {
   merged: 'merged',
 } as const;
 
+/**
+ * A proposal to modify one or more resources, tracking the proposed edits, review, and decision.
+ */
 export interface ChangeResponseDto {
   /**
    * Globally unique identifier for this change.
@@ -1765,7 +1807,7 @@ export const UpdateChangeDtoStatus = {
 } as const;
 
 /**
- * Change. Partial write; the complete resulting entity is validated before commit.
+ * A proposal to modify one or more resources, tracking the proposed edits, review, and decision.. Partial write; the complete resulting entity is validated before commit.
  */
 export interface UpdateChangeDto {
   /**
@@ -1866,6 +1908,9 @@ export const CreateChangeItemDtoOperation = {
   replace: 'replace',
 } as const;
 
+/**
+ * One operation within a change, identifying the affected resource and its relevant revisions.
+ */
 export type CreateChangeItemDto = (
   | unknown
   | {
@@ -1971,7 +2016,7 @@ export const UpdateChangeItemDtoOperation = {
 } as const;
 
 /**
- * ChangeItem. Partial write; the complete resulting entity is validated before commit.
+ * One operation within a change, identifying the affected resource and its relevant revisions.. Partial write; the complete resulting entity is validated before commit.
  */
 export interface UpdateChangeItemDto {
   /**
@@ -2038,6 +2083,9 @@ export const CreateCommentDtoEntityType = {
   Comment: 'Comment',
 } as const;
 
+/**
+ * A contribution to the discussion of a proposed change.
+ */
 export interface CreateCommentDto {
   /**
    * Globally unique identifier for this comment.
@@ -2080,7 +2128,7 @@ export const UpdateCommentDtoEntityType = {
 } as const;
 
 /**
- * Comment. Partial write; the complete resulting entity is validated before commit.
+ * A contribution to the discussion of a proposed change.. Partial write; the complete resulting entity is validated before commit.
  */
 export interface UpdateCommentDto {
   /**
@@ -2136,6 +2184,9 @@ export const CreateDecisionDtoState = {
   cancelled: 'cancelled',
 } as const;
 
+/**
+ * Records how a subject is decided, including applicable rules, eligible and affected members, votes, and the outcome.
+ */
 export interface CreateDecisionDto {
   /**
    * Globally unique identifier for this decision.
@@ -2249,7 +2300,7 @@ export const UpdateDecisionDtoState = {
 } as const;
 
 /**
- * Decision. Partial write; the complete resulting entity is validated before commit.
+ * Records how a subject is decided, including applicable rules, eligible and affected members, votes, and the outcome.. Partial write; the complete resulting entity is validated before commit.
  */
 export interface UpdateDecisionDto {
   /**
@@ -2369,7 +2420,7 @@ export const NestedPermissionDtoState = {
 } as const;
 
 /**
- * Permission. Partial write; the complete resulting entity is validated before commit.
+ * Authorizes a member or role to perform specified actions within a defined scope.. Partial write; the complete resulting entity is validated before commit.
  */
 export interface NestedPermissionDto {
   /**
@@ -2445,6 +2496,9 @@ export const CreateDelegationDtoState = {
   expired: 'expired',
 } as const;
 
+/**
+ * A revocable grant of authority from a delegator to a delegate for a specific permission.
+ */
 export interface CreateDelegationDto {
   /**
    * Globally unique identifier for this delegation.
@@ -2529,6 +2583,9 @@ export const DelegationResponseDtoState = {
   expired: 'expired',
 } as const;
 
+/**
+ * A revocable grant of authority from a delegator to a delegate for a specific permission.
+ */
 export interface DelegationResponseDto {
   /**
    * Globally unique identifier for this delegation.
@@ -2601,7 +2658,7 @@ export const UpdateDelegationDtoState = {
 } as const;
 
 /**
- * Delegation. Partial write; the complete resulting entity is validated before commit.
+ * A revocable grant of authority from a delegator to a delegate for a specific permission.. Partial write; the complete resulting entity is validated before commit.
  */
 export interface UpdateDelegationDto {
   /**
@@ -2878,10 +2935,10 @@ export interface CreateFunctionDto {
   /** Why this operation is performed. */
   purpose?: string;
   /**
-   * ID of the entity this operation belongs to. Membership does not confer authority.
+   * References the entity this operation is intended to act upon or address.
    * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
    */
-  ownerId: string;
+  targetId: string;
   /**
    * Human-readable name of the function.
    * @minLength 1
@@ -2899,6 +2956,11 @@ export interface CreateFunctionDto {
   intendedOutcome: string;
   /** Schedule for running the function. */
   when?: NestedWhenDto;
+  /**
+   * ID of the member who most recently modified the function's code.
+   * @pattern ^Member/[^/\s]+$
+   */
+  developerMemberId: string;
   /** URL of the implementation for this version of the function. */
   implementationUrl?: string;
   /**
@@ -3268,10 +3330,10 @@ export interface FunctionResponseDto {
   /** Why this operation is performed. */
   purpose?: string;
   /**
-   * ID of the entity this operation belongs to. Membership does not confer authority.
+   * References the entity this operation is intended to act upon or address.
    * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
    */
-  ownerId: string;
+  targetId: string;
   /**
    * Human-readable name of the function.
    * @minLength 1
@@ -3289,6 +3351,11 @@ export interface FunctionResponseDto {
   intendedOutcome: string;
   /** Schedule for running the function. */
   when?: FunctionResponseDtoWhen;
+  /**
+   * ID of the member who most recently modified the function's code.
+   * @pattern ^Member/[^/\s]+$
+   */
+  developerMemberId: string;
   /** URL of the implementation for this version of the function. */
   implementationUrl?: string;
   /**
@@ -3340,10 +3407,10 @@ export interface UpdateFunctionDto {
   /** Why this operation is performed. */
   purpose?: string;
   /**
-   * ID of the entity this operation belongs to. Membership does not confer authority.
+   * References the entity this operation is intended to act upon or address.
    * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
    */
-  ownerId?: string;
+  targetId?: string;
   /**
    * Human-readable name of the function.
    * @minLength 1
@@ -3361,6 +3428,11 @@ export interface UpdateFunctionDto {
   intendedOutcome?: string;
   /** Schedule for running the function. */
   when?: NestedWhenDto;
+  /**
+   * ID of the member who most recently modified the function's code.
+   * @pattern ^Member/[^/\s]+$
+   */
+  developerMemberId?: string;
   /** URL of the implementation for this version of the function. */
   implementationUrl?: string;
   /**
@@ -3399,7 +3471,7 @@ export const NestedChangeDtoStatus = {
 } as const;
 
 /**
- * Change. Partial write; the complete resulting entity is validated before commit.
+ * A proposal to modify one or more resources, tracking the proposed edits, review, and decision.. Partial write; the complete resulting entity is validated before commit.
  */
 export interface NestedChangeDto {
   /**
@@ -3701,6 +3773,9 @@ export const CreateGeographicAreaDtoEntityType = {
   Geographic_Area: 'Geographic Area',
 } as const;
 
+/**
+ * A geographic region defined by one or more polygons.
+ */
 export interface CreateGeographicAreaDto {
   /**
    * Globally unique identifier for this geographic area.
@@ -3744,6 +3819,9 @@ export const GeographicAreaResponseDtoEntityType = {
   Geographic_Area: 'Geographic Area',
 } as const;
 
+/**
+ * A geographic region defined by one or more polygons.
+ */
 export interface GeographicAreaResponseDto {
   /**
    * Globally unique identifier for this geographic area.
@@ -3788,7 +3866,7 @@ export const UpdateGeographicAreaDtoEntityType = {
 } as const;
 
 /**
- * Geographic Area. Partial write; the complete resulting entity is validated before commit.
+ * A geographic region defined by one or more polygons.. Partial write; the complete resulting entity is validated before commit.
  */
 export interface UpdateGeographicAreaDto {
   /**
@@ -4229,6 +4307,9 @@ export const CreateLabelDtoEntityType = {
   Label: 'Label',
 } as const;
 
+/**
+ * A named, color-coded category used to classify entities.
+ */
 export interface CreateLabelDto {
   /**
    * Globally unique identifier for this label.
@@ -4273,6 +4354,9 @@ export const LabelResponseDtoEntityType = {
   Label: 'Label',
 } as const;
 
+/**
+ * A named, color-coded category used to classify entities.
+ */
 export interface LabelResponseDto {
   /**
    * Globally unique identifier for this label.
@@ -4318,7 +4402,7 @@ export const UpdateLabelDtoEntityType = {
 } as const;
 
 /**
- * Label. Partial write; the complete resulting entity is validated before commit.
+ * A named, color-coded category used to classify entities.. Partial write; the complete resulting entity is validated before commit.
  */
 export interface UpdateLabelDto {
   /**
@@ -4662,6 +4746,9 @@ export const CreateMemberDtoEntityType = {
   Member: 'Member',
 } as const;
 
+/**
+ * A participant in the system who can hold roles and permissions.
+ */
 export interface CreateMemberDto {
   /**
    * Globally unique identifier for this member.
@@ -4713,7 +4800,7 @@ export const UpdateMemberDtoEntityType = {
 } as const;
 
 /**
- * Member. Partial write; the complete resulting entity is validated before commit.
+ * A participant in the system who can hold roles and permissions.. Partial write; the complete resulting entity is validated before commit.
  */
 export interface UpdateMemberDto {
   /**
@@ -4912,10 +4999,10 @@ export interface TaskResponseDto {
   /** Why this operation is performed. */
   purpose?: string;
   /**
-   * ID of the entity this operation belongs to. Membership does not confer authority.
+   * References the entity this operation is intended to act upon or address.
    * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
    */
-  ownerId: string;
+  targetId: string;
   /**
    * Human-readable name of the task.
    * @minLength 1
@@ -5021,7 +5108,7 @@ export interface MetricResponseDto {
   name: string;
   /** Description of the metric. */
   description: string;
-  /** Operations whose ownerId identifies this metric. */
+  /** Operations whose targetId identifies this metric. */
   readonly operations?: readonly MetricResponseDtoOperationsItem[];
   /** Measurements whose subjectId identifies this metric. */
   readonly measurements?: readonly MetricResponseDtoMeasurementsItem[];
@@ -5083,6 +5170,9 @@ export const CreateObservationDtoEntityType = {
   Observation: 'Observation',
 } as const;
 
+/**
+ * Records what an observer noticed, when it happened, and where it occurred.
+ */
 export interface CreateObservationDto {
   /**
    * Globally unique identifier for this observation.
@@ -5140,6 +5230,9 @@ export type ObservationResponseDtoObserver =
       id: string;
     };
 
+/**
+ * Records what an observer noticed, when it happened, and where it occurred.
+ */
 export interface ObservationResponseDto {
   /**
    * Globally unique identifier for this observation.
@@ -5185,7 +5278,7 @@ export const UpdateObservationDtoEntityType = {
 } as const;
 
 /**
- * Observation. Partial write; the complete resulting entity is validated before commit.
+ * Records what an observer noticed, when it happened, and where it occurred.. Partial write; the complete resulting entity is validated before commit.
  */
 export interface UpdateObservationDto {
   /**
@@ -5504,6 +5597,9 @@ export const CreatePermissionDtoState = {
   drafted: 'drafted',
 } as const;
 
+/**
+ * Authorizes a member or role to perform specified actions within a defined scope.
+ */
 export interface CreatePermissionDto {
   /**
    * Globally unique identifier for this permission.
@@ -5585,7 +5681,7 @@ export const UpdatePermissionDtoState = {
 } as const;
 
 /**
- * Permission. Partial write; the complete resulting entity is validated before commit.
+ * Authorizes a member or role to perform specified actions within a defined scope.. Partial write; the complete resulting entity is validated before commit.
  */
 export interface UpdatePermissionDto {
   /**
@@ -5650,7 +5746,7 @@ export const NestedGeographicAreaDtoEntityType = {
 } as const;
 
 /**
- * Geographic Area. Partial write; the complete resulting entity is validated before commit.
+ * A geographic region defined by one or more polygons.. Partial write; the complete resulting entity is validated before commit.
  */
 export interface NestedGeographicAreaDto {
   /**
@@ -5870,6 +5966,9 @@ export const CreateProtocolDtoEntityType = {
   Protocol: 'Protocol',
 } as const;
 
+/**
+ * Defines an agreed procedure for carrying out an activity.
+ */
 export interface CreateProtocolDto {
   /**
    * identifier protocol.
@@ -5906,6 +6005,9 @@ export const ProtocolResponseDtoEntityType = {
   Protocol: 'Protocol',
 } as const;
 
+/**
+ * Defines an agreed procedure for carrying out an activity.
+ */
 export interface ProtocolResponseDto {
   /**
    * identifier protocol.
@@ -5943,7 +6045,7 @@ export const UpdateProtocolDtoEntityType = {
 } as const;
 
 /**
- * Protocol. Partial write; the complete resulting entity is validated before commit.
+ * Defines an agreed procedure for carrying out an activity.. Partial write; the complete resulting entity is validated before commit.
  */
 export interface UpdateProtocolDto {
   /**
@@ -6476,6 +6578,9 @@ export const CreateReviewCommentDtoEntityType = {
   ReviewComment: 'ReviewComment',
 } as const;
 
+/**
+ * Feedback from the review of a proposed change.
+ */
 export interface CreateReviewCommentDto {
   /**
    * Globally unique identifier for this review comment.
@@ -6518,7 +6623,7 @@ export const UpdateReviewCommentDtoEntityType = {
 } as const;
 
 /**
- * ReviewComment. Partial write; the complete resulting entity is validated before commit.
+ * Feedback from the review of a proposed change.. Partial write; the complete resulting entity is validated before commit.
  */
 export interface UpdateReviewCommentDto {
   /**
@@ -6567,7 +6672,7 @@ export const NestedScopeDtoEntityType = {
 export type NestedScopeDtoBoundaryRules = { [key: string]: unknown };
 
 /**
- * Scope. Partial write; the complete resulting entity is validated before commit.
+ * Defines the boundaries within which authority applies, such as locations, groups, or specific entities.. Partial write; the complete resulting entity is validated before commit.
  */
 export interface NestedScopeDto {
   /**
@@ -6639,6 +6744,9 @@ export const CreateRoleDtoState = {
   expired: 'expired',
 } as const;
 
+/**
+ * Groups permissions assigned to a member within a particular scope.
+ */
 export interface CreateRoleDto {
   /**
    * Globally unique identifier for this role.
@@ -6716,7 +6824,7 @@ export const UpdateRoleDtoState = {
 } as const;
 
 /**
- * Role. Partial write; the complete resulting entity is validated before commit.
+ * Groups permissions assigned to a member within a particular scope.. Partial write; the complete resulting entity is validated before commit.
  */
 export interface UpdateRoleDto {
   /**
@@ -6779,6 +6887,9 @@ export const CreateRuleDtoEntityType = {
   Rule: 'Rule',
 } as const;
 
+/**
+ * Defines a condition or requirement that governs how a decision or action is made.
+ */
 export interface CreateRuleDto {
   /**
    * Globally unique identifier for this rule.
@@ -6816,7 +6927,7 @@ export const UpdateRuleDtoEntityType = {
 } as const;
 
 /**
- * Rule. Partial write; the complete resulting entity is validated before commit.
+ * Defines a condition or requirement that governs how a decision or action is made.. Partial write; the complete resulting entity is validated before commit.
  */
 export interface UpdateRuleDto {
   /**
@@ -6859,6 +6970,9 @@ export const CreateScopeDtoEntityType = {
  */
 export type CreateScopeDtoBoundaryRules = { [key: string]: unknown };
 
+/**
+ * Defines the boundaries within which authority applies, such as locations, groups, or specific entities.
+ */
 export type CreateScopeDto = unknown & {
   /**
    * Globally unique identifier for this scope.
@@ -6920,7 +7034,7 @@ export const UpdateScopeDtoEntityType = {
 export type UpdateScopeDtoBoundaryRules = { [key: string]: unknown };
 
 /**
- * Scope. Partial write; the complete resulting entity is validated before commit.
+ * Defines the boundaries within which authority applies, such as locations, groups, or specific entities.. Partial write; the complete resulting entity is validated before commit.
  */
 export interface UpdateScopeDto {
   /**
@@ -7045,10 +7159,10 @@ export interface CreateTaskDto {
   /** Why this operation is performed. */
   purpose?: string;
   /**
-   * ID of the entity this operation belongs to. Membership does not confer authority.
+   * References the entity this operation is intended to act upon or address.
    * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
    */
-  ownerId: string;
+  targetId: string;
   /**
    * Human-readable name of the task.
    * @minLength 1
@@ -7125,10 +7239,10 @@ export interface UpdateTaskDto {
   /** Why this operation is performed. */
   purpose?: string;
   /**
-   * ID of the entity this operation belongs to. Membership does not confer authority.
+   * References the entity this operation is intended to act upon or address.
    * @pattern ^[A-Z][A-Za-z0-9]*\/[^/\s]+$
    */
-  ownerId?: string;
+  targetId?: string;
   /**
    * Human-readable name of the task.
    * @minLength 1
@@ -7475,6 +7589,9 @@ export const CreateVoteDtoEntityType = {
   Vote: 'Vote',
 } as const;
 
+/**
+ * Records a member’s choice on a decision and links to any previous revision of that vote.
+ */
 export interface CreateVoteDto {
   /**
    * Globally unique identifier for this vote.
@@ -7529,7 +7646,7 @@ export const UpdateVoteDtoEntityType = {
 } as const;
 
 /**
- * Vote. Partial write; the complete resulting entity is validated before commit.
+ * Records a member’s choice on a decision and links to any previous revision of that vote.. Partial write; the complete resulting entity is validated before commit.
  */
 export interface UpdateVoteDto {
   /**
