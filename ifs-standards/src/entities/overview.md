@@ -175,11 +175,12 @@ erDiagram
     updatedAt string "date-time"
     labelCodes array "optional"
     purpose string "optional"
-    ownerId string "required"
+    targetId string "required"
     name string "required"
     description string "required"
     intendedOutcome string "required"
     when object FK "When"
+    developerMemberId string FK "required"
     implementationUrl string "uri"
     version string "required"
     deterministic boolean "required"
@@ -519,7 +520,7 @@ erDiagram
     updatedAt string "date-time"
     labelCodes array "optional"
     purpose string "optional"
-    ownerId string "required"
+    targetId string "required"
     name string "required"
     description string "required"
     intendedOutcome string "required"
@@ -598,6 +599,7 @@ erDiagram
   DECISION ||--o{ RULE : rules_fk_ruleIds
   DECISION ||--o{ VOTE : votes_fk_decisionId
   DELEGATION ||--|| PERMISSION : permission_fk_permissionId
+  FUNCTION ||--|| MEMBER : developerMemberId
   FUNCTION ||--|| WHEN : when
   FUNCTIONEXECUTION ||--|| CHANGE : change
   FUNCTIONEXECUTION ||--|| FUNCTION : functionId
@@ -656,6 +658,7 @@ erDiagram
 - `Vote.decisionId` → `Decision` (id, one)
 - `Delegation.permission` → `Permission` ($ref, one)
 - `Delegation.permissionId` → `Permission` (id, one)
+- `Function.developerMemberId` → `Member` (id, one)
 - `Function.when` → `When` ($ref, one)
 - `FunctionExecution.change` → `Change` ($ref, one)
 - `FunctionExecution.functionId` → `Function` (id, one)

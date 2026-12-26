@@ -52,6 +52,7 @@ erDiagram
   DECISION ||--o{ RULE : ""
   DECISION ||--o{ VOTE : ""
   DELEGATION ||--|| PERMISSION : ""
+  FUNCTION ||--|| MEMBER : ""
   FUNCTION ||--|| WHEN : ""
   FUNCTIONEXECUTION ||--|| CHANGE : ""
   FUNCTIONEXECUTION ||--|| FUNCTION : ""
