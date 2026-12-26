@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ifs-standards.org/v0.1/schemas/entities/requirement.schema.json",
+  "title": "Requirement",
+  "description": "Defines what specified subjects must satisfy or maintain under particular circumstances, without prescribing how to fulfill it.",
+  "type": "object",
+  "additionalProperties": true,
+  "allOf": [{ "$ref": "https://ifs-standards.org/v0.1/schemas/entities/entity.schema.json" }],
+  "properties": {
+    "id": {
+      "type": "string",
+      "x-ifs-id": true,
+      "pattern": "^Requirement/[^/\\s]+$",
+      "description": "Globally unique identifier for this requirement."
+    },
+    "entityType": {
+      "type": "string",
+      "const": "Requirement",
+      "description": "Entity type discriminator for Requirement."
+    },
+    "name": { "type": "string", "description": "Name of the requirement." },
+    "description": { "type": "string", "description": "Description of the requirement." },
+    "applicabilityConditionId": {
+      "type": "string",
+      "x-ifs-id": true,
+      "pattern": "^Condition/[^/\\s]+$",
+      "description": "ID of the condition that determines when this requirement applies."
+    },
+    "applicableTypes": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Entity types to which this requirement applies."
+    },
+    "requiredConditions": {
+      "type": "array",
+      "readOnly": true,
+      "items": { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/condition.schema.json" },
+      "description": "Conditions whose requirementId matches this requirement's ID."
+    },
+    "reevaluationEventTypes": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Event types that trigger reevaluation of this requirement."
+    }
+  },
+  "required": ["name", "description", "applicabilityConditionId", "applicableTypes", "reevaluationEventTypes"],
+  "x-ifs-relationships": []
+}

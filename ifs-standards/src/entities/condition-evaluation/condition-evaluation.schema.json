@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ifs-standards.org/v0.1/schemas/entities/condition-evaluation.schema.json",
+  "title": "ConditionEvaluation",
+  "description": "Records whether a condition was satisfied, unsatisfied, or could not be determined for specific subjects at a particular point in time.",
+  "type": "object",
+  "additionalProperties": true,
+  "allOf": [{ "$ref": "https://ifs-standards.org/v0.1/schemas/entities/entity.schema.json" }],
+  "properties": {
+    "id": {
+      "type": "string",
+      "x-ifs-id": true,
+      "pattern": "^ConditionEvaluation/[^/\\s]+$",
+      "description": "Globally unique identifier for this condition evaluation."
+    },
+    "entityType": {
+      "type": "string",
+      "const": "ConditionEvaluation",
+      "description": "Entity type discriminator for ConditionEvaluation."
+    },
+    "conditionId": {
+      "type": "string",
+      "x-ifs-id": true,
+      "pattern": "^Condition/[^/\\s]+$",
+      "description": "ID of the condition evaluated."
+    },
+    "subjectIds": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "x-ifs-id": true, "pattern": "^[A-Z][A-Za-z0-9]*/[^/\\s]+$" },
+      "description": "IDs of the subjects against which the condition was evaluated."
+    },
+    "subjects": {
+      "type": "array",
+      "readOnly": true,
+      "x-ifs-expands": "subjectIds",
+      "description": "Subjects identified by subjectIds.",
+      "items": { "$ref": "https://ifs-standards.org/v0.1/schemas/entities/entity.schema.json" }
+    },
+    "evaluatedAt": { "type": "string", "format": "date-time", "description": "When the condition was evaluated." },
+    "operationExecutionId": {
+      "type": "string",
+      "x-ifs-id": true,
+      "pattern": "^(FunctionExecution|TaskExecution)/[^/\\s]+$",
+      "description": "ID of the operation execution that produced this evaluation."
+    },
+    "explanation": { "type": "string", "description": "Evaluation outcome and the reasons for it." }
+  },
+  "required": ["conditionId", "subjectIds", "evaluatedAt", "operationExecutionId", "explanation"],
+  "x-ifs-relationships": []
+}

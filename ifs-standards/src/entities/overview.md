@@ -104,6 +104,36 @@ erDiagram
     labelCodes array "optional"
     changeId string FK "optional"
   }
+  CONDITION {
+    id string PK "required"
+    entityType string "required"
+    basedOn string "optional"
+    entityDocumentationUrl string "required, uri"
+    documentationUrl string "uri"
+    createdAt string "required, date-time"
+    updatedAt string "date-time"
+    labelCodes array "optional"
+    name string "required"
+    description string "required"
+    requirementId string FK "optional"
+    evaluationOperationId string "required"
+  }
+  CONDITIONEVALUATION {
+    id string PK "required"
+    entityType string "required"
+    basedOn string "optional"
+    entityDocumentationUrl string "required, uri"
+    documentationUrl string "uri"
+    createdAt string "required, date-time"
+    updatedAt string "date-time"
+    labelCodes array "optional"
+    conditionId string FK "required"
+    subjectIds array "required"
+    subjects array "Entity[]"
+    evaluatedAt string "required, date-time"
+    operationExecutionId string "required"
+    explanation string "required"
+  }
   DECISION {
     id string PK "required"
     entityType string "required"
@@ -468,6 +498,22 @@ erDiagram
     symmetric boolean "required"
     inverseType string "required"
   }
+  REQUIREMENT {
+    id string PK "required"
+    entityType string "required"
+    basedOn string "optional"
+    entityDocumentationUrl string "required, uri"
+    documentationUrl string "uri"
+    createdAt string "required, date-time"
+    updatedAt string "date-time"
+    labelCodes array "optional"
+    name string "required"
+    description string "required"
+    applicabilityConditionId string FK "required"
+    applicableTypes array "required"
+    requiredConditions array FK "Condition[]"
+    reevaluationEventTypes array "required"
+  }
   REVIEWCOMMENT {
     id string PK "required"
     entityType string "required"
@@ -611,6 +657,7 @@ erDiagram
   CHANGE ||--|| DECISION : decision
   CHANGE ||--o{ MEMBER : authors_fk_mainAuthorId_also_mainAuthor_and_reviewers
   CHANGE ||--o{ REVIEWCOMMENT : reviewComments_fk_changeId
+  CONDITIONEVALUATION ||--|| CONDITION : conditionId
   DECISION ||--|| DECISION : previousRevision_fk_previousRevisionId
   DECISION ||--o{ MEMBER : eligibleMembers_fk_eligibleMemberIds_and_affectedMemberIds_also_affectedMembers
   DECISION ||--o{ RULE : rules_fk_ruleIds
@@ -633,6 +680,7 @@ erDiagram
   PLACE ||--o{ ROLE : roles_fk_roleIds
   RECURRENCE |o--o{ OCCURRENCE : occurrences_fk_recurrenceId
   RELATIONSHIP ||--|| RELATIONSHIPTYPE : relationshipTypeId
+  REQUIREMENT |o--o{ CONDITION : requiredConditions_fk_requirementId_and_applicabilityConditionId
   ROLE ||--o{ PERMISSION : permissions_fk_roleId_and_permissionIds
   ROLE ||--|| SCOPE : scope_fk_scopeId
   SCOPE |o--o{ SCOPE : childScopes_fk_parentScopeId
@@ -663,6 +711,7 @@ erDiagram
 - `Change.mainAuthorId` → `Member` (id, one)
 - `Change.reviewComments` → `ReviewComment` ($ref, many)
 - `ReviewComment.changeId` → `Change` (id, one)
+- `ConditionEvaluation.conditionId` → `Condition` (id, one)
 - `Decision.previousRevision` → `Decision` ($ref, one)
 - `Decision.previousRevisionId` → `Decision` (id, one)
 - `Decision.eligibleMembers` → `Member` ($ref, many)
@@ -699,6 +748,9 @@ erDiagram
 - `Occurrence.recurrenceId` → `Recurrence` (id, one)
 - `Recurrence.occurrences` → `Occurrence` ($ref, many)
 - `Relationship.relationshipTypeId` → `RelationshipType` (id, one)
+- `Condition.requirementId` → `Requirement` (id, one)
+- `Requirement.requiredConditions` → `Condition` ($ref, many)
+- `Requirement.applicabilityConditionId` → `Condition` (id, one)
 - `Permission.roleId` → `Role` (id, one)
 - `Role.permissions` → `Permission` ($ref, many)
 - `Role.permissionIds` → `Permission` (id, many)

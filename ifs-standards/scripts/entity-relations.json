@@ -12,6 +12,8 @@
   ],
   "ChangeItem": [],
   "Comment": [],
+  "Condition": [],
+  "ConditionEvaluation": [],
   "Decision": [
     { "property": "affectedMembers", "type": "Member" },
     { "property": "eligibleMembers", "type": "Member" },
@@ -52,6 +54,7 @@
   "Recurrence": [{ "property": "occurrences", "type": "Occurrence" }],
   "Relationship": [],
   "RelationshipType": [],
+  "Requirement": [{ "property": "requiredConditions", "type": "Condition" }],
   "ReviewComment": [],
   "Role": [
     { "property": "permissions", "type": "Permission" },
